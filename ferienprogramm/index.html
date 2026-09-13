@@ -818,13 +818,15 @@
 }
 </script>
 <!-- Event-Schema nur für Angebote mit echtem, bestätigtem Termin — kein Fantasiedatum
-     in strukturierten Daten. Sobald weitere Angebote Termine haben, hier ergänzen. -->
+     in strukturierten Daten. Stand 13.09.2026: die fünf terminierten Angebote der
+     2. Ferienwoche. Die KiYo-Schnupperstunde bewusst ohne Preisangabe, weil Nils dafür
+     keinen Preis geliefert hat. Sobald die 1. Ferienwoche steht, hier ergänzen. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "EventSeries",
   "name": "Ringen & Raufen – Ferienprogramm Herbstferien 2026",
-  "description": "Spielerische Zweikämpfe und Raufen für Kinder von 7 bis 12 Jahren: Mattenkönig und Bewegungsspiele, Fairness, Respekt und Teamgeist stehen im Mittelpunkt.",
+  "description": "Spielerische Zweikämpfe und Raufen für Kinder von 7 bis 12 Jahren: Mattenkönig und Bewegungsspiele, Fairness, Respekt und Teamgeist stehen im Mittelpunkt. Leitung: Kim Thore Schulz.",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "eventStatus": "https://schema.org/EventScheduled",
   "location": {
@@ -839,10 +841,12 @@
       "addressCountry": "DE"
     }
   },
-  "organizer": { "@id": "https://wachstum-hoch-zwei.de/#business" },
+  "organizer": {
+    "@id": "https://wachstum-hoch-zwei.de/#business"
+  },
   "offers": {
     "@type": "Offer",
-    "price": "15",
+    "price": "35",
     "priceCurrency": "EUR",
     "availability": "https://schema.org/InStock",
     "url": "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung"
@@ -865,6 +869,175 @@
       "eventStatus": "https://schema.org/EventScheduled"
     }
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EventSeries",
+  "name": "Kindertanz-Workshop – Ferienprogramm Herbstferien 2026",
+  "description": "Kreativer Kindertanz in den Ferien für Kinder von 4 bis 8 Jahren: Bewegung, Rhythmus und Fantasie ohne Leistungsdruck. Leitung: Tina Witt.",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "Place",
+    "name": "WH² Akademie Büdelsdorf",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Fehmarnstraße 16",
+      "postalCode": "24782",
+      "addressLocality": "Büdelsdorf",
+      "addressRegion": "Schleswig-Holstein",
+      "addressCountry": "DE"
+    }
+  },
+  "organizer": {
+    "@id": "https://wachstum-hoch-zwei.de/#business"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "15",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "url": "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung"
+  },
+  "subEvent": [
+    {
+      "@type": "Event",
+      "name": "Kindertanz-Workshop",
+      "startDate": "2026-10-19T14:15:00+02:00",
+      "endDate": "2026-10-19T15:15:00+02:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled"
+    },
+    {
+      "@type": "Event",
+      "name": "Kindertanz-Workshop",
+      "startDate": "2026-10-21T14:15:00+02:00",
+      "endDate": "2026-10-21T15:15:00+02:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EventSeries",
+  "name": "Power Kids – Ferienprogramm Herbstferien 2026",
+  "description": "Dreiteiliges Kompaktprogramm für Kinder und Jugendliche: Bewegung, Selbstbehauptung und Teamgeist an drei aufeinander aufbauenden Terminen. 80 Euro für alle drei Termine, 65 Euro für WH²-Mitglieder. Leitung: Henrik Bornhöft.",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "Place",
+    "name": "WH² Akademie Büdelsdorf",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Fehmarnstraße 16",
+      "postalCode": "24782",
+      "addressLocality": "Büdelsdorf",
+      "addressRegion": "Schleswig-Holstein",
+      "addressCountry": "DE"
+    }
+  },
+  "organizer": {
+    "@id": "https://wachstum-hoch-zwei.de/#business"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "80",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "url": "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung"
+  },
+  "subEvent": [
+    {
+      "@type": "Event",
+      "name": "Power Kids – Tag 1",
+      "startDate": "2026-10-21T13:00:00+02:00",
+      "endDate": "2026-10-21T14:30:00+02:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled"
+    },
+    {
+      "@type": "Event",
+      "name": "Power Kids – Tag 2",
+      "startDate": "2026-10-22T13:00:00+02:00",
+      "endDate": "2026-10-22T14:30:00+02:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled"
+    },
+    {
+      "@type": "Event",
+      "name": "Power Kids – Tag 3",
+      "startDate": "2026-10-23T13:00:00+02:00",
+      "endDate": "2026-10-23T14:30:00+02:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Defence-Kennenlernstunde – Ferienprogramm Herbstferien 2026",
+  "description": "Erster Einblick in das WH2-Defence-Training für Jugendliche: druckfrei, in kleiner Gruppe, ohne Vorkenntnisse. Leitung: Kim Thore Schulz.",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "Place",
+    "name": "WH² Akademie Büdelsdorf",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Fehmarnstraße 16",
+      "postalCode": "24782",
+      "addressLocality": "Büdelsdorf",
+      "addressRegion": "Schleswig-Holstein",
+      "addressCountry": "DE"
+    }
+  },
+  "organizer": {
+    "@id": "https://wachstum-hoch-zwei.de/#business"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "15",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "url": "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung"
+  },
+  "startDate": "2026-10-22T11:00:00+02:00",
+  "endDate": "2026-10-22T12:30:00+02:00"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "KiYo-Schnupperstunde – Ferienprogramm Herbstferien 2026",
+  "description": "Einmal reinschnuppern: Kindertanz und Yoga-Elemente für Kinder von 4 bis 8 Jahren. Leitung: Tina Witt.",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "Place",
+    "name": "WH² Akademie Büdelsdorf",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Fehmarnstraße 16",
+      "postalCode": "24782",
+      "addressLocality": "Büdelsdorf",
+      "addressRegion": "Schleswig-Holstein",
+      "addressCountry": "DE"
+    }
+  },
+  "organizer": {
+    "@id": "https://wachstum-hoch-zwei.de/#business"
+  },
+  "startDate": "2026-10-21T15:30:00+02:00",
+  "endDate": "2026-10-21T16:30:00+02:00"
 }
 </script>
 </head>
@@ -916,7 +1089,7 @@
 
     <div class="hero-badge reveal">
       <svg class="icon"><use href="#i-check"/></svg>
-      <span><strong>Ringen &amp; Raufen</strong> schon terminiert · 19. &amp; 21.10.</span>
+      <span><strong>5 Angebote</strong> in der 2. Ferienwoche terminiert &#183; 19.&#8211;23.10.</span>
     </div>
 
     <div class="audience-pick">
@@ -954,7 +1127,7 @@
           <span class="idx"><svg class="icon"><use href="#i-leaf"/></svg></span>
           <span class="dates">12.10. – 23.10.2026</span>
           <h3>Herbstferien 2026</h3>
-          <p class="note">Ringen &amp; Raufen ist schon terminiert, weitere Angebote folgen.</p>
+          <p class="note">2. Ferienwoche steht: 5 Angebote mit Termin und Preis. 1. Ferienwoche folgt.</p>
           <span class="go">Angebote ansehen <svg class="icon"><use href="#i-arrow"/></svg></span>
         </a>
         <a href="#saison-ostern" class="season-card reveal js-season-link" data-target="saison-ostern" data-track="season_ostern">
@@ -1022,28 +1195,140 @@
                 <span class="week-kw">KW 43</span>
               </div>
 
-              <!-- Nur eine Zielgruppe in dieser Woche vertreten — kein Subheader nötig,
-                   der würde nur eine Trennung suggerieren, die es hier gar nicht gibt. -->
+              <!-- Ferienwoche 2 - Programm von Nils geliefert am 12.09.2026 (WhatsApp).
+                   Alle Termine, Zeiten, Trainer und Preise stammen 1:1 aus seiner Liste.
+                   Offene Rueckfragen sind je Karte als KLAEREN-Kommentar markiert. -->
               <div class="offer-grid group--kinder">
 
+                <!-- KLAEREN Preis: Auf wachstum-hoch-zwei.de stand ein gestaffelter Preis
+                     (1 Einheit 15 EUR, 2 Einheiten 25 EUR). Nils Liste vom 12.09.2026 nennt
+                     35 EUR. Hier steht die frischere Angabe - von Nils zu bestaetigen. -->
                 <article class="offer-card reveal" id="angebot-ringen" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/ringen-raufen.webp" alt="Trainer und Kinder beim Ringen und Raufen auf der Trainingsmatte in der WH² Akademie Büdelsdorf"></div>
+                  <div class="offer-card-photo"><img src="fotos/ringen-raufen.webp" alt="Trainer und Kinder beim Ringen und Raufen auf der Trainingsmatte in der WH&#178; Akademie B&#252;delsdorf"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
-                      <span class="offer-zielgruppe">Kinder 7–12 Jahre</span>
-                      <span class="price-tag">15–25 €<span class="unit">/Kind</span></span>
+                      <span class="offer-zielgruppe">Kinder 7&#8211;12 Jahre</span>
+                      <span class="price-tag">35 &#8364;<span class="unit">/Kind</span></span>
                     </div>
                     <h4>Ringen &amp; Raufen</h4>
-                    <p class="offer-desc">Spielerische Zweikämpfe und Raufen, Mattenkönig und Bewegungsspiele: Fairness, Respekt und Teamgeist stehen im Mittelpunkt. 1 Einheit 15 €, 2 Einheiten 25 € pro Kind. Teilnehmerzahl begrenzt.</p>
+                    <p class="offer-desc">Spielerische Zweik&#228;mpfe und Raufen, Mattenk&#246;nig und Bewegungsspiele: Fairness, Respekt und Teamgeist stehen im Mittelpunkt. Teilnehmerzahl begrenzt.</p>
+                    <div class="offer-trainer"><svg class="icon"><use href="#i-users"/></svg> Leitung: Kim Thore Schulz</div>
                     <div class="offer-meta">
                       <span><svg class="icon"><use href="#i-calendar"/></svg>Mo 19.10. &amp; Mi 21.10.2026</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>11:00–13:00 Uhr</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>11:00&#8211;13:00 Uhr</span>
                       <span><svg class="icon"><use href="#i-clock"/></svg>2 Std.</span>
-                      <span><svg class="icon"><use href="#i-pin"/></svg>WH² Akademie, Büdelsdorf</span>
+                      <span><svg class="icon"><use href="#i-pin"/></svg>WH&#178; Akademie, B&#252;delsdorf</span>
                     </div>
                     <div class="offer-cta-row">
-                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_ringen" data-offer="Ringen & Raufen">Platz sichern · 15–25 € <svg class="icon"><use href="#i-arrow"/></svg></a>
-                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Ringen & Raufen">Frage stellen</a>
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_ringen" data-offer="Ringen &amp; Raufen">Platz sichern &#183; 35 &#8364; <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Ringen &amp; Raufen">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- KLAEREN Alter: Der regulaere KiYo-Stundenplan trennt 14:15-15:15 (4-6 J.)
+                     und 15:30-16:30 (6-8 J.). Ob der Ferien-Workshop genauso getrennt ist,
+                     steht in Nils Liste nicht - daher hier die Gesamtspanne 4-8. -->
+                <article class="offer-card reveal" id="angebot-kindertanz" data-audience="kinder">
+                  <div class="offer-card-photo"><img src="fotos/kiyo-kindertanz.webp" alt="Kinder beim Kindertanz in der WH&#178; Akademie B&#252;delsdorf"></div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Kinder 4&#8211;8 Jahre</span>
+                      <span class="price-tag">15 &#8364;<span class="unit">/Kind</span></span>
+                    </div>
+                    <h4>Kindertanz-Workshop</h4>
+                    <p class="offer-desc">Kreativer Kindertanz in den Ferien: Bewegung, Rhythmus und Fantasie, behutsam angeleitet und ohne Leistungsdruck. Einzeln buchbar, unabh&#228;ngig vom laufenden KiYo-Kurs.</p>
+                    <div class="offer-trainer"><img class="offer-trainer-avatar" src="fotos/kiyo-kindertanz.webp" alt="Tina Witt"> Leitung: Tina Witt</div>
+                    <div class="offer-meta">
+                      <span><svg class="icon"><use href="#i-calendar"/></svg>Mo 19.10. &amp; Mi 21.10.2026</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>14:15&#8211;15:15 Uhr</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>1 Std.</span>
+                      <span><svg class="icon"><use href="#i-pin"/></svg>WH&#178; Akademie, B&#252;delsdorf</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_kindertanz" data-offer="Kindertanz-Workshop">Platz sichern &#183; 15 &#8364; <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Kindertanz-Workshop">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- KLAEREN Blockpreis: Nils Liste nennt "Powerkids 80 Euro und WH2 Mitglieder
+                     65 Euro" ohne Bezugsgroesse. Da es ein dreiteiliges, aufeinander aufbauendes
+                     Programm ist, steht der Preis hier als Blockpreis fuer alle 3 Termine. -->
+                <article class="offer-card reveal" id="angebot-powerkids" data-audience="kinder">
+                  <div class="offer-card-photo"><img src="fotos/kindertraining.webp" alt="Kinder beim WH2-Training: Selbstbehauptung, Bewegung und Teamgeist"></div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Kinder &amp; Jugendliche</span>
+                      <span class="price-tag">80 &#8364;<span class="unit">/3 Termine</span></span>
+                    </div>
+                    <h4>Power Kids</h4>
+                    <p class="offer-desc">Stark. Mutig. Gemeinsam. Unser 3-teiliges Kompaktprogramm: Bewegung, Selbstbehauptung und Teamgeist an drei aufeinander aufbauenden Terminen.</p>
+                    <div class="offer-trainer"><svg class="icon"><use href="#i-users"/></svg> Leitung: Henrik Bornh&#246;ft</div>
+                    <div class="offer-meta">
+                      <span><svg class="icon"><use href="#i-calendar"/></svg>Mi 21.10., Do 22.10. &amp; Fr 23.10.2026</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>jeweils 13:00&#8211;14:30 Uhr</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>3&#215; 1,5 Std.</span>
+                      <span><svg class="icon"><use href="#i-tag"/></svg>80 &#8364; f&#252;r alle 3 Termine &#183; 65 &#8364; f&#252;r WH&#178;-Mitglieder</span>
+                      <span><svg class="icon"><use href="#i-pin"/></svg>WH&#178; Akademie, B&#252;delsdorf</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_powerkids" data-offer="Power Kids">Platz sichern &#183; 80 &#8364; <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Power Kids">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- KLAEREN Preis fehlt: Nils Preisliste nennt Ringen &amp; Raufen, Kindertanz,
+                     Powerkids und Defence - die KiYo-Schnupperstunde nicht. Bewusst als
+                     "Preis folgt" ausgewiesen statt geraten. -->
+                <article class="offer-card reveal" id="angebot-kiyo-schnupper" data-audience="kinder">
+                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-yoga"/></svg></div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Kinder 4&#8211;8 Jahre</span>
+                      <span class="price-tag tbd">Preis folgt</span>
+                    </div>
+                    <h4>KiYo-Schnupperstunde</h4>
+                    <p class="offer-desc">Einmal reinschnuppern: Kindertanz und Yoga-Elemente f&#252;r K&#246;rpergef&#252;hl, Konzentration und Ausgeglichenheit &#8212; unverbindlich, ohne Anmeldung zum laufenden Kurs.</p>
+                    <div class="offer-trainer"><img class="offer-trainer-avatar" src="fotos/kiyo-kindertanz.webp" alt="Tina Witt"> Leitung: Tina Witt</div>
+                    <div class="offer-meta">
+                      <span><svg class="icon"><use href="#i-calendar"/></svg>Mi 21.10.2026</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>15:30&#8211;16:30 Uhr</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>1 Std.</span>
+                      <span><svg class="icon"><use href="#i-pin"/></svg>WH&#178; Akademie, B&#252;delsdorf</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_kiyo_schnupper" data-offer="KiYo-Schnupperstunde">Platz sichern <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="KiYo-Schnupperstunde">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- KLAEREN Doppelung: Ist das dasselbe Angebot wie der bisherige "Defence
+                     Schnupperkurs fuer Jugendliche" (10 EUR, Leitung Nils, Termin offen)?
+                     Hier als dasselbe behandelt und mit Nils neuen Daten aktualisiert
+                     (15 EUR, Kim, 22.10.), damit nicht zwei aehnliche Defence-Karten
+                     nebeneinander stehen. Falls es zwei Angebote sind: wird getrennt. -->
+                <article class="offer-card reveal" id="angebot-defence-jugend" data-audience="kinder">
+                  <div class="offer-card-photo"><img src="fotos/selbstschutz-training.webp" alt="Selbstverteidigungstraining bei Wachstum&#178; defence"></div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Jugendliche</span>
+                      <span class="price-tag">15 &#8364;<span class="unit">/Person</span></span>
+                    </div>
+                    <h4>Defence-Kennenlernstunde</h4>
+                    <p class="offer-desc">Erster Einblick in unser WH2-Defence-Training: druckfrei, in kleiner Gruppe, ohne Vorkenntnisse.</p>
+                    <div class="offer-trainer"><svg class="icon"><use href="#i-users"/></svg> Leitung: Kim Thore Schulz</div>
+                    <div class="offer-meta">
+                      <span><svg class="icon"><use href="#i-calendar"/></svg>Do 22.10.2026</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>11:00&#8211;12:30 Uhr</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>1,5 Std.</span>
+                      <span><svg class="icon"><use href="#i-pin"/></svg>WH&#178; Akademie, B&#252;delsdorf</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_defence_jugend" data-offer="Defence-Kennenlernstunde">Platz sichern &#183; 15 &#8364; <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Defence-Kennenlernstunde">Frage stellen</a>
                     </div>
                   </div>
                 </article>
@@ -1059,11 +1344,12 @@
 
               <div class="audience-subheader audience--kinder" id="kinder">
                 <h3>Kinder &amp; Jugendliche</h3>
-                <span class="chip">5 Angebote</span>
+                <span class="chip">3 Angebote</span>
               </div>
               <div class="offer-grid group--kinder">
 
                 <article class="offer-card reveal" id="angebot-kiyo" data-audience="kinder">
+                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-yoga"/></svg></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Kinder 4–8 Jahre</span>
@@ -1076,7 +1362,7 @@
                     <div class="offer-meta">
                       <span><svg class="icon"><use href="#i-calendar"/></svg>Reguläre Zeiten: Mo &amp; Mi</span>
                       <span><svg class="icon"><use href="#i-clock"/></svg>Mo/Mi 14:15–15:15 (4–6 J.), 15:30–16:30 (6–8 J.)</span>
-                      <span class="ph"><svg class="icon"><use href="#i-clock"/></svg>Ferientermin folgt</span>
+                      <span><svg class="icon"><use href="#i-calendar"/></svg>In den Herbstferien als Workshop &amp; Schnupperstunde &#8594; siehe 2. Ferienwoche</span>
                       <span><svg class="icon"><use href="#i-pin"/></svg>WH² Akademie, Büdelsdorf</span>
                     </div>
                     <div class="offer-cta-row">
@@ -1085,29 +1371,6 @@
                     </div>
                   </div>
                 </article>
-
-                <article class="offer-card reveal" id="angebot-powerkids" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/kindertraining.webp" alt="Kinder beim WH2-Training: Selbstbehauptung, Bewegung und Teamgeist"></div>
-                  <div class="offer-card-body">
-                    <div class="offer-card-toprow">
-                      <span class="offer-zielgruppe">Kinder &amp; Jugendliche</span>
-                      <span class="price-tag tbd">Preis folgt</span>
-                    </div>
-                    <h4>Power Kids</h4>
-                    <p class="offer-desc">Stark. Mutig. Gemeinsam. Unser 3-teiliges Kompaktprogramm: Bewegung, Selbstbehauptung und Teamgeist an drei aufeinander aufbauenden Terminen.</p>
-                    <div class="offer-meta">
-                      <span class="ph"><svg class="icon"><use href="#i-calendar"/></svg>Termin folgt</span>
-                      <span class="ph"><svg class="icon"><use href="#i-clock"/></svg>Termin folgt</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>3× 1,5 Std.</span>
-                      <span class="ph"><svg class="icon"><use href="#i-pin"/></svg>Ort folgt</span>
-                    </div>
-                    <div class="offer-cta-row">
-                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_powerkids" data-offer="Power Kids">Platz sichern <svg class="icon"><use href="#i-arrow"/></svg></a>
-                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Power Kids">Frage stellen</a>
-                    </div>
-                  </div>
-                </article>
-
                 <article class="offer-card reveal" id="angebot-mitschnacken" data-audience="kinder">
                   <div class="offer-card-photo"><img src="fotos/kind-thumbs-up.webp" alt="Kind zeigt selbstbewusst den Daumen hoch"></div>
                   <div class="offer-card-body">
@@ -1152,30 +1415,6 @@
                     </div>
                   </div>
                 </article>
-
-                <article class="offer-card reveal" id="angebot-defence-jugend" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/selbstschutz-training.webp" alt="Selbstverteidigungstraining bei Wachstum² defence"></div>
-                  <div class="offer-card-body">
-                    <div class="offer-card-toprow">
-                      <span class="offer-zielgruppe">Jugendliche</span>
-                      <span class="price-tag">10 €<span class="unit">/Person</span></span>
-                    </div>
-                    <h4>Defence Schnupperkurs für Jugendliche</h4>
-                    <p class="offer-desc">Erster Einblick in unser WH2-Defence-Training: druckfrei, in kleiner Gruppe, ohne Vorkenntnisse.</p>
-                    <div class="offer-trainer"><svg class="icon"><use href="#i-users"/></svg> Leitung: Nils Hadenfeld</div>
-                    <div class="offer-meta">
-                      <span class="ph"><svg class="icon"><use href="#i-calendar"/></svg>Termin folgt</span>
-                      <span class="ph"><svg class="icon"><use href="#i-clock"/></svg>Termin folgt</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>1 Std.</span>
-                      <span><svg class="icon"><use href="#i-pin"/></svg>WH² Akademie, Büdelsdorf</span>
-                    </div>
-                    <div class="offer-cta-row">
-                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_defence_jugend" data-offer="Defence Schnupperkurs für Jugendliche">Platz sichern · 10 € <svg class="icon"><use href="#i-arrow"/></svg></a>
-                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Defence Schnupperkurs für Jugendliche">Frage stellen</a>
-                    </div>
-                  </div>
-                </article>
-
               </div>
 
               <div class="audience-subheader audience--erwachsene" id="erwachsene">
@@ -1485,11 +1724,13 @@
                 <option value="" disabled selected>Bitte wählen</option>
                 <optgroup label="Kinder & Jugendliche">
                   <option>KiYo – Kindertanz & Yoga</option>
+                  <option>Kindertanz-Workshop</option>
+                  <option>KiYo-Schnupperstunde</option>
                   <option>Ringen & Raufen</option>
                   <option>Power Kids</option>
                   <option>Mitschnacken durch Fremde</option>
                   <option>Muay Thai</option>
-                  <option>Defence Schnupperkurs für Jugendliche</option>
+                  <option>Defence-Kennenlernstunde</option>
                 </optgroup>
                 <optgroup label="Eltern & Erwachsene">
                   <option>Selbstschutz für Frauen & Mädchen</option>
@@ -1654,14 +1895,16 @@
   /* ---------- Kind-Felder nur bei Kinder-Angeboten, plus Bestätigungszeile
      "Dein Angebot: ..." — damit nach dem Sprung von einer Kachel klar sichtbar
      ist, dass wirklich das richtige Angebot vorausgewählt wurde. ---------- */
-  var kidOffers = ['KiYo – Kindertanz & Yoga','Ringen & Raufen','Power Kids','Mitschnacken durch Fremde','Muay Thai','Defence Schnupperkurs für Jugendliche'];
+  var kidOffers = ['KiYo – Kindertanz & Yoga','Kindertanz-Workshop','KiYo-Schnupperstunde','Ringen & Raufen','Power Kids','Mitschnacken durch Fremde','Muay Thai','Defence-Kennenlernstunde'];
   var offerPrices = {
-    'Ringen & Raufen': '15–25 € / Kind',
+    'Ringen & Raufen': '35 € / Kind',
+    'Kindertanz-Workshop': '15 € / Kind',
+    'KiYo-Schnupperstunde': 'Preis folgt',
     'KiYo – Kindertanz & Yoga': '35 € / Monat',
-    'Power Kids': 'Preis folgt',
+    'Power Kids': '80 € / 3 Termine (65 € für Mitglieder)',
     'Mitschnacken durch Fremde': '9 € / Person',
     'Muay Thai': '10 €',
-    'Defence Schnupperkurs für Jugendliche': '10 € / Person',
+    'Defence-Kennenlernstunde': '15 € / Person',
     'Selbstschutz für Frauen & Mädchen': '49 €',
     'Klangschalen': '15 € / Teilnehmer',
     'Selbstschutz für Senioren': '49 €',
