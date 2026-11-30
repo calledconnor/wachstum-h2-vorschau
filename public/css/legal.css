@@ -1,0 +1,23 @@
+/* Rechts- und Infoseiten: lange Fliesstexte lesbar halten.
+   Inhalte 1:1 von der Live-Seite uebernommen, nur Typografie neu. */
+.legal-doc{ max-width:78ch; }
+.legal-doc > :first-child{ margin-top:0; }
+.legal-doc h2{ font-size:clamp(1.25rem,2.4vw,1.6rem); margin:var(--s5) 0 var(--s2); }
+.legal-doc h3{ font-size:1.08rem; margin:var(--s4) 0 var(--s1); }
+.legal-doc h4,.legal-doc h5,.legal-doc h6{ font-size:.98rem; margin:var(--s3) 0 var(--s1); }
+.legal-doc p{ margin:0 0 var(--s2); line-height:1.7; }
+.legal-doc ul,.legal-doc ol{ margin:0 0 var(--s3); padding-left:1.4em; }
+.legal-doc li{ margin-bottom:6px; line-height:1.65; }
+.legal-doc a{ color:var(--copper-dim); text-decoration:underline; text-underline-offset:2px; }
+.legal-doc a:hover{ color:var(--ink); }
+.legal-doc strong{ font-weight:700; color:var(--ink); }
+.legal-doc hr{ border:0; border-top:1px solid var(--line); margin:var(--s5) 0; }
+.legal-doc table{ width:100%; border-collapse:collapse; margin:0 0 var(--s3); font-size:.92rem; }
+.legal-doc th,.legal-doc td{ padding:10px 12px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+.legal-doc th{ background:var(--paper-soft); font-weight:700; }
+.legal-doc .scroll-x{ overflow-x:auto; }
+.legal-doc blockquote{ margin:0 0 var(--s3); padding:var(--s3); border-left:3px solid var(--copper); background:#fff; }
+.legal-doc img{ max-width:100%; height:auto; }
+@media (max-width:720px){
+  .legal-doc table{ display:block; overflow-x:auto; white-space:nowrap; }
+}
