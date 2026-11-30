@@ -1,3 +1,5 @@
 # Prueflauf-Screenshots: gross und jederzeit neu erzeugbar.
 # Die Messwerte stehen in _pruefung/report.json und in OFFEN.md.
 _pruefung/*.png
+_pruefung/teile/
+_pruefung/vorschau/
