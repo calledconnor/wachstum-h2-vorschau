@@ -18,16 +18,39 @@ Zu tun: In German Market die Preisanzeige auf Brutto umstellen und den
 MwSt-Hinweis aktivieren. Danach stimmen Schaufenster und Shop wieder ueberein
 und Punkt 1 im CHANGELOG entfaellt.
 
-### A-2 · Rechtstexte durch einen Anwalt pruefen lassen
-Die Rechtsseiten tragen live den Hinweis „Haftungshinweis: Das nachstehende
-Muster ist von …“. Das sind also **unangepasste Mustertexte** eines
-Drittanbieters. Der Hinweis wurde entfernt (er richtet sich an den Betreiber,
-nicht an Besucher), der Text selbst ist unveraendert uebernommen.
+### A-2 · Datenschutzerklaerung enthaelt unausgefuellte Mustertext-Hinweise — **dringend**
+Die Live-Rechtsseiten tragen den Hinweis „Haftungshinweis: Das nachstehende
+Muster ist von einem Rechtsanwalt (drschwenke.de) … Bitte entfernen Sie die
+Hinweise nach der Bearbeitung.“ Dieser Satz richtet sich an den Betreiber und
+wurde entfernt (CHANGELOG, Punkt 3).
 
-Zu tun: Pruefen lassen, ob die Muster zum tatsaechlichen Geschaeft passen —
-besonders `/widerruf/`, `/allgemeine_geschaeftsbedingungen/` und
-`/widerruf_fuer_digitale_inhalte/` (Letzteres ist nur relevant, wenn die
-Onlineakademie tatsaechlich digitale Inhalte verkauft).
+Schwerwiegender: In der Datenschutzerklaerung stehen **23 weitere
+Bearbeitungshinweise** des Mustertext-Autors, live als roter Text, mitten im
+Rechtstext. Unter anderem:
+
+- **„XX.XX.20XX“** als Stand der Datenschutzerklaerung — der Platzhalter wurde
+  nie ersetzt
+- „Bitte verwenden Sie bei Einzelunternehmern die Bezeichnung ‚Inhaber/in‘ und
+  nicht ‚Geschaeftsfuehrer/in‘.“
+- „Entfernen Sie den Hinweis auf die Verschluesselung, falls Ihr Angebot nicht
+  verschluesselt ist.“
+- mehrere Hinweise zu Cookie-Einwilligung und Opt-in
+
+Diese Stellen wurden **nicht geloescht**, weil sie im Rechtstext stehen und
+inhaltlich entschieden werden muessen. Sie sind jetzt als Kasten
+„Noch anzupassen:“ sichtbar markiert (`span.muster-hinweis`), damit niemand sie
+fuer Erklaerungstext haelt.
+
+Zu tun:
+1. Stand der Datenschutzerklaerung eintragen (statt `XX.XX.20XX`).
+2. Die 23 Hinweise mit einem Anwalt durchgehen, entscheiden, einarbeiten.
+3. Danach die Markierungen entfernen — in
+   `public/datenschutz/index.html` nach `muster-hinweis` suchen.
+4. Ebenso pruefen: `/widerruf/`, `/allgemeine_geschaeftsbedingungen/` und
+   `/widerruf_fuer_digitale_inhalte/` (Letzteres ist nur relevant, wenn die
+   Onlineakademie wirklich digitale Inhalte verkauft).
+
+Solange die Hinweise drinstehen, ist die Datenschutzerklaerung angreifbar.
 
 ### A-3 · Starterpakete in WooCommerce anlegen
 Die drei Pakete stehen im Schaufenster, sind aber in WooCommerce **nicht
@@ -139,9 +162,35 @@ Nach dem Livegang: neue Sitemap einreichen und eine **eigene Property fuer
 
 ## C. Noch nicht erledigt
 
-- **Lighthouse und HTML-Validierung** wurden in dieser Session nicht gemessen.
-  Die Vorarbeiten sind erledigt (lokale Schriften, WebP mit Groessenangaben,
-  `loading="lazy"`, kein Drittanbieter, Landmarks, genau eine H1 pro Seite),
-  ein Messergebnis liegt aber nicht vor.
-- **Screenshot-Vergleich neben der Live-Seite** fuer alle Seiten bei 375/768/1280 px
-  ist nicht vollstaendig. Es gibt Aufnahmen der neuen Seiten in `_pruefung/`.
+### Geprueft und in Ordnung
+- **Interne Links:** 27 Seiten, **kein einziger kaputter Link**.
+- **Kauf-Buttons:** alle 19 Shop-Links zeigen auf `shop.wachstum-hoch-zwei.de`.
+- **Canonical und og:url:** auf allen 26 Seiten korrekt.
+- **Horizontales Scrollen:** bei 375, 768 und 1280 px nirgends.
+- **Externe Aufrufe:** keine. Kein Google Fonts, kein YouTube, kein Tracking.
+- **Bilder:** alle haben einen Alt-Text, alle liegen lokal (kein `wp-content` mehr).
+- **Ueberschriften:** genau eine H1 pro Seite, `lang="de"`, ein `<main>`.
+- **Tap-Flaechen:** alle mind. 44 x 44 px bei 375 px Breite.
+- **Kontrast:** Fliesstext 16,9:1, Buttons 4,65:1, Fusszeile 5,8:1 — alle ueber 4,5:1.
+- **Fokus:** 3 px Kupfer-Umrandung, Sprunglink „Zum Inhalt springen“ vorhanden.
+- **Shop-Filter:** Alle 15, T-Shirts 8, Hoodies & Westen 4, Hosen 3, Kids 5,
+  Schuelergrad 5–8 genau 1 Treffer.
+- **Dialoge:** Versand und Waschtipps oeffnen und schliessen sauber.
+- **Screenshots:** je Seite bei 375, 768 und 1280 px in `_pruefung/`.
+
+### Noch offen
+- **Lighthouse** wurde nicht gemessen. Die Vorarbeiten stimmen (lokale Schriften,
+  WebP mit Groessenangaben, `loading="lazy"`, kein Drittanbieter, 196 KB
+  Schriften, 607 KB Bilder gesamt), ein Messwert liegt aber nicht vor.
+  Sinnvoll erst gegen die fertige Cloudflare-Pages-Vorschau.
+- **HTML-Validierung** gegen den W3C-Validator steht aus. Ein eigener
+  Strukturcheck laeuft durch; `validator.w3.org` war aus dieser Umgebung nicht
+  erreichbar.
+- **Screenshot-Vergleich neben der Live-Seite** wurde nicht Seite fuer Seite
+  gemacht. Die Live-Seite ist Elementor und sieht ohnehin anders aus; der
+  Textabgleich (siehe unten) ist aussagekraeftiger.
+- **Textabgleich gegen live:** erledigt fuer die zwoelf neuen Rechtsseiten
+  (94–99,9 % Deckung, die Differenz ist jeweils genau der entfernte
+  Muster-Haftungshinweis). Fuer die schon vorher im Repo liegenden Seiten
+  wurde **kein** Satz-fuer-Satz-Abgleich gemacht, weil deren Texte bereits
+  ueberarbeitet waren und nicht mehr dem Live-Stand entsprechen sollen.

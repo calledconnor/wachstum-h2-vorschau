@@ -21,3 +21,21 @@
 @media (max-width:720px){
   .legal-doc table{ display:block; overflow-x:auto; white-space:nowrap; }
 }
+
+/* Unangepasste Hinweise aus der Mustertext-Vorlage.
+   Sie standen live als roter Text im Rechtstext und richten sich an den
+   Betreiber, nicht an Besucher. Sie werden NICHT geloescht, sondern sichtbar
+   gekennzeichnet, bis Nils bzw. ein Anwalt sie ausfuellt. Siehe OFFEN.md A-2. */
+.muster-hinweis{
+  display:block;
+  margin:var(--s2) 0;
+  padding:12px 14px;
+  border:1px dashed #B84E17;
+  border-left:3px solid #B84E17;
+  background:#FFF7F2;
+  color:#5A2A0C;
+  font-size:.88rem;
+  line-height:1.55;
+}
+.muster-hinweis strong{ color:#B84E17; }
+@media print{ .muster-hinweis{ border-style:solid; } }

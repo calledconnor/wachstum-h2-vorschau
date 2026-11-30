@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="/css/legal.css">
 </head>
 <body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 <svg style="display:none" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></symbol>
@@ -99,50 +100,50 @@
   </div>
 </header>
 
-<main>
+<main id="inhalt" tabindex="-1">
   <section>
     <div class="wrap">
       <div class="legal-doc">
 <form method="post">
 
 	
-	
+	<div>
 
 		
 
-		
+		<div aria-hidden="false">
 			
-			
+			<div>
 				<label for="withdrawal-form-order-ident">
 					Bestellnummer&nbsp;<span aria-hidden="true">*</span><span>erforderlich</span>				</label>
 				<input type="text" name="withdrawal-form-order-ident" autocomplete="off" required/>
-			
+			</div>
 
-			
+			<div>
 				<label for="withdrawal-form-email">
 					E-Mail&nbsp;<span aria-hidden="true">*</span><span>erforderlich</span>				</label>
 				<input type="email" name="withdrawal-form-email" autocomplete="email" required/>
-			
+			</div>
 
-			
+			<div>
 				<label for="withdrawal-form-first-name">
 					Vorname	
 				</label>
 				<input type="text" name="withdrawal-form-first-name" autocomplete="off" />
-			
+			</div>
 
-			
+			<div>
 				<label for="withdrawal-form-last-name">
 					Nachname&nbsp;<span aria-hidden="true">*</span><span>erforderlich</span>				</label>
 				<input type="text" name="withdrawal-form-last-name" autocomplete="off" required/>
-			
+			</div>
 
-					
+					<div aria-hidden="true">
 			<label for="withdrawal-form-cc-site-url">
 				Page URI *erforderlich			</label>
 
 			<input type="text" value="" name="withdrawal-form-cc-site-url" autocomplete="off" tabindex="-1"/>
-		
+		</div>
 				<input
 		    type="hidden"
 		    name="withdrawal-form-time"
@@ -152,7 +153,7 @@
 					
 			
 			
-							
+							<div>
 					<label for="withdrawal-form-comments">
 						Deine Kommentare					</label>
 
@@ -162,16 +163,16 @@
 					
 						rows="5"
 					></textarea>
-				
+				</div>
 						
-			
+			<div>
 					
 				<input type="hidden" name="german-market-withdrawal-form" value="7a78242f56" /><input type="hidden" name="_wp_http_referer" value="/vertrag-widerrufen/" />				
-				
+				<div>
 					<span>
-						Es gilt unsere <a href="/datenschutz/" title="Datenschutzerklärung" target="_blank">Datenschutzerklärung</a>.	
+						Es gilt unsere <a href="https://wachstum-hoch-zwei.de/datenschutz/" title="Datenschutzerklärung" target="_blank">Datenschutzerklärung</a>.	
 					</span>
-				
+				</div>
 
 				<button 
 					type="submit" 
@@ -179,6 +180,13 @@
 					name="submit-withdrawal" 
 					value="Widerruf bestätigen"
 				>Widerruf bestätigen</button>
+			</div>
+
+		</div>
+
+	</div>
+
+	</form>
       </div>
     </div>
   </section>

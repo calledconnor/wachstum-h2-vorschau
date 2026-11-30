@@ -88,8 +88,10 @@ p{margin:0;}
 .btn:focus-visible{ outline:2px solid var(--copper-light); outline-offset:3px; }
 .btn .icon{ transition:transform .25s var(--ease); }
 .btn:hover .icon{ transform:translate(3px,-3px); }
-.btn-primary{ background:var(--copper); color:var(--paper); }
-.btn-primary:hover{ background:var(--copper-dim); }
+/* Hintergrund ist copper-dim statt copper: weisser Text auf #E8631F erreicht
+   nur 3,09:1, auf #B84E17 sind es 4,65:1 (WCAG AA). Siehe CHANGELOG. */
+.btn-primary{ background:var(--copper-dim); color:#fff; }
+.btn-primary:hover{ background:#9E4011; }
 .btn-ghost{ background:transparent; border-color:var(--line-dark); color:var(--paper); }
 .btn-ghost:hover{ border-color:var(--paper); }
 .btn-outline{ background:transparent; border-color:var(--ink); color:var(--ink); }
@@ -424,12 +426,12 @@ footer{ background:var(--ink-deep); color:rgba(245,245,244,.5); padding-top:var(
 @media (max-width:560px){ .footer-grid{ grid-template-columns:1fr; } }
 .footer-brand img{ height:32px; margin-bottom:var(--s2); }
 .footer-brand p{ font-size:.86rem; max-width:32ch; }
-.footer-col h4{ font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:rgba(245,245,244,.4); margin-bottom:var(--s2); font-family:var(--font-body); font-weight:700; }
+.footer-col h4{ font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:rgba(245,245,244,.55); margin-bottom:var(--s2); font-family:var(--font-body); font-weight:700; }
 .footer-col ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
 .footer-col a{ font-size:.86rem; color:rgba(245,245,244,.7); transition:color .2s ease; }
 .footer-col a:hover{ color:var(--paper); }
 footer .foot-bottom{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--s3); padding:var(--s4) 0; border-top:1px solid var(--line-dark); font-size:.8rem; }
-footer .foot-social{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border:1px solid var(--line-dark); border-radius:999px; color:rgba(245,245,244,.6); transition:border-color .2s ease, color .2s ease; }
+footer .foot-social{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line-dark); border-radius:999px; color:rgba(245,245,244,.82); transition:border-color .2s ease, color .2s ease; }
 footer .foot-social:hover{ border-color:var(--copper-light); color:var(--copper-light); }
 .foot-social-row{ display:flex; gap:var(--s2); }
 
@@ -494,6 +496,48 @@ textarea.field-input{ resize:vertical; min-height:120px; }
 @media (max-width:520px){ .field-row{ grid-template-columns:1fr; } }
 .form-note{ font-size:.8rem; color:var(--ink-soft); margin-top:var(--s2); }
 
-/* Warenkorb im Kopf – fuehrt direkt in den WooCommerce-Warenkorb, ohne Zaehler */
-.header-cart{ padding-inline:10px; }
+/* Warenkorb – fuehrt direkt in den WooCommerce-Warenkorb, ohne Zaehler.
+   btn-ghost ist fuer dunkle Flaechen gedacht, im hellen Kopf braucht es Tintenfarbe. */
+.header-cart{ padding-inline:11px; color:var(--ink); border:1px solid var(--line); }
+.header-cart:hover{ color:var(--copper); border-color:var(--copper); }
 .header-cart .icon{ width:19px; height:19px; }
+.mobile-cart{ display:flex; align-items:center; gap:10px; }
+.mobile-cart .icon{ width:20px; height:20px; color:var(--copper); flex:none; }
+
+/* ------------------------------------------------------------------
+   Barrierefreiheit: Tap-Flaechen mind. 44 px und klar sichtbarer Fokus.
+   ------------------------------------------------------------------ */
+.nav-toggle{ width:44px; height:44px; }
+
+/* Fusszeilen-Links: Textgroesse bleibt, die Trefferflaeche waechst */
+.footer-col ul li{ margin:0; }
+.footer-col ul li a{ display:inline-flex; align-items:center; min-height:44px; padding:2px 0; }
+footer .foot-social .icon{ width:19px; height:19px; }
+.foot-bottom{ gap:var(--s2); }
+
+/* Brotkrumen */
+.breadcrumb a{ display:inline-flex; align-items:center; min-height:44px; }
+
+/* Sichtbarer Fokus auf allen bedienbaren Elementen */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible{
+  outline:3px solid var(--copper);
+  outline-offset:2px;
+  border-radius:var(--radius);
+}
+.hero a:focus-visible,
+footer a:focus-visible,
+.mobile-menu a:focus-visible{ outline-color:var(--copper-light); }
+
+/* Sprunglink zum Inhalt */
+.skip-link{
+  position:absolute; left:-9999px; top:0; z-index:100;
+  background:var(--ink); color:var(--paper);
+  padding:14px 20px; font-weight:600;
+}
+.skip-link:focus{ left:8px; top:8px; }

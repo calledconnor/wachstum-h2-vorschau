@@ -68,6 +68,12 @@ bereits sauber getextet war. Inhaltlich wurde nichts dazuerfunden.
 |---|---|---|---|
 | /datenschutz/, /versand__lieferung/, /zahlungsweisen/, /widerruf/, /cookie-richtlinie-eu/ u. a. | roter Absatz „Haftungshinweis: Das nachstehende Muster ist von …“ | Absatz entfernt | Interner Hinweis des Mustertext-Anbieters. Er richtet sich an den Betreiber, nicht an Besucher, und gehoert nicht auf eine oeffentliche Seite. Der eigentliche Rechtstext ist unveraendert. |
 
+Die **23 roten Bearbeitungshinweise** in der Datenschutzerklaerung wurden
+**nicht** entfernt, sondern als Kasten „Noch anzupassen:“ sichtbar markiert
+(`span.muster-hinweis`). Live standen sie als roter Text ohne Erklaerung
+mitten im Rechtstext; ohne Markierung waeren sie nach der Migration nicht mehr
+von echtem Erklaerungstext zu unterscheiden.
+
 Sonst wurde an den Rechtstexten **kein Wort** geaendert. → OFFEN.md, Punkt A-2.
 
 ## 4. URLs und Struktur
@@ -89,6 +95,11 @@ Sonst wurde an den Rechtstexten **kein Wort** geaendert. → OFFEN.md, Punkt A-2
 | 404-Seite | behaelt `noindex, follow` | bei Fehlerseiten korrekt |
 | Produktfotos als JPG/PNG, 300 x 300 px | WebP, 800 x 800 px, mit `width`/`height` und `loading="lazy"` | schaerfer auf Retina und trotzdem kleiner (16 Fotos = 290 KB) |
 | Warenkorb-Link `#` im Kopf | direkt auf `shop.wachstum-hoch-zwei.de/cart/` | der Link ging live ins Leere |
+| Hauptbutton orange `#E8631F` | `#B84E17` (Hover `#9E4011`) | Weisser Text auf `#E8631F` erreicht nur **3,09:1**. Gefordert sind 4,5:1, `#B84E17` erreicht **4,65:1**. `#B84E17` war bereits als `--copper-dim` im Design angelegt, die Marke bleibt also erhalten |
+| Fuss-Ueberschriften `rgba(245,245,244,.4)` | `.55` | 3,55:1 auf 5,81:1 angehoben |
+| Tap-Flaechen 28–40 px (Burger, Fuss-Links, Social-Symbole) | mind. 44 x 44 px | Mindestgroesse fuer Finger auf dem Handy |
+| kein Sprunglink | „Zum Inhalt springen“ vor dem Kopf | Tastaturbedienung: Navigation ueberspringen |
+| Fokus nur per Browser-Standard | `outline: 3px solid` in Kupfer | Fokus muss klar sichtbar sein |
 
 ## 6. Shop-Schaufenster: Optik gegenueber Nils' Vorlage
 
