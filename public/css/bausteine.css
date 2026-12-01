@@ -1,0 +1,166 @@
+/* ==================================================================
+   Bausteine, die auf mehreren Seiten vorkommen.
+   Entsprechen den Elementor-Widgets der Live-Seite:
+   Angebotsblock, Preis, Trainingsplan, Referenz, Video, Akkordeon.
+   ================================================================== */
+
+/* ---------- Angebotsblock: Text neben Bild, abwechselnd ---------- */
+.angebot{
+  display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:clamp(24px,4vw,56px); align-items:center;
+  padding:clamp(36px,5vw,64px) 0;
+  border-top:1px solid var(--line);
+}
+.angebot:first-of-type{ border-top:0; padding-top:0; }
+.angebot:nth-of-type(even) .angebot-bild{ order:-1; }
+.angebot h2{ font-size:clamp(1.5rem,3vw,2.1rem); margin:0 0 var(--s3); }
+.angebot h3{ font-size:1.15rem; margin:var(--s4) 0 var(--s1); }
+.angebot p{ line-height:1.7; margin:0 0 var(--s2); }
+.angebot-bild img{ width:100%; height:auto; display:block; border:1px solid var(--line); }
+.angebot-bild figcaption{ margin-top:var(--s1); font-size:.8rem; color:var(--ink-soft); }
+
+/* ---------- Preisangabe ---------- */
+.preis{
+  display:inline-flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+  margin:var(--s2) 0 0; padding:10px 16px;
+  border:1px solid var(--line); border-left:3px solid var(--copper);
+  background:#fff;
+}
+.preis b{ font-size:1.15rem; font-variant-numeric:tabular-nums; color:var(--copper-dim); }
+.preis span{ font-size:.88rem; color:var(--ink-soft); }
+
+/* ---------- Hinweiszeile ---------- */
+.hinweis{
+  display:flex; align-items:flex-start; gap:10px;
+  margin:var(--s3) 0 0; padding:12px 16px;
+  background:var(--paper-soft); border:1px solid var(--line);
+  font-size:.95rem;
+}
+.hinweis .icon{ width:17px; height:17px; color:var(--copper); flex:none; margin-top:2px; }
+
+/* ---------- Orte als Aufzählung ---------- */
+.orte{ list-style:none; margin:var(--s2) 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.orte li{
+  padding:5px 11px; border:1px solid var(--line); border-radius:var(--radius);
+  font-size:.85rem; color:var(--ink-soft); background:#fff;
+}
+
+/* ---------- Trainingsplan ---------- */
+.plan{ display:grid; gap:var(--s4); }
+.plan-tag > h3{
+  font-size:1.05rem; margin:0 0 var(--s2); padding-bottom:8px;
+  border-bottom:2px solid var(--ink); display:inline-block; min-width:140px;
+}
+.plan-liste{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+.plan-liste li{
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  gap:var(--s2) var(--s3); align-items:baseline;
+  padding:12px 0; border-bottom:1px solid var(--line-2);
+}
+.plan-liste li:last-child{ border-bottom:0; }
+.plan-kurs{ font-weight:600; }
+.plan-ort{ display:block; font-weight:400; font-size:.86rem; color:var(--ink-soft); margin-top:2px; }
+.plan-zeit{
+  font-variant-numeric:tabular-nums; font-weight:600; font-size:.92rem;
+  color:var(--copper-dim); white-space:nowrap; text-align:right;
+}
+.plan-neu{
+  display:inline-block; margin-right:7px; padding:2px 7px;
+  background:var(--copper); color:#fff; border-radius:var(--radius);
+  font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  vertical-align:middle;
+}
+
+/* ---------- Referenz / Zitat ---------- */
+.referenzen{ display:grid; gap:var(--s3); grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+.referenz{
+  margin:0; padding:clamp(20px,3vw,30px);
+  background:#fff; border:1px solid var(--line); border-left:3px solid var(--copper);
+}
+.referenz blockquote{ margin:0 0 var(--s3); padding:0; border:0; font-size:1rem; line-height:1.65; }
+.referenz figcaption{ font-size:.86rem; color:var(--ink-soft); line-height:1.5; }
+.referenz figcaption b{ display:block; color:var(--ink); font-weight:600; }
+
+/* ---------- Video erst nach Klick ---------- */
+.video{ margin:var(--s4) 0 0; }
+.video-rahmen{
+  position:relative; aspect-ratio:16/9; width:100%;
+  background:var(--ink-deep); border:1px solid var(--line);
+  display:grid; place-items:center; overflow:hidden;
+}
+.video-rahmen img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.5; }
+.video-rahmen iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.video-start{
+  position:relative; z-index:2; cursor:pointer; font:inherit;
+  display:inline-flex; align-items:center; gap:12px;
+  min-height:56px; padding:0 26px;
+  background:var(--copper-dim); color:#fff; border:0; border-radius:999px;
+  font-weight:700; font-size:1rem;
+}
+.video-start:hover{ background:#8C360D; }
+.video-start .icon{ width:20px; height:20px; }
+.video-hinweis{
+  margin:var(--s2) 0 0; font-size:.82rem; color:var(--ink-soft); line-height:1.55;
+}
+
+/* ---------- Akkordeon ---------- */
+.akkordeon{ border:1px solid var(--line); background:#fff; }
+.akkordeon details{ border-bottom:1px solid var(--line); }
+.akkordeon details:last-child{ border-bottom:0; }
+.akkordeon summary{
+  display:flex; align-items:center; justify-content:space-between; gap:var(--s2);
+  min-height:60px; padding:14px var(--s3); cursor:pointer;
+  font-weight:600; list-style:none;
+}
+.akkordeon summary::-webkit-details-marker{ display:none; }
+.akkordeon summary .icon{ width:16px; height:16px; color:var(--copper); flex:none; transition:transform .2s var(--ease); }
+.akkordeon details[open] summary .icon{ transform:rotate(90deg); }
+.akkordeon .inhalt{ padding:0 var(--s3) var(--s3); }
+.akkordeon .inhalt p{ margin:0 0 var(--s2); line-height:1.7; }
+
+/* ---------- Leistungsliste (Fortbildungsangebot o. ae.) ---------- */
+.leistungen{ list-style:none; margin:var(--s2) 0 0; padding:0; display:grid; gap:2px; }
+.leistungen li{
+  display:flex; align-items:flex-start; gap:10px;
+  padding:9px 0; border-bottom:1px solid var(--line-2); line-height:1.5;
+}
+.leistungen li:last-child{ border-bottom:0; }
+.leistungen .icon{ width:15px; height:15px; color:var(--copper); flex:none; margin-top:4px; }
+
+/* ---------- Themenkacheln (Icon-Box der Live-Seite) ---------- */
+.themen{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:var(--s3); }
+.thema{
+  display:flex; flex-direction:column; gap:var(--s2);
+  padding:clamp(20px,3vw,28px); background:#fff; border:1px solid var(--line);
+}
+.thema:hover{ border-color:var(--ink); }
+.thema h3{ font-size:1.05rem; margin:0; }
+.thema p{ margin:0; color:var(--ink-soft); font-size:.94rem; line-height:1.6; flex:1; }
+.thema a{ align-self:flex-start; }
+
+@media (max-width:780px){
+  .angebot{ grid-template-columns:1fr; }
+  .angebot:nth-of-type(even) .angebot-bild{ order:0; }
+  .plan-liste li{ grid-template-columns:1fr; gap:4px; }
+  .plan-zeit{ text-align:left; }
+}
+@media (prefers-reduced-motion:reduce){
+  .akkordeon summary .icon{ transition:none; }
+}
+
+/* ------------------------------------------------------------------
+   Grid-Blowout verhindern. Grid- und Flex-Kinder haben von Haus aus
+   min-width:auto und koennen dadurch breiter werden als ihre Spur.
+   Eine lange Eyebrow-Zeile hat so auf dem Handy die Seite gesprengt
+   (416 px Inhalt in einer 327 px breiten Spalte).
+   ------------------------------------------------------------------ */
+.angebot > *,
+.ueberuns-grid > *,
+.person > *,
+.themen > *,
+.referenzen > *,
+.kunden-split > *{ min-width:0; }
+
+/* Die Eyebrow darf umbrechen, der Strich bleibt am Zeilenanfang */
+.eyebrow{ flex-wrap:wrap; }
+.eyebrow::before{ align-self:center; }

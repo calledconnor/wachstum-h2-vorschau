@@ -255,3 +255,77 @@ Die Live-Seite hat **doch ein Cookie-Banner** („Einwilligung verwalten",
 Consent-Tool). Mein erster Abruf per `curl` sah es nicht, weil es per
 JavaScript nachgeladen wird. URL-INVENTAR.md Abschnitt 6 und OFFEN.md B-2
 sind entsprechend korrigiert.
+
+
+---
+
+# Runde 4 — vollstaendiger Nachbau (2026-12-01)
+
+Grundlage: PLAN.md. Alle 13 Live-Inhaltsseiten wurden im Browser gerendert
+erfasst, nicht nur als HTML abgerufen. Quellen liegen in `_quelle/`.
+
+## Textdeckung gegen live
+
+| Seite | vorher | jetzt |
+|---|---:|---:|
+| /defence/ | 25 % | **103 %** |
+| /nextlevel/ | 34 % | **103 %** |
+| /selfness/ | 37 % | **110 %** |
+| /aktuelle-kurse/ | 49 % | **108 %** |
+| /coaching/ | 51 % | **98 %** |
+| /sozialkompetenz/ | 63 % | **96 %** |
+| /deeskalation-amt/ | 91 % | **98 %** |
+
+Nachgetragen wurden unter anderem: alle Preise (32 €, 35 €, 38 €, 49 €,
+70 €, 15 €), die acht Trainingsorte, der komplette Wochen-Trainingsplan mit
+**26 Terminen an 5 Tagen**, das Fortbildungsangebot mit 8 Punkten, zwei
+Seminare mit je vollstaendiger Inhaltsliste (17 und 16 Punkte), die vier
+Module der Fachkraft-Weiterbildung (35 Punkte) und der Pflichthinweis auf
+`/coaching/`, dass die Beratung keine Psychotherapie ersetzt.
+
+## Echte Referenzen, die vorher fehlten
+
+| Seite | Referenz |
+|---|---|
+| /nextlevel/ | Maike Förster & Dr. Lena Steidtmann, IBAF |
+| /nextlevel/ | Julia Hillerkuß & Tim Reininghaus, Brücke Flensburg gGmbH |
+| /sozialkompetenz/ | Sabine Bsdurrek, Rendsburger Werkstätten |
+| /deeskalation-amt/ | Carola Herzberg, Amt Mittelholstein |
+| /aktuelle-kurse/ | Swenja Büchmann, Diplom-Pädagogin |
+
+## Bilder
+
+Alle Live-Bilder in **Originalaufloesung** gezogen statt der verkleinerten
+Varianten: 60 Dateien, 29 MB Quellmaterial. Daraus 36 WebP mit sprechenden
+Namen, zusammen **3 MB**. Neu dabei und vorher nie geladen:
+`woman-in-actoin-on-self-defense-training` (echtes Selbstverteidigungsfoto),
+`modern-empty-crossfit-gym-or-fitness-studio`, `elternfortbildung`,
+`Wh2-Fobiplan26` (Fortbildungsplan), `meditation`, `IMG_0532-2-1`.
+Die Aufloesungen stiegen deutlich, etwa das Superhelden-Foto von
+1024 × 683 auf 1600 × 1067.
+
+## Neue Bausteine
+
+- **Video erst nach Klick.** `/gewaltpraevention/` bindet das Live-Video
+  `xrZ87a9QFVY` ein. Vor dem Klick geht **kein** Aufruf an YouTube, danach
+  nur an `youtube-nocookie.com` — gemessen.
+- **Akkordeon** fuer die vier Module der Fachkraft-Weiterbildung.
+- **Trainingsplan** aus `_quelle/trainingsplan.json`, auf /defence/ und
+  /selfness/ aus derselben Quelle gespeist.
+- **Preis-, Hinweis-, Orte-, Referenz- und Themenbaustein** in
+  `css/bausteine.css`.
+
+## Gefundene und behobene Fehler
+
+| Fehler | Ursache |
+|---|---|
+| Horizontales Scrollen auf /sozialkompetenz/ und /aktuelle-kurse/ | Grid-Blowout: Flex-Kinder haben `min-width:auto`, eine lange Eyebrow-Zeile sprengte die Spalte (416 px Inhalt in 327 px Spur) |
+| Horizontales Scrollen, zweite Ursache | Das geschlossene Mobilmenue stand per `translateX(100%)` rechts neben der Seite und vergroesserte den Scrollbereich. Jetzt `visibility:hidden`, dazu `overflow-x:clip` als Absicherung |
+| Uhrzeiten im Trainingsplan bei 4,33:1 | `--copper-dim` war `#B84E17` und zu hell fuer die graue Flaeche. Jetzt `#A84413`: 5,12:1 dort, 6,00:1 auf Weiss, und der Button verbessert sich von 4,65:1 auf 6,00:1 |
+
+## Prueflauf
+
+17 Seiten bei 375, 768 und 1280 px: kein horizontales Scrollen, keine
+kaputten Bilder, kein Bild ohne Alt-Text, genau eine H1 je Seite, Schrift
+ueberall Manrope, **keine externen Aufrufe**. 89 Text/Hintergrund-Paare
+gemessen, alle ueber 4,5:1, schlechtester Wert 5,12:1.

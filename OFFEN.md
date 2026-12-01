@@ -121,6 +121,20 @@ Zu tun: Sagen, welches der vorhandenen Bilder Henrik zeigt, oder ein Portraet
 liefern. Gleiches gilt fuer Kim Schulz und Michèle Morell, die in der
 Team-Liste stehen, aber kein Foto haben.
 
+### A-11 · PDF-Konzepte fehlen
+Live gibt es auf `/sozialkompetenz/` und `/deeskalation-amt/` je einen Button
+„Download Konzept" mit einer PDF-Datei. Die Dateien liegen nicht vor. Die
+Buttons fuehren derzeit auf eine Mail-Anfrage.
+
+Zu tun: Beide PDFs liefern, Ablage unter `public/assets/dokumente/`.
+
+### A-12 · Link zum Kursportal SH
+Auf `/aktuelle-kurse/` steht live „Das Programm 2026 beim Kursportal SH" mit
+einem Link. Die genaue Anbieterseite ist von aussen nicht erkennbar, deshalb
+zeigt der Link derzeit auf die Startseite des Kursportals.
+
+Zu tun: Die direkte Anbieter-URL nennen.
+
 ---
 
 ## B. Connor muss entscheiden

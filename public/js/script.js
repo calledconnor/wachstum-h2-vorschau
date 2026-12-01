@@ -46,3 +46,24 @@
     });
   });
 })();
+
+/* ---------- Video erst nach Klick ----------
+   Beim Laden der Seite wird nichts von YouTube geholt. Erst der Klick
+   erzeugt den iframe, und zwar ueber youtube-nocookie.com. */
+(function(){
+  document.querySelectorAll('[data-video]').forEach(function(rahmen){
+    var knopf = rahmen.querySelector('.video-start');
+    if (!knopf) return;
+    knopf.addEventListener('click', function(){
+      var id = rahmen.getAttribute('data-video');
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      f.title = rahmen.getAttribute('data-titel') || 'Video';
+      f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      f.setAttribute('loading','lazy');
+      rahmen.innerHTML = '';
+      rahmen.appendChild(f);
+    });
+  });
+})();
