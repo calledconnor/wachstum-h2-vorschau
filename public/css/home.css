@@ -1,0 +1,135 @@
+/* ==================================================================
+   Startseite — Aufbau 1:1 wie live:
+   Hero (zentriert) › Geschäftskunden | Privatkunden › Aktuelle Seminare
+   › Über uns › Das sind wir › vier Markenbereiche.
+   Verbessert wurden nur Lesbarkeit, Kontrast, Bildgrößen und Mobil-Verhalten.
+   ================================================================== */
+
+/* ---------- Hero: Titel UND Kundenblock liegen auf demselben Foto ---------- */
+.hero-home{
+  position:relative;
+  display:block;
+  padding:clamp(48px,7vw,80px) 0 0;
+  background:var(--ink-deep); color:var(--paper);
+  overflow:clip; text-align:center;
+}
+.hero-home .hero-inner{
+  position:relative; z-index:2;
+  max-width:900px; margin-inline:auto; gap:var(--s2); justify-items:center;
+  padding-bottom:clamp(32px,5vw,56px);
+}
+/* Die aufgehellte Flaeche ab der Claim-Zeile, wie live */
+.hero-kunden{
+  position:relative; z-index:2;
+  background:rgba(245,245,244,.07);
+  border-top:1px solid rgba(245,245,244,.1);
+  padding:clamp(36px,6vw,64px) 0 clamp(40px,6vw,72px);
+  text-align:left;
+}
+.hero-home h1{
+  font-size:clamp(2.8rem,8vw,5.2rem);
+  font-weight:800; letter-spacing:-.035em; line-height:1;
+}
+.hero-home .claim{
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:var(--s2);
+  font-size:clamp(1rem,2vw,1.35rem);
+  color:var(--copper-light); font-weight:600;
+}
+/* Das orange Schrägstreifen-Band der Live-Seite, als CSS statt als Bild */
+.hazard{
+  display:block; width:clamp(90px,14vw,190px); height:.62em; flex:none;
+  background:repeating-linear-gradient(115deg,
+    var(--copper) 0 10px, transparent 10px 20px);
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero-home .photo-loop img{ animation:kenBurns 30s ease-in-out infinite alternate; }
+}
+
+/* ---------- Geschäftskunden | Privatkunden ---------- */
+.kunden-split{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(28px,5vw,64px);
+}
+.kunden-col > h2{
+  font-size:clamp(1.7rem,3.6vw,2.6rem); margin:0 0 var(--s2);
+}
+.kunden-col .intro{
+  color:var(--copper-light); font-weight:700; margin:0 0 4px;
+}
+.kunden-col .intro + p{ color:rgba(245,245,244,.78); margin:0 0 var(--s3); max-width:46ch; }
+.kunden-list{ list-style:none; margin:0; padding:0; display:grid; }
+.kunden-list li{ border-top:1px solid var(--line-dark); }
+.kunden-list li:last-child{ border-bottom:1px solid var(--line-dark); }
+.kunden-list a{
+  display:flex; align-items:center; gap:var(--s2);
+  min-height:56px; padding:10px 4px;
+  color:var(--paper); font-weight:600; font-size:1rem;
+  transition:color .18s var(--ease), padding-left .18s var(--ease);
+}
+.kunden-list a .icon{ width:17px; height:17px; color:var(--copper); flex:none; transition:transform .18s var(--ease); }
+.kunden-list a:hover{ color:var(--copper-light); padding-left:10px; }
+.kunden-list a:hover .icon{ transform:translateX(3px); }
+.kunden-cta{ margin-top:clamp(32px,5vw,56px); text-align:center; }
+.kunden-cta .btn{ font-size:1.05rem; padding:1em 2.4em; }
+
+/* ---------- Über uns ---------- */
+.ueberuns-grid{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(24px,4vw,52px); align-items:start;
+}
+.person-liste{ display:grid; gap:var(--s4); }
+.person-liste h3{
+  color:var(--copper-dim); font-size:1.02rem; line-height:1.35; margin:0 0 var(--s1);
+}
+.person-liste ul{ list-style:none; margin:0; padding:0; display:grid; gap:3px; }
+.person-liste li{
+  position:relative; padding-left:16px; font-size:.92rem; color:var(--ink-soft); line-height:1.5;
+}
+.person-liste li::before{
+  content:""; position:absolute; left:0; top:.68em; width:8px; height:1px; background:var(--copper);
+}
+.ueberuns-text p{ margin:0 0 var(--s2); line-height:1.7; }
+.ueberuns-text strong{ color:var(--ink); }
+.ueberuns-bild img{ width:100%; height:auto; display:block; border:1px solid var(--line); }
+
+/* ---------- Das sind wir ---------- */
+.person{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+  gap:clamp(24px,4vw,56px); align-items:center;
+  padding:clamp(32px,5vw,56px) 0; border-top:1px solid var(--line);
+}
+.person:nth-child(even) .person-text{ order:2; }
+.person h3{ font-size:clamp(1.4rem,2.6vw,1.9rem); margin:0 0 var(--s2); }
+.person .rolle{ color:var(--copper-dim); font-weight:600; font-size:.9rem; margin:0 0 var(--s1); }
+.person p{ line-height:1.7; margin:0 0 var(--s2); }
+.person-bilder{ display:grid; grid-template-columns:repeat(2,1fr); gap:var(--s2); }
+.person-bilder img{ width:100%; height:100%; object-fit:cover; aspect-ratio:3/4; display:block; border:1px solid var(--line); }
+.person-bilder.einzeln{ grid-template-columns:1fr; }
+.person-bilder.einzeln img{ aspect-ratio:4/5; }
+
+/* ---------- Vier Markenbereiche ---------- */
+.marken{ background:var(--ink-deep); color:var(--paper); padding:clamp(48px,7vw,88px) 0; }
+.marken-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,32px); }
+.marke{
+  display:flex; flex-direction:column; gap:var(--s3);
+  padding:clamp(24px,3vw,36px);
+  border:1px solid var(--line-dark); background:rgba(245,245,244,.03);
+}
+.marke:hover{ border-color:var(--copper); }
+.marke img{ width:min(220px,70%); height:auto; display:block; }
+.marke p{ color:rgba(245,245,244,.78); line-height:1.65; margin:0; flex:1; }
+.marke .btn{ align-self:flex-start; margin-top:auto; }
+
+/* ---------- Mobil ---------- */
+@media (max-width:860px){
+  .ueberuns-grid{ grid-template-columns:1fr; }
+  .ueberuns-bild{ order:-1; }
+}
+@media (max-width:720px){
+  .kunden-split{ grid-template-columns:1fr; gap:var(--s5); }
+  .marken-grid{ grid-template-columns:1fr; }
+  .person{ grid-template-columns:1fr; }
+  .person:nth-child(even) .person-text{ order:0; }
+  .person-bilder{ grid-template-columns:repeat(2,1fr); }
+}

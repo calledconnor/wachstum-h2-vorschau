@@ -99,7 +99,7 @@ und in der Sitemap stehen:
 | WooCommerce + German Market | Shop, Kasse, PayPal | bleibt, zieht auf die Subdomain |
 | YouTube | kein Einbau auf den geprueften Seiten gefunden | — |
 | Tracking (Analytics, Pixel) | kein Skript gefunden | — |
-| Cookie-Banner | kein Consent-Tool gefunden, nur die Seite `/cookie-richtlinie-eu/` | → OFFEN.md, Punkt B-2 |
+| Cookie-Banner | **vorhanden** („Einwilligung verwalten"), wird per JavaScript nachgeladen und war im reinen `curl`-Abruf nicht sichtbar | → OFFEN.md, Punkt B-2 |
 
 ## 7. Formulare
 

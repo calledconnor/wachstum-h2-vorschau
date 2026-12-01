@@ -32,6 +32,7 @@
 <link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/home.css">
 
 <script type="application/ld+json">
 {
@@ -78,6 +79,7 @@
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8.5h2.5V5H14c-2.2 0-4 1.8-4 4v2H8v3.5h2V21h3.5v-6.5H16l.5-3.5h-3V9c0-.6.4-1 1-1Z"/></symbol>
   <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M10.5 9.5v5l4.5-2.5-4.5-2.5Z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></symbol>
+<symbol id="i-chevrons" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></symbol>
 </svg>
 
 <header class="site-header">
@@ -161,197 +163,61 @@
   </div>
 </div>
 
-<header class="hero" id="top">
-  <div class="photo-loop" aria-hidden="true">
-    <img src="/assets/fotos/live/fortbildung-wh2-weste.webp" alt="" width="768" height="433" decoding="async" fetchpriority="high">
-    <img src="/assets/fotos/live/selfness-yoga-gruppe.webp" alt="" width="709" height="531" decoding="async" fetchpriority="high">
-    <img src="/assets/fotos/live/gewaltpraevention-kind-superheld.webp" alt="" width="1024" height="683" decoding="async" fetchpriority="high">
-    <img src="/assets/fotos/live/fortbildung-seminarraum.webp" alt="" width="1024" height="744" decoding="async" fetchpriority="high">
+<header class="hero hero-home" id="top">
+  <div class="photo-loop single" aria-hidden="true">
+    <img src="/assets/fotos/live/hero-startseite.webp" alt="" width="1536" height="1024" decoding="async" fetchpriority="high">
   </div>
   <div class="wrap hero-inner">
-    <span class="eyebrow">Akademie für Selbstbehauptung</span>
-    <h1>Wachstum² <span class="accent">stärkt Menschen, die wachsen wollen</span></h1>
-    <p class="slogan">Kampfkunst, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien, pädagogische Fachkräfte und Unternehmen, ansässig in Büdelsdorf, Rendsburg und Umgebung.</p>
-    <div class="hero-ctas">
-      <a href="/kontakt/" class="btn btn-primary" data-track="cta_hero_probetraining">Kostenloses Probetraining <svg class="icon"><use href="#i-arrow"/></svg></a>
-      <a href="/#ueberuns" class="btn btn-ghost">Über uns</a>
+    <h1>Wachstum²</h1>
+    <p class="claim">die Akademie für Selbstbehauptung <span class="hazard" aria-hidden="true"></span></p>
+  </div>
+  <div class="hero-kunden">
+    <div class="wrap">
+      <div class="kunden-split">
+        <div class="kunden-col reveal">
+          <h2>Geschäftskunden</h2>
+          <p class="intro">WH2-next level:</p>
+          <p>Angebote für Schulen, Kitas, Jugendhilfe, Eingliederungshilfe, Unternehmen, Ämter &amp; Behörden</p>
+          <ul class="kunden-list">
+          <li><a href="/nextlevel/"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2 next Level - (pädagogische) Fortbildungen</span></a></li>
+          <li><a href="/gewaltpraevention/"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2-Gewaltprävention</span></a></li>
+          <li><a href="/deeskalation-amt/"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Deeskalation im Amt</span></a></li>
+          <li><a href="/sozialkompetenz/"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Sozialkompetenz-Training</span></a></li>
+          <li><a href="/teamberatung/"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Systemische Teamberatung</span></a></li>
+          <li><a href="/aktuelle-kurse/"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Aktuelle Seminare</span></a></li>
+          </ul>
+        </div>
+        <div class="kunden-col reveal">
+          <h2>Privatkunden</h2>
+          <p class="intro">WH2-selfness, defence, coaching &amp; Beratung:</p>
+          <p>Sie interessieren sich für unsere Angebote für die ganze Familie?</p>
+          <ul class="kunden-list">
+          <li><a href="/defence/"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2 defence - Selbstschutz &amp; Kampfkunst</span></a></li>
+          <li><a href="/selfness/"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2 selfness</span></a></li>
+          <li><a href="/coaching/"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2 coaching</span></a></li>
+          <li><a href="/shop/"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2 Shop</span></a></li>
+          <li><a href="/aktuelle-kurse/"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Aktuelle Seminare</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="kunden-cta reveal">
+        <a class="btn btn-primary" href="/aktuelle-kurse/" data-track="cta_home_seminare">Aktuelle Seminare <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </header>
 
 <main id="inhalt" tabindex="-1">
 
-  <!-- ============================================================ -->
-  <!-- FERIENPROGRAMM-BANNER — eigener Funnel, separat verlinkt -->
-  <!-- ============================================================ -->
-  <section style="padding-top:var(--s5); padding-bottom:0;">
-    <div class="wrap">
-      <a href="/ferienprogramm/" class="ferien-banner reveal" style="display:block;">
-        <div class="photo-loop" aria-hidden="true">
-          <img src="/assets/fotos/ringen-raufen.webp" alt="">
-          <img src="/assets/fotos/selbstschutz-training.jpg" alt="">
-          <img src="/assets/fotos/wh2-training-collage.jpg" alt="">
-        </div>
-        <div class="ferien-banner-inner">
-          <span class="ferien-banner-tag">Eigene Kampagnenseite</span>
-          <h2>Ferienprogramm 2026: Action-Wochen für Kinder &amp; Jugendliche</h2>
-          <p class="lead">Selbstbehauptung, Kampfkunst und jede Menge Bewegung in den Ferien, drinnen und draußen. Eigener Funnel mit allen Terminen, Preisen und der Anmeldung.</p>
-          <div class="ferien-banner-ctas">
-            <span class="btn btn-primary">Zum Ferienprogramm <svg class="icon"><use href="#i-arrow"/></svg></span>
-            <span class="ferien-banner-note">öffnet die separate Ferienprogramm-Seite</span>
-          </div>
-        </div>
-      </a>
-    </div>
-  </section>
 
-  <!-- ============================================================ -->
-  <!-- GESCHÄFTSKUNDEN / PRIVATKUNDEN -->
-  <!-- ============================================================ -->
-  <section id="angebote">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Unsere Angebote</span>
-        <h2>Für wen wir da sind</h2>
-        <p>Zwei Wege zu uns: je nachdem, ob du für dich, deine Familie, oder für eine Einrichtung oder ein Unternehmen suchst.</p>
-      </div>
-
-      <span class="audience-toggle-label reveal">Für Einrichtungen &amp; Unternehmen</span>
-      <div class="service-cards" style="margin-bottom:var(--s6);">
-        <a href="/nextlevel/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/leistungen/generic-img0532.jpg" alt="Trainingssituation bei Wachstum²"></div>
-          <div class="service-card-body">
-            <h4>Wh2-next Level <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Pädagogische Fortbildungen für Fachkräfte</p>
-          </div>
-        </a>
-        <a href="/gewaltpraevention/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/leistungen/gewaltpraevention-kindergarten.jpg" alt="Gewaltprävention in der Kita"></div>
-          <div class="service-card-body">
-            <h4>Gewaltprävention <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Für Kita, Grundschule &amp; weiterführende Schulen</p>
-          </div>
-        </a>
-        <a href="/deeskalation-amt/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/leistungen/deeskalation.jpg" alt="Deeskalationstraining für Fachkräfte"></div>
-          <div class="service-card-body">
-            <h4>Deeskalation im Amt <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Für Ämter, Behörden &amp; Jobcenter</p>
-          </div>
-        </a>
-        <a href="/sozialkompetenz/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/leistungen/generic-img0532.jpg" alt="Trainingssituation bei Wachstum²"></div>
-          <div class="service-card-body">
-            <h4>Sozialkompetenz-Training <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Jugend- &amp; Eingliederungshilfe</p>
-          </div>
-        </a>
-        <a href="/teamberatung/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/leistungen/generic-team-training.jpg" alt="Team-Training bei Wachstum²"></div>
-          <div class="service-card-body">
-            <h4>Systemische Teamberatung <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Alternative zur klassischen Supervision</p>
-          </div>
-        </a>
-        <a href="/aktuelle-kurse/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/wh2-training-collage.jpg" alt="Trainingsimpressionen von Wachstum²"></div>
-          <div class="service-card-body">
-            <h4>Aktuelle Seminare <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Der komplette Wochen-Trainingsplan</p>
-          </div>
-        </a>
-      </div>
-
-      <span class="audience-toggle-label reveal">Für Privatpersonen</span>
-      <div class="service-cards">
-        <a href="/defence/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/live/defence-training-echt.webp" alt="Trainer im Wachstum²-defence-Shirt, dahinter Kinder beim Training" width="709" height="531" loading="lazy" decoding="async"></div>
-          <div class="service-card-body">
-            <h4>Wh2-defence <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Selbstschutz &amp; Kampfkunst</p>
-          </div>
-        </a>
-        <a href="/selfness/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/leistungen/selfness-yoga.jpg" alt="Yoga-Übung im Rahmen von Wh2-selfness"></div>
-          <div class="service-card-body">
-            <h4>Wh2-selfness <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Stressmanagement &amp; Coaching</p>
-          </div>
-        </a>
-        <a href="/kindertanz-yoga/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/leistungen/kindertanz-1000091407.jpg" alt="Kindertanz-Stunde in der Wh2-Akademie"></div>
-          <div class="service-card-body">
-            <h4>Kindertanz &amp; Kinderyoga <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Kreative Bewegung für Kinder</p>
-          </div>
-        </a>
-        <a href="/coaching/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/leistungen/generic-portrait-training.jpg" alt="Porträt aus dem Wh2-Training"></div>
-          <div class="service-card-body">
-            <h4>Wh2-coaching <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Systemisch-lösungsorientierte Beratung</p>
-          </div>
-        </a>
-        <a href="/shop/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/live/fortbildung-wh2-weste.webp" alt="Teilnehmende einer Wachstum²-Fortbildung, im Vordergrund eine Weste mit dem Logo" width="768" height="433" loading="lazy" decoding="async"></div>
-          <div class="service-card-body">
-            <h4>Wh2 Shop <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Trainingsbekleidung &amp; Ausrüstung</p>
-          </div>
-        </a>
-        <a href="/aktuelle-kurse/" class="service-card reveal">
-          <div class="photo-frame"><img src="/assets/fotos/selbstschutz-training.jpg" alt="Selbstschutz-Training bei Wachstum²"></div>
-          <div class="service-card-body">
-            <h4>Aktuelle Seminare <svg class="icon"><use href="#i-arrow"/></svg></h4>
-            <p>Der komplette Wochen-Trainingsplan</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- ÜBER UNS -->
-  <!-- ============================================================ -->
   <section id="ueberuns">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Über uns</span>
-        <h2>Die Akademie für Selbstbehauptung</h2>
-        <p>Wachstum² wurde 2023 aus der Idee und dem Anspruch heraus gegründet, Menschen zu stärken und zu befähigen, stetig weiter zu wachsen, uns selbst inbegriffen.</p>
-      </div>
-
-      <div class="content-grid" style="margin-bottom:var(--s7);">
-        <div class="prose reveal">
-          <p>So haben wir es uns zum Ziel gesetzt, Kinder &amp; Jugendliche, Eltern, pädagogische Fachkräfte und Unternehmer*innen in ihrer Resilienz, Selbstbehauptung und Handlungskompetenz zu stärken. Bei uns verbindet sich das geballte Know-how und die Erfahrung aus über 20 Jahren der Gewaltprävention, Kampfkunst, psychosozialer Arbeit und Eltern-sein mit einer ressourcenorientierten, auf Wachstum basierten Haltung, mit der wir den Menschen aus einem ganzheitlichen Blickwinkel heraus betrachten.</p>
-          <p>So bieten wir neben der Gewaltprävention zahlreiche Angebote in den Bereichen der systemischen Beratung für Familien und Teams (coaching), Kindertanz und -yoga, Stressmanagement (selfness), Kampfkunst &amp; Selbstverteidigung (defence) und Fort- und Weiterbildungen für pädagogische Fachkräfte (next level) an.</p>
-          <p>Wir sind bereits in vielen Kitas, Schulen und anderen Einrichtungen der Jugendhilfe sowie Eingliederungshilfe im Kreis Rendsburg-Eckernförde und Umgebung als Dozent*innen, Trainer*innen und Berater*innen vertreten und bieten unsere Präsenzangebote in ganz Schleswig-Holstein und auch über die Landesgrenze hinaus an.</p>
-        </div>
-        <div class="reveal">
-          <div class="info-card">
-            <h3>Unser multiprofessionelles Netzwerk</h3>
-            <div class="tag-list">
-              <span>Traumapädagogik</span>
-              <span>Ergotherapie</span>
-              <span>Kreativer Kindertanz</span>
-              <span>Fitnesstraining</span>
-              <span>Ernährungsberatung</span>
-              <span>Systemik</span>
-              <span>Neue Autorität</span>
-              <span>verschiedene Kampfkünste</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-head reveal">
-        <span class="eyebrow">Das Team</span>
-        <h2>Das sind wir</h2>
-      </div>
-      <div class="team-grid">
-        <a href="/defence/" class="team-card reveal">
-          <h3>Nils Hadenfeld</h3>
-          <p class="role">Inhaber &amp; Fachbereichsleitung Wh2-defence</p>
+      <span class="eyebrow">Über uns</span>
+      <h2>Die Akademie für Selbstbehauptung</h2>
+      <div class="ueberuns-grid" style="margin-top:var(--s5)">
+        <div class="person-liste reveal">
+        <div>
+          <h3>Nils Hadenfeld (Inhaber &amp; Fachbereichsleitung Wh2-defence)</h3>
           <ul>
             <li>Kampfkunst-Ausbilder</li>
             <li>Gewaltpräventionslehrer</li>
@@ -360,92 +226,134 @@
             <li>Lizensierter Fitnesstrainer des DSSV</li>
             <li>Fachpädagoge für Konfliktkommunikation</li>
           </ul>
-        </a>
-        <a href="/nextlevel/" class="team-card reveal">
-          <h3>Henrik Bornhöft</h3>
-          <p class="role">Fachbereichsleitung Wh2-next level</p>
+        </div>
+        <div>
+          <h3>Henrik Bornhöft (Fachbereichsleitung: Wh2-next level)</h3>
           <ul>
             <li>Systemischer Berater</li>
             <li>Traumapädagoge und -fachberater</li>
             <li>Anti-Gewalt-Trainer</li>
             <li>Fachpädagoge für Konfliktkommunikation</li>
             <li>Fachkraft für Gewaltprävention</li>
+            <li>Fachkraft für Integrations- &amp; Inklusionsaufgaben</li>
             <li>Fachkraft für Stressmanagement (IHK)</li>
+            <li>gFAB (sonderpädagogische Zusatzqualifikation)</li>
+            <li>Mediengestalter und -fachwirt</li>
+            <li>im Studium Soziale Arbeit B.A.</li>
           </ul>
-        </a>
-        <a href="/selfness/" class="team-card reveal">
-          <h3>Barbara Nissen</h3>
-          <p class="role">Controlling &amp; Wh2-selfness</p>
+        </div>
+        <div>
+          <h3>Barbara Nissen (Controllling &amp; Wh2-selfness)</h3>
           <ul>
             <li>Bürokauffrau</li>
             <li>Qualitätsmanagementbeauftragte</li>
             <li>Yoga-Lehrerin</li>
             <li>Klangtherapeutin</li>
           </ul>
-        </a>
-        <a href="/kindertanz-yoga/" class="team-card reveal">
-          <h3>Tina Witt</h3>
-          <p class="role">Wh2-selfness &amp; Shop</p>
-          <ul>
-            <li>Kursleitung für kreativen Kindertanz</li>
-            <li>Yoga-Trainerin für Kinder</li>
-            <li>Shopleitung</li>
-          </ul>
-        </a>
-        <a href="/defence/" class="team-card reveal">
-          <h3>Kim Schulz</h3>
-          <p class="role">Wh2-defence</p>
+        </div>
+        <div>
+          <h3>Kim Schulz (Wh2-defence)</h3>
           <ul>
             <li>Wh2-Defence Trainer für Kinder und Jugendliche</li>
             <li>Auszubildender zum Sport- und Fitnesskaufmann</li>
           </ul>
-        </a>
-        <a href="/defence/" class="team-card reveal">
-          <h3>Michèle Morell</h3>
-          <p class="role">Wh2-defence</p>
+        </div>
+        <div>
+          <h3>Michèle Morell (wh2-defence)</h3>
           <ul>
             <li>Kursleitung für Muay Thai für Kinder, Jugendliche &amp; Frauen</li>
           </ul>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- STIMMEN -->
-  <!-- ============================================================ -->
-  <section style="background:var(--paper-soft);">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Was andere sagen</span>
-        <h2>Echte Stimmen, echte Bewertungen</h2>
-        <p>5,0 von 5 Sternen bei Google: hier drei Rückmeldungen von Eltern und Trainingsteilnehmenden.</p>
-      </div>
-      <div class="content-grid-3">
-        <div class="quote-card reveal">
-          <p>„Geduldiger, vielseitiger Lehrer, Coach und Mentor. Nils ist eine ruhige Seele mit dem richtigen Auge. Ich konnte beim Training über mich hinaus wachsen.“</p>
-          <cite>Jannek Brauer, Google-Rezension</cite>
         </div>
-        <div class="quote-card reveal">
-          <p>„Super lieb mit den Kindern. Auch das Erwachsenentraining ist professionell und macht Spaß! Sehr zu empfehlen.“</p>
-          <cite>Patrick Vujatovic, Google-Rezension</cite>
+        <div>
+          <h3>Unser multiprofessionelles Netzwerk umfasst Trainer*innen und Dozent*innen aus den Bereichen</h3>
+          <ul>
+            <li>Traumapädagogik</li>
+            <li>Ergotherapie</li>
+            <li>Fitnesstraining</li>
+            <li>Ernährungsberatung</li>
+            <li>Systemik</li>
+            <li>Neue Autorität</li>
+            <li>verschiedene Kampfkünste</li>
+            <li>u.v.m.</li>
+          </ul>
         </div>
-        <div class="quote-card reveal">
-          <p>„Super Lehrer! Mein Sohn geht immer gerne hin! Vielen Dank für alles 😀“</p>
-          <cite>Nadine, Google-Rezension</cite>
+        </div>
+        <div class="ueberuns-text reveal">
+          <p><strong>Wachstum²</strong> – die Akademie für Selbstbehauptung wurde 2023 aus der Idee und dem Anspruch heraus gegründet Menschen zu stärken und zu befähigen stetig weiter zu wachsen – uns selbst inbegriffen. So haben wir es uns zum Ziel gesetzt Kinder &amp; Jugendliche, Eltern, Pädagogische Fachkräfte und Unternehmer*innen in ihrer Resilienz, Selbstbehauptung und Handlungskompetenz zu stärken. Bei uns verbindet sich das geballte Know-How und die Erfahrung aus über 20 Jahren der Gewaltprävention, Kampfkunst, Psychosozialer Arbeit &amp; Eltern-sein mit einer ressourcenorientierten, auf Wachstum basierten Haltung mit der wir den Menschen aus einem ganzheitlichen Blickwinkel heraus betrachten.</p>
+          <p>So bieten wir neben der <strong>Gewaltprävention</strong> zahlreiche Angebote in den Bereichen der <strong>systemischen Beratung</strong> für Familien und Teams (coaching), <strong>Stressmanagement</strong> (selfness), <strong>Kampfkunst &amp; Selbstverteidigung</strong> (defence) und <strong>Fort- und Weiterbildungen für pädagogische Fachkräfte</strong> (next level) an.</p>
+          <p>So sind wir bereits in vielen Kitas, Schulen und anderen Einrichtungen der Jugendhilfe sowie Eingliederungshilfe im Kreis Rendsburg-Eckernförde und Umgebung als Dozent*innen, Trainer*innen und Berater*innen vertreten und bieten unsere Präsenzangebote in ganz Schleswig-Holstein und auch über die Landesgrenze hinaus an.</p>
+        </div>
+        <div class="ueberuns-bild reveal">
+          <img src="/assets/fotos/live/ueber-uns-wachstum.webp" alt="Baum in einem Topf, aus dem Schmetterlinge aufsteigen – Sinnbild für Wachstum" width="667" height="564" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================ -->
-  <!-- CTA -->
-  <!-- ============================================================ -->
-  <section class="cta-band">
+  <section style="padding-top:0">
     <div class="wrap">
-      <h2>Lerne uns unverbindlich kennen</h2>
-      <p>Ein kostenloses Probetraining, eine kurze Mail für eine Beratungsanfrage: der erste Schritt kostet nichts.</p>
-      <a href="/kontakt/" class="btn btn-primary" data-track="cta_footer_band">Jetzt Kontakt aufnehmen <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <span class="eyebrow">Das sind wir</span>
+      <div style="margin-top:var(--s4)">
+        <article class="person reveal">
+          <div class="person-text">
+            <h3>Nils Hadenfeld</h3>
+            <p class="rolle">Inhaber &amp; Fachbereichsleitung Wh2-defence</p>
+            <p>…ist selbstständiger Trainer und Ausbilder mit 25 Jahren Berufserfahrung. Seit 2001 ist er als Trainer tätig und arbeitet in den Bereichen Selbstbehauptung, Körpersprache und Persönlichkeitsentwicklung.</p>
+            <p>Er verfolgt einen generationsübergreifenden Ansatz: praxisnah, verantwortungsbewusst und auf nachhaltige Entwicklung ausgerichtet.</p>
+          </div>
+          <div class="person-bilder einzeln">
+            <img src="/assets/fotos/live/nils-hadenfeld.webp" alt="Porträt von Nils Hadenfeld" width="567" height="790" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <article class="person reveal">
+          <div class="person-text">
+            <h3>Henrik Bornhöft</h3>
+            <p class="rolle">Fachbereichsleitung Wh2-next level</p>
+            <p>… ist Vater von drei Töchtern. Nachdem er über 10 Jahre in den Bereichen Marketing und Projektmanagement tätig war, hat er seit 2015 in sonderpädagogischen und sozialpsychiatrischen Arbeitsfeldern gearbeitet. Dazu absolvierte er diverse Weiterbildungen u.a. in den Bereichen der Sonder- und Arbeitspädagogik, der (Konflikt-)Kommunikation &amp; Gewalt(-prävention). Seit 2022 ist er als Gewaltpräventionstrainer, Dozent für pädagogische Fachkräfte und pädagogischer Lehrgangsleiter tätig.</p>
+            <!-- OFFEN: Für Henrik Bornhöft liegt kein eindeutig zuordenbares Foto vor. Siehe OFFEN.md A-10. -->
+          </div>
+        </article>
+
+        <article class="person reveal">
+          <div class="person-text">
+            <h3>Barbara Nissen</h3>
+            <p class="rolle">Controlling &amp; Wh2-selfness</p>
+            <p>…ist Mutter von zwei Söhnen und war bereits in diversen Branchen, darunter Marketing, Qualitätsmanagement, Verwaltung und kulturelle Kinder- und Jugendbildung tätig.</p>
+            <p>Vor über 20 Jahren führte sie der Weg zum Yoga. Sofort war ihr klar, dass dies von nun an ihr Leben begleiten würde. Seit 2009 ist sie zertifizierte Yogalehrerin und bietet neben Yoga-Kursen als zertifizierte Klangtherapeutin auch Klangschlalen-Meditationen, -Reisen und -Massagen an.</p>
+          </div>
+          <div class="person-bilder einzeln">
+            <img src="/assets/fotos/live/barbara-klangschalen.webp" alt="Barbara Nissen mit Klangschalen" width="567" height="378" loading="lazy" decoding="async">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="marken">
+    <div class="wrap">
+      <div class="marken-grid">
+        <article class="marke reveal">
+          <img src="/assets/fotos/live/marke-defence.webp" alt="Wh2-defence" width="726" height="332" loading="lazy" decoding="async">
+          <p>Wachstum² - defense soll in erster Linie realistisch sein. Neben den physischen Fähigkeiten, werden auch taktische Möglichkeiten geschult, um damit die Gefahrensituation einschätzen zu können. Unser Ziel ist es die körperliche Auseinandersetzung gar nicht erst entstehen zu lassen.<br>Ein weiterer Fokus, gerade in den Kinder- und Jugendtrainings ist die Selbstbehauptung.<br>Als Kampfkunstsystem schulen wir Wing Chun.</p>
+          <a class="btn btn-outline" href="/defence/">Mehr Infos <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="marke reveal">
+          <img src="/assets/fotos/live/marke-selfness.webp" alt="Wh2-selfness" width="726" height="332" loading="lazy" decoding="async">
+          <p>Wachstum²-Selfness stellt eine enorme Unterstützung in der Bewältigung unseres Alltags und dem Weg zur Selbstverantwortung dar. Hier gilt es darum dem Körper &amp; Geist die richtigen Bausteine für die Gesunderhaltung zu liefern.<br>Für Kinder bieten wir hier kreativen Kindertanz /-yoga an. Für Erwachsene bieten wir neben unseren Yoga-Kursen regelmäßige Kurse und Events rund um das Thema Achtsamkeit und Entspannung an.</p>
+          <a class="btn btn-outline" href="/selfness/">Mehr Infos <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="marke reveal">
+          <img src="/assets/fotos/live/marke-nextlevel.webp" alt="Wh2-next level" width="726" height="332" loading="lazy" decoding="async">
+          <p>Wachstum²- next level beinhaltet, neben der Gewaltprävention an Schulen, Kitas und anderen Einrichtungen, unser Fortbildungsangebot für pädagogische Fachkräfte, Behörden und Unternehmen. Neben dem Konfliktmanagement, Deeskalationsschulungen und Fortbildungen rund um die Themen Gewaltprävention und Stressmanagement können wir auf ein großes multiprofessionelles Netzwerk zurückgreifen und bieten regelmäßige Seminare zu verschiedenen Themen an.</p>
+          <a class="btn btn-outline" href="/nextlevel/">Mehr Infos <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="marke reveal">
+          <img src="/assets/fotos/live/marke-coaching.webp" alt="Wh2-coaching" width="726" height="332" loading="lazy" decoding="async">
+          <p>Ob systemische Beratungen für Teams in Unternehmen und pädagogischen Einrichtungen oder für Familien. Wir helfen Probleme aus einem anderen Blickwinkel zu betrachten, um so neue lösungsorientierte Ideen zu entwickeln.<br><br>Oder möchtest du Kindern, Jugendlichen oder auch Erwachsenen helfen ihr volles Potenzial auszuschöpfen? Dann werde Wachstum² Ausbilder oder Coach! Wir bieten eine deutschlandweite, qualitative Ausbildung zum Wachstum²-Coach oder Ausbilder an.</p>
+          <a class="btn btn-outline" href="/coaching/">Mehr Infos <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
     </div>
   </section>
 

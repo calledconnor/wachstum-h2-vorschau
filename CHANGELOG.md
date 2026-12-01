@@ -210,3 +210,48 @@ Als Muster-Quelle angesehen, **kein Code uebernommen**: die Komponenten dort
 sind React/Tailwind, das Projekt ist bewusst Vanilla, und die Lizenz haengt am
 einzelnen Beitrag. Die Bewegung beschraenkt sich bewusst auf den Ken-Burns-Hero
 und das schon vorhandene, dezente Scroll-Reveal.
+
+
+---
+
+# Runde 3 — Startseite auf den Live-Aufbau zurueckgefuehrt (2026-12-01)
+
+**Korrektur eines Fehlers von mir.** Ich hatte auf dem bereits umgestalteten
+Repo-Stand aufgebaut statt auf dem Live-Aufbau. Die Startseite sah dadurch aus
+wie eine neue Seite, nicht wie die verbesserte alte.
+
+## Startseite jetzt 1:1 im Live-Aufbau
+
+| Abschnitt | vorher (mein Nachbau) | jetzt (wie live) |
+|---|---|---|
+| Hero | linksbuendig, „Wachstum² staerkt Menschen, die wachsen wollen" + zwei CTA-Knoepfe | zentriert, nur **„Wachstum²"** + „die Akademie fuer Selbstbehauptung" mit dem orangen Schraegstreifen-Band |
+| Hero-Bild | Fortbildungsfoto | das Live-Foto (Kreidetafel mit gezeichneten Armen), Titel **und** Kundenblock liegen auf demselben Bild |
+| darunter | Service-Kacheln | **Geschaeftskunden | Privatkunden** nebeneinander, je mit Einleitung und Linkliste, Doppel-Chevron vor jedem Eintrag |
+| | — | zentrierter Knopf „Aktuelle Seminare" |
+| Ueber uns | Kurzfassung | dreispaltig wie live: Team-Qualifikationen, Fliesstext, Schmetterlings-Bild |
+| Das sind wir | fehlte | Nils Hadenfeld, Henrik Bornhoeft, Barbara Nissen mit den Live-Texten |
+| Markenbereiche | fehlten | vier Kacheln defence / selfness / next level / coaching mit den Live-Schriftzuegen, Live-Texten und „Mehr Infos" |
+
+Alle Texte sind woertlich von live. Das orange Band ist als CSS nachgebaut
+statt als Bild, damit es scharf bleibt und mitskaliert.
+
+## Bilder, die nicht zum Text passten
+
+| Seite | vorher | jetzt | Grund |
+|---|---|---|---|
+| /shop/ | Seminarraum | Foto mit getragener Wachstum²-Kleidung | ein Seminarraum sagt nichts ueber Trainingsbekleidung |
+| /teamberatung/ | Aufstellungsfiguren (doppelt mit /coaching/) | Team im Gespraech | zwei Seiten hatten dasselbe Bild |
+
+## Personenfotos bewusst zurueckhaltend
+
+Live haengen unter „Nils Hadenfeld" vier Fotos, von denen mindestens zwei andere
+Personen zeigen. Wer darauf wer ist, laesst sich von aussen nicht sicher sagen.
+Zugeordnet wurden deshalb nur die eindeutigen Dateien (`Nils-neu`, `Barbara2`).
+Henrik Bornhoeft steht vorerst ohne Foto. → OFFEN.md, Punkt A-10.
+
+## Korrektur am Inventar
+
+Die Live-Seite hat **doch ein Cookie-Banner** („Einwilligung verwalten",
+Consent-Tool). Mein erster Abruf per `curl` sah es nicht, weil es per
+JavaScript nachgeladen wird. URL-INVENTAR.md Abschnitt 6 und OFFEN.md B-2
+sind entsprechend korrigiert.

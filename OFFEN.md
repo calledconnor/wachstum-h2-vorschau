@@ -111,6 +111,16 @@ Dasselbe gilt fuer `/defence/`: dort traegt jetzt ein echtes Foto aus dem
 Training den Hero, aber weitere echte Aufnahmen aus Kinder-, Erwachsenen- und
 Muay-Thai-Training wuerden die Seite deutlich tragfaehiger machen.
 
+### A-10 · Foto von Henrik Bornhöft
+Unter „Nils Hadenfeld" haengen live vier Fotos, von denen mindestens zwei
+andere Personen zeigen. Welche Person auf welchem Bild ist, laesst sich von
+aussen nicht sicher sagen — deshalb wurden nur die eindeutig benannten Dateien
+zugeordnet und Henrik Bornhoeft steht vorerst ohne Foto.
+
+Zu tun: Sagen, welches der vorhandenen Bilder Henrik zeigt, oder ein Portraet
+liefern. Gleiches gilt fuer Kim Schulz und Michèle Morell, die in der
+Team-Liste stehen, aber kein Foto haben.
+
 ---
 
 ## B. Connor muss entscheiden
@@ -126,8 +136,9 @@ Drei Wege:
    braucht Eintrag in der Datenschutzerklaerung und laut Auftrag deine Freigabe.
 
 ### B-2 · Cookie-Banner: ja oder nein?
-Die Live-Seite hat eine Seite `/cookie-richtlinie-eu/`, aber **kein
-Consent-Tool**. Die neue statische Seite setzt selbst **keine Cookies** und laedt
+Korrektur: Die Live-Seite hat **doch ein Consent-Tool** („Einwilligung
+verwalten"). Es wird per JavaScript nachgeladen, deshalb tauchte es im ersten
+`curl`-Abruf nicht auf. Die neue statische Seite setzt selbst **keine Cookies** und laedt
 **keine Drittanbieter** — damit braucht sie auch kein Banner.
 
 Zu entscheiden: Soll die Cookie-Richtlinie bleiben (dann anpassen, weil sie
