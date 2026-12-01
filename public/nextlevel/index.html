@@ -32,6 +32,7 @@
 <link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/bewegung.css">
 <link rel="stylesheet" href="/css/bausteine.css">
 
 <script type="application/ld+json">
@@ -178,7 +179,17 @@
 </header>
 
 <main id="inhalt" tabindex="-1">
-  <section>
+  <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
+    <div class="wrap">
+      <ul>
+        <li><a href="#angebot">Angebot</a></li>
+        <li><a href="#stimmen">Stimmen</a></li>
+        <li><a href="#gewaltdynamik">Gewaltdynamik</a></li>
+        <li><a href="#sdk">SDK</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section id="angebot">
     <div class="wrap">
       <article class="angebot reveal">
         <div>
@@ -186,7 +197,7 @@
           <h2>Wir bieten</h2>
           <p>…pädagogischen Fachkräften in Kitas, Schulen, Einrichtungen der Eingliederungshilfe und der Jugendhilfe sowie Fachkräften in Behörden und Ämtern in Schleswig-Holstein und darüber hinaus regelmäßige Fortbildungen im Online- und Präsenzformat oder als Inhouse-Fortbildung an.</p>
           <h3>Unser Fortbildungsangebot</h3>
-          <ul class="leistungen">
+          <ul class="leistungen staffel">
             <li><svg class="icon"><use href="#i-check"/></svg> Systemische Gewaltprävention</li>
             <li><svg class="icon"><use href="#i-check"/></svg> Mobbingprävention &amp; Mobbingintervention</li>
             <li><svg class="icon"><use href="#i-check"/></svg> Umgang mit herausforderndem Verhalten</li>
@@ -197,7 +208,7 @@
             <li><svg class="icon"><use href="#i-check"/></svg> Traumasensibles Arbeiten u.v.m.</li>
           </ul>
         </div>
-        <div class="angebot-bild"><img src="/assets/bilder/fortbildung-wh2-weste.webp" alt="Teilnehmende einer Wachstum²-Fortbildung" width="850" height="479" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/fortbildung-wh2-weste.webp" alt="Teilnehmende einer Wachstum²-Fortbildung" width="850" height="479" loading="lazy" decoding="async"></div>
       </article>
     </div>
   </section>
@@ -206,32 +217,32 @@
     <div class="wrap">
       <h2>Unsere Schwerpunkte</h2>
       <div class="themen reveal" style="margin-top:var(--s4)">
-        <article class="thema">
+        <article class="thema reveal">
           <h3>Systemische Gewaltprävention</h3>
           <p>Gewaltdynamik verstehen, Prävention &amp; Intervention</p>
           <a class="btn btn-outline btn-sm" href="#gewaltdynamik">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
         </article>
-        <article class="thema">
+        <article class="thema reveal">
           <h3>Deeskalationstrainings</h3>
           <p>Deeskalation &amp; Selbstschutz</p>
           <a class="btn btn-outline btn-sm" href="#sdk">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
         </article>
-        <article class="thema">
+        <article class="thema reveal">
           <h3>Gewaltprävention</h3>
           <p>Die Gewaltprävention in Kitas und Schulen setzt niedrigschwellig an, um bereits Kinder ab sechs Jahren zu erreichen.</p>
           <a class="btn btn-outline btn-sm" href="/gewaltpraevention/">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
         </article>
-        <article class="thema">
+        <article class="thema reveal">
           <h3>Deeskalation im Amt</h3>
           <p>Gewaltprävention, Deeskalation &amp; Selbstschutz</p>
           <a class="btn btn-outline btn-sm" href="/deeskalation-amt/">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
         </article>
-        <article class="thema">
+        <article class="thema reveal">
           <h3>Unser Fortbildungsprogramm 2026</h3>
           <p>Alle Fortbildungen 2026 in unser Wh2-Akademie im Überblick</p>
           <a class="btn btn-outline btn-sm" href="/aktuelle-kurse/">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
         </article>
-        <article class="thema">
+        <article class="thema reveal">
           <h3>Systemische Teamberatungen</h3>
           <p>Mit unseren systemischen Teamberatungen, als Alternative zur klassischen Supervision, suchen wir gemeinsam nach lösungsorientierten Ideen.</p>
           <a class="btn btn-outline btn-sm" href="/teamberatung/">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
@@ -240,16 +251,16 @@
     </div>
   </section>
 
-  <section>
+  <section id="stimmen">
     <div class="wrap">
       <span class="eyebrow">Rückmeldungen</span>
       <h2>Was Einrichtungen sagen</h2>
       <div class="referenzen reveal" style="margin-top:var(--s4)">
-        <figure class="referenz">
+        <figure class="referenz reveal">
           <blockquote>„Dank der Kooperation zwischen WH2 und dem IBAF wird das wichtige Thema der systemischen Gewaltprävention durch die vielfältigen Kompetenzen, die das Team von WH2 mitbringt, Fachkräften der EGH mit Begeisterung und Praxisnähe zugänglich gemacht."</blockquote>
           <figcaption><b>Maike Förster &amp; Dr. Lena Steidtmann</b>IBAF (Insititut für berufliche Aus- und Fortbildung) – Fachbereich Sonderpädagogik</figcaption>
         </figure>
-        <figure class="referenz">
+        <figure class="referenz reveal">
           <blockquote>„Durch die ausdrucksstarke und Praxisbezogene Gestaltung der Gewaltschutz-Fortbildung konnten alle Teilnehmer*innen – Nutzer*innen sowie Mitarbeiter*innen – neue Handlungsoptionen für Krisenkommunikation erlernen. Sie konnten sich mit interessanten Sichtweisen auf gewaltvolles Handeln aus der Systemik auseinandersetzen und Erfahrungen aus ihrem Lebens- und Arbeitsalltag zur Diskussion und Betrachtung einbringen. Vielen Dank und gerne wieder.."</blockquote>
           <figcaption><b>Julia Hillerkuß &amp; Tim Reininghaus</b>Koordination Gewaltschutz, Brücke Flensburg gGmbH</figcaption>
         </figure>
@@ -269,7 +280,7 @@
           <p>Das Reframing als Methode des Perspektivwechsels, die in festgefahrenen Situationen eingefahrene Konfliktrollen verändern kann und kleine Einheiten zum Stressmanagement für das eigene Energielevel sind an dem Tag weitere Themen.</p>
           <p>Weitere Schwerpunkte werden die Themen Machtmissbrauch, Gruppendynamik, Nachsorge &amp; Konsequenzen (statt Strafe) und das Stressmanagement sein.</p>
         </div>
-        <div class="angebot-bild"><img src="/assets/bilder/fortbildung-seminarraum.webp" alt="Seminarraum während einer Fortbildung" width="1600" height="1163" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/fortbildung-seminarraum.webp" alt="Seminarraum während einer Fortbildung" width="1600" height="1163" loading="lazy" decoding="async"></div>
       </article>
       <div class="reveal" style="margin-top:var(--s4)">
         <h3>Seminarinhalte</h3>
@@ -309,7 +320,7 @@
           <h3>Methoden</h3>
           <p>Das Kurskonzept basiert auf Fallbeispielen, Selbsterfahrungsübungen, Rollenspielen und Simulationen.</p>
         </div>
-        <div class="angebot-bild"><img src="/assets/bilder/deeskalation-stopp.webp" alt="Person zeigt mit beiden Händen eine Stopp-Geste" width="1600" height="1023" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/deeskalation-stopp.webp" alt="Person zeigt mit beiden Händen eine Stopp-Geste" width="1600" height="1023" loading="lazy" decoding="async"></div>
       </article>
       <div class="reveal" style="margin-top:var(--s4)">
         <h3>Seminarinhalte</h3>
@@ -334,6 +345,16 @@
       </div>
     </div>
   </section>
+  <section style="padding:0 0 clamp(28px,3.4vw,44px)">
+    <div class="wrap">
+      <div class="bilderband  reveal bild-auf">
+        <figure><img src="/assets/bilder/fortbildung-seminarraum-breit.webp" alt="Seminarraum der Wachstum²-Akademie" width="1800" height="726" loading="lazy" decoding="async"></figure>
+        <figure><img src="/assets/bilder/gewaltpraevention-gruppe.webp" alt="Gruppenarbeit in der Fortbildung" width="1600" height="1082" loading="lazy" decoding="async"></figure>
+        <figure><img src="/assets/bilder/systemische-arbeit-figuren.webp" alt="Aufstellungsfiguren für die systemische Arbeit" width="850" height="478" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </section>
+
 
   <section class="cta-band">
     <div class="wrap">
@@ -405,6 +426,7 @@
 </footer>
 
 <script src="/js/script.js"></script>
+<script src="/js/bewegung.js"></script>
 
 <script type="application/ld+json">
 {

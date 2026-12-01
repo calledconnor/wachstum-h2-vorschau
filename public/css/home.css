@@ -23,7 +23,7 @@
   position:relative; z-index:2;
   background:rgba(245,245,244,.07);
   border-top:1px solid rgba(245,245,244,.1);
-  padding:clamp(36px,6vw,64px) 0 clamp(40px,6vw,72px);
+  padding:clamp(28px,4vw,48px) 0 clamp(32px,4.5vw,52px);
   text-align:left;
 }
 .hero-home h1{
@@ -70,7 +70,7 @@
 .kunden-list a .icon{ width:17px; height:17px; color:var(--copper); flex:none; transition:transform .18s var(--ease); }
 .kunden-list a:hover{ color:var(--copper-light); padding-left:10px; }
 .kunden-list a:hover .icon{ transform:translateX(3px); }
-.kunden-cta{ margin-top:clamp(32px,5vw,56px); text-align:center; }
+.kunden-cta{ margin-top:clamp(24px,3.4vw,40px); text-align:center; }
 .kunden-cta .btn{ font-size:1.05rem; padding:1em 2.4em; }
 
 /* ---------- Über uns ---------- */
@@ -97,7 +97,7 @@
 .person{
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
   gap:clamp(24px,4vw,56px); align-items:center;
-  padding:clamp(32px,5vw,56px) 0; border-top:1px solid var(--line);
+  padding:clamp(24px,3.4vw,40px) 0; border-top:1px solid var(--line);
 }
 .person:nth-child(even) .person-text{ order:2; }
 .person h3{ font-size:clamp(1.4rem,2.6vw,1.9rem); margin:0 0 var(--s2); }
@@ -109,7 +109,7 @@
 .person-bilder.einzeln img{ aspect-ratio:4/5; }
 
 /* ---------- Vier Markenbereiche ---------- */
-.marken{ background:var(--ink-deep); color:var(--paper); padding:clamp(48px,7vw,88px) 0; }
+.marken{ background:var(--ink-deep); color:var(--paper); padding:clamp(40px,5vw,64px) 0; }
 .marken-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,32px); }
 .marke{
   display:flex; flex-direction:column; gap:var(--s3);

@@ -32,6 +32,7 @@
 <link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/bewegung.css">
 <link rel="stylesheet" href="/css/bausteine.css">
 
 <script type="application/ld+json">
@@ -171,23 +172,32 @@
 </header>
 
 <main id="inhalt" tabindex="-1">
+  <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
+    <div class="wrap">
+      <ul>
+        <li><a href="#fachkraft">Fachkraft-Weiterbildung</a></li>
+        <li><a href="#programm">Programm 2026</a></li>
+        <li><a href="#koerpereinklang">Körpereinklang</a></li>
+      </ul>
+    </div>
+  </nav>
   <section>
     <div class="wrap">
       <span class="eyebrow">Online &amp; Präsenz</span>
       <h2>Aktuelle Seminare</h2>
       <p class="shop-lead">Hier findest du unsere aktuellen Seminare aus den Bereichen Defence, Selfness und Next Level.</p>
       <div class="themen reveal" style="margin-top:var(--s5)">
-        <article class="thema">
+        <article class="thema reveal">
           <h3>Fachkraft für systemische Gewaltprävention</h3>
           <p>Berufsbegleitende Weiterbildung in der Wh2-Akademie. <strong>Neuer Termin in Planung.</strong></p>
           <a class="btn btn-outline btn-sm" href="#fachkraft">Zum Seminar <svg class="icon"><use href="#i-arrow"/></svg></a>
         </article>
-        <article class="thema">
+        <article class="thema reveal">
           <h3>Fort- und Weiterbildungsprogramm 2026</h3>
           <p>Für pädagogische Fachkräfte.</p>
           <a class="btn btn-outline btn-sm" href="#programm">Zum Programm <svg class="icon"><use href="#i-arrow"/></svg></a>
         </article>
-        <article class="thema">
+        <article class="thema reveal">
           <h3>Körpereinklang</h3>
           <p>Achtsamkeitsübungen &amp; Klangschalen Meditation. <strong>Körpereinklang 2027 – neue Termine in Planung.</strong></p>
           <a class="btn btn-outline btn-sm" href="#koerpereinklang">Zu den Terminen <svg class="icon"><use href="#i-arrow"/></svg></a>
@@ -208,14 +218,14 @@
           <p class="hinweis"><svg class="icon"><use href="#i-info"/></svg> Neuer Termin in Planung</p>
           <p style="margin-top:var(--s3)">Das komplette Konzept gibt es auf Anfrage unter <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a></p>
         </div>
-        <div class="angebot-bild"><img src="/assets/bilder/fortbildung-seminarraum-breit.webp" alt="Seminarraum der Wachstum²-Akademie" width="1800" height="726" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/fortbildung-seminarraum-breit.webp" alt="Seminarraum der Wachstum²-Akademie" width="1800" height="726" loading="lazy" decoding="async"></div>
       </article>
 
       <h3 style="margin-top:var(--s5)">Die vier Module</h3>
       <div class="akkordeon reveal" style="margin-top:var(--s3)">
     <details open>
       <summary>Modul 1: Sensibilisierung, Gruppendynamik &amp; Konflikte <svg class="icon"><use href="#i-chevron"/></svg></summary>
-      <div class="inhalt"><ul class="leistungen">
+      <div class="inhalt"><ul class="leistungen staffel">
         <li><svg class="icon"><use href="#i-check"/></svg> Definitionen von Gewalt, Aggression &amp; Macht</li>
         <li><svg class="icon"><use href="#i-check"/></svg> Formen der Gewalt</li>
         <li><svg class="icon"><use href="#i-check"/></svg> Aggressionstheorien und Gründe für Gewalt</li>
@@ -234,7 +244,7 @@
     </details>
     <details>
       <summary>Modul 2: Methoden für die Arbeit mit Klient*innen <svg class="icon"><use href="#i-chevron"/></svg></summary>
-      <div class="inhalt"><ul class="leistungen">
+      <div class="inhalt"><ul class="leistungen staffel">
         <li><svg class="icon"><use href="#i-check"/></svg> Selbstbehauptung</li>
         <li><svg class="icon"><use href="#i-check"/></svg> Empathie-Schulung</li>
         <li><svg class="icon"><use href="#i-check"/></svg> Niedrigschwellige Sensibilisierung</li>
@@ -246,7 +256,7 @@
     </details>
     <details>
       <summary>Modul 3: Kommunikation, Deeskalation &amp; Selbstschutz <svg class="icon"><use href="#i-chevron"/></svg></summary>
-      <div class="inhalt"><ul class="leistungen">
+      <div class="inhalt"><ul class="leistungen staffel">
         <li><svg class="icon"><use href="#i-check"/></svg> Kommunikationsformen</li>
         <li><svg class="icon"><use href="#i-check"/></svg> Kommunikative Deeskalation</li>
         <li><svg class="icon"><use href="#i-check"/></svg> Systemische Fragen</li>
@@ -260,7 +270,7 @@
     </details>
     <details>
       <summary>Modul 4: Stressmanagement, Konzepterstellung und Abschlusskolloquium <svg class="icon"><use href="#i-chevron"/></svg></summary>
-      <div class="inhalt"><ul class="leistungen">
+      <div class="inhalt"><ul class="leistungen staffel">
         <li><svg class="icon"><use href="#i-check"/></svg> Resilienz &amp; Salutogenese</li>
         <li><svg class="icon"><use href="#i-check"/></svg> Methoden für akute und präventive Stressbewältigung</li>
         <li><svg class="icon"><use href="#i-check"/></svg> Dankbarkeits-Übungen</li>
@@ -271,7 +281,7 @@
       </div>
 
       <div class="referenzen reveal" style="margin-top:var(--s6); grid-template-columns:1fr">
-        <figure class="referenz">
+        <figure class="referenz reveal">
           <blockquote>
             <p>„Das Seminar „Fachkraft für systemische Gewaltprävention" war für mich eine außergewöhnlich bereichernde und inspirierende Erfahrung. Inhaltlich wie methodisch bewegt es sich auf einem sehr hohen Niveau und verbindet fundierte theoretische Grundlagen mit einer beeindruckenden Praxisnähe. Die systemische Perspektive wurde klar, verständlich und zugleich tiefgehend vermittelt, sodass komplexe Zusammenhänge greifbar und direkt anwendbar wurden.</p>
             <p>Besonders hervorzuheben ist die hohe fachliche Kompetenz des Seminarleiters. Mit großer Professionalität, Empathie und Authentizität wurde ein Lernraum geschaffen, der von Wertschätzung, Offenheit und Reflexion geprägt war. Eigene Erfahrungen, Fragen und Praxisbeispiele fanden jederzeit Platz und wurden konstruktiv aufgegriffen – dadurch entstand ein intensiver Austausch.</p>
@@ -303,7 +313,7 @@
           </p>
           <!-- OFFEN: Der Link zum Kursportal SH ist die Startseite. Die genaue Anbieterseite liegt nicht vor. Siehe OFFEN.md A-12. -->
         </div>
-        <div class="angebot-bild"><img src="/assets/bilder/fortbildungsplan-2026.webp" alt="Fortbildungsprogramm 2026 der Wachstum²-Akademie" width="595" height="842" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/fortbildungsplan-2026.webp" alt="Fortbildungsprogramm 2026 der Wachstum²-Akademie" width="595" height="842" loading="lazy" decoding="async"></div>
       </article>
     </div>
   </section>
@@ -322,7 +332,7 @@
           <p class="hinweis" style="margin-top:var(--s3)"><svg class="icon"><use href="#i-info"/></svg> Wie wäre es mit einem Gutschein für Achtsamkeit im neuen Jahr? Die Gutscheine könnt ihr euch unter <a href="mailto:info@wachstum-hoch-zwei.de">info@wachstum-hoch-zwei.de</a> bestellen und bekommt diese dann ganz bequem per E-Mail zum Selbstausdrucken oder ihr holt euch euren Gutschein in der Wh2-Akademie in Büdelsdorf ab.</p>
           <p style="margin-top:var(--s3)"><a class="btn btn-primary" href="mailto:info@wachstum-hoch-zwei.de?subject=Koerpereinklang%20Anmeldung%20oder%20Gutschein">Hier anmelden oder Gutschein bestellen <svg class="icon"><use href="#i-arrow"/></svg></a></p>
         </div>
-        <div class="angebot-bild"><img src="/assets/bilder/klangschalen-breit.webp" alt="Klangschalen-Anwendung während einer Körpereinklang-Einheit" width="1600" height="900" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/klangschalen-breit.webp" alt="Klangschalen-Anwendung während einer Körpereinklang-Einheit" width="1600" height="900" loading="lazy" decoding="async"></div>
       </article>
     </div>
   </section>
@@ -338,6 +348,17 @@
       </div>
     </div>
   </section>
+  <section style="padding:0 0 clamp(28px,3.4vw,44px)">
+    <div class="wrap">
+      <div class="bilderband  reveal bild-auf">
+        <figure><img src="/assets/bilder/staerke-tafel.webp" alt="Sinnbild für Stärke" width="1181" height="787" loading="lazy" decoding="async"></figure>
+        <figure><img src="/assets/bilder/wachstum-schmetterlinge.webp" alt="Sinnbild für Wachstum" width="667" height="564" loading="lazy" decoding="async"></figure>
+        <figure><img src="/assets/bilder/klangschalen-anwendung.webp" alt="Klangschalen-Anwendung" width="631" height="742" loading="lazy" decoding="async"></figure>
+        <figure><img src="/assets/bilder/gewaltpraevention-gruppe.webp" alt="Gruppenarbeit in der Fortbildung" width="1600" height="1082" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -401,6 +422,7 @@
 </footer>
 
 <script src="/js/script.js"></script>
+<script src="/js/bewegung.js"></script>
 
 <script type="application/ld+json">
 {

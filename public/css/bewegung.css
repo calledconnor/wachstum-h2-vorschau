@@ -1,0 +1,111 @@
+/* ==================================================================
+   Bewegung. Zweck vor Effekt:
+   Einbluenden beim Scrollen, Bilder, die sich aufziehen, Zaehlwerke fuer
+   echte Zahlen, ein Lesefortschritt und eine mitlaufende Abschnittsleiste.
+   Alles verstummt bei prefers-reduced-motion.
+   ================================================================== */
+
+/* ---------- Grundlage: Einbluenden ---------- */
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .62s var(--ease), transform .62s var(--ease);
+  will-change:opacity, transform;
+}
+.reveal.in{ opacity:1; transform:none; }
+
+/* Varianten, damit nicht alles gleich hereinkommt */
+.reveal[data-rev="links"]{ transform:translateX(-26px); }
+.reveal[data-rev="rechts"]{ transform:translateX(26px); }
+.reveal[data-rev="ruhig"]{ transform:none; opacity:0; transition-duration:.8s; }
+.reveal[data-rev="links"].in,
+.reveal[data-rev="rechts"].in{ transform:none; }
+
+/* ---------- Bilder ziehen sich auf ---------- */
+.bild-auf{ overflow:hidden; }
+.bild-auf img{
+  transform:scale(1.08);
+  transition:transform 1.1s var(--ease), filter 1.1s var(--ease);
+  filter:saturate(.82);
+}
+.bild-auf.in img{ transform:scale(1); filter:saturate(1); }
+
+/* ---------- Zeilen nacheinander ---------- */
+.staffel > *{
+  opacity:0; transform:translateY(12px);
+  transition:opacity .5s var(--ease), transform .5s var(--ease);
+}
+.staffel.in > *{ opacity:1; transform:none; }
+
+/* ---------- Zaehlwerk ---------- */
+.zahlen{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:var(--s3); margin:var(--s4) 0 0;
+}
+.zahl{ padding:var(--s3) 0; border-top:2px solid var(--copper); }
+.zahl b{
+  display:block; font-size:clamp(2rem,4.5vw,3rem); line-height:1;
+  font-variant-numeric:tabular-nums; letter-spacing:-.03em; color:var(--ink);
+}
+.zahl span{ display:block; margin-top:6px; font-size:.9rem; color:var(--ink-soft); line-height:1.45; }
+.on-dark .zahl b, .marken .zahl b{ color:var(--paper); }
+.on-dark .zahl span, .marken .zahl span{ color:rgba(245,245,244,.75); }
+
+/* ---------- Lesefortschritt ---------- */
+.fortschritt{
+  position:fixed; top:0; left:0; z-index:70;
+  height:3px; width:100%; transform-origin:0 50%; transform:scaleX(0);
+  background:var(--copper); pointer-events:none;
+}
+
+/* ---------- Mitlaufende Abschnittsleiste ---------- */
+.abschnitte{
+  position:sticky; top:0; z-index:19;
+  margin:0 0 var(--s4);
+  padding:10px 0;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:none;
+  border-bottom:1px solid var(--line);
+}
+.abschnitte ul{ list-style:none; display:flex; gap:var(--s1); margin:0; padding:0; overflow-x:auto; scrollbar-width:thin; }
+.abschnitte a{
+  display:flex; align-items:center; min-height:44px; padding:0 14px;
+  border:1px solid var(--line); border-radius:var(--radius);
+  font-size:.86rem; font-weight:600; white-space:nowrap; color:var(--ink-soft);
+  transition:background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+}
+.abschnitte a:hover{ border-color:var(--ink); color:var(--ink); }
+.abschnitte a[aria-current="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+
+/* ---------- Tiefe beim Zeigen ---------- */
+.thema, .shop-card, .marke, .referenz{
+  transition:transform .26s var(--ease), border-color .26s var(--ease), box-shadow .26s var(--ease);
+}
+.thema:hover, .shop-card:hover, .referenz:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 28px -18px rgba(20,20,20,.5);
+}
+.marke:hover{ transform:translateY(-3px); }
+.angebot-bild{ overflow:hidden; }
+.angebot-bild img{ transition:transform .5s var(--ease); }
+.angebot:hover .angebot-bild img{ transform:scale(1.025); }
+
+/* ---------- Knopf: Pfeil wandert ---------- */
+.btn .icon{ transition:transform .22s var(--ease); }
+.btn:hover .icon{ transform:translateX(3px); }
+
+/* ---------- Sanftes Springen zu Ankern ---------- */
+html{ scroll-behavior:smooth; scroll-padding-top:96px; }
+
+/* ---------- Alles aus, wenn gewuenscht ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .reveal, .reveal[data-rev], .staffel > *{
+    opacity:1 !important; transform:none !important; transition:none !important;
+  }
+  .bild-auf img{ transform:none !important; filter:none !important; transition:none !important; }
+  .fortschritt{ display:none; }
+  .thema:hover, .shop-card:hover, .referenz:hover, .marke:hover{ transform:none; box-shadow:none; }
+  .angebot:hover .angebot-bild img{ transform:none; }
+  .btn:hover .icon{ transform:none; }
+}

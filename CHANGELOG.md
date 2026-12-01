@@ -329,3 +329,81 @@ Die Aufloesungen stiegen deutlich, etwa das Superhelden-Foto von
 kaputten Bilder, kein Bild ohne Alt-Text, genau eine H1 je Seite, Schrift
 ueberall Manrope, **keine externen Aufrufe**. 89 Text/Hintergrund-Paare
 gemessen, alle ueber 4,5:1, schlechtester Wert 5,12:1.
+
+
+---
+
+# Runde 5 — Bewegung, weniger Leerraum, Bilder vervollstaendigt (2026-12-01)
+
+## React: bewusst nicht
+
+Auf Nachfrage entschieden: **kein React**. Der Masterprompt legt „kein
+Framework, kein Build-Schritt" fest, und bei einer Migration, deren Zweck SEO
+ist, waere clientseitiges Rendern ein Risiko. Die Bewegung ist in Vanilla
+gebaut, ohne Build und ohne zusaetzliches Framework-Gewicht.
+
+## Leerraum: gemessen statt geschaetzt
+
+Seitenhoehen gegen die Live-Seite verglichen. Ursache war
+`section{ padding:128px 0 }`, also 256px je Abschnitt.
+
+| Seite | vorher | jetzt | live |
+|---|---:|---:|---:|
+| /defence/ | 1,74 × | **1,39 ×** | 4.455 px |
+| /selfness/ | 1,61 × | **1,24 ×** | 3.885 px |
+| /teamberatung/ | 1,58 × | **1,67 ×** | 1.553 px |
+| /sozialkompetenz/ | 1,40 × | **1,52 ×** | 1.922 px |
+| /home/ | 1,21 × | **1,22 ×** | 5.516 px |
+
+Geaendert: Abschnittsluft von 128px auf `clamp(44px,5.5vw,80px)`,
+Angebotsbloecke von 64px auf `clamp(26px,3.4vw,44px)`, Bildhoehe gedeckelt,
+und der **Wochenplan steht jetzt mehrspaltig** statt 26 Zeilen untereinander —
+das allein spart rund 1.300px und man sieht die Woche auf einen Blick.
+
+Die Seiten, die jetzt wieder etwas hoeher liegen, tragen dafuer den Foto-Hero
+und die nachgetragenen Bilder, die live dort nicht stehen.
+
+## Bewegung
+
+Neu in `css/bewegung.css` und `js/bewegung.js`:
+
+- **Einblenden beim Scrollen**, gestaffelt nach Position unter den
+  Geschwistern, mit Varianten (von links, von rechts, ruhig).
+- **Bilder ziehen sich auf**: leichter Zoom und Saettigung beim Erscheinen.
+- **Zaehlwerk** auf /defence/ — und zwar nur mit Zahlen, die auf der Seite
+  selbst stehen: 8 Trainingsorte, 26 Trainingszeiten, 4 × Probetraining.
+- **Lesefortschritt** oben, nur auf Seiten laenger als 2,2 Bildschirme.
+- **Mitlaufende Abschnittsleiste** auf /defence/, /nextlevel/ und
+  /aktuelle-kurse/, die den aktiven Abschnitt markiert.
+- **Tiefe beim Zeigen** auf Karten, Pfeil wandert im Knopf,
+  sanftes Springen zu Ankern.
+
+Bei `prefers-reduced-motion` ist **alles** sofort sichtbar, ohne Uebergang,
+ohne Fortschrittsbalken — geprueft.
+
+## Bilder: 0 Luecken
+
+Abgleich je Seite gegen die Live-Bildliste. Vorher fehlten 24 Bilder,
+jetzt **keines mehr**:
+
+| Seite | nachgetragen |
+|---|---|
+| / | vier Team-Aufnahmen als Galerie |
+| /selfness/ | yoga-paar, meditation |
+| /coaching/ | elternfortbildung |
+| /nextlevel/ | Seminarraum breit, Gruppenarbeit, Aufstellungsfiguren |
+| /gewaltpraevention/ | Seminarraum, Gruppenarbeit, Kindergruppe |
+| /aktuelle-kurse/ | vier Bilder |
+| /wh2-selfness-b2b/ | drei Bilder |
+| /sozialkompetenz/, /deeskalation-amt/, /teamberatung/ | je ein Inhaltsbild |
+
+Die vier Team-Aufnahmen auf der Startseite stehen bewusst **ohne Namen**:
+welche Person auf welchem Bild ist, laesst sich von aussen nicht sicher sagen.
+→ OFFEN.md A-10.
+
+## Gefundene Fehler
+
+| Fehler | Ursache |
+|---|---|
+| Bilderband 1.113px statt 300px hoch | `height:100%` aus der Grundregel und `aspect-ratio` widersprachen sich |
+| Bausteine ohne Wirkung auf 11 Seiten | `bausteine.css` war nur auf den neu gebauten Seiten eingebunden |

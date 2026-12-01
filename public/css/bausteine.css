@@ -8,15 +8,19 @@
 .angebot{
   display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
   gap:clamp(24px,4vw,56px); align-items:center;
-  padding:clamp(36px,5vw,64px) 0;
+  padding:clamp(26px,3.4vw,44px) 0;
   border-top:1px solid var(--line);
 }
 .angebot:first-of-type{ border-top:0; padding-top:0; }
 .angebot:nth-of-type(even) .angebot-bild{ order:-1; }
-.angebot h2{ font-size:clamp(1.5rem,3vw,2.1rem); margin:0 0 var(--s3); }
-.angebot h3{ font-size:1.15rem; margin:var(--s4) 0 var(--s1); }
-.angebot p{ line-height:1.7; margin:0 0 var(--s2); }
-.angebot-bild img{ width:100%; height:auto; display:block; border:1px solid var(--line); }
+.angebot h2{ font-size:clamp(1.45rem,2.8vw,2rem); margin:0 0 var(--s2); }
+.angebot h3{ font-size:1.12rem; margin:var(--s3) 0 6px; }
+.angebot p{ line-height:1.65; margin:0 0 12px; }
+/* Bildhoehe deckeln, sonst treibt das Bild den ganzen Block in die Hoehe */
+.angebot-bild img{
+  width:100%; height:auto; max-height:340px; object-fit:cover;
+  display:block; border:1px solid var(--line);
+}
 .angebot-bild figcaption{ margin-top:var(--s1); font-size:.8rem; color:var(--ink-soft); }
 
 /* ---------- Preisangabe ---------- */
@@ -46,16 +50,23 @@
 }
 
 /* ---------- Trainingsplan ---------- */
-.plan{ display:grid; gap:var(--s4); }
+/* Wochenplan: die Tage nebeneinander statt 26 Zeilen untereinander.
+   Das spart rund 1.300px Hoehe und man sieht die Woche auf einen Blick. */
+.plan{
+  display:grid; gap:var(--s3) var(--s4);
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  align-items:start;
+}
+.plan-tag{ break-inside:avoid; }
 .plan-tag > h3{
-  font-size:1.05rem; margin:0 0 var(--s2); padding-bottom:8px;
+  font-size:1.05rem; margin:0 0 var(--s1); padding-bottom:8px;
   border-bottom:2px solid var(--ink); display:inline-block; min-width:140px;
 }
 .plan-liste{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
 .plan-liste li{
   display:grid; grid-template-columns:minmax(0,1fr) auto;
   gap:var(--s2) var(--s3); align-items:baseline;
-  padding:12px 0; border-bottom:1px solid var(--line-2);
+  padding:9px 0; border-bottom:1px solid var(--line-2);
 }
 .plan-liste li:last-child{ border-bottom:0; }
 .plan-kurs{ font-weight:600; }
@@ -122,16 +133,16 @@
 .leistungen{ list-style:none; margin:var(--s2) 0 0; padding:0; display:grid; gap:2px; }
 .leistungen li{
   display:flex; align-items:flex-start; gap:10px;
-  padding:9px 0; border-bottom:1px solid var(--line-2); line-height:1.5;
+  padding:6px 0; border-bottom:1px solid var(--line-2); line-height:1.5;
 }
 .leistungen li:last-child{ border-bottom:0; }
 .leistungen .icon{ width:15px; height:15px; color:var(--copper); flex:none; margin-top:4px; }
 
 /* ---------- Themenkacheln (Icon-Box der Live-Seite) ---------- */
-.themen{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:var(--s3); }
+.themen{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:var(--s2); }
 .thema{
-  display:flex; flex-direction:column; gap:var(--s2);
-  padding:clamp(20px,3vw,28px); background:#fff; border:1px solid var(--line);
+  display:flex; flex-direction:column; gap:12px;
+  padding:clamp(18px,2.4vw,24px); background:#fff; border:1px solid var(--line);
 }
 .thema:hover{ border-color:var(--ink); }
 .thema h3{ font-size:1.05rem; margin:0; }
@@ -164,3 +175,31 @@
 /* Die Eyebrow darf umbrechen, der Strich bleibt am Zeilenanfang */
 .eyebrow{ flex-wrap:wrap; }
 .eyebrow::before{ align-self:center; }
+
+/* ---------- Bilderband: zwei bis vier Bilder nebeneinander ---------- */
+.bilderband{
+  display:grid; gap:var(--s2);
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  margin:var(--s3) 0 0;
+}
+.bilderband figure{ margin:0; overflow:hidden; }
+.bilderband img{
+  width:100%; height:100%; display:block;
+  aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line);
+}
+.bilderband figcaption{ margin-top:6px; font-size:.78rem; color:var(--ink-soft); line-height:1.45; }
+/* Einzelbild-Band: bewusst flach, damit es auf kurzen Seiten nicht
+   die halbe Seitenhoehe frisst. */
+.bilderband--breit{ grid-template-columns:1fr; }
+/* Feste Hoehe statt aspect-ratio: zusammen mit height:100% aus der
+   Grundregel kam sonst die volle Bildhoehe heraus (1113px statt 300px). */
+.bilderband--breit img{ aspect-ratio:auto; height:clamp(200px,24vw,300px); object-fit:cover; }
+.bilderband--portraits img{ aspect-ratio:3/4; }
+
+/* Inhaltsbild im Fliesstext */
+.inhaltsbild{ margin:var(--s4) 0 0; overflow:hidden; }
+.inhaltsbild img{
+  width:100%; height:auto; max-height:420px; object-fit:cover;
+  display:block; border:1px solid var(--line);
+}
+.inhaltsbild figcaption{ margin-top:6px; font-size:.78rem; color:var(--ink-soft); }

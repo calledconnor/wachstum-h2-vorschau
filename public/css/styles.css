@@ -197,9 +197,12 @@ p{margin:0;}
 /* ============================================================
    SECTION SCAFFOLD
    ============================================================ */
-section{ padding:var(--s8) 0; }
-@media (max-width:640px){ section{ padding:var(--s6) 0; } }
-.section-head{ display:grid; gap:var(--s2); max-width:640px; margin-bottom:var(--s5); }
+/* Abschnittsluft: vorher 128px oben und unten, also 256px je Abschnitt.
+   Dadurch war /defence/ 74% hoeher als die Live-Seite bei gleichem Inhalt.
+   Jetzt mitwachsend zwischen 44 und 80px. */
+section{ padding:clamp(44px,5.5vw,80px) 0; }
+@media (max-width:640px){ section{ padding:clamp(36px,8vw,52px) 0; } }
+.section-head{ display:grid; gap:var(--s1); max-width:640px; margin-bottom:var(--s4); }
 .section-head h2{ font-size:clamp(1.7rem,6.5vw,3.1rem); letter-spacing:-.02em; }
 .section-head p{ color:var(--ink-soft); font-size:1rem; max-width:52ch; }
 .section-head.on-dark p{ color:rgba(245,245,244,.62); }
@@ -592,3 +595,6 @@ footer a:focus-visible,
 /* Letzte Absicherung gegen horizontales Scrollen. clip statt hidden, damit
    position:sticky (Kopfzeile, Shop-Bereichsleiste) weiter funktioniert. */
 html, body{ overflow-x:clip; }
+
+/* Grosse CTA-Baender brauchen nicht die volle Abschnittsluft */
+section.cta-band{ padding:clamp(40px,5vw,64px) 0; }

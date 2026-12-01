@@ -32,6 +32,7 @@
 <link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/bewegung.css">
 <link rel="stylesheet" href="/css/bausteine.css">
 
 <script type="application/ld+json">
@@ -175,7 +176,15 @@
 </header>
 
 <main id="inhalt" tabindex="-1">
-  <section>
+  <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
+    <div class="wrap">
+      <ul>
+        <li><a href="#angebote">Angebote</a></li>
+        <li><a href="#trainingszeiten">Trainingszeiten</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section id="angebote">
     <div class="wrap">
 
       <article class="angebot reveal">
@@ -184,7 +193,7 @@
           <p>Wir bieten Training in unseren Mini-Gruppen für Kinder ab 6 Jahren und in den Maxi-Gruppen für Kinder ab 10 und Jugendliche an. Die Kinder und Jugendlichen lernen sich zu behaupten und Gefahren frühzeitig zu erkennen. Auch die Vermittlung sozialer Kompetenzen stehen im Fokus unseres Trainings. Ziel ist es stets die Eskalation eines Konfliktes zu verhindern, wofür die Kinder und Jugendlichen altersgerecht sensibilisiert werden. Zusätzlich lernen sie effektive Techniken der Kampfkunst und Selbstverteidigung kennen. Unsere Kampfkunst Wing Chun trainiert dabei in einem besonderen Maße die Konzentration, das Körpergefühl, die links-rechts-Koordination und den Gleichgewichtssinn.</p>
           <p class="hinweis"><svg class="icon"><use href="#i-check"/></svg> Kommt gerne 4&nbsp;× zum kostenlosen Probetraining vorbei!</p>
           <h3>Unsere aktuellen Trainingsorte</h3>
-          <ul class="orte">
+          <ul class="orte staffel">
             <li>Rendsburg</li>
             <li>Fockbek</li>
             <li>Büdelsdorf</li>
@@ -196,7 +205,7 @@
           </ul>
           <p class="preis"><b>32 € / Monat</b> <span>zzgl. 25 € Jahresbeitrag</span></p>
         </div>
-        <div class="angebot-bild"><img src="/assets/bilder/defence-training-echt.webp" alt="Trainer im Wachstum²-defence-Shirt, dahinter Kinder beim Training" width="709" height="531" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/defence-training-echt.webp" alt="Trainer im Wachstum²-defence-Shirt, dahinter Kinder beim Training" width="709" height="531" loading="lazy" decoding="async"></div>
       </article>
 
       <article class="angebot reveal">
@@ -209,7 +218,7 @@
           <p class="preis"><b>35 € / Monat</b></p>
           <!-- OFFEN: Für das Muay-Thai-Kindertraining gibt es kein echtes Foto. Siehe OFFEN.md A-9. -->
         </div>
-        <div class="angebot-bild"><img src="/assets/bilder/akademie-halle.webp" alt="Trainingshalle der Wachstum²-Akademie" width="1080" height="720" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/akademie-halle.webp" alt="Trainingshalle der Wachstum²-Akademie" width="1080" height="720" loading="lazy" decoding="async"></div>
       </article>
 
       <article class="angebot reveal">
@@ -219,7 +228,7 @@
           <p>In unseren Selbstverteidigungskursen steht die realistische Vermittlung und Anwendbarkeit der Techniken genauso im Fokus wie taktische und vorbeugende Techniken um kein Opfer von Gewalttaten zu werden. Wir bieten regelmäßig Kurse für verschiedene Zielgruppen (Frauen, Senioren, Jugendliche, Vereine etc.) in ganz Schleswig-Holstein an.</p>
           <p class="hinweis"><svg class="icon"><use href="#i-check"/></svg> regelmäßige Kurse speziell für Frauen und Senioren</p>
         </div>
-        <div class="angebot-bild"><img src="/assets/bilder/selbstverteidigung-training.webp" alt="Frau beim Selbstverteidigungstraining" width="1600" height="1068" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/selbstverteidigung-training.webp" alt="Frau beim Selbstverteidigungstraining" width="1600" height="1068" loading="lazy" decoding="async"></div>
       </article>
 
       <article class="angebot reveal">
@@ -229,7 +238,7 @@
           <p>Das Erwachsenentraining findet regelmäßig am Dienstag Abend in Büdelsdorf statt. Hier wird neben der Kampfkunst Wing Chun auch die effektive Selbstverteidigung und die Fitness trainiert. Ziel ist es fit und gesund zu werden und zu bleiben. Kommt gerne 4x zum kostenlosen Probetraining vorbei und überzeugt euch selbst!</p>
           <p class="preis"><b>49 € / Monat</b> <span>zzgl. 25 € Jahresbeitrag</span></p>
         </div>
-        <div class="angebot-bild"><img src="/assets/bilder/staerke-tafel.webp" alt="Sinnbild für Stärke: Person vor einer Tafel mit gezeichneten Armen" width="1181" height="787" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/staerke-tafel.webp" alt="Sinnbild für Stärke: Person vor einer Tafel mit gezeichneten Armen" width="1181" height="787" loading="lazy" decoding="async"></div>
       </article>
 
       <article class="angebot reveal">
@@ -238,7 +247,7 @@
           <p><strong>Kein Fitnesskurs. Echter Kampfsport.</strong></p>
           <p>In einer reinen Frauengruppe trainierst du Schlag-, Tritt-, Knie- und Ellbogentechniken aus dem Muay Thai. Strukturiert. Kontrolliert. Kraftvoll.</p>
           <h3>Was du bekommst</h3>
-          <ul class="leistungen">
+          <ul class="leistungen staffel">
             <li><svg class="icon"><use href="#i-check"/></svg> Mehr Kraft und Körperspannung.</li>
             <li><svg class="icon"><use href="#i-check"/></svg> Einen klaren Kopf, Fokus und echtes Selbstvertrauen.</li>
             <li><svg class="icon"><use href="#i-check"/></svg> Selbstbehauptung – körperlich und mental.</li>
@@ -249,9 +258,19 @@
           <p>Donnerstag · 17:30–19:00<br>Wh² Akademie · mit Michèle</p>
           <p class="preis"><b>38 € / Monat</b></p>
         </div>
-        <div class="angebot-bild"><img src="/assets/bilder/yoga-gruppe-inklusiv.webp" alt="Gruppentraining in der Wachstum²-Akademie" width="709" height="531" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/yoga-gruppe-inklusiv.webp" alt="Gruppentraining in der Wachstum²-Akademie" width="709" height="531" loading="lazy" decoding="async"></div>
       </article>
 
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="zahlen reveal" aria-label="Wachstum² defence in Zahlen">
+        <div class="zahl"><b data-zaehl="8">8</b><span>Trainingsorte rund um Büdelsdorf</span></div>
+        <div class="zahl"><b data-zaehl="26">26</b><span>Trainingszeiten pro Woche</span></div>
+        <div class="zahl"><b data-zaehl="4" data-suffix=" ×">4 ×</b><span>kostenlos zum Probetraining</span></div>
+      </div>
     </div>
   </section>
 
@@ -264,7 +283,7 @@
 <div class="plan">
   <div class="plan-tag reveal">
     <h3>Montag</h3>
-    <ul class="plan-liste">
+    <ul class="plan-liste staffel">
       <li><span class="plan-kurs"><span class="plan-neu">Neu</span>Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf<span class="plan-ort">Wh2-Akademie</span></span><span class="plan-zeit">14:15 – 15:15 Uhr</span></li>
       <li><span class="plan-kurs">Defence-Minis – Fockbek<span class="plan-ort">Sportlerheim Fockbek</span></span><span class="plan-zeit">14:30 – 15:30 Uhr</span></li>
       <li><span class="plan-kurs">Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf<span class="plan-ort">Wh2-Akademie</span></span><span class="plan-zeit">15:30 – 16:30 Uhr</span></li>
@@ -275,7 +294,7 @@
   </div>
   <div class="plan-tag reveal">
     <h3>Dienstag</h3>
-    <ul class="plan-liste">
+    <ul class="plan-liste staffel">
       <li><span class="plan-kurs">Defence-Minis – Westerrönfeld<span class="plan-ort">Sportzentrum Westerrönfeld</span></span><span class="plan-zeit">15:00 – 16:00 Uhr</span></li>
       <li><span class="plan-kurs">Defence-Maxis – Westerrönfeld<span class="plan-ort">Sportzentrum Westerrönfeld</span></span><span class="plan-zeit">16:00 – 17:00 Uhr</span></li>
       <li><span class="plan-kurs">Defence-Minis – Büdelsdorf<span class="plan-ort">Astrit-Lindgren Schule Halle E</span></span><span class="plan-zeit">16:00 – 17:00 Uhr</span></li>
@@ -285,7 +304,7 @@
   </div>
   <div class="plan-tag reveal">
     <h3>Mittwoch</h3>
-    <ul class="plan-liste">
+    <ul class="plan-liste staffel">
       <li><span class="plan-kurs"><span class="plan-neu">Neu</span>Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf<span class="plan-ort">Wh2-Akademie</span></span><span class="plan-zeit">14:15 – 15:15 Uhr</span></li>
       <li><span class="plan-kurs">Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf<span class="plan-ort">Wh2-Akademie</span></span><span class="plan-zeit">15:30 – 16:30 Uhr</span></li>
       <li><span class="plan-kurs">Defence-Minis – Osterrönfeld<span class="plan-ort">Aula Aukamp Schule</span></span><span class="plan-zeit">17:00 – 18:00 Uhr</span></li>
@@ -294,7 +313,7 @@
   </div>
   <div class="plan-tag reveal">
     <h3>Donnerstag</h3>
-    <ul class="plan-liste">
+    <ul class="plan-liste staffel">
       <li><span class="plan-kurs">Defence-Minis – Schacht-Audorf<span class="plan-ort">Sporthalle Vineta Audorf</span></span><span class="plan-zeit">15:00 – 16:00 Uhr</span></li>
       <li><span class="plan-kurs"><span class="plan-neu">Neu</span>Defence-Minis – Selk<span class="plan-ort">Kreisstraße 32</span></span><span class="plan-zeit">15:00 – 16:00 Uhr</span></li>
       <li><span class="plan-kurs">Muay Thai Kids Minis – Büdelsdorf<span class="plan-ort">Wh2-Akademie</span></span><span class="plan-zeit">15:00 – 16:00 Uhr</span></li>
@@ -306,7 +325,7 @@
   </div>
   <div class="plan-tag reveal">
     <h3>Freitag</h3>
-    <ul class="plan-liste">
+    <ul class="plan-liste staffel">
       <li><span class="plan-kurs">Defence-Minis – Rendsburg<span class="plan-ort">Waldorfschule Rendsburg</span></span><span class="plan-zeit">15:30 – 16:30 Uhr</span></li>
       <li><span class="plan-kurs">Defence-Minis – Owschlag<span class="plan-ort">Dorfgemeinschaftshaus</span></span><span class="plan-zeit">16:00 – 17:00 Uhr</span></li>
       <li><span class="plan-kurs">Defence-Maxis – Rendsburg<span class="plan-ort">Waldorfschule Rendsburg</span></span><span class="plan-zeit">16:30 – 17:30 Uhr</span></li>
@@ -392,6 +411,7 @@
 </footer>
 
 <script src="/js/script.js"></script>
+<script src="/js/bewegung.js"></script>
 
 <script type="application/ld+json">
 {
