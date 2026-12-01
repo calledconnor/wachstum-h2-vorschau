@@ -201,6 +201,22 @@ Nach dem Livegang: neue Sitemap einreichen und eine **eigene Property fuer
 - **Dialoge:** Versand und Waschtipps oeffnen und schliessen sauber.
 - **Screenshots:** je Seite bei 375, 768 und 1280 px in `_pruefung/`.
 
+### Vorschau zum Anschauen
+Die Seite laeuft als privates Artifact:
+`https://claude.ai/artifact/8rSwKTxhhpoNetRmXhrsYq`
+
+Wichtig zum Verstaendnis: `/public` nutzt **wurzelrelative** Pfade
+(`/css/styles.css`, `/defence/`). Das ist richtig fuer Cloudflare Pages unter
+einer eigenen Domain, bricht aber ueberall, wo die Seite unter einem
+**Unterpfad** liegt — im Artifact und auch bei GitHub Pages unter
+`/wachstum-h2-vorschau/`. Dort kommt die Seite sonst ohne CSS und Bilder an.
+
+Deshalb gibt es `werkzeuge/vorschau-bauen.py`: es schreibt eine Kopie nach
+`_vorschau/` mit relativen Pfaden und expliziten `index.html`-Zielen.
+`/public` bleibt unveraendert. Neu bauen mit:
+
+    python3 werkzeuge/vorschau-bauen.py
+
 ### Noch offen
 - **Lighthouse** wurde nicht gemessen. Die Vorarbeiten stimmen (lokale Schriften,
   WebP mit Groessenangaben, `loading="lazy"`, kein Drittanbieter, 196 KB
