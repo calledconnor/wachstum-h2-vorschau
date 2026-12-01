@@ -134,3 +134,37 @@ dialog.shop-modal::backdrop{ background:rgba(10,10,10,.6); }
 @media (prefers-reduced-motion:reduce){
   .shop-catnav a, .shop-filter button{ transition:none; }
 }
+
+/* ------------------------------------------------------------------
+   Starterpakete auf dem Handy wischbar — Muster aus Nils' Vorlage.
+   Auf dem Desktop bleibt das Raster, nur unter 720 px wird gewischt.
+   ------------------------------------------------------------------ */
+@media (max-width:720px){
+  .shop-starter{
+    display:flex;
+    gap:var(--s2);
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding-bottom:var(--s2);
+    margin-right:calc(var(--s3) * -1);
+  }
+  .shop-starter::-webkit-scrollbar{ display:none; }
+  .shop-starter > li{
+    flex:0 0 78%;
+    scroll-snap-align:start;
+  }
+  .shop-starter > li:last-child{ margin-right:var(--s3); }
+  /* Hinweis, dass sich hier wischen laesst */
+  .shop-swipe-hint{ display:flex; }
+}
+.shop-swipe-hint{
+  display:none;
+  align-items:center;
+  gap:8px;
+  margin:0 0 var(--s2);
+  font-size:.82rem;
+  color:var(--ink-soft);
+}
+.shop-swipe-hint .icon{ width:15px; height:15px; color:var(--copper-dim); }

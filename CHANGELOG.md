@@ -126,3 +126,87 @@ Texte der Vorlage, die **unveraendert** uebernommen sind: Vorteilsleiste,
 Bereichsnamen, Paketnamen und -inhalte, Vergleichstabelle, Filterbeschriftungen,
 Schuelergrad-Frage, Waschtipps (inklusive des augenzwinkernden Tons),
 Versand-Dialog, Onlineakademie-Teaser, W²-Teaser, Probetraining-Band.
+
+
+---
+
+# Runde 2 — weniger KI-Optik, echte Fotos (2026-12-01)
+
+Grundlage: die Anti-Slop-Regeln aus dem Vault
+(`04_Wissen/Build-Workflow und Anti-Slop-Regeln`) und die Slop-Pruefliste aus
+der Prompt-Bibliothek. Das beigelegte PDF „Motion Graphics with Claude Code"
+behandelt Reel-Animationen und passt inhaltlich nicht auf eine Website; nur sein
+Grundgedanke (Punkt „Editorial Grain": handgemachte Textur statt glatter,
+KI-aussehender Oberflaeche) deckt sich mit den Vault-Regeln und wurde befolgt.
+
+## 1. Generierte Bilder entfernt
+
+Sechs Bilder waren KI-Grafiken mit **eingebranntem Text** — Punkt 6 und 10 der
+Slop-Pruefliste (Text als Pixel, Stockfoto-Menschen, die es nicht gibt).
+Bei `omaopa.png` ist das Wachstum²-Logo auf dem Shirt sichtbar verzerrt.
+
+| entfernt | ersetzt durch | wo |
+|---|---|---|
+| `defence-muaythai-kids.png` | `defence-training-echt.webp` (echtes Foto: Trainer im Wachstum²-defence-Shirt, Kinder im Hintergrund) | Startseite, 404 |
+| `defence-omaopa.png` | `fortbildung-wh2-weste.webp` (echte Fortbildung, Wachstum²-Weste) | Startseite, /defence/, 404 |
+| `selfness-waldbaden.png` | `selfness-klangschalen.webp` (echte Klangschalen-Anwendung) | /selfness/ |
+| `defence-kindertraining.png`, `defence-muaythai.png`, `defence-erwachsenentraining.png` | ersatzlos (waren ungenutzt) | — |
+| `kinder-superhelden-gruppe` | `ringen-raufen.webp` (echtes Training) | Startseite, Ferienprogramm-Hero |
+| `muay-thai-kids`, `selbstschutz-frauen`, `selbstschutz-senioren` (Ferienprogramm) | das **bereits vorhandene** Fallback-Muster mit Icon, wie bei 5 der 13 Angebotskarten | /ferienprogramm/ |
+
+Fuer die drei Ferienprogramm-Angebote gibt es kein passendes echtes Foto. Ein
+unpassendes echtes Foto waere schlechter als keines, deshalb das Fallback.
+→ OFFEN.md, Punkt A-9.
+
+## 2. Schwarzer Hero ersetzt
+
+Vorher hatten **13 Seiten einen nackten schwarzen Hero** und die Startseite gar
+kein Foto. Jetzt:
+
+- Alle Inhaltsseiten tragen echte Fotos von der Live-Seite, als Duoton in der
+  Markenfarbe, mit langsamem Ken-Burns-Zoom. Das ist der **eine** Bewegungs-
+  moment der Seite (Anti-Slop-Regel 4: „Eine Idee pro Seite").
+- Rechts- und Infoseiten bekommen einen ruhigen **hellen** Kopf (`.hero-legal`)
+  statt eines schwarzen Blocks. Ein Foto waere dort Dekoration ohne Aussage.
+- 19 echte Fotos von der Live-Seite geholt, semantisch benannt, als WebP
+  (853 KB gesamt). Keine `clipdealer-`-Dateinamen mehr im Quelltext.
+
+## 3. Slop-Marker entfernt
+
+| alt | neu | Grund |
+|---|---|---|
+| Radial-Verlauf in Orange ueber dem Hero | entfernt | „Farbverlaeufe" stehen auf der Slop-Pruefliste; die Tiefe kommt jetzt aus dem Foto |
+| Farbverlauf auf den Ferienprogramm-Fallback-Kacheln | flache Markenfarbe | wie oben |
+| Duoton auf voller Staerke | 62 % | das Foto soll wie ein Foto wirken, nicht wie ein Filter |
+
+## 4. Eine Schriftfamilie
+
+| alt | neu | Grund |
+|---|---|---|
+| Manrope (Ueberschriften) + Work Sans (Text) | **nur Manrope** | Deine Entscheidung aus Runde 4 im Vault: „nur noch eine Schrift-Familie (Manrope)". Nebeneffekt: Schriftpaket von 196 KB auf 92 KB halbiert |
+
+## 5. Kontrast und Bedienbarkeit nachgezogen
+
+| alt | neu | Grund |
+|---|---|---|
+| Eyebrow `--copper-dim` auf dem Foto-Hero | `rgba(245,245,244,.94)` | copper-dim erreichte nur **2,6:1**, copper-light je nach Foto 3,1–3,9:1. Beides zu wenig fuer 11-px-Text. Jetzt ueber 7:1. Der kupferne Strich davor bleibt als Akzent |
+| Scrim oben 35 % | 46 % | damit auch helle Fotos Text sicher tragen |
+| Hauptnavigation 19 px hoch | Trefferflaeche 44 px (Schriftgroesse unveraendert) | Tap-Ziel |
+| Social-Symbole im Ferienprogramm 34 px | 44 px, Kontrast .6 → .82 | wie oben |
+| DSGVO-Checkbox 16 px | 24 px (WCAG 2.5.8 AA), Label 301 x 118 px klickbar | wie oben |
+| lange nackte URLs in der Datenschutzerklaerung | umbrechen (`overflow-wrap`) | sprengten auf 375 px die Seite (639 px breit) |
+
+## 6. Shop
+
+Aus Nils' Vorlage nachgezogen: die **Starterpakete sind auf dem Handy wischbar**
+(Scroll-Snap), mit Hinweis. Auf dem Desktop bleibt das Raster.
+
+Nicht uebernommen wurde die Schnellansicht mit Warenkorb-Formular — auf der
+statischen Seite gibt es keinen Warenkorb, die Detailseite ist WooCommerce.
+
+## 7. 21st.dev
+
+Als Muster-Quelle angesehen, **kein Code uebernommen**: die Komponenten dort
+sind React/Tailwind, das Projekt ist bewusst Vanilla, und die Lizenz haengt am
+einzelnen Beitrag. Die Bewegung beschraenkt sich bewusst auf den Ken-Burns-Hero
+und das schon vorhandene, dezente Scroll-Reveal.

@@ -27,7 +27,7 @@
 
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
   /* ============================================================
@@ -50,8 +50,8 @@
     --line-dark-2: rgba(245,245,244,.1);
 
     --font-display:'Manrope', ui-sans-serif, system-ui, sans-serif;
-    --font-body:'Work Sans', ui-sans-serif, system-ui, sans-serif;
-    /* Bewusst kein eigenes Monospace-Face mehr für Zahlen/Labels — Work Sans mit
+    --font-body:'Manrope', ui-sans-serif, system-ui, sans-serif;
+    /* Bewusst kein eigenes Monospace-Face mehr für Zahlen/Labels — Manrope mit
        tabular-nums an den relevanten Stellen wirkt eingebunden statt "vom Terminal". */
     --font-mono:var(--font-body);
 
@@ -443,7 +443,7 @@
   .offer-card-fallback{
     aspect-ratio:16/9; flex:none;
     display:grid; place-items:center;
-    background:linear-gradient(135deg, var(--season-accent, var(--copper)) 0%, var(--season-accent-dim, var(--copper-dim)) 100%);
+    background:var(--season-accent, var(--copper));
   }
   .offer-card-fallback .icon{ width:2.2rem; height:2.2rem; color:#fff; opacity:.92; }
 
@@ -746,7 +746,7 @@
   footer .foot-links{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3); }
   footer .foot-links a{ color:rgba(245,245,244,.5); transition:color .2s ease; }
   footer .foot-links a:hover{ color:var(--paper); }
-  footer .foot-social{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border:1px solid var(--line-dark); border-radius:999px; color:rgba(245,245,244,.6); transition:border-color .2s ease, color .2s ease; }
+  footer .foot-social{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line-dark); border-radius:999px; color:rgba(245,245,244,.82); transition:border-color .2s ease, color .2s ease; }
   footer .foot-social:hover{ border-color:var(--copper-light); color:var(--copper-light); }
 
   /* ============================================================
@@ -766,6 +766,15 @@
   .reveal.in{ opacity:1; transform:none; }
 
   ::selection{ background:var(--copper); color:var(--paper); }
+
+  /* DSGVO-Checkbox gross genug zum Treffen (WCAG 2.5.8). Das verknuepfte
+     Label vergroessert die Klickflaeche zusaetzlich. */
+  .form-consent input[type="checkbox"],
+  input#f-consent{
+    width:24px; height:24px; min-width:24px; min-height:24px;
+    accent-color:var(--copper); cursor:pointer; flex:none;
+  }
+  label[for="f-consent"]{ cursor:pointer; }
 </style>
 
 <script type="application/ld+json">
@@ -1072,7 +1081,7 @@
 <!-- ============================================================ -->
 <header class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
-    <img src="fotos/kinder-superhelden-gruppe.webp" alt="" fetchpriority="high">
+    <img src="fotos/ringen-raufen.webp" alt="" fetchpriority="high">
     <img src="fotos/selbstschutz-training.webp" alt="" fetchpriority="low">
     <img src="fotos/wh2-training-collage.webp" alt="" loading="lazy">
     <img src="fotos/kind-thumbs-up.webp" alt="" loading="lazy">
@@ -1403,7 +1412,7 @@
                      Unterschiedliche Sache (Ferien-Einzelstunde vs. Monatsbeitrag) - vermutlich richtig,
                      aber nie bestaetigt. -->
                 <article class="offer-card reveal" id="angebot-muaythai" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/muay-thai-kids.webp" alt="Kinder und Jugendliche beim Muay-Thai-Training mit Boxhandschuhen"></div>
+                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-karate"/></svg></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Kinder &amp; Jugendliche</span>
@@ -1433,7 +1442,7 @@
               <div class="offer-grid group--erwachsene">
 
                 <article class="offer-card reveal" id="angebot-selbstschutz-frauen" data-audience="erwachsene">
-                  <div class="offer-card-photo"><img src="fotos/selbstschutz-frauen.webp" alt="Frau beim Selbstverteidigungstraining bei Wachstum² defence"></div>
+                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-karate"/></svg></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Frauen &amp; Mädchen</span>
@@ -1482,7 +1491,7 @@
                 </article>
 
                 <article class="offer-card reveal" id="angebot-selbstschutz-senioren" data-audience="erwachsene">
-                  <div class="offer-card-photo"><img src="fotos/selbstschutz-senioren.webp" alt="Seniorenpaar in Wachstum²-Trainingskleidung, lächelnd nach dem Training"></div>
+                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-users"/></svg></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Senioren</span>

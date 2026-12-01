@@ -99,6 +99,18 @@ werden (empfohlen) oder die Hauptdomain muss `Access-Control-Allow-Origin` fuer
 als Artefakt-Link. Bilder (Starterpakete, W²-Polo) sind daraus uebernommen.
 Falls es neuere Staende gibt, bitte ins Repo legen.
 
+### A-9 · Echte Fotos fuer drei Ferienprogramm-Angebote
+Fuer **Muay Thai fuer Kids**, **Selbstschutz fuer Frauen** und **Selbstschutz
+fuer Senioren** gab es nur KI-Banner mit eingebranntem Text. Die Karten zeigen
+jetzt das vorhandene Icon-Fallback, wie 5 der 13 Angebotskarten ohnehin.
+
+Zu tun: Je ein echtes Trainingsfoto liefern. Ablage unter
+`public/ferienprogramm/fotos/`, Seitenverhaeltnis 16:9.
+
+Dasselbe gilt fuer `/defence/`: dort traegt jetzt ein echtes Foto aus dem
+Training den Hero, aber weitere echte Aufnahmen aus Kinder-, Erwachsenen- und
+Muay-Thai-Training wuerden die Seite deutlich tragfaehiger machen.
+
 ---
 
 ## B. Connor muss entscheiden
