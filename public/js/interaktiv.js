@@ -201,16 +201,6 @@
         szene.style.setProperty('--scroll', (mitte * -34).toFixed(1) + 'px');
       });
     }, { passive: true });
-
-    /* Knopf */
-    var knopf = szene.querySelector('[data-szene-knopf]');
-    if (!knopf) return;
-    var text = knopf.querySelector('.szene-knopf-text');
-    knopf.addEventListener('click', function () {
-      var auf = szene.classList.toggle('auf');
-      knopf.setAttribute('aria-pressed', auf ? 'true' : 'false');
-      if (text) text.textContent = auf ? 'Schmetterlinge beruhigen' : 'Schmetterlinge auffliegen lassen';
-    });
   });
 })();
 

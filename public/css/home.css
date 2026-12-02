@@ -166,11 +166,18 @@
    fixed-Trick, der auf iOS ohnehin nicht greift.
    ------------------------------------------------------------------ */
 .marken{
-  --grund-oben:#CCD4C8; --grund-mitte:#B2BCAC; --grund-unten:#8E9A88;
-  --grund-licht:#F4F7F1;
-  --grund-blatt-fern:#A3B09D; --grund-blatt-mitte:#87957F;
-  --grund-blatt-nah:#5F6E59; --grund-blatt-nah2:#6E7D67;
-  --grund-rippe:#47523F; --grund-stiel:#4F5B48; --grund-halm:#6B7865;
+  /* Heller, fast neutraler Grauton als Grund — davor stehen die Pflanzen
+     in Gruen. So wirken die weissen Karten nicht wie Flicken auf einer
+     gruenen Flaeche, und das Gruen bleibt trotzdem erkennbar. */
+  --grund-oben:#F3F4F1; --grund-mitte:#E7E9E4; --grund-unten:#D4D8CF;
+  --grund-licht:#FCFDFB;
+  --grund-blatt-fern:#C2CDBB;  --grund-blatt-fern-hell:#D8E0D2;
+  --grund-blatt-mitte:#A6B59D; --grund-blatt-mitte-hell:#BECAB6;
+  --grund-blatt-nah:#7A8B72;   --grund-blatt-nah-hell:#9AAA91;
+  --grund-blatt-nah-tief:#5B6A54;
+  --grund-blatt-nah2:#8B9A83;
+  --grund-licht-blatt:#FFFFFF;
+  --grund-rippe:#56644E; --grund-stiel:#64725C; --grund-halm:#8C9B84;
   position:relative; isolation:isolate; overflow:hidden;
   padding:clamp(56px,6.5vw,104px) 0;
   color:var(--ink);
@@ -189,6 +196,24 @@
 .grund-ebene--keim { --t:.46; animation:grundWiegen   22s ease-in-out infinite alternate; }
 .grund-ebene--halme{ --t:.72; animation:grundTreibenB 30s ease-in-out infinite alternate reverse; }
 @keyframes grundTreibenA{ from{ translate:0 0; } to{ translate:-26px 12px; } }
+
+/* Jedes Blatt wiegt sich um seinen Ansatz, mit eigener Phase und eigenem
+   Ausschlag. Dadurch bewegt sich die Pflanze als Ganzes unregelmaessig,
+   wie im Luftzug, und nicht im Gleichtakt. */
+.blatt{
+  transform-box:fill-box; transform-origin:0 50%;
+  animation:blattWiegen 7s ease-in-out infinite alternate;
+  animation-delay:calc(var(--phase, 0s) * -1);
+}
+@keyframes blattWiegen{
+  from{ rotate:calc(var(--amp, 2deg) * -1); }
+  to  { rotate:var(--amp, 2deg); }
+}
+.halm{
+  transform-box:fill-box; transform-origin:50% 100%;
+  animation:blattWiegen 5.5s ease-in-out infinite alternate;
+  animation-delay:calc(var(--phase, 0s) * -1);
+}
 @keyframes grundTreibenB{ from{ translate:0 0; } to{ translate:18px -10px; } }
 @keyframes grundWiegen  { from{ rotate:-.8deg; } to{ rotate:.8deg; } }
 .grund-ebene--keim{ transform-box:fill-box; transform-origin:50% 100%; }
@@ -231,7 +256,7 @@
   .marke{ padding:28px 24px 20px; }
 }
 @media (prefers-reduced-motion:reduce){
-  .grund-ebene{ animation:none; transform:none; }
+  .grund-ebene, .blatt, .halm{ animation:none; transform:none; rotate:none; }
   .marke:hover{ transform:none; }
 }
 

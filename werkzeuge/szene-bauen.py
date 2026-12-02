@@ -88,12 +88,12 @@ sitzend = [
     falter(3, 262, 212, .78, -32, 5.6, 1.4,  9,   -7, 'fern'),
 ]
 fliegend = [
-    falter(4, 430, 196, 1.20,  -8, 11.0, .0,  165, -128, 'nah'),
-    falter(5, 452, 150, .92, -22, 13.5, 1.9, 140, -104, 'mittel'),
-    falter(6, 408, 112, .76, -14, 12.2, 3.4, 118,  -86, 'fern'),
-    falter(7, 486, 232, 1.02, -26, 14.8, 2.6, 132,  -96, 'mittel'),
-    falter(8, 520, 176, .70, -10, 15.6, 4.8,  96,  -70, 'fern'),
-    falter(9, 358,  96, .62, -30, 16.4, 6.1,  84,  -62, 'fern'),
+    falter(4, 430, 196, 1.20,  -8, 13.0, .0,  360, -300, 'nah'),
+    falter(5, 452, 150, .92, -22, 16.0, 2.6, 330, -270, 'mittel'),
+    falter(6, 408, 112, .76, -14, 18.5, 5.2, 300, -250, 'fern'),
+    falter(7, 486, 232, 1.02, -26, 15.0, 7.8, 340, -280, 'mittel'),
+    falter(8, 520, 176, .70, -10, 20.0, 10.4, 290, -240, 'fern'),
+    falter(9, 358,  96, .62, -30, 17.5, 13.0, 310, -260, 'fern'),
 ]
 
 SVG = f'''<div class="szene-wachstum" data-szene>
@@ -172,9 +172,6 @@ SVG = f'''<div class="szene-wachstum" data-szene>
       {''.join(fliegend)}
     </g>
   </svg>
-  <button type="button" class="szene-knopf" data-szene-knopf aria-pressed="false">
-    <span class="szene-knopf-text">Schmetterlinge auffliegen lassen</span>
-  </button>
 </div>'''
 
 if __name__ == '__main__':

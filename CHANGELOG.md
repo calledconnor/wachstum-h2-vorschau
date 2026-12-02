@@ -907,3 +907,24 @@ Wahrheit: „Fast geschafft: Dein Mailprogramm ist geoeffnet …"
 html-validate 0 Fehler · axe-core 0 Verstoesse (26 Seiten, 390 + 1280 px)
 · keine JS-Fehler · alle JSON-LD gueltig · Lighthouse Desktop 99–100 /
 mobil 94–98, Barrierefreiheit, Beste Praxis und SEO durchgehend 100.
+
+## Nachtrag Runde 10 · Pflanzen und Falter
+
+* **Hintergrund heller.** Der Grund war ein kraeftiges Gruengrau, davor
+  wirkten die weissen Karten wie Flicken. Jetzt ist der Grund ein
+  helles, fast neutrales Grau (`#F3F4F1` nach `#D4D8CF`), die Pflanzen
+  bleiben gruen. Dadurch steht das Gruen vor dem Grau statt darin.
+* **Pflanzen sind gezeichnet statt ausgeschnitten.** Jedes Blatt hat
+  jetzt einen Farbverlauf vom hellen Rand zum dunklen Ansatz, eine
+  Lichtsichel auf der Oberseite, eine Mittelrippe und zehn Seitenadern.
+* **Pflanzen bewegen sich.** Jedes Blatt und jeder Halm wiegt sich um
+  seinen eigenen Ansatz, mit eigener Phase und eigenem Ausschlag
+  (0,8 bis 3,4 Grad). Dadurch bewegt sich die Pflanze unregelmaessig wie
+  im Luftzug statt im Gleichtakt.
+* **Knopf an der Schmetterlingsszene entfernt.** Die Falter fliegen von
+  selbst: drei flattern in der Krone, sechs steigen auf und ziehen aus
+  dem Bild hinaus. Am Anfang und am Ende ihrer Bahn sind sie
+  durchsichtig, deshalb gibt es keinen sichtbaren Sprung, wenn die Bahn
+  von vorn beginnt. Der Bildrahmen schneidet sie nicht mehr ab.
+  Geprueft: kein waagerechtes Scrollen bei 360 px, obwohl die Falter
+  ueber den Rand hinausfliegen.
