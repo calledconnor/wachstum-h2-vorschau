@@ -640,3 +640,32 @@ button[type=submit], input[type=submit]{ min-height:44px; }
    (die Tabelle hat ueber 60 Zeilen und kommt 1:1 von der Live-Seite).
    Sie erreichen hier die AA-Schwelle von 24 px aus WCAG 2.5.8. */
 .legal-doc a, .seiten-inhalt a{ display:inline-block; padding-block:2px; }
+
+/* ------------------------------------------------------------------
+   Bildausschnitt in den Unterseiten-Kopfbereichen
+   Ein hochformatiges Foto in einem breiten, flachen Band wird von
+   object-fit:cover brutal beschnitten — auf /kontakt/ war vom Portraet
+   nur noch der Mund zu sehen. Zwei Gegenmassnahmen:
+   1. Das Band ist hoeher, der Beschnitt dadurch schwaecher.
+   2. Jedes Foto bekommt den Bildausschnitt, der zu seinem Motiv passt.
+      Die Werte stammen aus einem Blick auf die Bilder, nicht aus einer
+      Pauschalregel.
+   ------------------------------------------------------------------ */
+.hero-sub{
+  min-height:clamp(280px, 30vw, 420px);
+  display:flex; align-items:center;
+}
+.hero-sub .hero-inner{ width:100%; }
+
+.photo-loop img[src*="nils-hadenfeld"]            { object-position:32% 20%; }
+.photo-loop img[src*="defence-training-echt"]     { object-position:50% 42%; }
+.photo-loop img[src*="yoga-gruppe-inklusiv"]      { object-position:50% 40%; }
+.photo-loop img[src*="systemische-arbeit-figuren"]{ object-position:50% 58%; }
+.photo-loop img[src*="fortbildung-seminarraum"]   { object-position:50% 48%; }
+.photo-loop img[src*="kind-superheld"]            { object-position:50% 28%; }
+.photo-loop img[src*="team-besprechung"]          { object-position:50% 34%; }
+.photo-loop img[src*="klangschalen-anwendung"]    { object-position:58% 38%; }
+.photo-loop img[src*="kinder-ausgrenzung"]        { object-position:50% 44%; }
+.photo-loop img[src*="deeskalation-stopp"]        { object-position:50% 46%; }
+.photo-loop img[src*="fortbildung-wh2-weste"]     { object-position:60% 42%; }
+.photo-loop img[src*="fortbildung-gruppe"]        { object-position:50% 42%; }

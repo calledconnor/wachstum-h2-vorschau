@@ -928,3 +928,103 @@ mobil 94–98, Barrierefreiheit, Beste Praxis und SEO durchgehend 100.
   von vorn beginnt. Der Bildrahmen schneidet sie nicht mehr ab.
   Geprueft: kein waagerechtes Scrollen bei 360 px, obwohl die Falter
   ueber den Rand hinausfliegen.
+
+---
+
+# Runde 11 · Ferienprogramm eingegliedert, Bilder, kuerzere Abschnitte
+
+## Markenabschnitt kuerzer
+
+| Breite | vorher | jetzt |
+|---|---|---|
+| 1440 px | 943 px | **700 px** (0,8 Bildschirme) |
+| 768 px | 1366 px | 1028 px |
+| 390 px | 2468 px (**2,7 Bildschirme**) | **636 px** (0,7 Bildschirme) |
+
+Auf dem Handy liegen die vier Karten jetzt **nebeneinander und werden
+gewischt** statt untereinander gestapelt. Jede Karte rastet ein, die
+naechste schaut rechts hervor. Mit der Tastatur ist die Leiste
+erreichbar (`tabindex` und Beschriftung werden nur auf schmalen
+Bildschirmen gesetzt, sonst waere es eine Fokusstation ohne Zweck).
+Kein Wort faellt weg. Am Schreibtisch sind Innenabstand, Schriftgroesse
+und Zeilenabstand enger gesetzt.
+
+Dabei ein alter Fehler gefunden: eine zweite `@media (max-width:720px)`
+weiter unten im Stylesheet setzte `grid-template-columns:1fr` und hat
+die neue Wischleiste ueberschrieben — die erste Karte war dadurch
+140 px breit und 929 px hoch. Die veraltete Regel ist raus.
+
+## Kopfbereiche: Bildausschnitte
+
+Auf `/kontakt/` war vom Portraet nur noch der Mund zu sehen: ein
+hochformatiges Foto in einem breiten, flachen Band wird von
+`object-fit:cover` brutal beschnitten.
+
+* Das Band ist hoeher (`min-height` bis 420 px statt reinem Innenabstand).
+* Jedes Hero-Foto hat jetzt den Bildausschnitt, der zu seinem Motiv
+  passt — zwoelf einzelne Werte, nach Sichtung der Bilder gesetzt.
+* `/kontakt/` bekommt ein Querformat (die Trainingshalle) statt des
+  Portraets. Ein Portraet funktioniert in einem 3:1-Band nicht, egal
+  wie man es verschiebt.
+
+## Ferienprogramm ist jetzt Teil der Website
+
+Die Seite stand voellig allein: kein Logo, keine Navigation, kein Weg
+zurueck. Wer dort landete, kam nur ueber den Zurueck-Knopf des Browsers
+wieder heraus. Sie hat jetzt einen schlanken Kopf mit Logo, der
+Hauptnavigation und dem Probetraining-Knopf — auf schmalen
+Bildschirmen stattdessen „← Zur Website". Das eigene Aussehen der Seite
+bleibt unangetastet.
+
+## Vergangene Ferien entfernt
+
+Heute ist der 02.12.2026, die Herbstferien (12.–23.10.2026) sind
+vorbei. Entfernt wurden:
+
+* der ganze Saisonblock „Herbstferien 2026" mit beiden Ferienwochen,
+* die Saison-Kachel im Ueberblick,
+* fuenf `EventSeries`/`Event`-Angaben in den strukturierten Daten, die
+  auf die Oktobertermine zeigten,
+* der Eintrag im Auswahlfeld des Anmeldeformulars,
+* der Hinweis im Kopf („5 Angebote in der 2. Ferienwoche terminiert").
+
+**Nicht** entfernt wurde der Angebotskatalog, der im Herbstblock
+steckte: die acht Angebote (KiYo, Mitschnacken durch Fremde, Muay Thai,
+Selbstschutz fuer Frauen & Maedchen, Klangschalen, Selbstschutz fuer
+Senioren, Elternworkshops, Waldbaden) gelten weiter. Sie stehen jetzt
+als eigener Abschnitt „Unsere Ferienangebote" unter den Ferienzeiten,
+mit dem Hinweis, dass die Termine je Ferienzeit bekanntgegeben werden.
+Die Osterferien 2027 sind aufgeklappt.
+
+Titel und Beschreibung heissen jetzt „Ferienprogramm 2027".
+
+## Bilder fuer die Angebote
+
+Sechs der acht Angebote hatten kein Bild, sondern einen orangen Block
+mit Symbol. Fuenf haben jetzt ein echtes Foto aus dem Bestand, das zum
+Angebot passt:
+
+| Angebot | Foto |
+|---|---|
+| KiYo: Kindertanz & Yoga | Kinder jubeln gemeinsam |
+| Muay Thai | Training in der Halle |
+| Selbstschutz fuer Frauen & Maedchen | Frau wehrt einen Angriff ab |
+| Klangschalen | Klangschale auf dem Koerper |
+| Elternworkshops | Beratungsgespraech |
+| Waldbaden | Meditation draussen in der Natur |
+
+Fuer **Selbstschutz fuer Senioren** gibt es kein passendes Foto. Dort
+steht jetzt eine gezeichnete Szene im selben 16:9-Rahmen: eine offene
+Hand, von Ringen umgeben, die langsam nach aussen wandern.
+
+## Kindertanz & Kinderyoga
+
+Beide Bilder der Seite zeigten dieselbe Portraitaufnahme der Trainerin.
+Der Kopfbereich zeigt jetzt Kinder in Bewegung, das Inhaltsbild ein
+Kind im Umhang — beides vorhandene Aufnahmen, beides naeher am Thema.
+
+## Nachgemessen
+
+html-validate 0 Fehler · axe-core 0 Verstoesse (26 Seiten, 390 + 1280 px)
+· keine JS-Fehler · alle JSON-LD gueltig · kein waagerechtes Scrollen ·
+kein leeres Bild.

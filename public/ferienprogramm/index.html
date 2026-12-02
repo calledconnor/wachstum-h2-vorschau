@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Ferienprogramm 2026/27 · Power Kids · Wachstum²</title>
+<title>Ferienprogramm 2027 · Power Kids · Wachstum²</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ferienprogramm von Wachstum² in Büdelsdorf: Selbstbehauptung, Kampfkunst und Bewegung für Kinder, Jugendliche und Erwachsene in den Schulferien. Jetzt Platz sichern.">
 <link rel="canonical" href="https://wachstum-hoch-zwei.de/ferienprogramm/">
@@ -14,14 +14,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wachstum² · Akademie für Selbstbehauptung">
 <meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Ferienprogramm 2026/27 · Power Kids · Wachstum²">
+<meta property="og:title" content="Ferienprogramm 2027 · Power Kids · Wachstum²">
 <meta property="og:description" content="Ferienprogramm von Wachstum² in Büdelsdorf: Selbstbehauptung, Kampfkunst und Bewegung für Kinder, Jugendliche und Erwachsene in den Schulferien. Jetzt Platz sichern.">
 <meta property="og:url" content="https://wachstum-hoch-zwei.de/ferienprogramm/">
 <meta property="og:image" content="https://wachstum-hoch-zwei.de/ferienprogramm-og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ferienprogramm 2026/27 · Power Kids · Wachstum²">
+<meta name="twitter:title" content="Ferienprogramm 2027 · Power Kids · Wachstum²">
 <meta name="twitter:description" content="Ferienprogramm von Wachstum² in Büdelsdorf: Selbstbehauptung, Kampfkunst und Bewegung für Kinder, Jugendliche und Erwachsene in den Schulferien. Jetzt Platz sichern.">
 <meta name="twitter:image" content="https://wachstum-hoch-zwei.de/ferienprogramm-og-image.jpg">
 
@@ -793,6 +793,71 @@
 footer .foot-links a{ display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
 footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px; }
 .consent-field a{ display:inline-block; padding-block:3px; }
+
+/* ------------------------------------------------------------------
+   Seitenkopf
+   Diese Seite stand frueher voellig allein: kein Logo, keine
+   Navigation, kein Weg zurueck. Wer hier landete, kam nur ueber den
+   Zurueck-Knopf des Browsers wieder heraus. Der Kopf ist bewusst
+   schlank gehalten, damit die Seite ihre eigene Wirkung behaelt.
+   ------------------------------------------------------------------ */
+.ferien-kopf{
+  position:sticky; top:0; z-index:60;
+  background:rgba(250,250,249,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.ferien-kopf .wrap{
+  display:flex; align-items:center; gap:var(--s3);
+  min-height:62px;
+}
+.ferien-marke{ display:inline-flex; align-items:center; min-height:44px; flex:none; }
+.ferien-marke img{ height:32px; width:auto; display:block; }
+.ferien-nav ul{ display:flex; gap:clamp(10px,1.6vw,22px); list-style:none; margin:0; padding:0; }
+.ferien-nav a{
+  display:inline-flex; align-items:center; min-height:44px; min-width:44px;
+  font-size:.9rem; font-weight:600; color:var(--ink);
+  transition:color .2s ease;
+}
+.ferien-nav a:hover{ color:var(--copper-dim); }
+.ferien-zurueck{
+  display:none; align-items:center; gap:6px;
+  min-height:44px; font-size:.9rem; font-weight:600; color:var(--ink);
+}
+.ferien-zurueck::before{ content:"\2190"; font-size:1.05em; }
+.ferien-zurueck:hover{ color:var(--copper-dim); }
+.ferien-kopf-cta{ margin-left:auto; flex:none; font-size:.85rem; padding:.5em 1em; min-height:44px; }
+
+@media (max-width:980px){
+  .ferien-nav{ display:none; }
+  .ferien-zurueck{ display:inline-flex; }
+}
+@media (max-width:520px){
+  .ferien-kopf-cta{ display:none; }
+  .ferien-zurueck{ margin-left:auto; }
+}
+
+/* Fuer dieses Angebot gibt es kein passendes Foto. Statt eines leeren
+   Farbblocks mit Symbol steht hier eine gezeichnete Szene im selben
+   16:9-Rahmen wie die Fotos: eine offene Hand, von Ringen umgeben.
+   Die Ringe gehen langsam nach aussen, wie eine Schutzzone. */
+.offer-card-zeichnung{ aspect-ratio:16/9; overflow:hidden; flex:none; }
+.offer-card-zeichnung svg{ display:block; width:100%; height:100%; }
+.schutzhand{ transform-box:fill-box; transform-origin:50% 100%;
+  animation:handHeben 6s ease-in-out infinite alternate; }
+@keyframes handHeben{ from{ translate:0 2px; } to{ translate:0 -4px; } }
+.ring{ transform-box:fill-box; transform-origin:50% 50%;
+  animation:ringWachsen 4.5s ease-out infinite; }
+.ring--2{ animation-delay:1.5s; }
+.ring--3{ animation-delay:3s; }
+@keyframes ringWachsen{
+  0%  { scale:.78; opacity:0; }
+  25% { opacity:.45; }
+  100%{ scale:1.18; opacity:0; }
+}
+@media (prefers-reduced-motion:reduce){
+  .schutzhand, .ring{ animation:none; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -837,7 +902,7 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Ferienprogramm 2026",
+      "name": "Ferienprogramm 2027",
       "item": "https://wachstum-hoch-zwei.de/ferienprogramm/"
     }
   ]
@@ -847,225 +912,6 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
      in strukturierten Daten. Stand 13.09.2026: die fünf terminierten Angebote der
      2. Ferienwoche. Die KiYo-Schnupperstunde bewusst ohne Preisangabe, weil Nils dafür
      keinen Preis geliefert hat. Sobald die 1. Ferienwoche steht, hier ergänzen. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "EventSeries",
-  "name": "Ringen & Raufen – Ferienprogramm Herbstferien 2026",
-  "description": "Spielerische Zweikämpfe und Raufen für Kinder von 7 bis 12 Jahren: Mattenkönig und Bewegungsspiele, Fairness, Respekt und Teamgeist stehen im Mittelpunkt. Leitung: Kim Thore Schulz.",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "location": {
-    "@type": "Place",
-    "name": "WH² Akademie Büdelsdorf",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Fehmarnstraße 16",
-      "postalCode": "24782",
-      "addressLocality": "Büdelsdorf",
-      "addressRegion": "Schleswig-Holstein",
-      "addressCountry": "DE"
-    }
-  },
-  "organizer": {
-    "@id": "https://wachstum-hoch-zwei.de/#business"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "35",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock",
-    "url": "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung"
-  },
-  "subEvent": [
-    {
-      "@type": "Event",
-      "name": "Ringen & Raufen",
-      "startDate": "2026-10-19T11:00:00+02:00",
-      "endDate": "2026-10-19T13:00:00+02:00",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled"
-    },
-    {
-      "@type": "Event",
-      "name": "Ringen & Raufen",
-      "startDate": "2026-10-21T11:00:00+02:00",
-      "endDate": "2026-10-21T13:00:00+02:00",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled"
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "EventSeries",
-  "name": "Kindertanz-Workshop – Ferienprogramm Herbstferien 2026",
-  "description": "Kreativer Kindertanz in den Ferien für Kinder von 4 bis 8 Jahren: Bewegung, Rhythmus und Fantasie ohne Leistungsdruck. Leitung: Tina Witt.",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "location": {
-    "@type": "Place",
-    "name": "WH² Akademie Büdelsdorf",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Fehmarnstraße 16",
-      "postalCode": "24782",
-      "addressLocality": "Büdelsdorf",
-      "addressRegion": "Schleswig-Holstein",
-      "addressCountry": "DE"
-    }
-  },
-  "organizer": {
-    "@id": "https://wachstum-hoch-zwei.de/#business"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "15",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock",
-    "url": "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung"
-  },
-  "subEvent": [
-    {
-      "@type": "Event",
-      "name": "Kindertanz-Workshop",
-      "startDate": "2026-10-19T14:15:00+02:00",
-      "endDate": "2026-10-19T15:15:00+02:00",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled"
-    },
-    {
-      "@type": "Event",
-      "name": "Kindertanz-Workshop",
-      "startDate": "2026-10-21T14:15:00+02:00",
-      "endDate": "2026-10-21T15:15:00+02:00",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled"
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "EventSeries",
-  "name": "Power Kids – Ferienprogramm Herbstferien 2026",
-  "description": "Dreiteiliges Kompaktprogramm für Kinder und Jugendliche: Bewegung, Selbstbehauptung und Teamgeist an drei aufeinander aufbauenden Terminen. 80 Euro für alle drei Termine, 65 Euro für WH²-Mitglieder. Leitung: Henrik Bornhöft.",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "location": {
-    "@type": "Place",
-    "name": "WH² Akademie Büdelsdorf",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Fehmarnstraße 16",
-      "postalCode": "24782",
-      "addressLocality": "Büdelsdorf",
-      "addressRegion": "Schleswig-Holstein",
-      "addressCountry": "DE"
-    }
-  },
-  "organizer": {
-    "@id": "https://wachstum-hoch-zwei.de/#business"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "80",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock",
-    "url": "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung"
-  },
-  "subEvent": [
-    {
-      "@type": "Event",
-      "name": "Power Kids – Tag 1",
-      "startDate": "2026-10-21T13:00:00+02:00",
-      "endDate": "2026-10-21T14:30:00+02:00",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled"
-    },
-    {
-      "@type": "Event",
-      "name": "Power Kids – Tag 2",
-      "startDate": "2026-10-22T13:00:00+02:00",
-      "endDate": "2026-10-22T14:30:00+02:00",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled"
-    },
-    {
-      "@type": "Event",
-      "name": "Power Kids – Tag 3",
-      "startDate": "2026-10-23T13:00:00+02:00",
-      "endDate": "2026-10-23T14:30:00+02:00",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled"
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Event",
-  "name": "Defence-Kennenlernstunde – Ferienprogramm Herbstferien 2026",
-  "description": "Erster Einblick in das WH2-Defence-Training für Jugendliche: druckfrei, in kleiner Gruppe, ohne Vorkenntnisse. Leitung: Kim Thore Schulz.",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "location": {
-    "@type": "Place",
-    "name": "WH² Akademie Büdelsdorf",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Fehmarnstraße 16",
-      "postalCode": "24782",
-      "addressLocality": "Büdelsdorf",
-      "addressRegion": "Schleswig-Holstein",
-      "addressCountry": "DE"
-    }
-  },
-  "organizer": {
-    "@id": "https://wachstum-hoch-zwei.de/#business"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "15",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock",
-    "url": "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung"
-  },
-  "startDate": "2026-10-22T11:00:00+02:00",
-  "endDate": "2026-10-22T12:30:00+02:00"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Event",
-  "name": "KiYo-Schnupperstunde – Ferienprogramm Herbstferien 2026",
-  "description": "Einmal reinschnuppern: Kindertanz und Yoga-Elemente für Kinder von 4 bis 8 Jahren. Leitung: Tina Witt.",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "location": {
-    "@type": "Place",
-    "name": "WH² Akademie Büdelsdorf",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Fehmarnstraße 16",
-      "postalCode": "24782",
-      "addressLocality": "Büdelsdorf",
-      "addressRegion": "Schleswig-Holstein",
-      "addressCountry": "DE"
-    }
-  },
-  "organizer": {
-    "@id": "https://wachstum-hoch-zwei.de/#business"
-  },
-  "startDate": "2026-10-21T15:30:00+02:00",
-  "endDate": "2026-10-21T16:30:00+02:00"
-}
-</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -1097,6 +943,25 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
 <!-- ============================================================ -->
 <!-- HERO -->
 <!-- ============================================================ -->
+<header class="ferien-kopf" aria-label="Seitenkopf">
+  <div class="wrap">
+    <a class="ferien-marke" href="/">
+      <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung" width="943" height="181">
+    </a>
+    <nav class="ferien-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/defence/">Defence</a></li>
+        <li><a href="/selfness/">Selfness</a></li>
+        <li><a href="/nextlevel/">Next Level</a></li>
+        <li><a href="/aktuelle-kurse/">Aktuelle Kurse</a></li>
+        <li><a href="/kontakt/">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a class="ferien-zurueck" href="/">Zur Website</a>
+    <a class="btn btn-primary ferien-kopf-cta" href="/kontakt/">Probetraining</a>
+  </div>
+</header>
 <main id="main">
 <header class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
@@ -1117,7 +982,7 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
 
     <div class="hero-badge reveal">
       <svg class="icon"><use href="#i-check"/></svg>
-      <span><strong>5 Angebote</strong> in der 2. Ferienwoche terminiert &#183; 19.&#8211;23.10.</span>
+      <span><strong>8 Angebote</strong> für Kinder, Jugendliche und Erwachsene &#183; Termine für die Osterferien folgen</span>
     </div>
 
     <div class="audience-pick">
@@ -1149,13 +1014,6 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
         <p>Wähle einen Zeitraum. Das passende Programm dazu findest du direkt darunter im Angebotskatalog.</p>
       </div>
       <div class="season-grid">
-        <a href="#saison-herbst" class="season-card reveal js-season-link" data-target="saison-herbst" data-track="season_herbst">
-          <span class="idx"><svg class="icon"><use href="#i-leaf"/></svg></span>
-          <span class="dates">12.10. – 23.10.2026</span>
-          <h3>Herbstferien 2026</h3>
-          <p class="note">2. Ferienwoche steht: 5 Angebote mit Termin und Preis. 1. Ferienwoche folgt.</p>
-          <span class="go">Angebote ansehen <svg class="icon"><use href="#i-arrow"/></svg></span>
-        </a>
         <a href="#saison-ostern" class="season-card reveal js-season-link" data-target="saison-ostern" data-track="season_ostern">
           <span class="idx"><svg class="icon"><use href="#i-flower"/></svg></span>
           <span class="dates">30.03. – 09.04.2027</span>
@@ -1193,177 +1051,40 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
 
       <div class="season-accordion-list">
 
-        <!-- ============ HERBSTFERIEN 2026 ============ -->
-        <details class="season-block season--herbst reveal" id="saison-herbst" name="ferienzeit" open>
+        
+
+        <!-- ============ OSTERFERIEN 2027 ============ -->
+        <details class="season-block season--ostern reveal" id="saison-ostern" name="ferienzeit" open>
           <summary class="season-block-head">
-            <svg class="icon icon-lg season-icon"><use href="#i-leaf"/></svg>
-            <h2 class="season-title">Herbstferien 2026</h2>
-              <span class="season-dates">12.10. – 23.10.2026</span>
+            <svg class="icon icon-lg season-icon"><use href="#i-flower"/></svg>
+            <h2 class="season-title">Osterferien 2027</h2>
+              <span class="season-dates">30.03. – 09.04.2027</span>
             <svg class="icon chevron"><use href="#i-chevron"/></svg>
           </summary>
           <div class="season-block-body">
+            <div class="season-placeholder-note"><svg class="icon icon-lg"><use href="#i-flower"/></svg>Das Programm für die Osterferien steht noch nicht fest. Wird nach Rücksprache mit Nils ergänzt, sobald Termine, Preise und Trainer feststehen.</div>
+          </div>
+        </details>
 
-            <div class="week-group">
-              <div class="week-header">
-                <strong class="week-num">1. Ferienwoche</strong>
-                <span class="week-dates">Mo 12.10. – Fr 16.10.2026</span>
-                <span class="week-kw">KW 42</span>
-              </div>
-              <div class="week-empty"><svg class="icon icon-lg"><use href="#i-calendar"/></svg>Programm folgt – wird ergänzt, sobald Termine feststehen.</div>
-            </div>
+        <!-- ============ SOMMERFERIEN 2027 ============ -->
+        <details class="season-block season--sommer reveal" id="saison-sommer" name="ferienzeit">
+          <summary class="season-block-head">
+            <svg class="icon icon-lg season-icon"><use href="#i-sun"/></svg>
+            <h2 class="season-title">Sommerferien 2027</h2>
+              <span class="season-dates">03.07. – 14.08.2027</span>
+            <svg class="icon chevron"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="season-block-body">
+            <div class="season-placeholder-note"><svg class="icon icon-lg"><use href="#i-sun"/></svg>Das Programm für die Sommerferien steht noch nicht fest. Wird nach Rücksprache mit Nils ergänzt, sobald Termine, Preise und Trainer feststehen.</div>
+          </div>
+        </details>
 
-            <div class="week-group">
-              <div class="week-header">
-                <strong class="week-num">2. Ferienwoche</strong>
-                <span class="week-dates">Mo 19.10. – Fr 23.10.2026</span>
-                <span class="week-kw">KW 43</span>
-              </div>
-
-              <!-- Ferienwoche 2 - Programm von Nils geliefert am 12.09.2026 (WhatsApp).
-                   Alle Termine, Zeiten, Trainer und Preise stammen 1:1 aus seiner Liste.
-                   Offene Rueckfragen sind je Karte als KLAEREN-Kommentar markiert. -->
-              <div class="offer-grid group--kinder">
-
-                <!-- KLAEREN Preis: Auf wachstum-hoch-zwei.de stand ein gestaffelter Preis
-                     (1 Einheit 15 EUR, 2 Einheiten 25 EUR). Nils Liste vom 12.09.2026 nennt
-                     35 EUR. Hier steht die frischere Angabe - von Nils zu bestaetigen. -->
-                <article class="offer-card reveal" id="angebot-ringen" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/ringen-raufen.webp" alt="Trainer und Kinder beim Ringen und Raufen auf der Trainingsmatte in der WH&#178; Akademie B&#252;delsdorf" width="709" height="531"></div>
-                  <div class="offer-card-body">
-                    <div class="offer-card-toprow">
-                      <span class="offer-zielgruppe">Kinder 7&#8211;12 Jahre</span>
-                      <span class="price-tag">35 &#8364;<span class="unit">/Kind</span></span>
-                    </div>
-                    <h3>Ringen &amp; Raufen</h3>
-                    <p class="offer-desc">Spielerische Zweik&#228;mpfe und Raufen, Mattenk&#246;nig und Bewegungsspiele: Fairness, Respekt und Teamgeist stehen im Mittelpunkt. Teilnehmerzahl begrenzt.</p>
-                    <div class="offer-trainer"><svg class="icon"><use href="#i-users"/></svg> Leitung: Kim Thore Schulz</div>
-                    <div class="offer-meta">
-                      <span><svg class="icon"><use href="#i-calendar"/></svg>Mo 19.10. &amp; Mi 21.10.2026</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>11:00&#8211;13:00 Uhr</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>2 Std.</span>
-                      <span><svg class="icon"><use href="#i-pin"/></svg>WH&#178; Akademie, B&#252;delsdorf</span>
-                    </div>
-                    <div class="offer-cta-row">
-                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_ringen" data-offer="Ringen &amp; Raufen">Platz sichern &#183; 35 &#8364; <svg class="icon"><use href="#i-arrow"/></svg></a>
-                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Ringen &amp; Raufen">Frage stellen</a>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- KLAEREN Alter: Der regulaere KiYo-Stundenplan trennt 14:15-15:15 (4-6 J.)
-                     und 15:30-16:30 (6-8 J.). Ob der Ferien-Workshop genauso getrennt ist,
-                     steht in Nils Liste nicht - daher hier die Gesamtspanne 4-8. -->
-                <article class="offer-card reveal" id="angebot-kindertanz" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/kiyo-kindertanz.webp" alt="Kinder beim Kindertanz in der WH&#178; Akademie B&#252;delsdorf" width="960" height="960" srcset="fotos/kiyo-kindertanz-480.webp 480w, fotos/kiyo-kindertanz-800.webp 800w, fotos/kiyo-kindertanz.webp 960w" sizes="(max-width: 820px) 318px, 333px"></div>
-                  <div class="offer-card-body">
-                    <div class="offer-card-toprow">
-                      <span class="offer-zielgruppe">Kinder 4&#8211;8 Jahre</span>
-                      <span class="price-tag">15 &#8364;<span class="unit">/Kind</span></span>
-                    </div>
-                    <h3>Kindertanz-Workshop</h3>
-                    <p class="offer-desc">Kreativer Kindertanz in den Ferien: Bewegung, Rhythmus und Fantasie, behutsam angeleitet und ohne Leistungsdruck. Einzeln buchbar, unabh&#228;ngig vom laufenden KiYo-Kurs.</p>
-                    <div class="offer-trainer"><img class="offer-trainer-avatar" src="fotos/kiyo-kindertanz.webp" alt="Tina Witt" width="960" height="960" srcset="fotos/kiyo-kindertanz-480.webp 480w, fotos/kiyo-kindertanz-800.webp 800w, fotos/kiyo-kindertanz.webp 960w" sizes="(max-width: 820px) 318px, 333px"> Leitung: Tina Witt</div>
-                    <div class="offer-meta">
-                      <span><svg class="icon"><use href="#i-calendar"/></svg>Mo 19.10. &amp; Mi 21.10.2026</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>14:15&#8211;15:15 Uhr</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>1 Std.</span>
-                      <span><svg class="icon"><use href="#i-pin"/></svg>WH&#178; Akademie, B&#252;delsdorf</span>
-                    </div>
-                    <div class="offer-cta-row">
-                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_kindertanz" data-offer="Kindertanz-Workshop">Platz sichern &#183; 15 &#8364; <svg class="icon"><use href="#i-arrow"/></svg></a>
-                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Kindertanz-Workshop">Frage stellen</a>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- KLAEREN Blockpreis: Nils Liste nennt "Powerkids 80 Euro und WH2 Mitglieder
-                     65 Euro" ohne Bezugsgroesse. Da es ein dreiteiliges, aufeinander aufbauendes
-                     Programm ist, steht der Preis hier als Blockpreis fuer alle 3 Termine. -->
-                <article class="offer-card reveal" id="angebot-powerkids" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/kindertraining.webp" alt="Kinder beim WH2-Training: Selbstbehauptung, Bewegung und Teamgeist" width="500" height="533"></div>
-                  <div class="offer-card-body">
-                    <div class="offer-card-toprow">
-                      <span class="offer-zielgruppe">Kinder &amp; Jugendliche</span>
-                      <span class="price-tag">80 &#8364;<span class="unit">/3 Termine</span></span>
-                    </div>
-                    <h3>Power Kids</h3>
-                    <p class="offer-desc">Stark. Mutig. Gemeinsam. Unser 3-teiliges Kompaktprogramm: Bewegung, Selbstbehauptung und Teamgeist an drei aufeinander aufbauenden Terminen.</p>
-                    <div class="offer-trainer"><svg class="icon"><use href="#i-users"/></svg> Leitung: Henrik Bornh&#246;ft</div>
-                    <div class="offer-meta">
-                      <span><svg class="icon"><use href="#i-calendar"/></svg>Mi 21.10., Do 22.10. &amp; Fr 23.10.2026</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>jeweils 13:00&#8211;14:30 Uhr</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>3&#215; 1,5 Std.</span>
-                      <span><svg class="icon"><use href="#i-tag"/></svg>80 &#8364; f&#252;r alle 3 Termine &#183; 65 &#8364; f&#252;r WH&#178;-Mitglieder</span>
-                      <span><svg class="icon"><use href="#i-pin"/></svg>WH&#178; Akademie, B&#252;delsdorf</span>
-                    </div>
-                    <div class="offer-cta-row">
-                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_powerkids" data-offer="Power Kids">Platz sichern &#183; 80 &#8364; <svg class="icon"><use href="#i-arrow"/></svg></a>
-                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Power Kids">Frage stellen</a>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- KLAEREN Preis fehlt: Nils Preisliste nennt Ringen &amp; Raufen, Kindertanz,
-                     Powerkids und Defence - die KiYo-Schnupperstunde nicht. Bewusst als
-                     "Preis folgt" ausgewiesen statt geraten. -->
-                <article class="offer-card reveal" id="angebot-kiyo-schnupper" data-audience="kinder">
-                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-yoga"/></svg></div>
-                  <div class="offer-card-body">
-                    <div class="offer-card-toprow">
-                      <span class="offer-zielgruppe">Kinder 4&#8211;8 Jahre</span>
-                      <span class="price-tag tbd">Preis folgt</span>
-                    </div>
-                    <h3>KiYo-Schnupperstunde</h3>
-                    <p class="offer-desc">Einmal reinschnuppern: Kindertanz und Yoga-Elemente f&#252;r K&#246;rpergef&#252;hl, Konzentration und Ausgeglichenheit &#8212; unverbindlich, ohne Anmeldung zum laufenden Kurs.</p>
-                    <div class="offer-trainer"><img class="offer-trainer-avatar" src="fotos/kiyo-kindertanz.webp" alt="Tina Witt" width="960" height="960" srcset="fotos/kiyo-kindertanz-480.webp 480w, fotos/kiyo-kindertanz-800.webp 800w, fotos/kiyo-kindertanz.webp 960w" sizes="(max-width: 820px) 318px, 333px"> Leitung: Tina Witt</div>
-                    <div class="offer-meta">
-                      <span><svg class="icon"><use href="#i-calendar"/></svg>Mi 21.10.2026</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>15:30&#8211;16:30 Uhr</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>1 Std.</span>
-                      <span><svg class="icon"><use href="#i-pin"/></svg>WH&#178; Akademie, B&#252;delsdorf</span>
-                    </div>
-                    <div class="offer-cta-row">
-                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_kiyo_schnupper" data-offer="KiYo-Schnupperstunde">Platz sichern <svg class="icon"><use href="#i-arrow"/></svg></a>
-                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="KiYo-Schnupperstunde">Frage stellen</a>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- KLAEREN Doppelung: Ist das dasselbe Angebot wie der bisherige "Defence
-                     Schnupperkurs fuer Jugendliche" (10 EUR, Leitung Nils, Termin offen)?
-                     Hier als dasselbe behandelt und mit Nils neuen Daten aktualisiert
-                     (15 EUR, Kim, 22.10.), damit nicht zwei aehnliche Defence-Karten
-                     nebeneinander stehen. Falls es zwei Angebote sind: wird getrennt. -->
-                <article class="offer-card reveal" id="angebot-defence-jugend" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/selbstschutz-training.webp" alt="Selbstverteidigungstraining bei Wachstum&#178; defence" width="1600" height="1066" srcset="fotos/selbstschutz-training-480.webp 480w, fotos/selbstschutz-training-800.webp 800w, fotos/selbstschutz-training-1200.webp 1200w, fotos/selbstschutz-training.webp 1600w" sizes="100vw"></div>
-                  <div class="offer-card-body">
-                    <div class="offer-card-toprow">
-                      <span class="offer-zielgruppe">Jugendliche</span>
-                      <span class="price-tag">15 &#8364;<span class="unit">/Person</span></span>
-                    </div>
-                    <h3>Defence-Kennenlernstunde</h3>
-                    <p class="offer-desc">Erster Einblick in unser WH2-Defence-Training: druckfrei, in kleiner Gruppe, ohne Vorkenntnisse.</p>
-                    <div class="offer-trainer"><svg class="icon"><use href="#i-users"/></svg> Leitung: Kim Thore Schulz</div>
-                    <div class="offer-meta">
-                      <span><svg class="icon"><use href="#i-calendar"/></svg>Do 22.10.2026</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>11:00&#8211;12:30 Uhr</span>
-                      <span><svg class="icon"><use href="#i-clock"/></svg>1,5 Std.</span>
-                      <span><svg class="icon"><use href="#i-pin"/></svg>WH&#178; Akademie, B&#252;delsdorf</span>
-                    </div>
-                    <div class="offer-cta-row">
-                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_defence_jugend" data-offer="Defence-Kennenlernstunde">Platz sichern &#183; 15 &#8364; <svg class="icon"><use href="#i-arrow"/></svg></a>
-                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Defence-Kennenlernstunde">Frage stellen</a>
-                    </div>
-                  </div>
-                </article>
-
-              </div>
-            </div>
-
-            <div class="week-group">
+      </div>
+        <div class="angebots-katalog">
+          <div class="week-group">
               <div class="week-header week-header--misc">
                 <strong class="week-num">Weitere Angebote</strong>
-                <span class="week-dates">Termine folgen in Kürze</span>
+                <span class="week-dates">Die Termine geben wir je Ferienzeit bekannt</span>
               </div>
 
               <div class="audience-subheader audience--kinder" id="kinder">
@@ -1373,7 +1094,7 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
               <div class="offer-grid group--kinder">
 
                 <article class="offer-card reveal" id="angebot-kiyo" data-audience="kinder">
-                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-yoga"/></svg></div>
+                  <div class="offer-card-photo"><img src="/assets/bilder/b2b-team.webp" alt="Kinder jubeln gemeinsam" width="480" height="427" loading="lazy" decoding="async" srcset="/assets/bilder/b2b-team.webp 480w" sizes="(max-width: 820px) 318px, 390px"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Kinder 4–8 Jahre</span>
@@ -1388,7 +1109,7 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
                     <div class="offer-meta">
                       <span><svg class="icon"><use href="#i-calendar"/></svg>Reguläre Zeiten: Mo &amp; Mi</span>
                       <span><svg class="icon"><use href="#i-clock"/></svg>Mo/Mi 14:15–15:15 (4–6 J.), 15:30–16:30 (6–8 J.)</span>
-                      <span><svg class="icon"><use href="#i-calendar"/></svg>In den Herbstferien als Workshop &amp; Schnupperstunde &#8594; siehe 2. Ferienwoche</span>
+                      <span><svg class="icon"><use href="#i-calendar"/></svg>Als Workshop und als Schnupperstunde buchbar</span>
                       <span><svg class="icon"><use href="#i-pin"/></svg>WH² Akademie, Büdelsdorf</span>
                     </div>
                     <div class="offer-cta-row">
@@ -1427,7 +1148,7 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
                      Unterschiedliche Sache (Ferien-Einzelstunde vs. Monatsbeitrag) - vermutlich richtig,
                      aber nie bestaetigt. -->
                 <article class="offer-card reveal" id="angebot-muaythai" data-audience="kinder">
-                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-karate"/></svg></div>
+                  <div class="offer-card-photo"><img src="/assets/bilder/defence-training-echt.webp" alt="Training in der Wachstum²-Halle" width="709" height="531" loading="lazy" decoding="async" srcset="/assets/bilder/defence-training-echt.webp 709w" sizes="(max-width: 820px) 318px, 390px"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Kinder &amp; Jugendliche</span>
@@ -1457,7 +1178,7 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
               <div class="offer-grid group--erwachsene">
 
                 <article class="offer-card reveal" id="angebot-selbstschutz-frauen" data-audience="erwachsene">
-                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-karate"/></svg></div>
+                  <div class="offer-card-photo"><img src="/assets/bilder/selbstverteidigung-training.webp" alt="Frau wehrt einen Angriff im Training ab" width="1600" height="1068" loading="lazy" decoding="async" srcset="/assets/bilder/selbstverteidigung-training-480.webp 480w, /assets/bilder/selbstverteidigung-training-800.webp 800w, /assets/bilder/selbstverteidigung-training-1200.webp 1200w, /assets/bilder/selbstverteidigung-training.webp 1600w" sizes="(max-width: 820px) 318px, 390px"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Frauen &amp; Mädchen</span>
@@ -1482,7 +1203,7 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
                      10er-Karte fuer 131 EUR (= 13,10 EUR je Einheit). 15 EUR als Einzelpreis ist
                      plausibel, steht so aber nirgends. Von Barbara Nissen / Nils bestaetigen lassen. -->
                 <article class="offer-card reveal" id="angebot-klangschalen" data-audience="erwachsene">
-                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-star"/></svg></div>
+                  <div class="offer-card-photo"><img src="/assets/bilder/klangschalen-anwendung.webp" alt="Klangschale wird auf dem Körper angeschlagen" width="631" height="742" loading="lazy" decoding="async" srcset="/assets/bilder/klangschalen-anwendung.webp 631w" sizes="(max-width: 820px) 318px, 390px"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Eltern &amp; Erwachsene</span>
@@ -1506,7 +1227,33 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
                 </article>
 
                 <article class="offer-card reveal" id="angebot-selbstschutz-senioren" data-audience="erwachsene">
-                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-users"/></svg></div>
+                  <div class="offer-card-zeichnung">
+                    <svg viewBox="0 0 320 180" role="img" aria-label="Gezeichnetes Sinnbild: eine offene Hand, von schützenden Ringen umgeben">
+                      <defs>
+                        <linearGradient id="senior-grund" x1="0" y1="0" x2=".4" y2="1">
+                          <stop offset="0" stop-color="#F6F2EE"/><stop offset="1" stop-color="#E7DED6"/>
+                        </linearGradient>
+                        <linearGradient id="senior-hand" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#C9682F"/><stop offset="1" stop-color="#A84413"/>
+                        </linearGradient>
+                      </defs>
+                      <rect width="320" height="180" fill="url(#senior-grund)"/>
+                      <g class="schutzringe" fill="none" stroke="#A84413" stroke-linecap="round">
+                        <circle class="ring ring--1" cx="160" cy="98" r="48" stroke-width="2.4" opacity=".5"/>
+                        <circle class="ring ring--2" cx="160" cy="98" r="66" stroke-width="2"   opacity=".34"/>
+                        <circle class="ring ring--3" cx="160" cy="98" r="84" stroke-width="1.6" opacity=".2"/>
+                      </g>
+                      <g class="schutzhand" stroke="url(#senior-hand)" stroke-linecap="round" fill="none">
+                        <path d="M160 128 L160 128" stroke-width="0"/>
+                        <rect x="142" y="100" width="40" height="34" rx="13" fill="url(#senior-hand)" stroke="none"/>
+                        <path d="M148 104 L146 66" stroke-width="8.5"/>
+                        <path d="M160 102 L159 56" stroke-width="8.5"/>
+                        <path d="M172 102 L174 60" stroke-width="8.5"/>
+                        <path d="M182 106 L188 76" stroke-width="8"/>
+                        <path d="M143 112 L124 96" stroke-width="8"/>
+                      </g>
+                    </svg>
+                  </div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Senioren</span>
@@ -1532,7 +1279,7 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
                      der Preis je gebuchtem Workshop ist und 25 EUR der Preis je Teilnehmer. Nicht
                      geaendert, aber vor dem Livegang zwingend von Nils bestaetigen lassen. -->
                 <article class="offer-card reveal" id="angebot-elternworkshops" data-audience="erwachsene">
-                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-users"/></svg></div>
+                  <div class="offer-card-photo"><img src="/assets/bilder/elternfortbildung.webp" alt="Beratungsgespräch mit Eltern" width="480" height="320" loading="lazy" decoding="async" srcset="/assets/bilder/elternfortbildung.webp 480w" sizes="(max-width: 820px) 318px, 390px"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Eltern</span>
@@ -1555,7 +1302,7 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
                 </article>
 
                 <article class="offer-card reveal" id="angebot-waldbaden" data-audience="erwachsene">
-                  <div class="offer-card-fallback"><svg class="icon"><use href="#i-leaf"/></svg></div>
+                  <div class="offer-card-photo"><img src="/assets/bilder/meditation-breit.webp" alt="Meditation draußen in der Natur" width="1800" height="734" loading="lazy" decoding="async" srcset="/assets/bilder/meditation-breit-480.webp 480w, /assets/bilder/meditation-breit-800.webp 800w, /assets/bilder/meditation-breit-1200.webp 1200w, /assets/bilder/meditation-breit.webp 1800w" sizes="(max-width: 820px) 318px, 390px"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Eltern &amp; Erwachsene</span>
@@ -1578,37 +1325,8 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
 
               </div>
             </div>
+        </div>
 
-          </div>
-        </details>
-
-        <!-- ============ OSTERFERIEN 2027 ============ -->
-        <details class="season-block season--ostern reveal" id="saison-ostern" name="ferienzeit">
-          <summary class="season-block-head">
-            <svg class="icon icon-lg season-icon"><use href="#i-flower"/></svg>
-            <h2 class="season-title">Osterferien 2027</h2>
-              <span class="season-dates">30.03. – 09.04.2027</span>
-            <svg class="icon chevron"><use href="#i-chevron"/></svg>
-          </summary>
-          <div class="season-block-body">
-            <div class="season-placeholder-note"><svg class="icon icon-lg"><use href="#i-flower"/></svg>Das Programm für die Osterferien steht noch nicht fest. Wird nach Rücksprache mit Nils ergänzt, sobald Termine, Preise und Trainer feststehen.</div>
-          </div>
-        </details>
-
-        <!-- ============ SOMMERFERIEN 2027 ============ -->
-        <details class="season-block season--sommer reveal" id="saison-sommer" name="ferienzeit">
-          <summary class="season-block-head">
-            <svg class="icon icon-lg season-icon"><use href="#i-sun"/></svg>
-            <h2 class="season-title">Sommerferien 2027</h2>
-              <span class="season-dates">03.07. – 14.08.2027</span>
-            <svg class="icon chevron"><use href="#i-chevron"/></svg>
-          </summary>
-          <div class="season-block-body">
-            <div class="season-placeholder-note"><svg class="icon icon-lg"><use href="#i-sun"/></svg>Das Programm für die Sommerferien steht noch nicht fest. Wird nach Rücksprache mit Nils ergänzt, sobald Termine, Preise und Trainer feststehen.</div>
-          </div>
-        </details>
-
-      </div>
     </div>
   </section>
 
@@ -1794,7 +1512,6 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
             <label for="f-ferienzeit">Ferienzeit</label>
             <select id="f-ferienzeit" name="ferienzeit" required>
               <option value="" disabled selected>Bitte wählen</option>
-              <option>Herbstferien 2026 (12.–23.10.)</option>
               <option>Osterferien 2027 (30.03.–09.04.)</option>
               <option>Sommerferien 2027 (03.07.–14.08.)</option>
             </select>
@@ -1823,8 +1540,8 @@ footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px
 
         <div class="thankyou card" id="thankyou">
           <div class="mark"><svg class="icon icon-lg"><use href="#i-check"/></svg></div>
-          <h3 style="font-size:1.2rem; margin-bottom:var(--s2);">Danke für deine Anmeldung!</h3>
-          <p style="color:var(--ink-soft);">Wir melden uns in Kürze mit einer Bestätigung bei dir.</p>
+          <h3 style="font-size:1.2rem; margin-bottom:var(--s2);">Fast geschafft!</h3>
+          <p style="color:var(--ink-soft);">Dein Mailprogramm hat die Anmeldung fertig vorbereitet. Schick die Mail ab, dann melden wir uns mit einer Bestätigung.</p>
         </div>
       </div>
     </div>

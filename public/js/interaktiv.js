@@ -309,3 +309,31 @@
   }, { passive: true });
   rechnen();
 })();
+
+/* ------------------------------------------------------------------
+   9. Markenkarten auf dem Handy seitlich wischbar
+   Untereinander waren die vier Karten fast drei Bildschirme hoch. Auf
+   schmalen Bildschirmen liegen sie nebeneinander in einer Wischleiste.
+   Damit sie auch mit der Tastatur erreichbar bleibt, bekommt die
+   Leiste dort tabindex und eine Beschriftung — aber nur dann, sonst
+   waere es eine Fokusstation ohne Zweck.
+   ------------------------------------------------------------------ */
+(function () {
+  var leiste = document.querySelector('.marken-grid');
+  if (!leiste) return;
+  var schmal = window.matchMedia('(max-width: 720px)');
+
+  function setze() {
+    if (schmal.matches) {
+      leiste.setAttribute('tabindex', '0');
+      leiste.setAttribute('role', 'group');
+      leiste.setAttribute('aria-label', 'Unsere vier Bereiche, seitlich wischbar');
+    } else {
+      leiste.removeAttribute('tabindex');
+      leiste.removeAttribute('role');
+      leiste.removeAttribute('aria-label');
+    }
+  }
+  setze();
+  if (schmal.addEventListener) schmal.addEventListener('change', setze);
+})();

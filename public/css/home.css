@@ -179,7 +179,7 @@
   --grund-licht-blatt:#FFFFFF;
   --grund-rippe:#56644E; --grund-stiel:#64725C; --grund-halm:#8C9B84;
   position:relative; isolation:isolate; overflow:hidden;
-  padding:clamp(56px,6.5vw,104px) 0;
+  padding:clamp(36px,4.2vw,68px) 0;
   color:var(--ink);
 }
 .marken-grund{ position:absolute; inset:0; z-index:0; }
@@ -223,9 +223,9 @@
   gap:clamp(14px,1.6vw,24px); align-items:stretch;
 }
 .marke{
-  display:flex; flex-direction:column; gap:var(--s2);
+  display:flex; flex-direction:column; gap:var(--s1);
   background:#fff; border-radius:6px;
-  padding:35px 32px 24px;
+  padding:26px 24px 20px;
   box-shadow:0 20px 44px -30px rgba(10,10,10,.55);
   transition:transform .4s var(--ease), box-shadow .4s var(--ease);
 }
@@ -234,16 +234,19 @@
   box-shadow:0 30px 60px -32px rgba(10,10,10,.6);
 }
 .marke-logo{
-  display:block; width:min(250px,100%); height:auto;
-  margin:0 auto var(--s2);
+  display:block; width:min(205px,86%); height:auto;
+  margin:0 auto var(--s1);
 }
 .marke p{
   margin:0; flex:1;
   text-align:justify; hyphens:auto;
-  font-size:.92rem; line-height:1.65; color:var(--ink-soft);
+  /* Enger gesetzt als vorher: die vier Karten waren 756 px hoch,
+     damit war der Abschnitt laenger als ein Bildschirm. */
+  font-size:.875rem; line-height:1.5; color:var(--ink-soft);
 }
 .marke-knopf{
   align-self:center; border-radius:3px; margin-top:var(--s2);
+  font-size:.85rem; min-height:44px;
 }
 .nur-lesen{
   position:absolute; width:1px; height:1px;
@@ -251,9 +254,29 @@
 }
 
 @media (max-width:1100px){ .marken-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:620px){
-  .marken-grid{ grid-template-columns:1fr; }
-  .marke{ padding:28px 24px 20px; }
+
+/* ---------- Handy: nebeneinander statt untereinander ----------
+   Vier Karten untereinander ergaben 2468 px — fast drei Bildschirme
+   nur fuer diesen Abschnitt. Jetzt liegen sie nebeneinander und werden
+   seitlich gewischt. Jede Karte rastet ein, die naechste schaut rechts
+   hervor, damit man sieht, dass es weitergeht. Kein Wort faellt weg. */
+@media (max-width:720px){
+  .marken{ padding:28px 0 32px; }
+  .marken .wrap{ padding-right:0; }
+  .marken-grid{
+    display:grid; grid-auto-flow:column;
+    grid-auto-columns:86%; grid-template-columns:none;
+    gap:14px;
+    overflow-x:auto; overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    scroll-padding-left:var(--rand, 20px);
+    padding:4px var(--rand, 20px) 14px 0;
+    scrollbar-width:thin;
+  }
+  .marken-grid > .marke{ scroll-snap-align:start; }
+  .marke{ padding:22px 20px 18px; }
+  .marke p{ font-size:.9rem; line-height:1.55; }
+  .marken-grid:focus-visible{ outline:3px solid var(--copper-dim); outline-offset:4px; }
 }
 @media (prefers-reduced-motion:reduce){
   .grund-ebene, .blatt, .halm{ animation:none; transform:none; rotate:none; }
@@ -267,7 +290,6 @@
 }
 @media (max-width:720px){
   .kunden-split{ grid-template-columns:1fr; gap:var(--s5); }
-  .marken-grid{ grid-template-columns:1fr; }
   .person{ grid-template-columns:1fr; }
   .person:nth-child(even) .person-text{ order:0; }
   .person-bilder{ grid-template-columns:repeat(2,1fr); }
