@@ -407,3 +407,84 @@ welche Person auf welchem Bild ist, laesst sich von aussen nicht sicher sagen.
 |---|---|
 | Bilderband 1.113px statt 300px hoch | `height:100%` aus der Grundregel und `aspect-ratio` widersprachen sich |
 | Bausteine ohne Wirkung auf 11 Seiten | `bausteine.css` war nur auf den neu gebauten Seiten eingebunden |
+
+
+---
+
+# Runde 6 — Hero, Kacheln, Personenfotos, Textordnung, SEO (2026-12-02)
+
+## Personenfotos geklaert
+
+Vorher stand Henrik Bornhoeft ohne Foto da, weil die Zuordnung unklar war.
+Durch Messen der Live-Seite ist sie jetzt belegt: die Bilder liegen dort
+paarweise auf derselben Hoehe wie der jeweilige Name.
+
+| Person | Fotos |
+|---|---|
+| Nils Hadenfeld | `WhatsApp-2023`, `Nils-neu-1` |
+| **Henrik Bornhoeft** | `bild2-sw`, `bild-1-sw` |
+| Barbara Nissen | `Barbara2`, `Bewerbung-1` |
+
+Die anonyme Sammelgalerie ist entfallen, jede Person hat ihre zwei Bilder.
+
+## Hero
+
+- Titel kommt aus der Unschaerfe heran, die Claim-Woerter folgen einzeln
+- Das orange Band zieht sich von links auf
+- Das Hero-Foto bewegt sich beim Scrollen langsamer als die Seite
+- Hinweis „weiter" am unteren Rand
+
+## Kundenblock
+
+Beim Zeigen faehrt ein kupferner Balken von unten in die Zeile, der Eintrag
+rueckt ein und bekommt einen leichten Hintergrund.
+
+## Die vier Markenkacheln
+
+Vorher: leerer Kasten mit Schriftzug und Text — genau die Optik, die du als
+langweilig beschrieben hast. Jetzt: **echtes Foto als Grund**, Duoton in der
+Markenfarbe, Schriftzug darueber, ganze Kachel klickbar, Foto zoomt beim
+Zeigen.
+
+| Kachel | Foto |
+|---|---|
+| defence | Trainer im Wachstum²-Shirt |
+| selfness | Yoga-Gruppe |
+| next level | Seminarraum |
+| coaching | Aufstellungsfiguren |
+
+## Textordnung
+
+Der Bereich „Über uns" war eine Wand: links eine Spalte mit rund 40
+Aufzaehlungspunkten. Jetzt zuerst der Fliesstext neben dem Bild, darunter die
+Qualifikationen als Kartenraster (vier Karten nebeneinander). **Kein Wort
+geaendert**, nur anders angeordnet.
+
+## Schwarzer Balken unten
+
+Der Markenbereich (fast schwarz, 64px Luft unten) stiess direkt an die
+Fusszeile (gleiche Farbe, 96px Luft oben) — zusammen **160px leeres Schwarz**
+ohne erkennbare Trennung. Jetzt 44px und 56px mit sichtbarer Naht.
+
+## SEO — besser als das Original
+
+Das Original hat auf den Inhaltsseiten **keine** Meta-Beschreibung, Titel sind
+der kleingeschriebene Slug, und es gibt keine strukturierten Daten ausser dem
+WordPress-Standard.
+
+| Punkt | vorher bei mir | jetzt |
+|---|---|---|
+| Beschreibungen ausserhalb 70–165 Zeichen | 9 Seiten | **0** |
+| Seiten ohne `BreadcrumbList` | 25 | **0** |
+| Ungueltiges JSON-LD | — | **0** |
+| 404-Seite ohne Open Graph | ja | ergaenzt |
+| Ueberschriften-Spruenge (h1→h3, h2→h4) | 25 Seiten | **0** |
+| Seiten ohne genau eine H1 | 0 | 0 |
+
+Die Spruenge hatten drei Ursachen: die `h4` der Navigations-Ausklappmenues
+standen im DOM vor der H1 (jetzt Label statt Ueberschrift, weil
+Navigationsgruppen keine Dokumentueberschriften sind), die Fusszeilen-Spalten
+waren `h4` hinter `h2` (jetzt `h2`), und die Info-Karten sowie Angebotskacheln
+sprangen eine Ebene zu tief.
+
+Sitemap traegt jetzt ein aktuelles `lastmod`.

@@ -27,9 +27,22 @@
   text-align:left;
 }
 .hero-home h1{
-  font-size:clamp(2.8rem,8vw,5.2rem);
-  font-weight:800; letter-spacing:-.035em; line-height:1;
+  font-size:clamp(3rem,9vw,6rem);
+  font-weight:800; letter-spacing:-.04em; line-height:.95;
+  /* Auftritt: aus der Unschaerfe heran */
+  animation:heroTitel 1.1s var(--ease) both;
 }
+@keyframes heroTitel{
+  from{ opacity:0; transform:translateY(22px) scale(.97); filter:blur(10px); }
+  to  { opacity:1; transform:none; filter:blur(0); }
+}
+/* Die Claim-Woerter kommen einzeln nach */
+.hero-home .claim .wort{
+  display:inline-block;
+  animation:claimWort .7s var(--ease) both;
+  animation-delay:calc(.45s + var(--i) * .07s);
+}
+@keyframes claimWort{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
 .hero-home .claim{
   display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
   gap:var(--s2);
@@ -41,7 +54,23 @@
   display:block; width:clamp(90px,14vw,190px); height:.62em; flex:none;
   background:repeating-linear-gradient(115deg,
     var(--copper) 0 10px, transparent 10px 20px);
+  /* zieht sich von links auf */
+  transform-origin:0 50%;
+  animation:hazardAuf .9s var(--ease) both .9s;
 }
+@keyframes hazardAuf{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+
+/* Hinweis zum Weiterscrollen */
+.hero-scroll{
+  position:absolute; left:50%; bottom:14px; z-index:3;
+  transform:translateX(-50%);
+  display:inline-flex; flex-direction:column; align-items:center; gap:4px;
+  font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(245,245,244,.72);
+  animation:scrollHinweis 2.6s var(--ease) infinite;
+}
+.hero-scroll .icon{ width:16px; height:16px; transform:rotate(90deg); }
+@keyframes scrollHinweis{ 0%,65%,100%{ transform:translate(-50%,0); } 80%{ transform:translate(-50%,5px); } }
 @media (prefers-reduced-motion:no-preference){
   .hero-home .photo-loop img{ animation:kenBurns 30s ease-in-out infinite alternate; }
 }
@@ -62,11 +91,20 @@
 .kunden-list li{ border-top:1px solid var(--line-dark); }
 .kunden-list li:last-child{ border-bottom:1px solid var(--line-dark); }
 .kunden-list a{
+  position:relative;
   display:flex; align-items:center; gap:var(--s2);
-  min-height:56px; padding:10px 4px;
+  min-height:56px; padding:10px 12px;
   color:var(--paper); font-weight:600; font-size:1rem;
-  transition:color .18s var(--ease), padding-left .18s var(--ease);
+  transition:color .2s var(--ease), padding-left .2s var(--ease), background .2s var(--ease);
 }
+/* Kupferner Balken faehrt beim Zeigen von links ein */
+.kunden-list a::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:var(--copper); transform:scaleY(0); transform-origin:50% 100%;
+  transition:transform .22s var(--ease);
+}
+.kunden-list a:hover::before, .kunden-list a:focus-visible::before{ transform:scaleY(1); transform-origin:50% 0; }
+.kunden-list a:hover{ background:rgba(245,245,244,.05); padding-left:20px; }
 .kunden-list a .icon{ width:17px; height:17px; color:var(--copper); flex:none; transition:transform .18s var(--ease); }
 .kunden-list a:hover{ color:var(--copper-light); padding-left:10px; }
 .kunden-list a:hover .icon{ transform:translateX(3px); }
@@ -109,17 +147,47 @@
 .person-bilder.einzeln img{ aspect-ratio:4/5; }
 
 /* ---------- Vier Markenbereiche ---------- */
-.marken{ background:var(--ink-deep); color:var(--paper); padding:clamp(40px,5vw,64px) 0; }
-.marken-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,32px); }
+/* Markenbereich: unten knapper, weil die Fusszeile direkt anschliesst
+   und dieselbe Farbe hat. */
+.marken{ background:var(--ink-deep); color:var(--paper); padding:clamp(40px,5vw,64px) 0 clamp(28px,3.4vw,44px); }
+.marken-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2.2vw,24px); }
+/* Markenkachel: echtes Foto als Grund, Schriftzug darueber, ganze
+   Kachel klickbar. Vorher war es ein leerer Kasten mit Logo und Text. */
 .marke{
-  display:flex; flex-direction:column; gap:var(--s3);
-  padding:clamp(24px,3vw,36px);
-  border:1px solid var(--line-dark); background:rgba(245,245,244,.03);
+  position:relative; display:flex; flex-direction:column;
+  border:1px solid var(--line-dark); overflow:hidden;
+  background:var(--ink);
+  transition:border-color .3s var(--ease), transform .3s var(--ease);
 }
-.marke:hover{ border-color:var(--copper); }
-.marke img{ width:min(220px,70%); height:auto; display:block; }
-.marke p{ color:rgba(245,245,244,.78); line-height:1.65; margin:0; flex:1; }
+.marke:hover, .marke:focus-within{ border-color:var(--copper); transform:translateY(-4px); }
+.marke-bild{ position:relative; aspect-ratio:16/8; overflow:hidden; background:var(--ink-deep); }
+.marke-bild img.foto{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  filter:grayscale(1) brightness(.5) contrast(1.1);
+  transform:scale(1.04);
+  transition:transform .7s var(--ease), filter .7s var(--ease);
+}
+.marke:hover .marke-bild img.foto{ transform:scale(1.1); filter:grayscale(.55) brightness(.58) contrast(1.1); }
+/* Duoton in Markenfarbe ueber dem Foto */
+.marke-bild::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(170deg, rgba(10,10,10,.25), var(--copper-dim));
+  mix-blend-mode:color; opacity:.6;
+}
+.marke-bild::before{
+  content:""; position:absolute; inset:0; z-index:2;
+  background:linear-gradient(180deg, rgba(10,10,10,.1) 40%, rgba(10,10,10,.75));
+}
+.marke-schrift{
+  position:absolute; left:clamp(18px,2.4vw,26px); bottom:clamp(14px,2vw,20px); z-index:3;
+  width:min(200px,54%); height:auto; display:block;
+}
+.marke-text{ display:flex; flex-direction:column; gap:var(--s2); padding:clamp(20px,2.6vw,28px); flex:1; }
+.marke-text p{ color:rgba(245,245,244,.78); line-height:1.6; margin:0; flex:1; font-size:.95rem; }
 .marke .btn{ align-self:flex-start; margin-top:auto; }
+/* Ganze Kachel klickbar, Knopf bleibt sichtbares Ziel */
+.marke-link{ position:absolute; inset:0; z-index:4; }
+.marke-link span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); }
 
 /* ---------- Mobil ---------- */
 @media (max-width:860px){
@@ -132,4 +200,66 @@
   .person{ grid-template-columns:1fr; }
   .person:nth-child(even) .person-text{ order:0; }
   .person-bilder{ grid-template-columns:repeat(2,1fr); }
+}
+
+/* Hero-Foto bewegt sich beim Scrollen leicht mit (nur wenn erwuenscht) */
+@media (prefers-reduced-motion:no-preference){
+  .hero-home .photo-loop{ will-change:transform; }
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-home h1, .hero-home .claim .wort, .hazard{ animation:none !important; opacity:1 !important; transform:none !important; filter:none !important; }
+  .hero-scroll{ animation:none; }
+  .marke:hover{ transform:none; }
+  .marke:hover .marke-bild img.foto{ transform:scale(1.04); }
+}
+
+/* ------------------------------------------------------------------
+   Über uns neu geordnet. Vorher stand links eine Spalte mit rund 40
+   Aufzaehlungspunkten untereinander - eine Textwand. Jetzt zuerst der
+   Fliesstext mit Bild, darunter die Qualifikationen als Kartenraster.
+   Kein Wort geaendert, nur anders angeordnet.
+   ------------------------------------------------------------------ */
+.ueberuns-kopf{
+  display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  gap:clamp(24px,4vw,56px); align-items:start;
+  margin-top:var(--s4);
+}
+.ueberuns-kopf > *{ min-width:0; }
+.ueberuns-text p{ margin:0 0 var(--s2); line-height:1.7; max-width:62ch; }
+.ueberuns-text p:first-child{ font-size:1.08rem; }
+.ueberuns-text strong{ color:var(--ink); }
+
+.quali-ueberschrift{
+  margin:clamp(32px,4vw,52px) 0 var(--s3);
+  font-size:1.1rem;
+  padding-bottom:8px; border-bottom:2px solid var(--ink); display:inline-block;
+}
+.quali-raster{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr));
+  gap:var(--s2);
+}
+.quali{
+  padding:var(--s3); background:#fff; border:1px solid var(--line);
+  border-top:3px solid var(--copper);
+  transition:transform .26s var(--ease), box-shadow .26s var(--ease);
+}
+.quali:hover{ transform:translateY(-3px); box-shadow:0 10px 28px -18px rgba(20,20,20,.5); }
+.quali h3{ font-size:1rem; margin:0; line-height:1.3; }
+.quali-rolle{ margin:4px 0 10px; font-size:.82rem; color:var(--copper-dim); font-weight:600; line-height:1.4; }
+.quali-liste{ list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.quali-liste li{
+  position:relative; padding-left:15px; font-size:.88rem; color:var(--ink-soft); line-height:1.45;
+}
+.quali-liste li::before{
+  content:""; position:absolute; left:0; top:.62em; width:7px; height:1px; background:var(--copper);
+}
+
+/* "Das sind wir": Bilder oben ausrichten, sonst klaffen Luecken */
+.person{ align-items:start; }
+.person-bilder img{ aspect-ratio:4/5; }
+.person-bilder.einzeln img{ aspect-ratio:4/5; }
+
+@media (max-width:860px){
+  .ueberuns-kopf{ grid-template-columns:1fr; }
+  .ueberuns-kopf .ueberuns-bild{ order:-1; }
 }

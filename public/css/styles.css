@@ -148,7 +148,7 @@ p{margin:0;}
   transition:opacity .2s ease, transform .2s ease, visibility .2s;
 }
 .site-nav .has-sub:hover .sub-menu{ opacity:1; visibility:visible; pointer-events:auto; transform:translateX(-50%) translateY(0); }
-.sub-menu-group h4{ font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); margin-bottom:var(--s2); font-family:var(--font-body); font-weight:700; }
+.sub-menu-group .sub-menu-titel{ font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); margin-bottom:var(--s2); font-family:var(--font-body); font-weight:700; }
 .sub-menu-group ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
 .sub-menu-group a{ display:block; padding:6px 0; font-weight:500; color:var(--ink); }
 .sub-menu-group a:hover{ color:var(--copper); }
@@ -438,13 +438,20 @@ a:hover .photo-frame img, .service-card:hover .photo-frame img{ transform:scale(
 /* ============================================================
    FOOTER — identisch zur Ferienprogramm-Seite, um weitere Rubriken erweitert
    ============================================================ */
-footer{ background:var(--ink-deep); color:rgba(245,245,244,.5); padding-top:var(--s7); border-top:1px solid var(--line-dark); }
-.footer-grid{ display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:var(--s4); padding-bottom:var(--s6); }
+/* Fusszeile: vorher 96px Luft oben. Da der Markenbereich darueber ebenfalls
+   fast schwarz ist, entstand unten ein 160px hoher leerer schwarzer Balken
+   ohne erkennbare Trennung. Jetzt knapper und mit sichtbarer Naht. */
+footer{
+  background:var(--ink-deep); color:rgba(245,245,244,.5);
+  padding-top:clamp(36px,4.5vw,56px);
+  border-top:1px solid rgba(245,245,244,.14);
+}
+.footer-grid{ display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:var(--s4); padding-bottom:clamp(28px,3.4vw,44px); }
 @media (max-width:900px){ .footer-grid{ grid-template-columns:1fr 1fr; gap:var(--s5); } }
 @media (max-width:560px){ .footer-grid{ grid-template-columns:1fr; } }
 .footer-brand img{ height:32px; margin-bottom:var(--s2); }
 .footer-brand p{ font-size:.86rem; max-width:32ch; }
-.footer-col h4{ font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:rgba(245,245,244,.55); margin-bottom:var(--s2); font-family:var(--font-body); font-weight:700; }
+.footer-col h2{ font-size:.68rem; line-height:1.3; text-transform:uppercase; letter-spacing:.1em; color:rgba(245,245,244,.55); margin-bottom:var(--s2); font-family:var(--font-body); font-weight:700; }
 .footer-col ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
 .footer-col a{ font-size:.86rem; color:rgba(245,245,244,.7); transition:color .2s ease; }
 .footer-col a:hover{ color:var(--paper); }

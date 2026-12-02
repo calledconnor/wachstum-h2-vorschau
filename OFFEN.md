@@ -111,15 +111,20 @@ Dasselbe gilt fuer `/defence/`: dort traegt jetzt ein echtes Foto aus dem
 Training den Hero, aber weitere echte Aufnahmen aus Kinder-, Erwachsenen- und
 Muay-Thai-Training wuerden die Seite deutlich tragfaehiger machen.
 
-### A-10 · Foto von Henrik Bornhöft
-Unter „Nils Hadenfeld" haengen live vier Fotos, von denen mindestens zwei
-andere Personen zeigen. Welche Person auf welchem Bild ist, laesst sich von
-aussen nicht sicher sagen — deshalb wurden nur die eindeutig benannten Dateien
-zugeordnet und Henrik Bornhoeft steht vorerst ohne Foto.
+### A-10 · Personenfotos — erledigt
+Geklaert durch Messung der Live-Seite: die Bilder stehen dort paarweise auf
+derselben Hoehe wie der jeweilige Name.
 
-Zu tun: Sagen, welches der vorhandenen Bilder Henrik zeigt, oder ein Portraet
-liefern. Gleiches gilt fuer Kim Schulz und Michèle Morell, die in der
-Team-Liste stehen, aber kein Foto haben.
+| Person | Fotos |
+|---|---|
+| Nils Hadenfeld (y 2392) | `WhatsApp-2023` + `Nils-neu-1` (y 2366) |
+| Henrik Bornhoeft (y 2980) | `bild2-sw` + `bild-1-sw` (y 2954) |
+| Barbara Nissen (y 3568) | `Barbara2` + `Bewerbung-1` (y 3542) |
+
+Alle drei sind jetzt korrekt zugeordnet und beschriftet. Offen bleibt nur:
+**Kim Schulz und Michèle Morell** stehen in der Qualifikationsliste, haben
+aber kein Foto. Wenn es welche gibt, bitte liefern.
+
 
 ### A-11 · PDF-Konzepte fehlen
 Live gibt es auf `/sozialkompetenz/` und `/deeskalation-amt/` je einen Button

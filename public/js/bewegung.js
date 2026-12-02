@@ -100,3 +100,26 @@
     absch.forEach(function (s) { aio.observe(s); });
   }
 })();
+
+/* ==================================================================
+   Hero-Foto bewegt sich beim Scrollen langsamer als die Seite.
+   Nur auf grossen Flaechen und nur, wenn Bewegung erwuenscht ist.
+   ================================================================== */
+(function () {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hero = document.querySelector('.hero-home .photo-loop');
+  if (!hero) return;
+  var laeuft = false;
+  function mal() {
+    var y = window.scrollY;
+    if (y < window.innerHeight * 1.2) {
+      hero.style.transform = 'translate3d(0,' + (y * 0.18).toFixed(1) + 'px,0)';
+    }
+    laeuft = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!laeuft) { laeuft = true; requestAnimationFrame(mal); }
+  }, { passive: true });
+  mal();
+})();
