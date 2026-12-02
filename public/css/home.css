@@ -114,7 +114,10 @@
 
 /* ---------- Über uns ---------- */
 .ueberuns-grid{
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr);
+  /* Die Qualifikationsliste ist mit Abstand die laengste Spalte. Sie
+     bekommt mehr Breite, der Fliesstext weniger — damit enden die drei
+     Spalten annaehernd gleich und darunter bleibt kein Loch. */
+  display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);
   gap:clamp(24px,4vw,52px); align-items:start;
 }
 .person-liste{ display:grid; gap:var(--s4); }
@@ -150,51 +153,87 @@
 /* ---------- Vier Markenbereiche ---------- */
 /* Markenbereich: unten knapper, weil die Fusszeile direkt anschliesst
    und dieselbe Farbe hat. */
-.marken{ background:var(--ink-deep); color:var(--paper); padding:clamp(40px,5vw,64px) 0 clamp(28px,3.4vw,44px); }
-.marken-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2.2vw,24px); }
-/* Markenkachel: echtes Foto als Grund, Schriftzug darueber, ganze
-   Kachel klickbar. Vorher war es ein leerer Kasten mit Logo und Text. */
+/* ------------------------------------------------------------------
+   Markenabschnitt — Aufbau wie auf der Live-Seite
+   Dort liegen vier weisse Karten (6 px Radius, Logo oben, Text im
+   Blocksatz, oranger Knopf) vor einem grossen Hintergrundbild mit
+   background-attachment:fixed.
+
+   Das Foto der Live-Seite ist nur 340 x 227 px gross und wird auf
+   volle Breite gezogen — sichtbar unscharf. Hier steht dasselbe Motiv
+   als Vektorgrafik: scharf in jeder Groesse und in vier Ebenen, die
+   sich beim Scrollen verschieden schnell bewegen. Das ersetzt den
+   fixed-Trick, der auf iOS ohnehin nicht greift.
+   ------------------------------------------------------------------ */
+.marken{
+  --grund-oben:#CCD4C8; --grund-mitte:#B2BCAC; --grund-unten:#8E9A88;
+  --grund-licht:#F4F7F1;
+  --grund-blatt-fern:#A3B09D; --grund-blatt-mitte:#87957F;
+  --grund-blatt-nah:#5F6E59; --grund-blatt-nah2:#6E7D67;
+  --grund-rippe:#47523F; --grund-stiel:#4F5B48; --grund-halm:#6B7865;
+  position:relative; isolation:isolate; overflow:hidden;
+  padding:clamp(56px,6.5vw,104px) 0;
+  color:var(--ink);
+}
+.marken-grund{ position:absolute; inset:0; z-index:0; }
+.marken-grund-svg{ display:block; width:100%; height:100%; }
+.marken .wrap{ position:relative; z-index:1; }
+
+/* Die vier Ebenen treiben unterschiedlich schnell — daraus entsteht Tiefe */
+.grund-ebene{
+  transform:translate3d(0, calc(var(--grund-scroll,0px) * var(--t)), 0);
+  will-change:transform;
+}
+.grund-ebene--fern { --t:.10; animation:grundTreibenA 64s ease-in-out infinite alternate; }
+.grund-ebene--mitte{ --t:.26; animation:grundTreibenB 48s ease-in-out infinite alternate; }
+.grund-ebene--keim { --t:.46; animation:grundWiegen   22s ease-in-out infinite alternate; }
+.grund-ebene--halme{ --t:.72; animation:grundTreibenB 30s ease-in-out infinite alternate reverse; }
+@keyframes grundTreibenA{ from{ translate:0 0; } to{ translate:-26px 12px; } }
+@keyframes grundTreibenB{ from{ translate:0 0; } to{ translate:18px -10px; } }
+@keyframes grundWiegen  { from{ rotate:-.8deg; } to{ rotate:.8deg; } }
+.grund-ebene--keim{ transform-box:fill-box; transform-origin:50% 100%; }
+
+.marken-grid{
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(14px,1.6vw,24px); align-items:stretch;
+}
 .marke{
-  position:relative; display:flex; flex-direction:column;
-  border:1px solid var(--line-dark); overflow:hidden;
-  background:var(--ink);
-  transition:border-color .3s var(--ease), transform .3s var(--ease);
+  display:flex; flex-direction:column; gap:var(--s2);
+  background:#fff; border-radius:6px;
+  padding:35px 32px 24px;
+  box-shadow:0 20px 44px -30px rgba(10,10,10,.55);
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease);
 }
-.marke:hover, .marke:focus-within{ border-color:var(--copper); transform:translateY(-4px); }
-.marke-bild{ position:relative; aspect-ratio:16/8; overflow:hidden; background:var(--ink-deep); }
-.marke-bild img.foto{
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  filter:grayscale(1) brightness(.5) contrast(1.1);
-  transform:scale(1.04);
-  transition:transform .7s var(--ease), filter .7s var(--ease);
+.marke:hover, .marke:focus-within{
+  transform:translateY(-6px);
+  box-shadow:0 30px 60px -32px rgba(10,10,10,.6);
 }
-.marke:hover .marke-bild img.foto{ transform:scale(1.1); filter:grayscale(.55) brightness(.58) contrast(1.1); }
-/* Duoton in Markenfarbe ueber dem Foto */
-.marke-bild::after{
-  content:""; position:absolute; inset:0;
-  background:linear-gradient(170deg, rgba(10,10,10,.25), var(--copper-dim));
-  mix-blend-mode:color; opacity:.6;
+.marke-logo{
+  display:block; width:min(250px,100%); height:auto;
+  margin:0 auto var(--s2);
 }
-.marke-bild::before{
-  content:""; position:absolute; inset:0; z-index:2;
-  background:linear-gradient(180deg, rgba(10,10,10,.1) 40%, rgba(10,10,10,.75));
+.marke p{
+  margin:0; flex:1;
+  text-align:justify; hyphens:auto;
+  font-size:.92rem; line-height:1.65; color:var(--ink-soft);
 }
-.marke-schrift{
-  position:absolute; left:clamp(18px,2.4vw,26px); bottom:clamp(14px,2vw,20px); z-index:3;
-  width:min(200px,54%); height:auto; display:block;
+.marke-knopf{
+  align-self:center; border-radius:3px; margin-top:var(--s2);
 }
-.marke-text{ display:flex; flex-direction:column; gap:var(--s2); padding:clamp(20px,2.6vw,28px); flex:1; }
-.marke-text p{ color:rgba(245,245,244,.78); line-height:1.6; margin:0; flex:1; font-size:.95rem; }
-/* Die Kachel ist dunkel. btn-outline zeichnet mit der Tintenfarbe und war
-   dadurch auf schwarzem Grund praktisch unsichtbar. */
-.marke .btn{
-  align-self:flex-start; margin-top:auto;
-  border-color:rgba(245,245,244,.38); color:var(--paper);
+.nur-lesen{
+  position:absolute; width:1px; height:1px;
+  overflow:hidden; clip-path:inset(50%); white-space:nowrap;
 }
-.marke:hover .btn, .marke:focus-within .btn{ border-color:var(--paper); background:rgba(245,245,244,.08); }
-/* Ganze Kachel klickbar, Knopf bleibt sichtbares Ziel */
-.marke-link{ position:absolute; inset:0; z-index:4; }
-.marke-link span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); }
+
+@media (max-width:1100px){ .marken-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:620px){
+  .marken-grid{ grid-template-columns:1fr; }
+  .marke{ padding:28px 24px 20px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .grund-ebene{ animation:none; transform:none; }
+  .marke:hover{ transform:none; }
+}
 
 /* ---------- Mobil ---------- */
 @media (max-width:860px){
@@ -217,7 +256,6 @@
   .hero-home h1, .hero-home .claim .wort, .hazard{ animation:none !important; opacity:1 !important; transform:none !important; filter:none !important; }
   .hero-scroll{ animation:none; }
   .marke:hover{ transform:none; }
-  .marke:hover .marke-bild img.foto{ transform:scale(1.04); }
 }
 
 
@@ -302,4 +340,23 @@
   .hero-home .photo-loop .hero-wechsel{ transition:none; }
   .kunden-list:hover a{ opacity:1; }
   .kunden-list a[data-hero-bild]::after{ transition:none; }
+}
+
+/* ------------------------------------------------------------------
+   Leerraum in „Über uns"
+   Die drei Spalten sind von Natur aus ungleich lang: die
+   Qualifikationsliste misst 1215 px, der Fliesstext 841, die Szene 414.
+   Rechts blieben dadurch 800 px Nichts. Statt den Aufbau zu aendern,
+   wandert die Szene jetzt mit: sie bleibt am oberen Rand stehen,
+   solange die Liste daneben weiterlaeuft. Der Leerraum verschwindet,
+   ohne dass ein Block seinen Platz wechselt.
+   ------------------------------------------------------------------ */
+@media (min-width:1000px){
+  .ueberuns-bild{
+    position:sticky;
+    top:calc(var(--kopfhoehe, 76px) + 24px);
+  }
+  /* Der Fliesstext endet frueher als die Liste. Damit darunter kein
+     zweites Loch entsteht, darf er den Rest der Spalte ausfuellen. */
+  .ueberuns-text{ padding-bottom:var(--s3); }
 }

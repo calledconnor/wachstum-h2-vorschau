@@ -3,6 +3,7 @@
    8pt-Raster, Hairlines statt Schatten, scharfe Kanten statt Bento.
    ============================================================ */
 :root{
+  --kopfhoehe:76px;   /* Hoehe des festen Seitenkopfs, fuer sticky-Elemente */
   --ink:        #141414;
   --ink-soft:   #1F1F1F;
   --ink-deep:   #0A0A0A;

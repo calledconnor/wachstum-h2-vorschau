@@ -216,6 +216,43 @@ Nach dem Livegang: neue Sitemap einreichen und eine **eigene Property fuer
 
 ---
 
+### B-8 · Sicherheit: was ausserhalb dieser Seite liegt
+
+Die neue Seite selbst ist statisch und bietet kaum Angriffsflaeche
+(Einzelheiten im CHANGELOG, Runde 10). Das Risiko liegt woanders:
+
+1. **Der WooCommerce-Shop** auf `shop.wachstum-hoch-zwei.de` ist
+   weiterhin WordPress — also Datenbank, Anmeldung, Plugins. Dort
+   gehoert hin: Zwei-Faktor-Anmeldung fuer alle Konten, automatische
+   Updates fuer Kern und Plugins, eine Begrenzung der Anmeldeversuche
+   und regelmaessige Sicherungen, die **ausserhalb** des Servers liegen.
+2. **Cloudflare** bringt eine Firewall mit. Sinnvoll sind eine Regel,
+   die `wp-login.php` und `xmlrpc.php` auf der Shop-Subdomain nur aus
+   Deutschland erlaubt, und „Bot Fight Mode".
+3. **Domain**: Registrar-Sperre (Transfer Lock) einschalten und die
+   DNS-Eintraege mit DNSSEC absichern.
+4. **E-Mail**: SPF, DKIM und DMARC fuer `wachstum-h2.de` pruefen —
+   sonst kann jeder Mails im Namen der Akademie verschicken. Das ist
+   der haeufigste Angriff auf kleine Betriebe.
+
+Nichts davon kann ich von hier aus erledigen, alles braucht Zugaenge.
+
+### B-9 · Drei Angaben fuer Google, die ich nicht erfinden darf
+
+Die strukturierten Daten sind vollstaendig und gueltig. Drei Felder
+wuerde Google aber zusaetzlich auswerten, und sie fehlen, weil sie
+nirgends stehen:
+
+* **`openingHours`** — die Oeffnungszeiten der Akademie (nicht die
+  Trainingszeiten, die stehen schon im Plan).
+* **`geo`** — Breiten- und Laengengrad der Fehmarnstrasse 16. Ich
+  setze keine Koordinaten, die ich nicht belegen kann.
+* **`priceRange`** — eine grobe Preisspanne, z. B. „€€".
+
+Dazu: ein **Google-Unternehmensprofil** (frueher „My Business") ist
+fuer die oertliche Suche wichtiger als jede Angabe im Quelltext. Wenn
+es eins gibt, sollte es in `sameAs` verlinkt werden.
+
 ## C. Noch nicht erledigt
 
 ### Geprueft und in Ordnung

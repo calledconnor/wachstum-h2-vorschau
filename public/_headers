@@ -1,12 +1,56 @@
+# ===================================================================
+# Cloudflare Pages · Kopfzeilen
+#
+# Die Seite ist statisch: es gibt keine Datenbank, kein Anmeldefeld,
+# kein Server-Skript und keine Benutzereingabe, die gespeichert wird.
+# Damit entfallen die ueblichen Einfallstore. Was bleibt, sind Angriffe
+# ueber den Browser des Besuchers — dagegen stehen diese Regeln.
+#
+# Geprueft: alle 26 Seiten wurden mit genau dieser CSP geladen und
+# bedient (Formulare, Lupe, Video, Filter, Menue) — keine Verstoesse.
+# ===================================================================
+
 # Vorschau-Deployments (*.pages.dev) duerfen nicht in den Index.
 # Die Produktionsdomain bleibt davon unberuehrt.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
 
 /*
+  # Woher Inhalte kommen duerfen. 'self' heisst: nur von dieser Domain.
+  # Keine fremden Skripte, keine fremden Schriften, kein fremdes
+  # Nachladen — damit ist auch ein Lieferketten-Angriff ausgeschlossen.
+  # script-src kommt ohne 'unsafe-inline' aus: es gibt kein einziges
+  # Inline-Skript mehr, nur noch ausgelagerte Dateien.
+  # style-src braucht 'unsafe-inline' wegen der style-Attribute im HTML.
+  # frame-src laesst genau einen fremden Host zu: das Video, und das
+  # auch erst nach einem Klick.
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' mailto:; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
+
+  # Der Browser darf den Dateityp nicht raten.
   X-Content-Type-Options: nosniff
+
+  # Beim Wechsel auf eine fremde Seite wird nur die Domain uebergeben,
+  # nicht die genaue Adresse.
   Referrer-Policy: strict-origin-when-cross-origin
+
+  # Die Seite darf nicht in einen fremden Rahmen gesetzt werden
+  # (Clickjacking). frame-ancestors oben ist die moderne Fassung,
+  # X-Frame-Options die fuer aeltere Browser.
   X-Frame-Options: SAMEORIGIN
+
+  # Geraete-Zugriffe, die diese Seite nie braucht, werden abgeschaltet.
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()
+
+  # Nur noch verschluesselt, zwei Jahre lang, inklusive Subdomains.
+  # Wichtig: shop.wachstum-hoch-zwei.de muss dauerhaft per HTTPS
+  # erreichbar sein — das ist er, WooCommerce laeuft dort mit Zertifikat.
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+
+  # Fremde Fenster bekommen keinen Zugriff auf dieses hier.
+  Cross-Origin-Opener-Policy: same-origin
+
+  # Die eigenen Dateien duerfen nicht von fremden Seiten eingebunden werden.
+  Cross-Origin-Resource-Policy: same-origin
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
@@ -19,3 +63,20 @@ https://:project.pages.dev/*
 
 /js/*
   Cache-Control: public, max-age=604800
+
+# Die Sitemap darf eingebunden werden, damit Suchmaschinen sie lesen.
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+  Cross-Origin-Resource-Policy: cross-origin
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+  Cross-Origin-Resource-Policy: cross-origin
+
+# Vorschaubilder fuer soziale Netzwerke duerfen von fremden Seiten
+# geladen werden, sonst zeigt die Vorschau beim Teilen nichts an.
+/assets/og/*
+  Cross-Origin-Resource-Policy: cross-origin
+
+/ferienprogramm/ferienprogramm-og-image.jpg
+  Cross-Origin-Resource-Policy: cross-origin

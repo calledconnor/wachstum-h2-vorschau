@@ -42,11 +42,25 @@
         '?subject=' + encodeURIComponent(betreff) +
         '&body=' + encodeURIComponent(zeilen.join('\n'));
 
-      if (hinweis) {
+      window.location.href = link;
+
+      /* Ein Erfolgsfeld, falls die Seite eines mitbringt — sonst nur der
+         Hinweis unter dem Formular. Beides sagt dasselbe: die Mail ist
+         vorbereitet, abgeschickt wird sie vom Mailprogramm. */
+      var erfolg = form.getAttribute('data-erfolg')
+        ? document.querySelector(form.getAttribute('data-erfolg')) : null;
+      if (erfolg) {
+        form.style.display = 'none';
+        form.classList.add('hidden');
+        if (hinweis) hinweis.style.display = 'none';
+        erfolg.style.display = 'flex';
+        erfolg.classList.add('show', 'in');
+        erfolg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (hinweis) {
         hinweis.textContent = 'Dein Mailprogramm öffnet sich mit der fertigen Nachricht. ' +
           'Falls nicht: schreib direkt an ' + ziel + '.';
       }
-      window.location.href = link;
+      form.dispatchEvent(new CustomEvent('formular:gesendet', { bubbles: true }));
     });
   });
 })();

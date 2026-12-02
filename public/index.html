@@ -592,51 +592,68 @@
   </section>
 
   <section class="marken">
+<div class="marken-grund" aria-hidden="true">
+    <svg viewBox="0 0 1600 920" preserveAspectRatio="xMidYMid slice" class="marken-grund-svg">
+      <defs>
+        <linearGradient id="grund-himmel" x1="0" y1="0" x2=".3" y2="1">
+          <stop offset="0"   stop-color="var(--grund-oben)"/>
+          <stop offset=".55" stop-color="var(--grund-mitte)"/>
+          <stop offset="1"   stop-color="var(--grund-unten)"/>
+        </linearGradient>
+        <radialGradient id="grund-licht" cx="52%" cy="28%" r="62%">
+          <stop offset="0" stop-color="var(--grund-licht)" stop-opacity=".9"/>
+          <stop offset="1" stop-color="var(--grund-licht)" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="grund-rand" cx="50%" cy="50%" r="72%">
+          <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1"   stop-color="#000" stop-opacity=".34"/>
+        </radialGradient>
+        <filter id="grund-weit"   x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="34"/></filter>
+        <filter id="grund-mittel" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="13"/></filter>
+      </defs>
+  
+      <rect width="1600" height="920" fill="url(#grund-himmel)"/>
+      <rect width="1600" height="920" fill="url(#grund-licht)"/>
+  
+      <g class="grund-ebene grund-ebene--fern">
+        <g transform="translate(-230 300) rotate(-8)" opacity=".9" filter="url(#grund-weit)"><path d="M0 0 C158 -340 634 -306 880 0 C634 306 158 340 0 0 Z" fill="var(--grund-blatt-fern)"/><path d="M4 0 L874 0" stroke="var(--grund-rippe)" stroke-width="15.3" opacity=".45" fill="none"/></g><g transform="translate(1180 120) rotate(22)" opacity=".9" filter="url(#grund-weit)"><path d="M0 0 C162 -360 648 -324 900 0 C648 324 162 360 0 0 Z" fill="var(--grund-blatt-fern)"/><path d="M4 0 L894 0" stroke="var(--grund-rippe)" stroke-width="16.2" opacity=".45" fill="none"/></g><g transform="translate(-180 760) rotate(-34)" opacity=".9" filter="url(#grund-weit)"><path d="M0 0 C148 -320 590 -288 820 0 C590 288 148 320 0 0 Z" fill="var(--grund-blatt-fern)"/><path d="M4 0 L814 0" stroke="var(--grund-rippe)" stroke-width="14.4" opacity=".45" fill="none"/></g><g transform="translate(1240 820) rotate(26)" opacity=".9" filter="url(#grund-weit)"><path d="M0 0 C140 -300 562 -270 780 0 C562 270 140 300 0 0 Z" fill="var(--grund-blatt-fern)"/><path d="M4 0 L774 0" stroke="var(--grund-rippe)" stroke-width="13.5" opacity=".45" fill="none"/></g><g transform="translate(380 -60) rotate(52)" opacity=".9" filter="url(#grund-weit)"><path d="M0 0 C126 -280 504 -252 700 0 C504 252 126 280 0 0 Z" fill="var(--grund-blatt-fern)"/><path d="M4 0 L694 0" stroke="var(--grund-rippe)" stroke-width="12.6" opacity=".45" fill="none"/></g><g transform="translate(1020 980) rotate(-140)" opacity=".9" filter="url(#grund-weit)"><path d="M0 0 C137 -300 547 -270 760 0 C547 270 137 300 0 0 Z" fill="var(--grund-blatt-fern)"/><path d="M4 0 L754 0" stroke="var(--grund-rippe)" stroke-width="13.5" opacity=".45" fill="none"/></g>
+      </g>
+      <g class="grund-ebene grund-ebene--mitte">
+        <g transform="translate(-90 540) rotate(-22)" opacity=".85" filter="url(#grund-mittel)"><path d="M0 0 C101 -200 403 -180 560 0 C403 180 101 200 0 0 Z" fill="var(--grund-blatt-mitte)"/><path d="M4 0 L554 0" stroke="var(--grund-rippe)" stroke-width="9.0" opacity=".45" fill="none"/></g><g transform="translate(1340 430) rotate(18)" opacity=".85" filter="url(#grund-mittel)"><path d="M0 0 C94 -185 374 -166 520 0 C374 166 94 185 0 0 Z" fill="var(--grund-blatt-mitte)"/><path d="M4 0 L514 0" stroke="var(--grund-rippe)" stroke-width="8.3" opacity=".45" fill="none"/></g><g transform="translate(90 150) rotate(34)" opacity=".85" filter="url(#grund-mittel)"><path d="M0 0 C85 -165 338 -148 470 0 C338 148 85 165 0 0 Z" fill="var(--grund-blatt-mitte)"/><path d="M4 0 L464 0" stroke="var(--grund-rippe)" stroke-width="7.4" opacity=".45" fill="none"/></g><g transform="translate(1420 760) rotate(-24)" opacity=".85" filter="url(#grund-mittel)"><path d="M0 0 C90 -180 360 -162 500 0 C360 162 90 180 0 0 Z" fill="var(--grund-blatt-mitte)"/><path d="M4 0 L494 0" stroke="var(--grund-rippe)" stroke-width="8.1" opacity=".45" fill="none"/></g><g transform="translate(560 40) rotate(8)" opacity=".85" filter="url(#grund-mittel)"><path d="M0 0 C76 -150 302 -135 420 0 C302 135 76 150 0 0 Z" fill="var(--grund-blatt-mitte)"/><path d="M4 0 L414 0" stroke="var(--grund-rippe)" stroke-width="6.8" opacity=".45" fill="none"/></g><g transform="translate(900 900) rotate(-168)" opacity=".85" filter="url(#grund-mittel)"><path d="M0 0 C83 -165 331 -148 460 0 C331 148 83 165 0 0 Z" fill="var(--grund-blatt-mitte)"/><path d="M4 0 L454 0" stroke="var(--grund-rippe)" stroke-width="7.4" opacity=".45" fill="none"/></g>
+      </g>
+      <g class="grund-ebene grund-ebene--keim">
+        <path d="M120 900 C116 790 118 720 126 660" stroke="var(--grund-stiel)" stroke-width="9" stroke-linecap="round" fill="none"/><g transform="translate(126 660) rotate(-38)" opacity="1"><path d="M0 0 C41 -94 166 -85 230 0 C166 85 41 94 0 0 Z" fill="var(--grund-blatt-nah)"/><path d="M4 0 L224 0" stroke="var(--grund-rippe)" stroke-width="4.2" opacity=".45" fill="none"/></g><g transform="translate(124 664) rotate(206)" opacity="1"><path d="M0 0 C38 -86 153 -77 212 0 C153 77 38 86 0 0 Z" fill="var(--grund-blatt-nah)"/><path d="M4 0 L206 0" stroke="var(--grund-rippe)" stroke-width="3.9" opacity=".45" fill="none"/></g><g transform="translate(128 706) rotate(-10)" opacity=".92"><path d="M0 0 C25 -56 101 -50 140 0 C101 50 25 56 0 0 Z" fill="var(--grund-blatt-nah2)"/><path d="M4 0 L134 0" stroke="var(--grund-rippe)" stroke-width="2.5" opacity=".45" fill="none"/></g><g transform="translate(122 716) rotate(178)" opacity=".92"><path d="M0 0 C23 -52 92 -47 128 0 C92 47 23 52 0 0 Z" fill="var(--grund-blatt-nah2)"/><path d="M4 0 L122 0" stroke="var(--grund-rippe)" stroke-width="2.3" opacity=".45" fill="none"/></g><path d="M1470 910 C1476 820 1474 770 1466 724" stroke="var(--grund-stiel)" stroke-width="7" stroke-linecap="round" fill="none"/><g transform="translate(1466 724) rotate(-146)" opacity=".95"><path d="M0 0 C32 -72 130 -65 180 0 C130 65 32 72 0 0 Z" fill="var(--grund-blatt-nah)"/><path d="M4 0 L174 0" stroke="var(--grund-rippe)" stroke-width="3.2" opacity=".45" fill="none"/></g><g transform="translate(1468 728) rotate(-34)" opacity=".95"><path d="M0 0 C30 -68 120 -61 166 0 C120 61 30 68 0 0 Z" fill="var(--grund-blatt-nah)"/><path d="M4 0 L160 0" stroke="var(--grund-rippe)" stroke-width="3.1" opacity=".45" fill="none"/></g>
+      </g>
+      <g class="grund-ebene grund-ebene--halme">
+        <path d="M1111 920 Q1112 769 1114 669" stroke="var(--grund-halm)" stroke-width="5.6" stroke-linecap="round" fill="none" opacity="0.39"/><path d="M1655 920 Q1635 823 1605 758" stroke="var(--grund-halm)" stroke-width="4.3" stroke-linecap="round" fill="none" opacity="0.34"/><path d="M517 920 Q495 825 462 762" stroke="var(--grund-halm)" stroke-width="4.6" stroke-linecap="round" fill="none" opacity="0.36"/><path d="M928 920 Q904 832 868 774" stroke="var(--grund-halm)" stroke-width="4.0" stroke-linecap="round" fill="none" opacity="0.44"/><path d="M621 920 Q638 775 663 678" stroke="var(--grund-halm)" stroke-width="5.1" stroke-linecap="round" fill="none" opacity="0.28"/><path d="M1198 920 Q1192 772 1183 674" stroke="var(--grund-halm)" stroke-width="6.3" stroke-linecap="round" fill="none" opacity="0.35"/><path d="M1515 920 Q1532 764 1556 660" stroke="var(--grund-halm)" stroke-width="7.8" stroke-linecap="round" fill="none" opacity="0.33"/><path d="M887 920 Q904 775 929 678" stroke="var(--grund-halm)" stroke-width="5.0" stroke-linecap="round" fill="none" opacity="0.30"/><path d="M1025 920 Q1036 843 1053 791" stroke="var(--grund-halm)" stroke-width="3.0" stroke-linecap="round" fill="none" opacity="0.41"/><path d="M776 920 Q774 841 773 788" stroke="var(--grund-halm)" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.38"/><path d="M1484 920 Q1506 760 1538 654" stroke="var(--grund-halm)" stroke-width="4.2" stroke-linecap="round" fill="none" opacity="0.26"/><path d="M600 920 Q612 842 629 790" stroke="var(--grund-halm)" stroke-width="4.3" stroke-linecap="round" fill="none" opacity="0.29"/><path d="M442 920 Q455 810 475 737" stroke="var(--grund-halm)" stroke-width="5.3" stroke-linecap="round" fill="none" opacity="0.36"/><path d="M1112 920 Q1095 849 1071 802" stroke="var(--grund-halm)" stroke-width="6.4" stroke-linecap="round" fill="none" opacity="0.51"/><path d="M132 920 Q133 847 133 798" stroke="var(--grund-halm)" stroke-width="6.3" stroke-linecap="round" fill="none" opacity="0.26"/><path d="M703 920 Q679 824 644 761" stroke="var(--grund-halm)" stroke-width="3.9" stroke-linecap="round" fill="none" opacity="0.35"/><path d="M754 920 Q761 842 771 790" stroke="var(--grund-halm)" stroke-width="7.4" stroke-linecap="round" fill="none" opacity="0.49"/><path d="M76 920 Q83 784 94 693" stroke="var(--grund-halm)" stroke-width="3.0" stroke-linecap="round" fill="none" opacity="0.38"/><path d="M1069 920 Q1093 751 1129 639" stroke="var(--grund-halm)" stroke-width="5.8" stroke-linecap="round" fill="none" opacity="0.46"/><path d="M1589 920 Q1590 831 1591 772" stroke="var(--grund-halm)" stroke-width="3.3" stroke-linecap="round" fill="none" opacity="0.52"/><path d="M1071 920 Q1054 831 1029 772" stroke="var(--grund-halm)" stroke-width="5.6" stroke-linecap="round" fill="none" opacity="0.51"/><path d="M191 920 Q192 819 193 752" stroke="var(--grund-halm)" stroke-width="4.3" stroke-linecap="round" fill="none" opacity="0.56"/>
+      </g>
+  
+      <rect width="1600" height="920" fill="url(#grund-rand)"/>
+    </svg>
+  </div>
     <div class="wrap">
       <div class="marken-grid">
         <article class="marke reveal">
-          <div class="marke-bild">
-            <img class="foto" src="/assets/bilder/defence-training-echt.webp" alt="" width="709" height="531" loading="lazy" decoding="async">
-            <img class="marke-schrift" src="/assets/bilder/marke-defence.webp" alt="Wh2-defence" width="726" height="332" loading="lazy" decoding="async">
-          </div>
-          <div class="marke-text">
-            <p>Wachstum² - defense soll in erster Linie realistisch sein. Neben den physischen Fähigkeiten, werden auch taktische Möglichkeiten geschult, um damit die Gefahrensituation einschätzen zu können. Unser Ziel ist es die körperliche Auseinandersetzung gar nicht erst entstehen zu lassen.<br>Ein weiterer Fokus, gerade in den Kinder- und Jugendtrainings ist die Selbstbehauptung.<br>Als Kampfkunstsystem schulen wir Wing Chun.</p>
-            <span class="btn btn-outline" aria-hidden="true">Mehr Infos <svg class="icon"><use href="#i-arrow"/></svg></span>
-          </div>
-          <a class="marke-link" href="/defence/"><span>Wh2-defence – mehr Infos</span></a>
+          <img class="marke-logo" src="/assets/bilder/marke-defence.webp" alt="Wh2-defence" width="726" height="332" loading="lazy" decoding="async">
+          <p>Wachstum² - defense soll in erster Linie realistisch sein. Neben den physischen Fähigkeiten, werden auch taktische Möglichkeiten geschult, um damit die Gefahrensituation einschätzen zu können. Unser Ziel ist es die körperliche Auseinandersetzung gar nicht erst entstehen zu lassen.<br>Ein weiterer Fokus, gerade in den Kinder- und Jugendtrainings ist die Selbstbehauptung.<br>Als Kampfkunstsystem schulen wir Wing Chun.</p>
+          <a class="btn btn-primary marke-knopf" href="/defence/">Mehr Infos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="nur-lesen"> – Wh2-defence – mehr Infos</span></a>
         </article>
         <article class="marke reveal">
-          <div class="marke-bild">
-            <img class="foto" src="/assets/bilder/yoga-gruppe-inklusiv.webp" alt="" width="709" height="531" loading="lazy" decoding="async">
-            <img class="marke-schrift" src="/assets/bilder/marke-selfness.webp" alt="Wh2-selfness" width="726" height="332" loading="lazy" decoding="async">
-          </div>
-          <div class="marke-text">
-            <p>Wachstum²-Selfness stellt eine enorme Unterstützung in der Bewältigung unseres Alltags und dem Weg zur Selbstverantwortung dar. Hier gilt es darum dem Körper &amp; Geist die richtigen Bausteine für die Gesunderhaltung zu liefern.<br>Für Kinder bieten wir hier kreativen Kindertanz /-yoga an. Für Erwachsene bieten wir neben unseren Yoga-Kursen regelmäßige Kurse und Events rund um das Thema Achtsamkeit und Entspannung an.</p>
-            <span class="btn btn-outline" aria-hidden="true">Mehr Infos <svg class="icon"><use href="#i-arrow"/></svg></span>
-          </div>
-          <a class="marke-link" href="/selfness/"><span>Wh2-selfness – mehr Infos</span></a>
+          <img class="marke-logo" src="/assets/bilder/marke-selfness.webp" alt="Wh2-selfness" width="726" height="332" loading="lazy" decoding="async">
+          <p>Wachstum²-Selfness stellt eine enorme Unterstützung in der Bewältigung unseres Alltags und dem Weg zur Selbstverantwortung dar. Hier gilt es darum dem Körper &amp; Geist die richtigen Bausteine für die Gesunderhaltung zu liefern.<br>Für Kinder bieten wir hier kreativen Kindertanz /-yoga an. Für Erwachsene bieten wir neben unseren Yoga-Kursen regelmäßige Kurse und Events rund um das Thema Achtsamkeit und Entspannung an.</p>
+          <a class="btn btn-primary marke-knopf" href="/selfness/">Mehr Infos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="nur-lesen"> – Wh2-selfness – mehr Infos</span></a>
         </article>
         <article class="marke reveal">
-          <div class="marke-bild">
-            <img class="foto" src="/assets/bilder/fortbildung-seminarraum.webp" alt="" width="1600" height="1163" loading="lazy" decoding="async" srcset="/assets/bilder/fortbildung-seminarraum-480.webp 480w, /assets/bilder/fortbildung-seminarraum-800.webp 800w, /assets/bilder/fortbildung-seminarraum-1200.webp 1200w, /assets/bilder/fortbildung-seminarraum.webp 1600w" sizes="100vw">
-            <img class="marke-schrift" src="/assets/bilder/marke-nextlevel.webp" alt="Wh2-next level" width="726" height="332" loading="lazy" decoding="async">
-          </div>
-          <div class="marke-text">
-            <p>Wachstum²- next level beinhaltet, neben der Gewaltprävention an Schulen, Kitas und anderen Einrichtungen, unser Fortbildungsangebot für pädagogische Fachkräfte, Behörden und Unternehmen. Neben dem Konfliktmanagement, Deeskalationsschulungen und Fortbildungen rund um die Themen Gewaltprävention und Stressmanagement können wir auf ein großes multiprofessionelles Netzwerk zurückgreifen und bieten regelmäßige Seminare zu verschiedenen Themen an.</p>
-            <span class="btn btn-outline" aria-hidden="true">Mehr Infos <svg class="icon"><use href="#i-arrow"/></svg></span>
-          </div>
-          <a class="marke-link" href="/nextlevel/"><span>Wh2-next level – mehr Infos</span></a>
+          <img class="marke-logo" src="/assets/bilder/marke-nextlevel.webp" alt="Wh2-next level" width="726" height="332" loading="lazy" decoding="async">
+          <p>Wachstum²- next level beinhaltet, neben der Gewaltprävention an Schulen, Kitas und anderen Einrichtungen, unser Fortbildungsangebot für pädagogische Fachkräfte, Behörden und Unternehmen. Neben dem Konfliktmanagement, Deeskalationsschulungen und Fortbildungen rund um die Themen Gewaltprävention und Stressmanagement können wir auf ein großes multiprofessionelles Netzwerk zurückgreifen und bieten regelmäßige Seminare zu verschiedenen Themen an.</p>
+          <a class="btn btn-primary marke-knopf" href="/nextlevel/">Mehr Infos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="nur-lesen"> – Wh2-next level – mehr Infos</span></a>
         </article>
         <article class="marke reveal">
-          <div class="marke-bild">
-            <img class="foto" src="/assets/bilder/systemische-arbeit-figuren.webp" alt="" width="850" height="478" loading="lazy" decoding="async">
-            <img class="marke-schrift" src="/assets/bilder/marke-coaching.webp" alt="Wh2-coaching" width="726" height="332" loading="lazy" decoding="async">
-          </div>
-          <div class="marke-text">
-            <p>Ob systemische Beratungen für Teams in Unternehmen und pädagogischen Einrichtungen oder für Familien. Wir helfen Probleme aus einem anderen Blickwinkel zu betrachten, um so neue lösungsorientierte Ideen zu entwickeln.<br><br>Oder möchtest du Kindern, Jugendlichen oder auch Erwachsenen helfen ihr volles Potenzial auszuschöpfen? Dann werde Wachstum² Ausbilder oder Coach! Wir bieten eine deutschlandweite, qualitative Ausbildung zum Wachstum²-Coach oder Ausbilder an.</p>
-            <span class="btn btn-outline" aria-hidden="true">Mehr Infos <svg class="icon"><use href="#i-arrow"/></svg></span>
-          </div>
-          <a class="marke-link" href="/coaching/"><span>Wh2-coaching – mehr Infos</span></a>
+          <img class="marke-logo" src="/assets/bilder/marke-coaching.webp" alt="Wh2-coaching" width="726" height="332" loading="lazy" decoding="async">
+          <p>Ob systemische Beratungen für Teams in Unternehmen und pädagogischen Einrichtungen oder für Familien. Wir helfen Probleme aus einem anderen Blickwinkel zu betrachten, um so neue lösungsorientierte Ideen zu entwickeln.<br><br>Oder möchtest du Kindern, Jugendlichen oder auch Erwachsenen helfen ihr volles Potenzial auszuschöpfen? Dann werde Wachstum² Ausbilder oder Coach! Wir bieten eine deutschlandweite, qualitative Ausbildung zum Wachstum²-Coach oder Ausbilder an.</p>
+          <a class="btn btn-primary marke-knopf" href="/coaching/">Mehr Infos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="nur-lesen"> – Wh2-coaching – mehr Infos</span></a>
         </article>
       </div>
     </div>

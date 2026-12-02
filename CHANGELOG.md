@@ -786,3 +786,124 @@ wie ein Ausdruck wirkt. Nur mit Zeigegeraet, nicht bei „weniger Bewegung".
 Beim Einsetzen der Szene hat mein Suchmuster auf allen drei Seiten ein
 schliessendes Tag mitgefressen (25 Fehler im Validator). Gefunden und
 behoben, bevor etwas gepusht wurde.
+
+---
+
+# Runde 10 · Markenabschnitt wie live, Leerraum weg, Sicherheit
+
+## Markenabschnitt: Aufbau von der Live-Seite uebernommen
+
+Die vier Kacheln waren bei mir dunkel mit Foto. Auf der Live-Seite sind
+es **vier weisse Karten** (6 px Radius, 35 px Innenabstand, Logo oben,
+Text im Blocksatz, oranger Knopf „Mehr Infos") vor einem **grossen
+Hintergrundbild**. Nachgemessen im Browser auf live, nicht geraten.
+
+Jetzt genauso — mit einem Unterschied beim Hintergrund.
+
+Das Hintergrundfoto der Live-Seite (`clipdealer_B7028112_mini.jpg`,
+Motiv „new life", ein Keimling) liegt dort **nur in 340 x 227 px** vor
+und wird mit `background-size:cover` auf volle Breite gezogen. Auf
+einem 1440er Bildschirm ist das eine vierfache Vergroesserung — sichtbar
+unscharf. Die Mediathek der Live-Seite kennt keine groessere Fassung
+(geprueft ueber die WordPress-API).
+
+Deshalb steht dort jetzt dasselbe Motiv als Vektorgrafik, gebaut von
+`werkzeuge/marken-grund-bauen.py`: zwei Keimlinge an den Raendern,
+grosse unscharfe Blattformen in den Ecken, Halme am unteren Rand,
+Lichtkegel und Vignette. Vier Ebenen bewegen sich beim Scrollen
+verschieden schnell — das ersetzt `background-attachment:fixed` der
+Live-Seite, das auf iOS ohnehin nicht greift und auf dem Desktop
+ruckelt.
+
+Die Texte, Logos und Ziele der vier Karten sind unveraendert
+uebernommen.
+
+## Leerraum in „Über uns"
+
+Die drei Spalten waren sehr ungleich lang: Qualifikationsliste 1215 px,
+Fliesstext 841 px, Bild 414 px. Rechts standen dadurch rund 800 px
+Nichts.
+
+Zwei Eingriffe, keiner aendert die Reihenfolge der Bloecke:
+
+1. Die Spaltenbreiten sind getauscht (`1.2fr 1fr 0.8fr` statt
+   `1fr 1.15fr 0.85fr`). Die laengste Spalte bekommt mehr Breite und
+   wird dadurch kuerzer, der Fliesstext laenger. Ergebnis: 1172 zu
+   1005 px statt 1215 zu 841.
+2. Die Szene bleibt beim Scrollen stehen (`position:sticky`), solange
+   die Liste daneben weiterlaeuft. Die dritte Spalte ist damit nie leer.
+
+## Sicherheit
+
+Ausgangslage: die Seite ist statisch. Keine Datenbank, kein
+Anmeldebereich, kein Server-Skript, keine gespeicherte Eingabe. Die
+ueblichen Einfallstore (SQL-Injektion, Rechteausweitung, verwundbare
+Plugins) gibt es schlicht nicht. Was bleibt, sind Angriffe ueber den
+Browser des Besuchers.
+
+**Content-Security-Policy, streng.** Damit sie ohne `'unsafe-inline'`
+fuer Skripte auskommt, wurden die letzten beiden Inline-Skripte
+ausgelagert (`js/ferienprogramm.js`, der Rest geloescht). Jetzt gilt:
+
+    script-src 'self'
+
+Kein fremdes Skript kann geladen werden, kein eingeschleuster
+`<script>`-Block wird ausgefuehrt. Damit ist auch ein
+Lieferketten-Angriff ueber ein fremdes CDN ausgeschlossen — es gibt
+keins. `frame-src` laesst genau einen fremden Host zu:
+`youtube-nocookie.com`, und das erst nach einem Klick.
+
+Geprueft: alle 26 Seiten mit genau dieser CSP geladen **und bedient**
+(Formular abschicken, Lupe oeffnen, Video starten, Trainingsplan
+filtern, Menue oeffnen) — **kein einziger Verstoss**.
+
+Dazu kommen: `X-Content-Type-Options`, `Referrer-Policy`,
+`X-Frame-Options` + `frame-ancestors` (Clickjacking),
+`Permissions-Policy` (Kamera, Mikrofon, Ort, Bezahlen, USB, Sensoren
+und Googles Topics-API alle aus), `Strict-Transport-Security`
+(zwei Jahre, inkl. Subdomains), `Cross-Origin-Opener-Policy` und
+`Cross-Origin-Resource-Policy` (mit Ausnahme fuer die
+Vorschaubilder, sonst zeigt das Teilen in sozialen Netzen nichts).
+
+**Ein echter Fehler gefunden:** Auf `/kontakt/` lag noch ein
+Skriptrest aus der formsubmit.co-Zeit. Er schickte das Formular per
+`fetch` an `form.action` — seit Runde 8 ist das `mailto:`, was nie
+funktionieren kann. Sichtbar war: Mailprogramm oeffnet sich **und**
+darunter erscheint „Da ist etwas schiefgelaufen". Aufgefallen ist es
+erst durch den CSP-Test (`connect-src` hat den Aufruf blockiert).
+Beide Formulare laufen jetzt ueber **eine** Stelle (`js/formular.js`),
+die auch das Erfolgsfeld schaltet. Dessen Text sagt jetzt die
+Wahrheit: „Fast geschafft: Dein Mailprogramm ist geoeffnet …"
+
+**Weitere Funde und Massnahmen:**
+
+| Pruefung | Ergebnis |
+|---|---|
+| `target="_blank"` ohne `rel="noopener"` | 3 gefunden (Tabnabbing), alle korrigiert |
+| Inline-Eventhandler (`onclick=` usw.) | keine |
+| `eval`, `document.write` | keine |
+| `innerHTML` mit Fremddaten | keine — nur feste Zeichenketten, Bilder ueber `createElement` |
+| unverschluesselte Links (`http://`) | keine |
+| offene Weiterleitungen | keine, alle Ziele zeigen auf die eigene Shop-Subdomain |
+| Zugangsdaten im Projekt | keine |
+| Dateien in `/public`, die nicht hingehoeren | keine |
+
+## SEO
+
+| Pruefung | Ergebnis |
+|---|---|
+| doppelte Seitentitel | keine |
+| doppelte Beschreibungen | keine |
+| Titel- und Beschreibungslaengen | alle im Rahmen (Titel ≤ 65, Beschreibung 50–165 Zeichen) |
+| `canonical` und `og:image` | auf allen Seiten, nur die 404-Seite hat bewusst keins |
+| strukturierte Daten | 25 × BreadcrumbList, 14 × LocalBusiness (eine davon zusaetzlich SportsActivityLocation), 3 × EventSeries, 2 × Event — alle gueltig, kein Pflichtfeld fehlt |
+| Sitemap | 26 Eintraege, alle mit `lastmod`, keine Dubletten, alles HTTPS |
+| 404-Seite | `noindex, follow` |
+| Weiterleitungen | alle 58 Live-Adressen haben ein Ziel |
+| Lighthouse SEO | 100 auf jeder geprueften Seite |
+
+## Nachgemessen
+
+html-validate 0 Fehler · axe-core 0 Verstoesse (26 Seiten, 390 + 1280 px)
+· keine JS-Fehler · alle JSON-LD gueltig · Lighthouse Desktop 99–100 /
+mobil 94–98, Barrierefreiheit, Beste Praxis und SEO durchgehend 100.

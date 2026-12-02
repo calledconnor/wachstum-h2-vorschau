@@ -208,7 +208,7 @@
       </div>
 
       <div class="reveal">
-        <form id="kontakt-form" data-formular="mailto" data-ziel="info@wachstum-h2.de" data-betreff="Nachricht über die Webseite" action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
+        <form id="kontakt-form" data-formular="mailto" data-erfolg="#kontakt-form-success" data-ziel="info@wachstum-h2.de" data-betreff="Nachricht über die Webseite" action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
           <div class="field-row" style="margin-bottom:var(--s3);">
             <div class="field-group">
               <label for="name">Name</label>
@@ -238,7 +238,7 @@
         </form>
         <div class="shop-note reveal" id="kontakt-form-success" style="display:none; margin-top:var(--s3);">
           <svg class="icon"><use href="#i-check"/></svg>
-          <span>Danke! Deine Nachricht ist unterwegs. Wir melden uns in der Regel innerhalb von 1–2 Werktagen.</span>
+          <span>Fast geschafft: Dein Mailprogramm ist geöffnet und die Nachricht steht fertig darin. Schick sie ab, dann melden wir uns in der Regel innerhalb von 1–2 Werktagen.</span>
         </div>
         <div class="shop-note reveal" id="kontakt-form-error" style="display:none; margin-top:var(--s3);">
           <svg class="icon"><use href="#i-close"/></svg>
@@ -334,33 +334,6 @@
   ]
 }
 </script>
-<script>
-  (function(){
-    var form = document.getElementById("kontakt-form");
-    var note = document.getElementById("kontakt-form-note");
-    var success = document.getElementById("kontakt-form-success");
-    var error = document.getElementById("kontakt-form-error");
-    if (!form) return;
-    form.addEventListener("submit", function(e){
-      e.preventDefault();
-      var btn = form.querySelector("button[type=submit]");
-      btn.disabled = true;
-      error.style.display = "none";
-      fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { "Accept": "application/json" }
-      }).then(function(res){
-        if (!res.ok) throw new Error("send failed");
-        form.style.display = "none";
-        note.style.display = "none";
-        success.style.display = "flex";
-      }).catch(function(){
-        btn.disabled = false;
-        error.style.display = "flex";
-      });
-    });
-  })();
-</script>
+
 </body>
 </html>

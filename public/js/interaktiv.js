@@ -287,3 +287,35 @@
     });
   });
 })();
+
+/* ------------------------------------------------------------------
+   8. Hintergrund des Markenabschnitts
+   Vier Ebenen bewegen sich beim Scrollen verschieden schnell. Die
+   Live-Seite macht das mit background-attachment:fixed — das ruckelt
+   und greift auf iOS gar nicht. Hier rechnet JavaScript einen Wert
+   aus, CSS verteilt ihn auf die Ebenen.
+   ------------------------------------------------------------------ */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var abschnitt = document.querySelector('.marken');
+  if (!abschnitt || !abschnitt.querySelector('.marken-grund')) return;
+
+  var sichtbar = false, laeuft = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { sichtbar = e[0].isIntersecting; },
+      { rootMargin: '150px' }).observe(abschnitt);
+  } else { sichtbar = true; }
+
+  function rechnen() {
+    laeuft = false;
+    var r = abschnitt.getBoundingClientRect();
+    /* -1 wenn der Abschnitt unten hereinkommt, +1 wenn er oben verschwindet */
+    var lage = (r.top + r.height / 2 - window.innerHeight / 2) / (window.innerHeight + r.height) * 2;
+    abschnitt.style.setProperty('--grund-scroll', (lage * -120).toFixed(1) + 'px');
+  }
+  window.addEventListener('scroll', function () {
+    if (!sichtbar || laeuft) return;
+    laeuft = true; requestAnimationFrame(rechnen);
+  }, { passive: true });
+  rechnen();
+})();
