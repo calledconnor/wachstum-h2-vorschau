@@ -700,3 +700,89 @@ Startseite. **Keine Live-Adresse ohne Ziel.**
 * Die Einwilligungsschalter der Cookie-Tabelle hatten `<label for>` ohne
   passendes Feld. Die `id` ist ergaenzt, die Schalter stehen auf `disabled`,
   weil ohne Cookie-Werkzeug nichts dahintersteckt (siehe OFFEN.md B-2).
+
+---
+
+# Runde 9 · Der Fehler mit den leeren Bildern, und mehr Bewegung
+
+## Zuerst der Fehler
+
+Auf der Vorschau fehlten Bilder — statt des Fotos stand der Alt-Text da.
+Ursache war meine eigene Aenderung aus Runde 8: `werkzeuge/vorschau-bauen.py`
+schreibt fuer die Vorschau alle wurzelrelativen Pfade (`/assets/…`) in
+relative um, weil die Seite dort unter einem Unterpfad liegt. Das Werkzeug
+kannte aber nur `src` und `href` — das neue `srcset` nicht. Der Browser
+waehlte also einen Kandidaten mit `/assets/…`, der ins Leere lief.
+
+Behoben: `vorschau-bauen.py` schreibt jeden einzelnen `srcset`-Kandidaten um
+**und** prueft ihn beim Bauen mit. Zur Kontrolle wurde die fertige Vorschau
+unter einem Unterpfad ausgeliefert und jede der 26 Seiten bei 390 und 1280 px
+geladen: **kein leeres Bild, kein HTTP-Fehler.** Genau dieser Test hat
+vorher gefehlt.
+
+## Die Schmetterlinge sind jetzt gezeichnet, nicht fotografiert
+
+An drei Stellen (`/`, `/coaching/`, `/aktuelle-kurse/`) stand ein gekauftes
+Stockfoto: Baum im Topf, Kopfsilhouette, rote Schmetterlinge. Es sass als
+rechteckiger Kasten im Text und bewegte sich nicht.
+
+Stattdessen steht dort jetzt eine selbst gebaute Vektorszene mit demselben
+Motiv. Erzeugt von `werkzeuge/szene-bauen.py` (feste Zufallsfolge, also bei
+jedem Lauf dasselbe Bild):
+
+| | Stockfoto | Szene |
+|---|---|---|
+| Dateigroesse | 43 KB WebP | ~9 KB im HTML, kein eigener Abruf |
+| Schaerfe | fest 667 x 564 | beliebig, es ist Vektor |
+| Farben | Rot, fremd zur Marke | Kupfer der Hausfarben |
+| Bewegung | keine | Krone wiegt sich, Fluegel schlagen, Falter fliegen |
+| Tiefe | flach | drei Ebenen folgen Zeiger und Scrollen verschieden stark |
+| Bedienung | — | Knopf „Schmetterlinge auffliegen lassen" |
+
+Aufbau: 62 Aeste, die gezielt auf Punkte **innerhalb** der Kopfsilhouette
+wachsen (beim ersten Versuch streuten sie polar vom Stamm weg, da blieb die
+Silhouette halb leer), 30 Blaetter, 9 Schmetterlinge in drei Tiefenstufen.
+Der Topf ist mit drei Verlaeufen und einem Glanzstreifen modelliert.
+Fuer Vorlesesoftware traegt die Szene `role="img"` mit Titel und
+Beschreibung — denselben Inhalt wie der frueherere Alt-Text.
+Bei „weniger Bewegung" steht alles still und der Knopf verschwindet.
+
+## Das Hero-Foto reagiert auf die Leistungsliste
+
+Zeigt man auf einen Eintrag in „Geschaeftskunden" oder „Privatkunden",
+blendet hinter dem Text das passende Foto ueber das Hero-Bild: bei
+„Deeskalation im Amt" die Stopp-Geste, bei „Wh2 next Level" der Seminarraum,
+bei „Wh2 selfness" das Yoga-Bild. Zehn Eintraege, zehn Fotos — alle schon
+auf der Seite vorhanden, **kein neues Bild, kein neues Wort.** Die Seite
+zeigt damit im Vorbeigehen, was hinter den Namen steckt.
+
+Technisch: die Fotos werden erst geladen, wenn man wirklich darauf zeigt.
+Mit der Tastatur geht es genauso (`focus`). Auf Geraeten ohne Zeiger
+passiert nichts.
+
+Zur Lesbarkeit: die Fotos sind unterschiedlich hell, der weisse Text muss
+auf jedem lesbar bleiben. `brightness(.38)` deckelt den hellsten moeglichen
+Bildpunkt auf 97 von 255 — das sind **6,2:1 gegen Weiss**, unabhaengig vom
+Motiv. Das ist gerechnet, nicht geschaetzt.
+
+## Fotos neigen sich zum Zeiger
+
+Personenfotos, Markenkacheln, Bilderbaender und Inhaltsbilder kippen bis zu
+4 Grad in die Richtung, in die man zeigt, und heben sich dabei 8 px an.
+Klein genug, dass es nicht auffaellt, gross genug, dass die Seite nicht mehr
+wie ein Ausdruck wirkt. Nur mit Zeigegeraet, nicht bei „weniger Bewegung".
+
+## Nachgemessen
+
+| Pruefung | Ergebnis |
+|---|---|
+| Vorschau unter Unterpfad, 26 Seiten, 390 + 1280 px | keine leeren Bilder, keine HTTP-Fehler |
+| html-validate, 26 Seiten | 0 Fehler |
+| axe-core, 26 Seiten, 390 + 1280 px | 0 Verstoesse |
+| JS-Fehler / JSON-LD | keine / alle gueltig |
+| Lighthouse mobil (Start, Coaching, Kurse) | Leistung 94, Barrierefreiheit 100, Beste Praxis 100, SEO 100 |
+| Layoutsprung (CLS) | 0 bis 0,001 |
+
+Beim Einsetzen der Szene hat mein Suchmuster auf allen drei Seiten ein
+schliessendes Tag mitgefressen (25 Fehler im Validator). Gefunden und
+behoben, bevor etwas gepusht wurde.

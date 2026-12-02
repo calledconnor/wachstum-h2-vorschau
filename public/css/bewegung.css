@@ -179,3 +179,24 @@ dialog.lupe .lupe-flaeche img{
    trotzdem mit dem Daumen zu treffen. */
 .kopieren{ position:relative; }
 .kopieren::after{ content:''; position:absolute; left:0; right:0; top:-9px; bottom:-9px; }
+
+/* ------------------------------------------------------------------
+   Leichte Neigung unter dem Zeiger
+   Fotos kippen ein paar Grad in die Richtung, in die man zeigt, und
+   heben sich dabei minimal an. Das ist der Unterschied zwischen einem
+   Bild, das im Text klebt, und einem, das im Raum steht. Nur mit
+   Zeigegeraet, nicht auf dem Handy, und nicht bei „weniger Bewegung".
+   ------------------------------------------------------------------ */
+[data-neigen]{
+  --nx:0deg; --ny:0deg; --nz:0px;
+  transform-style:preserve-3d;
+  transform:perspective(900px) rotateX(var(--nx)) rotateY(var(--ny)) translateZ(var(--nz));
+  transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+[data-neigen].neigt{ transition-duration:.12s; }
+[data-neigen].neigt{ box-shadow:0 22px 48px -26px rgba(10,10,10,.55); }
+
+@media (prefers-reduced-motion:reduce){
+  [data-neigen]{ transform:none; transition:none; }
+}

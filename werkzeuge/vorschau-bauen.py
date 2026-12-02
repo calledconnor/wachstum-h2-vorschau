@@ -46,6 +46,22 @@ def main():
             return f'{attr}="{hoch}{p}"'
 
         s = re.sub(r'(href|src)="(/(?!/)[^"#?]*)"', pfad, s)
+
+        # srcset: eine Liste aus "Pfad Breite", durch Kommas getrennt.
+        # Wird das vergessen, waehlt der Browser einen wurzelrelativen
+        # Kandidaten und das Bild bleibt im Unterpfad leer.
+        def srcset(m):
+            teile = []
+            for kand in m.group(1).split(','):
+                kand = kand.strip()
+                if not kand: continue
+                stueck = kand.split()
+                url = stueck[0]
+                if url.startswith('/') and not url.startswith('//'):
+                    url = hoch + url.lstrip('/')
+                teile.append(' '.join([url] + stueck[1:]))
+            return 'srcset="' + ', '.join(teile) + '"'
+        s = re.sub(r'srcset="([^"]+)"', srcset, s)
         s = re.sub(r'(href)="/#([^"]*)"', lambda m: f'{m.group(1)}="{hoch}index.html#{m.group(2)}"', s)
 
         def mit_anker(m):
@@ -67,8 +83,11 @@ def main():
     fehlend = []
     for f in sorted(glob.glob(f'{ZIEL}/**/*.html', recursive=True)):
         basis = os.path.dirname(f)
-        for m in re.finditer(r'(?:href|src)="([^"]+)"', open(f, encoding='utf-8').read()):
-            u = m.group(1)
+        inhalt = open(f, encoding='utf-8').read()
+        adressen = [m.group(1) for m in re.finditer(r'(?:href|src)="([^"]+)"', inhalt)]
+        for m in re.finditer(r'srcset="([^"]+)"', inhalt):      # jeder Kandidat einzeln
+            adressen += [k.strip().split()[0] for k in m.group(1).split(',') if k.strip()]
+        for u in adressen:
             if u.startswith(('http', 'mailto:', 'tel:', 'data:', '#')): continue
             ziel = os.path.normpath(os.path.join(basis, u.split('#')[0].split('?')[0]))
             if not os.path.exists(ziel):

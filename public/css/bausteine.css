@@ -204,3 +204,123 @@
   display:block; border:1px solid var(--line);
 }
 .inhaltsbild figcaption{ margin-top:6px; font-size:.78rem; color:var(--ink-soft); }
+
+/* ==================================================================
+   Wachstums-Szene
+   Ersetzt das Stockfoto „Baum im Topf mit Schmetterlingen". Gleiches
+   Motiv, aber als Vektorszene: scharf in jeder Groesse, 1/20 der
+   Dateigroesse, in den Hausfarben statt im Rot des Fotos — und sie
+   bewegt sich. Drei Ebenen reagieren unterschiedlich stark auf Zeiger
+   und Scrollen, dadurch entsteht Tiefe. Keine Bibliothek.
+   ================================================================== */
+.szene-wachstum{
+  --szene-hell:        #FAFAF9;
+  --szene-dunkel:      #E4E2DE;
+  --szene-dunst:       #D9D5CE;
+  --szene-kopf:        #E9E5DE;
+  --szene-kante:       #B9B3A8;
+  --szene-ast:         #4A443C;
+  --szene-blatt:       #A84413;
+  --szene-blatt-hell:  #E8631F;
+  --szene-stamm-hell:  #6B6258;
+  --szene-stamm:       #4A443C;
+  --szene-stamm-tief:  #332F29;
+  --szene-topf-hell:   #C9682F;
+  --szene-topf-mitte:  #A84413;
+  --szene-topf-tief:   #76300E;
+  --szene-topf-rand:   #B85620;
+  --szene-topf-linie:  #76300E;
+  --szene-topf-glanz:  #E8A77C;
+  --szene-erde:        #3A332B;
+  --szene-schatten:    #0A0A0A;
+  --px:0px; --py:0px; --scroll:0px;
+  position:relative;
+  isolation:isolate;
+}
+.szene-svg{ display:block; width:100%; height:auto; border-radius:2px; }
+
+/* Ebenen: je naeher, desto staerker die Verschiebung */
+.ebene{ transition:transform .5s cubic-bezier(.22,1,.36,1); }
+.ebene--fern { --f:.22; }
+.ebene--mitte{ --f:.55; }
+.ebene--nah  { --f:1;   }
+.ebene{
+  transform:translate(calc(var(--px) * var(--f)),
+                      calc(var(--py) * var(--f) + var(--scroll) * var(--f) * .25));
+}
+
+/* Die Krone wiegt sich, als stuende der Baum im Luftzug */
+.krone{
+  transform-box:fill-box; transform-origin:50% 100%;
+  animation:szeneWiegen 11s ease-in-out infinite alternate;
+}
+@keyframes szeneWiegen{
+  from{ transform:rotate(-.7deg); }
+  to  { transform:rotate(.7deg); }
+}
+
+/* --- Schmetterlinge --- */
+.falter{
+  transform:translate(var(--x), var(--y)) rotate(var(--dreh)) scale(var(--s));
+  animation:szeneFlug var(--dauer) var(--verzug) ease-in-out infinite alternate;
+}
+@keyframes szeneFlug{
+  from{ transform:translate(var(--x), var(--y))
+                  rotate(var(--dreh)) scale(var(--s)); }
+  to  { transform:translate(calc(var(--x) + var(--weite)), calc(var(--y) + var(--hoehe)))
+                  rotate(calc(var(--dreh) - 14deg)) scale(var(--s)); }
+}
+.fluegel{ fill:var(--szene-blatt); transform-box:fill-box; }
+.fluegel--l{ transform-origin:100% 50%; animation:szeneSchlag .42s ease-in-out infinite alternate; }
+.fluegel--r{ transform-origin:0% 50%;   animation:szeneSchlag .42s ease-in-out infinite alternate; }
+.falter--mittel .fluegel{ fill:var(--szene-blatt-hell); }
+.falter--fern   .fluegel{ fill:var(--szene-blatt-hell); opacity:.62; }
+.falter--fern   .fluegel--l,
+.falter--fern   .fluegel--r{ animation-duration:.56s; }
+.falter--mittel .fluegel--l,
+.falter--mittel .fluegel--r{ animation-duration:.48s; }
+@keyframes szeneSchlag{
+  from{ transform:scaleX(1); }
+  to  { transform:scaleX(.28); }
+}
+.falter-leib{ stroke:var(--szene-stamm); stroke-width:2.4; stroke-linecap:round; }
+
+/* --- Knopf: laesst alle Falter zugleich aufsteigen --- */
+/* Der Knopf stand erst im Bild und verdeckte den Topf. Er steht jetzt
+   darunter, als ruhige Zeile. */
+.szene-knopf{
+  display:inline-flex; align-items:center; gap:8px;
+  margin-top:10px;
+  min-height:44px; padding:.5em .9em;
+  font:inherit; font-size:.78rem; font-weight:600; letter-spacing:.01em;
+  color:var(--ink); background:rgba(250,250,249,.86);
+  border:1px solid var(--line); border-radius:999px; cursor:pointer;
+  backdrop-filter:blur(3px);
+  transition:border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+}
+.szene-knopf::before{
+  content:''; width:7px; height:7px; border-radius:50%;
+  background:var(--copper-dim); flex:none;
+}
+.szene-knopf:hover{ border-color:var(--copper-dim); color:var(--copper-dim); }
+.szene-knopf:focus-visible{ outline:3px solid var(--copper-dim); outline-offset:3px; }
+
+/* Gedrueckt: weitere Bahn, kuerzere Dauer, die Falter ziehen davon */
+.szene-wachstum.auf .falter{
+  animation-duration:calc(var(--dauer) * .42);
+}
+.szene-wachstum.auf .falter{ --weite:calc(var(--weite) * 1); }
+.szene-wachstum.auf .falter-gruppe--sitzend .falter{
+  --weite:190px; --hoehe:-150px;
+}
+.szene-wachstum.auf .falter-gruppe--fliegend .falter{
+  --weite:300px; --hoehe:-240px;
+}
+.szene-wachstum.auf .fluegel--l,
+.szene-wachstum.auf .fluegel--r{ animation-duration:.22s; }
+
+@media (prefers-reduced-motion:reduce){
+  .krone, .falter, .fluegel--l, .fluegel--r{ animation:none; }
+  .ebene{ transition:none; transform:none; }
+  .szene-knopf{ display:none; }
+}

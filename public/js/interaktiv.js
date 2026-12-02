@@ -145,3 +145,145 @@
     });
   });
 })();
+
+/* ------------------------------------------------------------------
+   5. Wachstums-Szene: Tiefe und ein Knopf
+   Drei Ebenen der Vektorszene folgen dem Zeiger und dem Scrollen
+   unterschiedlich stark — daraus entsteht Raumwirkung. Der Knopf
+   laesst alle Schmetterlinge zugleich aufsteigen. Wer
+   "weniger Bewegung" eingestellt hat, bekommt eine ruhige Szene.
+   ------------------------------------------------------------------ */
+(function () {
+  var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var szenen = document.querySelectorAll('[data-szene]');
+  if (!szenen.length || ruhig) return;
+
+  szenen.forEach(function (szene) {
+    var grenze = 16;                       /* hoechstens 16 px Versatz */
+    var zeigerX = 0, zeigerY = 0, laeuft = false;
+
+    function setze() {
+      laeuft = false;
+      szene.style.setProperty('--px', zeigerX.toFixed(1) + 'px');
+      szene.style.setProperty('--py', zeigerY.toFixed(1) + 'px');
+    }
+    function anfordern() {
+      if (!laeuft) { laeuft = true; requestAnimationFrame(setze); }
+    }
+
+    szene.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;        /* auf dem Handy stoert das */
+      var r = szene.getBoundingClientRect();
+      zeigerX = ((e.clientX - r.left) / r.width - .5) * 2 * grenze;
+      zeigerY = ((e.clientY - r.top) / r.height - .5) * 2 * grenze;
+      anfordern();
+    });
+    szene.addEventListener('pointerleave', function () {
+      zeigerX = 0; zeigerY = 0; anfordern();
+    });
+
+    /* Scrollen: die Szene bekommt Tiefe, waehrend sie durchs Bild zieht */
+    var sichtbar = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (eintraege) {
+        sichtbar = eintraege[0].isIntersecting;
+      }, { threshold: 0 }).observe(szene);
+    } else { sichtbar = true; }
+
+    var scrollLaeuft = false;
+    window.addEventListener('scroll', function () {
+      if (!sichtbar || scrollLaeuft) return;
+      scrollLaeuft = true;
+      requestAnimationFrame(function () {
+        scrollLaeuft = false;
+        var r = szene.getBoundingClientRect();
+        var mitte = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        szene.style.setProperty('--scroll', (mitte * -34).toFixed(1) + 'px');
+      });
+    }, { passive: true });
+
+    /* Knopf */
+    var knopf = szene.querySelector('[data-szene-knopf]');
+    if (!knopf) return;
+    var text = knopf.querySelector('.szene-knopf-text');
+    knopf.addEventListener('click', function () {
+      var auf = szene.classList.toggle('auf');
+      knopf.setAttribute('aria-pressed', auf ? 'true' : 'false');
+      if (text) text.textContent = auf ? 'Schmetterlinge beruhigen' : 'Schmetterlinge auffliegen lassen';
+    });
+  });
+})();
+
+/* ------------------------------------------------------------------
+   6. Hero zeigt, worauf man zeigt
+   Die Leistungslisten auf der Startseite tragen je ein Foto. Beim
+   Zeigen oder beim Tastaturfokus blendet es ueber das Hero-Bild.
+   Es wird erst geladen, wenn man wirklich darauf zeigt.
+   ------------------------------------------------------------------ */
+(function () {
+  var ebene = document.querySelector('.hero-wechsel');
+  var links = document.querySelectorAll('[data-hero-bild]');
+  if (!ebene || !links.length) return;
+  if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+
+  var aus = null;
+  function zeige(a) {
+    clearTimeout(aus);
+    var quelle = a.getAttribute('data-hero-bild');
+    if (ebene.getAttribute('src') !== quelle) {
+      ebene.setAttribute('src', quelle);
+      ebene.setAttribute('alt', a.getAttribute('data-hero-text') || '');
+    }
+    ebene.classList.add('sichtbar');
+  }
+  function verberge() {
+    aus = setTimeout(function () { ebene.classList.remove('sichtbar'); }, 160);
+  }
+  links.forEach(function (a) {
+    a.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') zeige(a); });
+    a.addEventListener('focus', function () { zeige(a); });
+    a.addEventListener('pointerleave', verberge);
+    a.addEventListener('blur', verberge);
+  });
+})();
+
+/* ------------------------------------------------------------------
+   7. Fotos neigen sich zum Zeiger
+   Gilt fuer Personenfotos, Markenkacheln und Bilderbaender. Die
+   Neigung ist klein (hoechstens 4 Grad), sie soll Raum andeuten, nicht
+   auffallen. Beruehrung und „weniger Bewegung" bleiben aussen vor.
+   ------------------------------------------------------------------ */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+
+  var auswahl = '.person-bilder img, .marke, .bilderband figure, .inhaltsbild, .angebot-bild';
+  var felder = document.querySelectorAll(auswahl);
+  if (!felder.length) return;
+
+  var MAX = 4;   /* Grad */
+  felder.forEach(function (el) {
+    el.setAttribute('data-neigen', '');
+    var warten = false;
+    el.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || warten) return;
+      warten = true;
+      requestAnimationFrame(function () {
+        warten = false;
+        var r = el.getBoundingClientRect();
+        var mx = (e.clientX - r.left) / r.width - .5;
+        var my = (e.clientY - r.top) / r.height - .5;
+        el.classList.add('neigt');
+        el.style.setProperty('--ny', (mx * MAX * 2).toFixed(2) + 'deg');
+        el.style.setProperty('--nx', (-my * MAX * 2).toFixed(2) + 'deg');
+        el.style.setProperty('--nz', '8px');
+      });
+    });
+    el.addEventListener('pointerleave', function () {
+      el.classList.remove('neigt');
+      el.style.setProperty('--nx', '0deg');
+      el.style.setProperty('--ny', '0deg');
+      el.style.setProperty('--nz', '0px');
+    });
+  });
+})();

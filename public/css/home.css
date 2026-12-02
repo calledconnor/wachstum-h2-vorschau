@@ -260,3 +260,46 @@
 @media (prefers-reduced-motion:reduce){
   .hazard-person{ transform:none; transition:none; }
 }
+
+/* ------------------------------------------------------------------
+   Hero reagiert auf die Leistungsliste
+   Zeigt man auf einen Eintrag in „Geschäftskunden" oder
+   „Privatkunden", blendet das passende Foto ueber das Hero-Bild.
+   Damit zeigt die Startseite im Vorbeigehen, was hinter den Namen
+   steckt, ohne dass ein einziges Wort dazukommt. Auf dem Handy
+   passiert nichts: dort gibt es kein Zeigen, nur Tippen.
+   ------------------------------------------------------------------ */
+/* .photo-loop ist bereits absolut ueber dem Hero aufgespannt — hier nichts
+   daran aendern, sonst klappt der Kasten auf null zusammen. */
+.hero-home .photo-loop .hero-wechsel{
+  z-index:1;
+  opacity:0; transform:scale(1.06);
+  animation:none;                       /* nicht das langsame Zoomen des Hauptbilds */
+  /* Deutlich dunkler als das Hauptbild. Die zehn eingeblendeten Fotos
+     sind unterschiedlich hell, der weisse Text darueber muss bei jedem
+     lesbar bleiben. brightness(.38) deckelt den hellsten moeglichen
+     Bildpunkt auf 255 x 0,38 = 97, das sind 6,1:1 gegen Weiss — also
+     ueber der AA-Schwelle, unabhaengig vom Motiv. */
+  filter:grayscale(1) contrast(1.05) brightness(.38);
+  transition:opacity .55s var(--ease), transform 1.2s var(--ease);
+  pointer-events:none;
+}
+.hero-home .photo-loop .hero-wechsel.sichtbar{ opacity:1; transform:scale(1); }
+
+/* Der angezeigte Eintrag bekommt mehr Gewicht, die Nachbarn treten zurueck */
+.kunden-list:hover a{ opacity:.55; transition:opacity .25s var(--ease); }
+.kunden-list a:hover,
+.kunden-list a:focus-visible{ opacity:1; }
+.kunden-list a[data-hero-bild]::after{
+  content:''; position:absolute; left:0; bottom:-1px; height:2px; width:0;
+  background:var(--copper); transition:width .35s var(--ease);
+}
+.kunden-list a[data-hero-bild]{ position:relative; }
+.kunden-list a[data-hero-bild]:hover::after,
+.kunden-list a[data-hero-bild]:focus-visible::after{ width:100%; }
+
+@media (prefers-reduced-motion:reduce){
+  .hero-home .photo-loop .hero-wechsel{ transition:none; }
+  .kunden-list:hover a{ opacity:1; }
+  .kunden-list a[data-hero-bild]::after{ transition:none; }
+}
