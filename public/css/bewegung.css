@@ -109,3 +109,66 @@ html{ scroll-behavior:smooth; scroll-padding-top:96px; }
   .angebot:hover .angebot-bild img{ transform:none; }
   .btn:hover .icon{ transform:none; }
 }
+
+/* ---------- Tagesfilter im Trainingsplan ---------- */
+.plan-filter{ display:flex; flex-wrap:wrap; gap:var(--s1); margin:0 0 var(--s2); }
+.plan-filter button{
+  font:inherit; font-size:.88rem; font-weight:600; cursor:pointer;
+  min-height:44px; padding:0 16px;
+  border:1px solid var(--line); border-radius:var(--radius);
+  background:#fff; color:var(--ink);
+  transition:background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);
+}
+.plan-filter button:hover{ border-color:var(--ink); }
+.plan-filter button[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.plan-zaehler{ margin:0 0 var(--s3); font-size:.86rem; color:var(--ink-soft); }
+
+/* ---------- Bild vergroessern ---------- */
+.zoombar{ cursor:zoom-in; }
+.zoombar:focus-visible{ outline:3px solid var(--copper); outline-offset:3px; }
+dialog.lupe{
+  width:min(1100px,calc(100vw - 32px)); max-height:calc(100vh - 40px);
+  padding:0; border:0; background:transparent; overflow:visible;
+}
+dialog.lupe::backdrop{ background:rgba(10,10,10,.88); }
+dialog.lupe .lupe-flaeche{ display:block; }
+dialog.lupe .lupe-flaeche img{
+  width:100%; height:auto; max-height:calc(100vh - 110px);
+  object-fit:contain; display:block; background:var(--ink-deep);
+}
+.lupe-text{ margin:10px 2px 0; color:var(--paper); font-size:.85rem; line-height:1.5; }
+.lupe-zu{
+  position:absolute; top:-46px; right:0; z-index:2;
+  width:44px; height:44px; display:grid; place-items:center; cursor:pointer;
+  background:none; border:1px solid rgba(245,245,244,.35); border-radius:999px; color:var(--paper);
+}
+.lupe-zu:hover{ border-color:var(--paper); }
+.lupe-zu .icon{ width:18px; height:18px; }
+
+/* ---------- Zurück nach oben ---------- */
+.nach-oben{
+  position:fixed; right:18px; bottom:18px; z-index:50;
+  width:48px; height:48px; display:grid; place-items:center; cursor:pointer;
+  background:var(--ink); color:var(--paper); border:0; border-radius:999px;
+  box-shadow:0 8px 24px -10px rgba(10,10,10,.6);
+  opacity:0; transform:translateY(12px); pointer-events:none;
+  transition:opacity .25s var(--ease), transform .25s var(--ease), background .18s var(--ease);
+}
+.nach-oben.sichtbar{ opacity:1; transform:none; pointer-events:auto; }
+.nach-oben:hover{ background:var(--copper-dim); }
+.nach-oben .icon{ width:18px; height:18px; transform:rotate(-90deg); }
+
+/* ---------- Kopieren-Knopf ---------- */
+.kopieren{
+  font:inherit; font-size:.72rem; font-weight:600; cursor:pointer;
+  margin-left:8px; padding:3px 9px; vertical-align:middle;
+  background:none; color:var(--ink-soft);
+  border:1px solid var(--line); border-radius:var(--radius);
+  transition:border-color .18s var(--ease), color .18s var(--ease);
+}
+.kopieren:hover{ border-color:var(--ink); color:var(--ink); }
+.kopieren.fertig{ border-color:var(--copper); color:var(--copper-dim); }
+
+@media (prefers-reduced-motion:reduce){
+  .nach-oben{ transition:none; }
+}

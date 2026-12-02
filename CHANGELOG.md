@@ -488,3 +488,37 @@ waren `h4` hinter `h2` (jetzt `h2`), und die Info-Karten sowie Angebotskacheln
 sprangen eine Ebene zu tief.
 
 Sitemap traegt jetzt ein aktuelles `lastmod`.
+
+
+---
+
+# Runde 7 — Über uns zurueck auf 1:1, interaktive Elemente (2026-12-02)
+
+## Zurueckgenommen: das Kartenraster
+
+In Runde 6 hatte ich „Über uns" in ein Kartenraster mit eigener Ueberschrift
+„Wer dahintersteht" umgebaut, weil vorher „zu viel Text" als Problem genannt
+worden war. Auf Rueckmeldung zurueckgenommen: der Abschnitt steht wieder
+**genau im Live-Aufbau** — Qualifikationen in der linken Spalte, Fliesstext in
+der Mitte, Bild rechts. Die erfundene Zwischenueberschrift ist weg.
+
+Geblieben ist nur die Lesbarkeit: die Eintraege reagieren beim Zeigen
+(Strich waechst, Text wird dunkler). Am Aufbau und an den Worten nichts.
+
+## Vier interaktive Elemente, jedes mit Zweck
+
+| Element | Wo | Was es bringt |
+|---|---|---|
+| **Tagesfilter im Trainingsplan** | /defence/, /selfness/ | „Ganze Woche, Mo–Fr" mit Zaehler: 26 Zeiten in der Woche, 7 am Donnerstag. Beantwortet die haeufigste Frage direkt |
+| **Bilder gross ansehen** | alle Seiten mit Fotos | Klick oder Tastatur oeffnet das Bild formatfuellend mit Bildunterschrift, Escape schliesst |
+| **Zurueck nach oben** | Seiten laenger als 3 Bildschirme | erscheint erst nach dem Scrollen, setzt den Tastaturfokus mit zurueck |
+| **Kontaktdaten kopieren** | neben Mail- und Telefonlinks | ein Klick, Rueckmeldung „kopiert" |
+
+Alle vier sind mit Tastatur bedienbar und haben Beschriftungen fuer
+Vorlesesoftware.
+
+## Gefundener Fehler
+
+Das Lupen-Fenster hatte ein leeres `<img>` im Dokument. Das zaehlt als
+kaputtes Bild und schlug im Prueflauf auf acht Seiten an. Das Bild wird jetzt
+erst beim Oeffnen erzeugt und beim Schliessen wieder entfernt.
