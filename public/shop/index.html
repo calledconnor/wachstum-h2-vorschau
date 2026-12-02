@@ -80,9 +80,9 @@
 <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></symbol>
 </svg>
 
-<header class="site-header">
+<header class="site-header" aria-label="Seitenkopf">
   <div class="wrap">
-    <a href="/" class="brand"><img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung"></a>
+    <a href="/" class="brand"><img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung" width="943" height="181"></a>
     <nav class="site-nav" aria-label="Hauptnavigation">
       <ul>
         <li><a href="/">Home</a></li>
@@ -122,15 +122,15 @@
       <a href="/kontakt/" class="btn btn-outline btn-sm">Kontakt</a>
       <a href="/kontakt/" class="btn btn-primary btn-sm" data-track="cta_header_probetraining">Kostenloses Probetraining</a>
     </div>
-    <button class="nav-toggle" aria-label="Menü öffnen"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <button type="button" class="nav-toggle" aria-label="Menü öffnen"><svg class="icon"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<div class="mobile-menu" aria-hidden="true">
+<div class="mobile-menu" id="mobilmenue" aria-hidden="true" inert>
   <div class="wrap">
     <div class="mobile-menu-head">
-      <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²">
-      <button class="mobile-menu-close" aria-label="Menü schließen"><svg class="icon"><use href="#i-close"/></svg></button>
+      <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²" width="943" height="181">
+      <button type="button" class="mobile-menu-close" aria-label="Menü schließen"><svg class="icon"><use href="#i-close"/></svg></button>
     </div>
     <ul>
       <li><a href="/">Home</a></li>
@@ -161,6 +161,7 @@
   </div>
 </div>
 
+<main id="inhalt" tabindex="-1">
 <header class="hero hero-sub">
   <div class="photo-loop single" aria-hidden="true">
     <img src="/assets/bilder/defence-training-echt.webp" alt="" width="709" height="531" decoding="async" fetchpriority="high">
@@ -172,8 +173,6 @@
     <p class="slogan">Hoodies, T-Shirts, Trainingshosen und Zubehör im Defence-Design, für Training und Alltag.</p>
   </div>
 </header>
-
-<main id="inhalt" tabindex="-1">
   <section>
     <div class="wrap">
       <p class="shop-lead">Trainingsbekleidung und Ausrüstung von Wachstum² – Hoodies, T-Shirts, Trainingshosen und Zubehör im Defence-Design. Bestellung, Größenauswahl und Bezahlung laufen über unseren Shop.</p>
@@ -249,21 +248,21 @@
       </ul>
       <div class="shop-compare">
         <h3>Die Pakete im Vergleich</h3>
-        <div class="scroll">
+        <section class="scroll" tabindex="0" aria-label="Tabelle waagerecht scrollen">
           <table>
             <thead>
               <tr><th scope="col">Inhalt</th><th scope="col">Kleines</th><th scope="col">Mittleres</th><th scope="col">Großes</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">T-Shirt mit WH² Logo</th><td><span class="yes" aria-label="enthalten">✓</span></td><td><span class="yes" aria-label="enthalten">✓</span></td><td><span class="yes" aria-label="enthalten">✓</span></td></tr>
-              <tr><th scope="row">Broschüre: Schülergrade &amp; Regeln</th><td><span class="yes" aria-label="enthalten">✓</span></td><td><span class="yes" aria-label="enthalten">✓</span></td><td><span class="yes" aria-label="enthalten">✓</span></td></tr>
-              <tr><th scope="row">Mitgliedsausweis / WH² Pass</th><td><span class="yes" aria-label="enthalten">✓</span></td><td><span class="yes" aria-label="enthalten">✓</span></td><td><span class="yes" aria-label="enthalten">✓</span></td></tr>
-              <tr><th scope="row">Faustschoner</th><td><span class="no" aria-label="nicht enthalten">–</span></td><td><span class="yes" aria-label="enthalten">✓</span></td><td><span class="yes" aria-label="enthalten">✓</span></td></tr>
-              <tr><th scope="row">WH² Hose (mit oder ohne Bündchen)</th><td><span class="no" aria-label="nicht enthalten">–</span></td><td><span class="no" aria-label="nicht enthalten">–</span></td><td><span class="yes" aria-label="enthalten">✓</span></td></tr>
+              <tr><th scope="row">T-Shirt mit WH² Logo</th><td><span class="yes" aria-label="enthalten" role="img">✓</span></td><td><span class="yes" aria-label="enthalten" role="img">✓</span></td><td><span class="yes" aria-label="enthalten" role="img">✓</span></td></tr>
+              <tr><th scope="row">Broschüre: Schülergrade &amp; Regeln</th><td><span class="yes" aria-label="enthalten" role="img">✓</span></td><td><span class="yes" aria-label="enthalten" role="img">✓</span></td><td><span class="yes" aria-label="enthalten" role="img">✓</span></td></tr>
+              <tr><th scope="row">Mitgliedsausweis / WH² Pass</th><td><span class="yes" aria-label="enthalten" role="img">✓</span></td><td><span class="yes" aria-label="enthalten" role="img">✓</span></td><td><span class="yes" aria-label="enthalten" role="img">✓</span></td></tr>
+              <tr><th scope="row">Faustschoner</th><td><span class="no" aria-label="nicht enthalten" role="img">–</span></td><td><span class="yes" aria-label="enthalten" role="img">✓</span></td><td><span class="yes" aria-label="enthalten" role="img">✓</span></td></tr>
+              <tr><th scope="row">WH² Hose (mit oder ohne Bündchen)</th><td><span class="no" aria-label="nicht enthalten" role="img">–</span></td><td><span class="no" aria-label="nicht enthalten" role="img">–</span></td><td><span class="yes" aria-label="enthalten" role="img">✓</span></td></tr>
               <tr class="row-price"><th scope="row">Preis (vorläufig)</th><td>29,00 €</td><td>41,00 €</td><td>72,99 €</td></tr>
             </tbody>
           </table>
-        </div>
+        </section>
       </div>
     </div>
   </section>
@@ -558,10 +557,10 @@
 </main>
 
 <dialog class="shop-modal" id="dlg-versand" aria-labelledby="dlg-versand-t">
-  <header>
+  <div class="modal-kopf">
     <h2 id="dlg-versand-t">Versand &amp; Übergabe</h2>
     <button type="button" class="close" data-close aria-label="Dialog schließen"><svg class="icon"><use href="#i-close"/></svg></button>
-  </header>
+  </div>
   <div class="modal-body">
     <div class="ship-box is-free">
       <strong>Für Mitglieder kostenfrei</strong>
@@ -569,17 +568,17 @@
     </div>
     <div class="ship-box">
       <strong>Versand</strong>
-      <p>6,90 € pro Bestellung nach Deutschland & Österreich. Lieferzeit: siehe Produkt.</p>
+      <p>6,90 € pro Bestellung nach Deutschland &amp; Österreich. Lieferzeit: siehe Produkt.</p>
     </div>
     <p><a href="/versand__lieferung/">Alle Infos zu Versand &amp; Lieferung</a></p>
   </div>
 </dialog>
 
 <dialog class="shop-modal" id="dlg-wasch" aria-labelledby="dlg-wasch-t">
-  <header>
+  <div class="modal-kopf">
     <h2 id="dlg-wasch-t">Waschtipps</h2>
     <button type="button" class="close" data-close aria-label="Dialog schließen"><svg class="icon"><use href="#i-close"/></svg></button>
-  </header>
+  </div>
   <div class="modal-body">
     <p class="shop-lead" style="margin:0 0 var(--s2)"><strong>Unsere (nicht ganz ernste) Waschanleitung für bedruckte Kleidung.</strong><br>Damit dein Lieblingsteil lange schön bleibt, gibt’s hier ein paar Regeln – und ja, die lohnen sich wirklich:</p>
     <ul class="wash-list">
@@ -594,11 +593,11 @@
   </div>
 </dialog>
 
-<footer>
+<footer aria-label="Seitenfuß">
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand reveal">
-        <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²">
+        <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²" width="943" height="181">
         <p>Die Akademie für Selbstbehauptung: Kampfkunst, Gewaltprävention, Coaching und Selfness in Büdelsdorf und Umgebung.</p>
       </div>
       <div class="footer-col reveal">

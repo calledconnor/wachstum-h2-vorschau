@@ -77,7 +77,8 @@
 }
 .plan-neu{
   display:inline-block; margin-right:7px; padding:2px 7px;
-  background:var(--copper); color:#fff; border-radius:var(--radius);
+  /* weiss auf #E8631F sind 3,36:1, auf #A84413 sind es 6,0:1 (WCAG AA) */
+  background:var(--copper-dim); color:#fff; border-radius:var(--radius);
   font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
   vertical-align:middle;
 }
@@ -125,7 +126,7 @@
 }
 .akkordeon summary::-webkit-details-marker{ display:none; }
 .akkordeon summary .icon{ width:16px; height:16px; color:var(--copper); flex:none; transition:transform .2s var(--ease); }
-.akkordeon details[open] summary .icon{ transform:rotate(90deg); }
+.akkordeon details[open] summary .icon{ transform:rotate(180deg); }
 .akkordeon .inhalt{ padding:0 var(--s3) var(--s3); }
 .akkordeon .inhalt p{ margin:0 0 var(--s2); line-height:1.7; }
 

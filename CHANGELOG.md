@@ -522,3 +522,181 @@ Vorlesesoftware.
 Das Lupen-Fenster hatte ein leeres `<img>` im Dokument. Das zaehlt als
 kaputtes Bild und schlug im Prueflauf auf acht Seiten an. Das Bild wird jetzt
 erst beim Oeffnen erzeugt und beim Schliessen wieder entfernt.
+
+---
+
+# Runde 8 · Schlussdurchgang: gemessen statt geschaetzt
+
+Diesmal wurde nichts nach Gefuehl geaendert. Jede Zeile unten steht fuer einen
+Befund aus einem Messlauf (Playwright, axe-core, html-validate, Lighthouse)
+und wurde nach der Aenderung erneut gemessen.
+
+## Der wichtigste Fund: ein Drittanbieter im Formular
+
+Die beiden Formulare (`/kontakt/`, `/ferienprogramm/`) schickten ihre Daten an
+**formsubmit.co**, einen Dienst in den USA. Das war weder abgesprochen noch in
+der Datenschutzerklaerung genannt und verstiess gegen Regel 6 des
+Masterprompts. Beide Formulare bauen jetzt im Browser eine fertige Mail an
+`info@wachstum-h2.de` und oeffnen das Mailprogramm. Es verlaesst kein
+Datensatz den Rechner des Besuchers, ausser er schickt die Mail selbst ab.
+Ohne JavaScript greift das `action="mailto:…"` des Formulars.
+
+Der Text unter dem Kontaktformular sagt das jetzt auch: vorher stand dort
+„Deine Nachricht geht direkt per E-Mail", was nicht stimmte.
+Die Dankesmeldung im Ferienprogramm sagt nicht mehr „Danke fuer deine
+Anmeldung", sondern „Fast geschafft — schick die Mail ab".
+
+Sobald ein eigenes Backend steht (OFFEN.md B-1), wird nur das Ziel getauscht.
+
+## Zwoelf Seiten hatten kein Mobilmenue
+
+Auf allen Rechts- und Infoseiten (AGB, Datenschutz, Impressum, Widerruf,
+Versand, Zahlungsweisen, Cookie-Richtlinie, Bestellung, Vertrag widerrufen,
+zwei AGB-Varianten, Selfness-B2B) gab es den Menueknopf, aber kein Menue
+dahinter. Auf dem Handy passierte beim Tippen nichts. Das Menue ist jetzt auf
+allen 26 Seiten vorhanden.
+
+Dabei wurde die Bedienung des Menues nachgebessert:
+
+| vorher | jetzt |
+|---|---|
+| `aria-hidden="true"` stand fest im HTML, auch wenn das Menue offen war | wird beim Oeffnen und Schliessen umgeschaltet |
+| die Links im geschlossenen Menue waren mit der Tabulatortaste erreichbar | geschlossenes Menue ist `inert` |
+| kein `aria-expanded` am Knopf | Knopf meldet seinen Zustand |
+| Escape schloss nicht | Escape schliesst und setzt den Fokus zurueck |
+| Fokus blieb hinter dem Menue | Fokus wandert in das Menue und kommt zurueck |
+
+## HTML-Validierung: 413 Fehler auf 0
+
+Gemessen mit `html-validate` (Regelsatz „recommended" plus WCAG-Regeln) ueber
+alle 26 Seiten.
+
+| Fehler | Anzahl | Was dahintersteckte |
+|---|---|---|
+| `hidden-focusable` | 266 | das dauerhaft `aria-hidden` Mobilmenue (siehe oben) |
+| `unique-landmark` | 54 | Kopf- und Fussbereich ohne Namen; zusaetzlich lag der Hero-`<header>` **vor** `<main>` und war damit eine zweite Banner-Landmarke. Der Hero steht jetzt in `<main>`, wo die H1 hingehoert |
+| `no-implicit-button-type` | 43 | 43 Schaltflaechen ohne `type` — in einem Formular haetten sie es abgeschickt |
+| `aria-label-misuse` | 16 | Beschriftung auf `<div>`/`<span>` ohne Rolle → `role="group"` bzw. `role="img"` |
+| `no-raw-characters` | 14 | nicht kodierte `&` im Text |
+| `tel-non-breaking` | 11 | Telefonnummern konnten mitten in der Nummer umbrechen |
+| `element-permitted-content` | 9 | `<div>` in `<summary>` (Cookie-Tabelle von live) und ein `<h2>` in einem `<span>` (Ferienprogramm) |
+
+Dabei ist mir selbst ein Fehler unterlaufen: die Umwandlung der `&` traf auch
+`&&` **innerhalb** der Skripte. Die Ferienprogramm-Seite warf danach einen
+Syntaxfehler. Gefunden hat ihn Lighthouse („Browser errors in console"),
+behoben und mit einem Lauf ueber alle 26 Seiten geprueft: keine JS-Fehler,
+alle JSON-LD-Bloecke gueltig.
+
+## Barrierefreiheit: axe-core findet nichts mehr
+
+Gemessen mit axe-core (wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice) auf
+26 Seiten bei 390 und 1280 px, mit abgeschalteten Animationen — sonst misst
+das Werkzeug halb eingeblendeten Text und meldet Geisterfehler.
+
+| Befund | Behebung |
+|---|---|
+| Kontrast: weisser Text auf `#E8631F` = 3,08:1 | ueberall `--copper-dim` `#A84413` = 6,0:1 (Nav-Plakette, Neu-Plakette, Knoepfe im Ferienprogramm, Sprunglink) |
+| Kontrast: `#8a8781` auf hellem Grund = 3,28:1 | `#716D65` = 4,72:1 |
+| Kontrast: Scroll-Hinweis im Hero = 3,6:1 | Deckkraft .72 → .96 |
+| `--copper-dim` war im Ferienprogramm noch `#B84E17` | an `styles.css` angeglichen |
+| `role="tablist"` mit normalen Knoepfen darin | `role="group"`, die Knoepfe tragen schon `aria-pressed` |
+| `role="alert"` auf einer `<ul>` | Rolle auf einen umschliessenden `<div>` |
+| 10 Felder im Widerrufsformular ohne Beschriftung | die `<label for>` zeigten ins Leere, weil die Felder keine `id` hatten (Fehler stammt aus German Market) |
+| waagerecht scrollbare Vergleichstabelle | als `<section tabindex="0">` mit Namen, damit sie per Tastatur scrollbar ist |
+| schwebender Anmeldeknopf ausserhalb jeder Landmarke | `<aside>` mit Namen |
+
+## Trefferflaechen
+
+Gemessen bei 360 px (die vom Masterprompt geforderte Untergrenze), Ziel
+44 x 44 px. Vorher 104 Befunde, jetzt 28 — und die 28 sind geprueft:
+
+* **Kopieren-Knopf** (68 x 28 px sichtbar): die Trefferflaeche ist per
+  Pseudoelement auf 68 x 46 px gezogen. Mit `elementFromPoint` 7 px ober- und
+  unterhalb nachgemessen: beide Male trifft man den Knopf.
+* **Links in den Cookie- und Rechtstabellen** (30 px hoch): die Tabelle hat
+  ueber 60 Zeilen und kommt 1:1 von live. 44 px wuerden sie unlesbar machen.
+  Sie erfuellen die AA-Schwelle von 24 px aus WCAG 2.5.8.
+* **Einwilligungs-Kaestchen** im Ferienprogramm: 24 x 24 px, zusaetzlich ist
+  das Label anklickbar.
+
+Behoben wurden: Logo im Kopf (34 → 44 px), alle `.btn` (40 → 44 px),
+Warenkorb, Brotkrumen- und Fusszeilen-Links (zu schmal), Sprunglink,
+alle Eingabefelder (21 → 44 px), Absendeknopf im Widerrufsformular.
+
+## Vier Pfeile zeigten in die falsche Richtung
+
+Das Chevron im Sprite (`M6 9l6 6 6-6`) zeigt nach **unten**. Davon ausgehend
+war gedreht worden, als zeige es nach rechts:
+
+| Element | vorher | jetzt |
+|---|---|---|
+| „Zurueck nach oben" | zeigte nach rechts | nach oben |
+| Scroll-Hinweis im Hero | nach links | nach unten |
+| Akkordeon im geoeffneten Zustand | nach links | nach oben |
+| Mobilmenue-Kategorie geoeffnet | schraeg (45°) | nach oben |
+
+## Bilder: 24 JPG raus, feste Groessen rein, mehrere Aufloesungen
+
+* **24 JPG-Dateien** in WebP umgewandelt und die alten geloescht.
+* **14 Bildquellen** hatten keine `width`/`height` — ohne die Angaben springt
+  das Layout beim Laden. Dabei fiel auf: beim Logo im Fussbereich und im
+  Mobilmenue setzte das CSS nur die Hoehe. Mit der neuen Breitenangabe wurde
+  das Logo verzerrt (261 x 32 statt 177 x 34). `width:auto` ergaenzt.
+* **51 Bilder** haben jetzt `srcset` mit 480/800/1200 px und ein `sizes`, das
+  aus der **gemessenen** Anzeigebreite bei 390 und 1280 px stammt — nicht
+  geraten. Ein Handy laedt damit die 800er statt der 1536er Fassung.
+
+Ergebnis Lighthouse mobil: `/aktuelle-kurse/` 88 → 96, Startseite 90 → 96,
+groesstes Element (LCP) 3,9 s → 2,6 s.
+
+## Lighthouse (zum ersten Mal wirklich gemessen)
+
+Lokaler Lauf, Chrome ohne Erweiterungen, je Seite Desktop und Mobil.
+
+| Seite | Leistung (D/M) | Barrierefreiheit | Beste Praxis | SEO |
+|---|---|---|---|---|
+| Startseite | 99 / 96 | 100 | 100 | 100 |
+| /defence/ | 100 / 98 | 100 | 100 | 100 |
+| /shop/ | 100 / 95 | 100 | 100 | 100 |
+| /kontakt/ | 100 / 98 | 100 | 100 | 100 |
+| /agb/ | 100 / 100 | 100 | 100 | 100 |
+| /ferienprogramm/ | 100 / 95 | 100 | 100 | 100 |
+| /selfness/ | 100 / 95 | 100 | 100 | 100 |
+| /aktuelle-kurse/ | 99 / 96 | 100 | 100 | 100 |
+
+Ziel des Masterprompts war ≥ 90 in allen Kategorien. Erreicht.
+
+Was Lighthouse noch anmerkt — „Cache-Dauer", „Komprimierung", „Minifizierung" —
+kommt vom lokalen Testserver. Cloudflare Pages liefert Brotli und Cache-Header
+von sich aus. Die CSS-Dateien bleiben absichtlich lesbar.
+
+## SEO gegen die Live-Seite abgeglichen
+
+Alle 21 Inhalts- und Rechtsseiten einzeln von live geholt und verglichen:
+
+* **Live hat auf keiner einzigen Seite eine Meta-Description.** Keine.
+* **Live hat auf den meisten Seiten keine H1** — auch nicht auf der Startseite.
+* Live-Titel sind WordPress-Standard: `defence – wachstum-hoch-zwei.de`.
+* Canonical fehlt auf `/shop/`.
+
+Damit ist keine Angabe verschlechtert worden, es sind nur fehlende ergaenzt
+worden — genau der Fall, den Regel 4 erlaubt.
+
+**Weiterleitungen:** die Live-Sitemap kennt 58 Adressen. 24 davon sind eigene
+Seiten, 34 gehen per 301 weiter. Ohne Ziel waren noch `/author/nils/` und
+`/author/marco/` — beide stehen in der Live-Sitemap. Sie gehen jetzt auf die
+Startseite. **Keine Live-Adresse ohne Ziel.**
+
+## Gestaltung
+
+* **Das Streifenband fehlte bei den Personen.** Auf der Live-Seite schliesst
+  es jeden der drei Personentexte ab. Es ist das einzige wiederkehrende
+  Erkennungszeichen der Marke und ist jetzt wieder da, mit Aufziehbewegung.
+* **Der Knopf „Mehr Infos" auf den vier Markenkacheln war unsichtbar:**
+  `btn-outline` zeichnet mit der Tintenfarbe, die Kachel ist schwarz.
+* **Die Cookie-Tabelle war eine nackte Browserliste.** Auf live liefert das
+  Cookie-Werkzeug das Aussehen mit; ohne das Werkzeug stand hier ungesetzter
+  Text. Jetzt Karten mit Rahmen und Aufklapppfeil. Kein Wort geaendert.
+* Die Einwilligungsschalter der Cookie-Tabelle hatten `<label for>` ohne
+  passendes Feld. Die `id` ist ergaenzt, die Schalter stehen auf `disabled`,
+  weil ohne Cookie-Werkzeug nichts dahintersteckt (siehe OFFEN.md B-2).

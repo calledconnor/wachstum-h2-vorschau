@@ -144,15 +144,29 @@ Zu tun: Die direkte Anbieter-URL nennen.
 
 ## B. Connor muss entscheiden
 
-### B-1 · Kontaktformular braucht ein Ziel
-Auf `/kontakt/` liegt das einzige Formular. Ein Backend wurde **nicht erfunden**.
+### B-1 · Kontaktformular braucht ein Ziel — **Zwischenloesung steht**
+Es gibt zwei Formulare: `/kontakt/` und die Anmeldung im `/ferienprogramm/`.
 
-Drei Wege:
-1. **mailto** — einfach, aber oeffnet das Mailprogramm und sieht unrund aus.
-2. **Cloudflare Pages Function** — eine kleine Serverfunktion im selben Projekt
-   verschickt die Mail. Kein Drittanbieter, DSGVO-freundlich. **Empfehlung.**
-3. Formulardienst (Formspree o. ae.) — schnell, aber neuer Drittanbieter,
-   braucht Eintrag in der Datenschutzerklaerung und laut Auftrag deine Freigabe.
+**Korrektur aus Runde 8:** Beide schickten ihre Daten an **formsubmit.co**,
+einen Formulardienst in den USA. Das war nicht abgesprochen, stand in keiner
+Datenschutzerklaerung und verstiess gegen die Regel „keine neuen
+Drittanbieter". Das ist raus.
+
+Stand jetzt: beide Formulare bauen im Browser eine fertige Mail an
+`info@wachstum-h2.de` und oeffnen das Mailprogramm. Nichts verlaesst den
+Rechner des Besuchers, ausser er schickt die Mail selbst ab. Ohne JavaScript
+greift das `action="mailto:…"`.
+
+Das funktioniert, ist aber nicht schoen. Zwei Wege nach vorn:
+1. **Cloudflare Pages Function** — eine kleine Serverfunktion im selben
+   Projekt verschickt die Mail ueber einen SMTP-Zugang. Kein Drittanbieter,
+   DSGVO-freundlich, das Formular bleibt auf der Seite. **Empfehlung.**
+2. Formulardienst (Formspree, Formsubmit o. ae.) — schnell eingerichtet, aber
+   neuer Drittanbieter: braucht einen Eintrag in der Datenschutzerklaerung,
+   einen Auftragsverarbeitungsvertrag und deine ausdrueckliche Freigabe.
+
+Wenn die Entscheidung steht, wird nur das Ziel in `public/js/formular.js`
+getauscht. Die Formulare selbst bleiben, wie sie sind.
 
 ### B-2 · Cookie-Banner: ja oder nein?
 Korrektur: Die Live-Seite hat **doch ein Consent-Tool** („Einwilligung
@@ -236,14 +250,25 @@ Deshalb gibt es `werkzeuge/vorschau-bauen.py`: es schreibt eine Kopie nach
 
     python3 werkzeuge/vorschau-bauen.py
 
+### Gemessen in Runde 8 (vorher offen)
+- **Lighthouse: erledigt.** Acht Seiten, je Desktop und Mobil. Barrierefreiheit,
+  Beste Praxis und SEO durchgehend **100**, Leistung 95–100 (mobil) und 99–100
+  (Desktop). Ziel war ≥ 90 in allen Kategorien. Zahlen im CHANGELOG, Runde 8.
+- **HTML-Validierung: erledigt.** `html-validate` (Regelsatz „recommended" plus
+  WCAG-Regeln) ueber alle 26 Seiten: von **413 Fehlern auf 0**. `validator.w3.org`
+  ist aus dieser Umgebung weiterhin nicht erreichbar; html-validate prueft
+  dieselbe HTML-Spezifikation.
+- **axe-core: erledigt.** 26 Seiten, 390 und 1280 px, Regelsaetze wcag2a/2aa,
+  wcag21a/21aa und best-practice: **keine Verstoesse**.
+- **JavaScript-Fehler: geprueft.** 26 Seiten geladen, Konsole und
+  `pageerror` mitgeschnitten: keine Fehler, alle JSON-LD-Bloecke gueltig.
+- **SEO gegen live: erledigt.** 21 Seiten einzeln verglichen. Live hat auf
+  keiner Seite eine Meta-Description und auf den meisten keine H1. Es wurde
+  nichts verschlechtert, nur Fehlendes ergaenzt.
+- **Weiterleitungen: vollstaendig.** 58 Adressen in der Live-Sitemap, alle
+  haben ein Ziel.
+
 ### Noch offen
-- **Lighthouse** wurde nicht gemessen. Die Vorarbeiten stimmen (lokale Schriften,
-  WebP mit Groessenangaben, `loading="lazy"`, kein Drittanbieter, 196 KB
-  Schriften, 607 KB Bilder gesamt), ein Messwert liegt aber nicht vor.
-  Sinnvoll erst gegen die fertige Cloudflare-Pages-Vorschau.
-- **HTML-Validierung** gegen den W3C-Validator steht aus. Ein eigener
-  Strukturcheck laeuft durch; `validator.w3.org` war aus dieser Umgebung nicht
-  erreichbar.
 - **Screenshot-Vergleich neben der Live-Seite** wurde nicht Seite fuer Seite
   gemacht. Die Live-Seite ist Elementor und sieht ohnehin anders aus; der
   Textabgleich (siehe unten) ist aussagekraeftiger.

@@ -126,14 +126,16 @@ p{margin:0;}
 .site-nav a:hover{ color:var(--copper); }
 .nav-pill{
   display:inline-flex !important; align-items:center; gap:6px;
-  background:var(--copper); color:var(--paper) !important;
+  /* --copper (#E8631F) traegt hellen Text nur mit 3,08:1. --copper-dim
+     (#A84413) kommt auf 6,0:1 und erfuellt damit WCAG AA. */
+  background:var(--copper-dim); color:var(--paper) !important;
   padding:.4em .85em; border-radius:999px; font-size:.78rem !important;
   transition:background .2s ease, transform .2s ease;
 }
-.nav-pill:hover{ background:var(--copper-dim); color:var(--paper) !important; transform:translateY(-1px); }
+.nav-pill:hover{ background:#8C360D; color:var(--paper) !important; transform:translateY(-1px); }
 .nav-pill .dot{ width:6px; height:6px; border-radius:50%; background:var(--paper); flex:none; animation:pillPulse 1.8s ease-in-out infinite; }
 @keyframes pillPulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
-.mobile-menu .nav-pill{ background:var(--copper); border-radius:999px; padding:.7em 1.2em !important; font-size:1rem !important; margin:var(--s2) 0; justify-content:center; }
+.mobile-menu .nav-pill{ background:var(--copper-dim); border-radius:999px; padding:.7em 1.2em !important; font-size:1rem !important; margin:var(--s2) 0; justify-content:center; }
 .mobile-menu > .wrap > ul > li:has(.nav-pill){ border-top:0; }
 .site-nav .has-sub > a{ display:flex; align-items:center; gap:5px; }
 .site-nav .has-sub > a .icon{ width:.8em; height:.8em; transition:transform .2s ease; }
@@ -182,12 +184,12 @@ p{margin:0;}
 }
 .mobile-menu.open{ transform:translateX(0); visibility:visible; transition:transform .35s var(--ease), visibility 0s; }
 .mobile-menu-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--s5); }
-.mobile-menu-head img{ height:30px; }
+.mobile-menu-head img{ height:30px; width:auto; }
 .mobile-menu ul{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
 .mobile-menu > .wrap > ul > li{ border-top:1px solid var(--line-dark); }
 .mobile-menu > .wrap > ul > li:last-child{ border-bottom:1px solid var(--line-dark); }
 .mobile-menu > .wrap > ul > li > a, .mobile-menu-cat > summary{ padding:var(--s3) 0; font-size:1.1rem; font-weight:700; font-family:var(--font-display); display:flex; align-items:center; justify-content:space-between; }
-.mobile-menu-cat[open] summary .icon{ transform:rotate(45deg); }
+.mobile-menu-cat[open] summary .icon{ transform:rotate(180deg); }
 .mobile-menu-cat summary{ cursor:pointer; list-style:none; }
 .mobile-menu-cat summary::-webkit-details-marker{ display:none; }
 .mobile-menu-cat ul{ padding-bottom:var(--s2); }
@@ -449,7 +451,7 @@ footer{
 .footer-grid{ display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:var(--s4); padding-bottom:clamp(28px,3.4vw,44px); }
 @media (max-width:900px){ .footer-grid{ grid-template-columns:1fr 1fr; gap:var(--s5); } }
 @media (max-width:560px){ .footer-grid{ grid-template-columns:1fr; } }
-.footer-brand img{ height:32px; margin-bottom:var(--s2); }
+.footer-brand img{ height:32px; width:auto; margin-bottom:var(--s2); }
 .footer-brand p{ font-size:.86rem; max-width:32ch; }
 .footer-col h2{ font-size:.68rem; line-height:1.3; text-transform:uppercase; letter-spacing:.1em; color:rgba(245,245,244,.55); margin-bottom:var(--s2); font-family:var(--font-body); font-weight:700; }
 .footer-col ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
@@ -541,7 +543,10 @@ footer .foot-social .icon{ width:19px; height:19px; }
 .foot-bottom{ gap:var(--s2); }
 
 /* Brotkrumen */
-.breadcrumb a{ display:inline-flex; align-items:center; min-height:44px; }
+/* Das Sprite-Chevron zeigt nach unten; im Brotkrumenpfad trennt es zwei
+   Stationen und muss deshalb nach rechts zeigen. */
+.breadcrumb .icon{ transform:rotate(-90deg); }
+.breadcrumb a{ display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
 
 /* Sichtbarer Fokus auf allen bedienbaren Elementen */
 a:focus-visible,
@@ -605,3 +610,32 @@ html, body{ overflow-x:clip; }
 
 /* Grosse CTA-Baender brauchen nicht die volle Abschnittsluft */
 section.cta-band{ padding:clamp(40px,5vw,64px) 0; }
+
+/* ------------------------------------------------------------------
+   Runde 8 · Trefferflaechen
+   Gemessen mit Playwright bei 360 px. Ziel: 44 x 44 px (WCAG 2.5.5).
+   Die Regeln aendern nur die Trefferflaeche, nicht das Aussehen:
+   schmale Textlinks wachsen unsichtbar in die Breite, flache
+   Schaltflaechen bekommen eine Mindesthoehe. Links mitten im
+   Textfluss bleiben ausgenommen (WCAG 2.5.8, Ausnahme "inline").
+   ------------------------------------------------------------------ */
+.site-header .brand{ display:inline-flex; align-items:center; min-height:44px; }
+.btn, .btn-sm{ min-height:44px; }
+.header-cart{ min-width:44px; min-height:44px; justify-content:center; }
+.site-nav > ul > li > a,
+.sub-menu-group ul a,
+.footer-col ul a,
+.foot-bottom a{ min-width:44px; }
+.footer-col ul a{ display:inline-flex; align-items:center; min-height:44px; }
+.skip-link{ padding:16px 20px; }
+
+/* Formularfelder: 21 px hohe Eingaben sind auf dem Handy nicht zu treffen. */
+input[type=text], input[type=email], input[type=tel], input[type=date],
+input[type=number], select, textarea{ min-height:44px; }
+input[type=checkbox], input[type=radio]{ width:24px; height:24px; }
+button[type=submit], input[type=submit]{ min-height:44px; }
+
+/* Rechtsseiten: Links in den Cookie-Tabellen stehen zu dicht fuer 44 px
+   (die Tabelle hat ueber 60 Zeilen und kommt 1:1 von der Live-Seite).
+   Sie erreichen hier die AA-Schwelle von 24 px aus WCAG 2.5.8. */
+.legal-doc a, .seiten-inhalt a{ display:inline-block; padding-block:2px; }

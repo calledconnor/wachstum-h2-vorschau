@@ -66,10 +66,11 @@
   transform:translateX(-50%);
   display:inline-flex; flex-direction:column; align-items:center; gap:4px;
   font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
-  color:rgba(245,245,244,.72);
+  color:rgba(245,245,244,.96); /* .72 ergab nur 3,6:1 auf dem Kupferton */
   animation:scrollHinweis 2.6s var(--ease) infinite;
 }
-.hero-scroll .icon{ width:16px; height:16px; transform:rotate(90deg); }
+/* zeigt ohne Drehung bereits nach unten — genau das soll der Hinweis sagen */
+.hero-scroll .icon{ width:16px; height:16px; }
 @keyframes scrollHinweis{ 0%,65%,100%{ transform:translate(-50%,0); } 80%{ transform:translate(-50%,5px); } }
 @media (prefers-reduced-motion:no-preference){
   .hero-home .photo-loop img{ animation:kenBurns 30s ease-in-out infinite alternate; }
@@ -184,7 +185,13 @@
 }
 .marke-text{ display:flex; flex-direction:column; gap:var(--s2); padding:clamp(20px,2.6vw,28px); flex:1; }
 .marke-text p{ color:rgba(245,245,244,.78); line-height:1.6; margin:0; flex:1; font-size:.95rem; }
-.marke .btn{ align-self:flex-start; margin-top:auto; }
+/* Die Kachel ist dunkel. btn-outline zeichnet mit der Tintenfarbe und war
+   dadurch auf schwarzem Grund praktisch unsichtbar. */
+.marke .btn{
+  align-self:flex-start; margin-top:auto;
+  border-color:rgba(245,245,244,.38); color:var(--paper);
+}
+.marke:hover .btn, .marke:focus-within .btn{ border-color:var(--paper); background:rgba(245,245,244,.08); }
 /* Ganze Kachel klickbar, Knopf bleibt sichtbares Ziel */
 .marke-link{ position:absolute; inset:0; z-index:4; }
 .marke-link span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); }
@@ -237,3 +244,19 @@
 .ueberuns-text p{ margin:0 0 var(--s2); line-height:1.7; }
 .ueberuns-text p:first-child{ font-size:1.04rem; }
 .ueberuns-text strong{ color:var(--ink); }
+
+/* Das Band schliesst auf der Live-Seite jeden Personenabschnitt ab. Es ist das
+   einzige wiederkehrende Erkennungszeichen der Marke und wird hier uebernommen.
+   Die Aufziehbewegung startet erst, wenn der Block sichtbar wird. */
+.hazard-person{
+  width:clamp(140px,20vw,260px);
+  height:.5em;
+  margin-top:var(--s3);
+  animation:none;
+  transform:scaleX(0);
+  transition:transform .7s var(--ease) .15s;
+}
+.reveal.in .hazard-person{ transform:scaleX(1); }
+@media (prefers-reduced-motion:reduce){
+  .hazard-person{ transform:none; transition:none; }
+}

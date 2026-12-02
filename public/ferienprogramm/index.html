@@ -42,7 +42,7 @@
     --paper-soft: #EDEDEB;
     --copper:     #E8631F;
     --copper-light:#F0854A;
-    --copper-dim: #B84E17;
+    --copper-dim: #A84413;  /* an styles.css angeglichen: 5,12:1 auf #ededeb */
 
     --line:      rgba(20,20,20,.12);
     --line-2:    rgba(20,20,20,.08);
@@ -145,7 +145,8 @@
   .btn .icon{ transition:transform .25s var(--ease); }
   .btn:hover .icon{ transform:translate(3px,-3px); }
   @media (hover:hover) and (pointer:fine){ .btn:hover{ transform:translateY(-1px); } }
-  .btn-primary{ background:var(--copper); color:var(--paper); box-shadow:0 4px 16px rgba(232,99,31,.25); }
+  .btn-primary{ /* heller Text auf #E8631F schafft nur 3,08:1, auf #A84413 sind es 6,0:1 */
+    background:var(--copper-dim); color:var(--paper); box-shadow:0 4px 16px rgba(168,68,19,.25); }
   .btn-primary:hover{ background:var(--copper-dim); box-shadow:0 6px 24px rgba(232,99,31,.4); }
   /* Im Hero deutlich wärmerer Glow statt eines Farbverlaufs — der Blick soll
      zuerst hier landen. */
@@ -352,7 +353,7 @@
   .season-card .dates{ font-family:var(--font-body); font-variant-numeric:tabular-nums; font-weight:600; font-size:.8rem; color:var(--copper-dim); transition:color .25s ease; }
   .season-card h3{ font-size:1.6rem; letter-spacing:-.02em; }
   .season-card .note{ font-size:.86rem; color:var(--ink-soft); transition:color .25s ease; }
-  .season-card .go{ display:flex; align-items:center; gap:6px; font-weight:600; font-size:.88rem; color:var(--copper); margin-top:var(--s1); }
+  .season-card .go{ display:flex; align-items:center; gap:6px; font-weight:600; font-size:.88rem; color:var(--copper-dim); margin-top:var(--s1); }
   .season-card:hover .go{ color:var(--copper-light); }
 
   /* ============================================================
@@ -528,9 +529,15 @@
   .season-block{ border:1px solid var(--line); background:var(--paper); border-radius:var(--radius-lg); overflow:hidden; }
   .season-block + .season-block{ margin-top:var(--s5); }
   .season-block-head{
+    /* Raster statt Flex: Ueberschrift und Datum sind jetzt Geschwister
+       (ein <h2> darf nicht in einem <span> stecken). Das Aussehen bleibt:
+       Icon links, Titel ueber Datum, Pfeil rechts. */
+    display:grid; grid-template-columns:auto 1fr auto;
+    grid-template-areas:"icon titel pfeil" "icon datum pfeil";
+    row-gap:2px; column-gap:var(--s3);
+    align-items:center;
     position:relative;
     list-style:none; cursor:pointer;
-    display:flex; align-items:center; gap:var(--s3);
     padding:var(--s5);
     background:var(--ink); color:var(--paper);
     overflow:hidden;
@@ -541,11 +548,11 @@
     background-repeat:repeat; opacity:.08; mix-blend-mode:screen;
   }
   .season-block-head > *{ position:relative; z-index:1; }
-  .season-block-head .season-icon{ color:var(--paper); flex:none; }
-  .season-block-head .season-title{ flex:1; display:grid; gap:2px; }
+  .season-block-head .season-icon{ grid-area:icon; color:var(--paper); flex:none; }
+  .season-block-head .season-title{ grid-area:titel; align-self:end; flex:1; display:grid; gap:2px; }
   .season-block-head h2{ font-size:1.3rem; color:var(--paper); }
-  .season-block-head .season-dates{ font-size:.875rem; color:rgba(245,245,244,.7); font-variant-numeric:tabular-nums; }
-  .season-block-head .chevron{ transition:transform .3s var(--ease); flex:none; color:var(--paper); }
+  .season-block-head .season-dates{ grid-area:datum; align-self:start; font-size:.875rem; color:rgba(245,245,244,.7); font-variant-numeric:tabular-nums; }
+  .season-block-head .chevron{ grid-area:pfeil; transition:transform .3s var(--ease); flex:none; color:var(--paper); }
   .season-block[open] .season-block-head .chevron{ transform:rotate(180deg); }
 
   /* Drei klar unterscheidbare Saison-Bereiche: eigene Akzentfarbe je Klasse,
@@ -595,9 +602,9 @@
     display:grid; gap:2px;
     padding-bottom:var(--s2); border-bottom:1px solid var(--line);
   }
-  .week-header .week-num{ font-weight:700; font-size:1rem; color:var(--season-accent, var(--copper-dim)); }
+  .week-header .week-num{ font-weight:700; font-size:1rem; color:var(--copper-dim); /* der Saisonton lag bei 3,65:1 */ }
   .week-header .week-dates{ font-size:.95rem; color:var(--ink); font-variant-numeric:tabular-nums; }
-  .week-header .week-kw{ font-size:.8rem; color:#A9A69F; }
+  .week-header .week-kw{ font-size:.8rem; color:#716D65; /* 2,22:1 -> 4,72:1 */ }
   /* Nicht-terminierte Sammelgruppe: gleicher Look, aber ohne KW-Zeile */
   .week-header.week-header--misc .week-num{ color:var(--copper-dim); }
 
@@ -711,7 +718,7 @@
   @media (max-width:520px){ .field-row{ grid-template-columns:1fr; } }
   .kid-fields{ display:grid; gap:var(--s2); padding:var(--s2) var(--s2) 0; border-top:1px dashed var(--line); }
   .kid-fields legend{ font-family:var(--font-mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--copper-dim); padding:0; margin-bottom:var(--s1); }
-  .form-foot{ font-size:.76rem; color:#8a8781; line-height:1.6; }
+  .form-foot{ font-size:.76rem; color:#716d65; /* 4,72:1 statt 3,28:1 */ line-height:1.6; }
   .consent-field{
     display:flex; align-items:flex-start; gap:10px;
     font-size:.82rem; color:var(--ink-soft); line-height:1.5;
@@ -775,6 +782,17 @@
     accent-color:var(--copper); cursor:pointer; flex:none;
   }
   label[for="f-consent"]{ cursor:pointer; }
+
+/* ------------------------------------------------------------------
+   Runde 8 · Trefferflaechen (WCAG 2.5.5, Ziel 44 x 44 px)
+   Gemessen bei 360 px. Nur die Trefferflaeche waechst, nicht die Optik.
+   ------------------------------------------------------------------ */
+.skip-link{ padding:16px var(--s3); }
+.hero-cta-secondary{ min-height:44px; }
+.offer-question-link{ display:inline-flex; align-items:center; min-height:44px; }
+footer .foot-links a{ display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
+footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px; }
+.consent-field a{ display:inline-block; padding-block:3px; }
 </style>
 
 <script type="application/ld+json">
@@ -1079,12 +1097,13 @@
 <!-- ============================================================ -->
 <!-- HERO -->
 <!-- ============================================================ -->
+<main id="main">
 <header class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
-    <img src="fotos/ringen-raufen.webp" alt="" fetchpriority="high">
-    <img src="fotos/selbstschutz-training.webp" alt="" fetchpriority="low">
-    <img src="fotos/wh2-training-collage.webp" alt="" loading="lazy">
-    <img src="fotos/kind-thumbs-up.webp" alt="" loading="lazy">
+    <img src="fotos/ringen-raufen.webp" alt="" fetchpriority="high" width="709" height="531">
+    <img src="fotos/selbstschutz-training.webp" alt="" fetchpriority="low" width="1600" height="1066" srcset="fotos/selbstschutz-training-480.webp 480w, fotos/selbstschutz-training-800.webp 800w, fotos/selbstschutz-training-1200.webp 1200w, fotos/selbstschutz-training.webp 1600w" sizes="100vw">
+    <img src="fotos/wh2-training-collage.webp" alt="" loading="lazy" width="1536" height="1024" srcset="fotos/wh2-training-collage-480.webp 480w, fotos/wh2-training-collage-800.webp 800w, fotos/wh2-training-collage-1200.webp 1200w, fotos/wh2-training-collage.webp 1536w" sizes="(max-width: 820px) 340px, 1280px">
+    <img src="fotos/kind-thumbs-up.webp" alt="" loading="lazy" width="1600" height="1067" srcset="fotos/kind-thumbs-up-480.webp 480w, fotos/kind-thumbs-up-800.webp 800w, fotos/kind-thumbs-up-1200.webp 1200w, fotos/kind-thumbs-up.webp 1600w" sizes="(max-width: 820px) 318px, 1280px">
   </div>
   <div class="wrap hero-inner">
     <span class="eyebrow">WH² Akademie · Büdelsdorf</span>
@@ -1118,8 +1137,6 @@
     </div>
   </div>
 </header>
-
-<main id="main">
 
   <!-- ============================================================ -->
   <!-- 2. FERIEN-AUSWAHL -->
@@ -1168,10 +1185,10 @@
         <p>Nach Ferienzeit sortiert und einzeln aufklappbar. Innerhalb jeder Ferienzeit nach Ferienwoche geordnet, mit konkretem Datum statt nur Kalenderwoche: praktisch für Social Media, Google oder den Newsletter.</p>
       </div>
 
-      <div class="toggle-row reveal" role="tablist" aria-label="Zielgruppe filtern">
-        <button class="toggle-chip" aria-pressed="true" data-filter="alle">Alle Angebote</button>
-        <button class="toggle-chip" aria-pressed="false" data-filter="kinder">Kinder &amp; Jugendliche</button>
-        <button class="toggle-chip" aria-pressed="false" data-filter="erwachsene">Eltern &amp; Erwachsene</button>
+      <div class="toggle-row reveal" role="group" aria-label="Zielgruppe filtern">
+        <button type="button" class="toggle-chip" aria-pressed="true" data-filter="alle">Alle Angebote</button>
+        <button type="button" class="toggle-chip" aria-pressed="false" data-filter="kinder">Kinder &amp; Jugendliche</button>
+        <button type="button" class="toggle-chip" aria-pressed="false" data-filter="erwachsene">Eltern &amp; Erwachsene</button>
       </div>
 
       <div class="season-accordion-list">
@@ -1180,10 +1197,8 @@
         <details class="season-block season--herbst reveal" id="saison-herbst" name="ferienzeit" open>
           <summary class="season-block-head">
             <svg class="icon icon-lg season-icon"><use href="#i-leaf"/></svg>
-            <span class="season-title">
-              <h2>Herbstferien 2026</h2>
+            <h2 class="season-title">Herbstferien 2026</h2>
               <span class="season-dates">12.10. – 23.10.2026</span>
-            </span>
             <svg class="icon chevron"><use href="#i-chevron"/></svg>
           </summary>
           <div class="season-block-body">
@@ -1213,7 +1228,7 @@
                      (1 Einheit 15 EUR, 2 Einheiten 25 EUR). Nils Liste vom 12.09.2026 nennt
                      35 EUR. Hier steht die frischere Angabe - von Nils zu bestaetigen. -->
                 <article class="offer-card reveal" id="angebot-ringen" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/ringen-raufen.webp" alt="Trainer und Kinder beim Ringen und Raufen auf der Trainingsmatte in der WH&#178; Akademie B&#252;delsdorf"></div>
+                  <div class="offer-card-photo"><img src="fotos/ringen-raufen.webp" alt="Trainer und Kinder beim Ringen und Raufen auf der Trainingsmatte in der WH&#178; Akademie B&#252;delsdorf" width="709" height="531"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Kinder 7&#8211;12 Jahre</span>
@@ -1239,7 +1254,7 @@
                      und 15:30-16:30 (6-8 J.). Ob der Ferien-Workshop genauso getrennt ist,
                      steht in Nils Liste nicht - daher hier die Gesamtspanne 4-8. -->
                 <article class="offer-card reveal" id="angebot-kindertanz" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/kiyo-kindertanz.webp" alt="Kinder beim Kindertanz in der WH&#178; Akademie B&#252;delsdorf"></div>
+                  <div class="offer-card-photo"><img src="fotos/kiyo-kindertanz.webp" alt="Kinder beim Kindertanz in der WH&#178; Akademie B&#252;delsdorf" width="960" height="960" srcset="fotos/kiyo-kindertanz-480.webp 480w, fotos/kiyo-kindertanz-800.webp 800w, fotos/kiyo-kindertanz.webp 960w" sizes="(max-width: 820px) 318px, 333px"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Kinder 4&#8211;8 Jahre</span>
@@ -1247,7 +1262,7 @@
                     </div>
                     <h3>Kindertanz-Workshop</h3>
                     <p class="offer-desc">Kreativer Kindertanz in den Ferien: Bewegung, Rhythmus und Fantasie, behutsam angeleitet und ohne Leistungsdruck. Einzeln buchbar, unabh&#228;ngig vom laufenden KiYo-Kurs.</p>
-                    <div class="offer-trainer"><img class="offer-trainer-avatar" src="fotos/kiyo-kindertanz.webp" alt="Tina Witt"> Leitung: Tina Witt</div>
+                    <div class="offer-trainer"><img class="offer-trainer-avatar" src="fotos/kiyo-kindertanz.webp" alt="Tina Witt" width="960" height="960" srcset="fotos/kiyo-kindertanz-480.webp 480w, fotos/kiyo-kindertanz-800.webp 800w, fotos/kiyo-kindertanz.webp 960w" sizes="(max-width: 820px) 318px, 333px"> Leitung: Tina Witt</div>
                     <div class="offer-meta">
                       <span><svg class="icon"><use href="#i-calendar"/></svg>Mo 19.10. &amp; Mi 21.10.2026</span>
                       <span><svg class="icon"><use href="#i-clock"/></svg>14:15&#8211;15:15 Uhr</span>
@@ -1265,7 +1280,7 @@
                      65 Euro" ohne Bezugsgroesse. Da es ein dreiteiliges, aufeinander aufbauendes
                      Programm ist, steht der Preis hier als Blockpreis fuer alle 3 Termine. -->
                 <article class="offer-card reveal" id="angebot-powerkids" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/kindertraining.webp" alt="Kinder beim WH2-Training: Selbstbehauptung, Bewegung und Teamgeist"></div>
+                  <div class="offer-card-photo"><img src="fotos/kindertraining.webp" alt="Kinder beim WH2-Training: Selbstbehauptung, Bewegung und Teamgeist" width="500" height="533"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Kinder &amp; Jugendliche</span>
@@ -1300,7 +1315,7 @@
                     </div>
                     <h3>KiYo-Schnupperstunde</h3>
                     <p class="offer-desc">Einmal reinschnuppern: Kindertanz und Yoga-Elemente f&#252;r K&#246;rpergef&#252;hl, Konzentration und Ausgeglichenheit &#8212; unverbindlich, ohne Anmeldung zum laufenden Kurs.</p>
-                    <div class="offer-trainer"><img class="offer-trainer-avatar" src="fotos/kiyo-kindertanz.webp" alt="Tina Witt"> Leitung: Tina Witt</div>
+                    <div class="offer-trainer"><img class="offer-trainer-avatar" src="fotos/kiyo-kindertanz.webp" alt="Tina Witt" width="960" height="960" srcset="fotos/kiyo-kindertanz-480.webp 480w, fotos/kiyo-kindertanz-800.webp 800w, fotos/kiyo-kindertanz.webp 960w" sizes="(max-width: 820px) 318px, 333px"> Leitung: Tina Witt</div>
                     <div class="offer-meta">
                       <span><svg class="icon"><use href="#i-calendar"/></svg>Mi 21.10.2026</span>
                       <span><svg class="icon"><use href="#i-clock"/></svg>15:30&#8211;16:30 Uhr</span>
@@ -1320,7 +1335,7 @@
                      (15 EUR, Kim, 22.10.), damit nicht zwei aehnliche Defence-Karten
                      nebeneinander stehen. Falls es zwei Angebote sind: wird getrennt. -->
                 <article class="offer-card reveal" id="angebot-defence-jugend" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/selbstschutz-training.webp" alt="Selbstverteidigungstraining bei Wachstum&#178; defence"></div>
+                  <div class="offer-card-photo"><img src="fotos/selbstschutz-training.webp" alt="Selbstverteidigungstraining bei Wachstum&#178; defence" width="1600" height="1066" srcset="fotos/selbstschutz-training-480.webp 480w, fotos/selbstschutz-training-800.webp 800w, fotos/selbstschutz-training-1200.webp 1200w, fotos/selbstschutz-training.webp 1600w" sizes="100vw"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Jugendliche</span>
@@ -1369,7 +1384,7 @@
                     <span class="offer-recurring-badge">Laufender Kurs, auch außerhalb der Ferien</span>
                     <h3>KiYo: Kindertanz &amp; Yoga</h3>
                     <p class="offer-desc">Bewegung, Freude und Fantasie: kreativer Kindertanz und Yoga-Elemente für Körpergefühl, Konzentration und Ausgeglichenheit, behutsam angeleitet und ohne Leistungsdruck.</p>
-                    <div class="offer-trainer"><img class="offer-trainer-avatar" src="fotos/kiyo-kindertanz.webp" alt="Tina Witt"> Leitung: Tina Witt</div>
+                    <div class="offer-trainer"><img class="offer-trainer-avatar" src="fotos/kiyo-kindertanz.webp" alt="Tina Witt" width="960" height="960" srcset="fotos/kiyo-kindertanz-480.webp 480w, fotos/kiyo-kindertanz-800.webp 800w, fotos/kiyo-kindertanz.webp 960w" sizes="(max-width: 820px) 318px, 333px"> Leitung: Tina Witt</div>
                     <div class="offer-meta">
                       <span><svg class="icon"><use href="#i-calendar"/></svg>Reguläre Zeiten: Mo &amp; Mi</span>
                       <span><svg class="icon"><use href="#i-clock"/></svg>Mo/Mi 14:15–15:15 (4–6 J.), 15:30–16:30 (6–8 J.)</span>
@@ -1387,7 +1402,7 @@
                      daneben "Kompaktangebot Gewaltpraevention: 2 Std., 16 EUR/Kind"). Nicht geaendert,
                      weil unklar ist, ob 9 EUR der Einzelpreis fuer Ferienanmeldungen ist. Von Nils bestaetigen lassen. -->
                 <article class="offer-card reveal" id="angebot-mitschnacken" data-audience="kinder">
-                  <div class="offer-card-photo"><img src="fotos/kind-thumbs-up.webp" alt="Kind zeigt selbstbewusst den Daumen hoch"></div>
+                  <div class="offer-card-photo"><img src="fotos/kind-thumbs-up.webp" alt="Kind zeigt selbstbewusst den Daumen hoch" width="1600" height="1067" srcset="fotos/kind-thumbs-up-480.webp 480w, fotos/kind-thumbs-up-800.webp 800w, fotos/kind-thumbs-up-1200.webp 1200w, fotos/kind-thumbs-up.webp 1600w" sizes="(max-width: 820px) 318px, 1280px"></div>
                   <div class="offer-card-body">
                     <div class="offer-card-toprow">
                       <span class="offer-zielgruppe">Kinder &amp; Jugendliche</span>
@@ -1571,10 +1586,8 @@
         <details class="season-block season--ostern reveal" id="saison-ostern" name="ferienzeit">
           <summary class="season-block-head">
             <svg class="icon icon-lg season-icon"><use href="#i-flower"/></svg>
-            <span class="season-title">
-              <h2>Osterferien 2027</h2>
+            <h2 class="season-title">Osterferien 2027</h2>
               <span class="season-dates">30.03. – 09.04.2027</span>
-            </span>
             <svg class="icon chevron"><use href="#i-chevron"/></svg>
           </summary>
           <div class="season-block-body">
@@ -1586,10 +1599,8 @@
         <details class="season-block season--sommer reveal" id="saison-sommer" name="ferienzeit">
           <summary class="season-block-head">
             <svg class="icon icon-lg season-icon"><use href="#i-sun"/></svg>
-            <span class="season-title">
-              <h2>Sommerferien 2027</h2>
+            <h2 class="season-title">Sommerferien 2027</h2>
               <span class="season-dates">03.07. – 14.08.2027</span>
-            </span>
             <svg class="icon chevron"><use href="#i-chevron"/></svg>
           </summary>
           <div class="season-block-body">
@@ -1669,7 +1680,7 @@
       </div>
       <div class="why-grid">
         <div class="reveal">
-          <div class="why-photo"><img src="fotos/wh2-training-collage.webp" alt="Training bei Wachstum²"></div>
+          <div class="why-photo"><img src="fotos/wh2-training-collage.webp" alt="Training bei Wachstum²" width="1536" height="1024" srcset="fotos/wh2-training-collage-480.webp 480w, fotos/wh2-training-collage-800.webp 800w, fotos/wh2-training-collage-1200.webp 1200w, fotos/wh2-training-collage.webp 1536w" sizes="(max-width: 820px) 340px, 1280px"></div>
           <p class="why-quote">Ferien dürfen Spaß machen – und Kinder können gleichzeitig etwas fürs Leben mitnehmen.</p>
           <p class="why-quote-src">Nils Hadenfeld, Wachstum²</p>
         </div>
@@ -1729,15 +1740,11 @@
           <li><svg class="icon"><use href="#i-check"/></svg>Rückmeldung direkt per E-Mail</li>
           <li><svg class="icon"><use href="#i-check"/></svg>Änderungen jederzeit über info@wachstum-h2.de möglich</li>
         </ul>
-        <p class="signup-phone">Lieber kurz anrufen? <a href="tel:+4943311340064">04331 13 400 64</a></p>
+        <p class="signup-phone">Lieber kurz anrufen? <a href="tel:+4943311340064">04331&nbsp;13&nbsp;400&nbsp;64</a></p>
       </div>
 
       <div>
-        <form class="card" id="signup-form" action="https://formsubmit.co/info@wachstum-h2.de" method="POST">
-          <input type="hidden" name="_subject" value="Neue Ferienprogramm-Anmeldung">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" style="position:absolute; left:-9999px" tabindex="-1" autocomplete="off">
+        <form class="card" id="signup-form" data-formular="mailto" data-ziel="info@wachstum-h2.de" data-betreff="Neue Ferienprogramm-Anmeldung" action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
           <div class="field-row">
             <div class="field">
               <label for="f-eltern">Name (Eltern / Ansprechpartner)</label>
@@ -1748,17 +1755,17 @@
               <select id="f-programm" name="programm" required>
                 <option value="" disabled selected>Bitte wählen</option>
                 <optgroup label="Kinder & Jugendliche">
-                  <option>KiYo – Kindertanz & Yoga</option>
+                  <option>KiYo – Kindertanz &amp; Yoga</option>
                   <option>Kindertanz-Workshop</option>
                   <option>KiYo-Schnupperstunde</option>
-                  <option>Ringen & Raufen</option>
+                  <option>Ringen &amp; Raufen</option>
                   <option>Power Kids</option>
                   <option>Mitschnacken durch Fremde</option>
                   <option>Muay Thai</option>
                   <option>Defence-Kennenlernstunde</option>
                 </optgroup>
                 <optgroup label="Eltern & Erwachsene">
-                  <option>Selbstschutz für Frauen & Mädchen</option>
+                  <option>Selbstschutz für Frauen &amp; Mädchen</option>
                   <option>Klangschalen</option>
                   <option>Selbstschutz für Senioren</option>
                   <option>Elternworkshops</option>
@@ -1825,11 +1832,11 @@
 
 </main>
 
-<footer>
+<footer aria-label="Seitenfuß">
   <div class="wrap">
     <div class="foot-contact">
       <span><a href="/"><strong>Wachstum²</strong></a> · WH2 Defence &amp; Next Level</span>
-      <span><a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a> · <a href="tel:+4943311340064">04331 / 13 400 64</a></span>
+      <span><a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a> · <a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a></span>
     </div>
     <div class="foot-links">
       <a href="https://www.instagram.com/wachstumhoch2/" class="foot-social" aria-label="Instagram" target="_blank" rel="noopener"><svg class="icon"><use href="#i-instagram"/></svg></a>
@@ -1839,9 +1846,9 @@
   </div>
 </footer>
 
-<div class="sticky-cta">
+<aside class="sticky-cta" aria-label="Schnellanmeldung">
   <a href="#anmeldung" class="btn btn-primary" data-track="cta_sticky_mobile">Platz sichern</a>
-</div>
+</aside>
 
 <script>
 (function(){
@@ -1961,29 +1968,40 @@
     });
   });
 
-  /* ---------- Formular (sendet echt per FormSubmit.co) ---------- */
+  /* ---------- Formular: oeffnet das Mailprogramm, kein Drittanbieter ----------
+     Die Anmeldung ging vorher an formsubmit.co. Das ist ein Dienst in den USA,
+     der weder abgesprochen noch in der Datenschutzerklaerung genannt ist.
+     Bis ein eigenes Backend steht (OFFEN.md B-1), baut die Seite aus den
+     Eingaben eine fertige Mail an info@wachstum-h2.de. Es verlaesst kein
+     Datensatz den Browser ausser ueber das Mailprogramm des Besuchers. */
   var form = document.getElementById('signup-form');
   var thankyou = document.getElementById('thankyou');
   var signupError = document.getElementById('signup-form-error');
+  function feldName(feld){
+    if (feld.id) {
+      var l = document.querySelector('label[for="' + feld.id + '"]');
+      if (l) return l.textContent.trim().replace(/\s+/g, ' ');
+    }
+    return feld.name || '';
+  }
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
     signupError.style.display = 'none';
-    fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    }).then(function(res){
-      if (!res.ok) throw new Error('send failed');
-      trackEvent('anmeldung_absenden', {programm: programmSelect.value});
-      form.classList.add('hidden');
-      thankyou.classList.add('show');
-      thankyou.scrollIntoView({behavior:'smooth', block:'center'});
-    }).catch(function(){
-      btn.disabled = false;
-      signupError.style.display = 'block';
+    var zeilen = [];
+    form.querySelectorAll('input, select, textarea').forEach(function(feld){
+      if (feld.type === 'hidden' || feld.type === 'submit' || !feld.name) return;
+      var wert = feld.type === 'checkbox' ? (feld.checked ? 'ja' : 'nein') : feld.value.trim();
+      if (!wert) return;
+      zeilen.push(feldName(feld) + ': ' + wert);
     });
+    trackEvent('anmeldung_absenden', {programm: programmSelect.value});
+    window.location.href = 'mailto:info@wachstum-h2.de'
+      + '?subject=' + encodeURIComponent('Neue Ferienprogramm-Anmeldung')
+      + '&body=' + encodeURIComponent(zeilen.join('\n'));
+    form.classList.add('hidden');
+    thankyou.classList.add('show');
+    thankyou.scrollIntoView({behavior:'smooth', block:'center'});
   });
 
   /* ---------- Scroll-Reveal ---------- */

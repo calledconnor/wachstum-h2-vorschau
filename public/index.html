@@ -84,9 +84,9 @@
 <symbol id="i-chevrons" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></symbol>
 </svg>
 
-<header class="site-header">
+<header class="site-header" aria-label="Seitenkopf">
   <div class="wrap">
-    <a href="/" class="brand"><img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung"></a>
+    <a href="/" class="brand"><img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung" width="943" height="181"></a>
     <nav class="site-nav" aria-label="Hauptnavigation">
       <ul>
         <li><a href="/">Home</a></li>
@@ -126,15 +126,15 @@
       <a href="/kontakt/" class="btn btn-outline btn-sm">Kontakt</a>
       <a href="/kontakt/" class="btn btn-primary btn-sm" data-track="cta_header_probetraining">Kostenloses Probetraining</a>
     </div>
-    <button class="nav-toggle" aria-label="Menü öffnen"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <button type="button" class="nav-toggle" aria-label="Menü öffnen"><svg class="icon"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<div class="mobile-menu" aria-hidden="true">
+<div class="mobile-menu" id="mobilmenue" aria-hidden="true" inert>
   <div class="wrap">
     <div class="mobile-menu-head">
-      <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²">
-      <button class="mobile-menu-close" aria-label="Menü schließen"><svg class="icon"><use href="#i-close"/></svg></button>
+      <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²" width="943" height="181">
+      <button type="button" class="mobile-menu-close" aria-label="Menü schließen"><svg class="icon"><use href="#i-close"/></svg></button>
     </div>
     <ul>
       <li><a href="/">Home</a></li>
@@ -165,9 +165,10 @@
   </div>
 </div>
 
+<main id="inhalt" tabindex="-1">
 <header class="hero hero-home" id="top">
   <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/hero-startseite.webp" alt="" width="1536" height="1024" decoding="async" fetchpriority="high">
+    <img src="/assets/bilder/hero-startseite.webp" alt="" width="1536" height="1024" decoding="async" fetchpriority="high" srcset="/assets/bilder/hero-startseite-480.webp 480w, /assets/bilder/hero-startseite-800.webp 800w, /assets/bilder/hero-startseite-1200.webp 1200w, /assets/bilder/hero-startseite.webp 1536w" sizes="100vw">
   </div>
   <div class="wrap hero-inner">
     <h1>Wachstum²</h1>
@@ -209,8 +210,6 @@
     </div>
   </div>
 </header>
-
-<main id="inhalt" tabindex="-1">
 
 
   <section id="ueberuns">
@@ -303,9 +302,10 @@
             <p class="rolle">Inhaber &amp; Fachbereichsleitung Wh2-defence</p>
             <p>…ist selbstständiger Trainer und Ausbilder mit 25 Jahren Berufserfahrung. Seit 2001 ist er als Trainer tätig und arbeitet in den Bereichen Selbstbehauptung, Körpersprache und Persönlichkeitsentwicklung.</p>
             <p>Er verfolgt einen generationsübergreifenden Ansatz: praxisnah, verantwortungsbewusst und auf nachhaltige Entwicklung ausgerichtet.</p>
+            <span class="hazard hazard-person" aria-hidden="true"></span>
           </div>
           <div class="person-bilder bild-auf">
-            <img src="/assets/bilder/portrait-sw-sitzend.webp" alt="Nils Hadenfeld im Porträt" width="1200" height="795" loading="lazy" decoding="async">
+            <img src="/assets/bilder/portrait-sw-sitzend.webp" alt="Nils Hadenfeld im Porträt" width="1200" height="795" loading="lazy" decoding="async" srcset="/assets/bilder/portrait-sw-sitzend-480.webp 480w, /assets/bilder/portrait-sw-sitzend-800.webp 800w, /assets/bilder/portrait-sw-sitzend.webp 1200w" sizes="(max-width: 820px) 163px, 249px">
             <img src="/assets/bilder/nils-hadenfeld.webp" alt="Nils Hadenfeld" width="567" height="790" loading="lazy" decoding="async">
           </div>
         </article>
@@ -316,6 +316,7 @@
             <p class="rolle">Fachbereichsleitung Wh2-next level</p>
             <p>… ist Vater von drei Töchtern. Nachdem er über 10 Jahre in den Bereichen Marketing und Projektmanagement tätig war, hat er seit 2015 in sonderpädagogischen und sozialpsychiatrischen Arbeitsfeldern gearbeitet. Dazu absolvierte er diverse Weiterbildungen u.a. in den Bereichen der Sonder- und Arbeitspädagogik, der (Konflikt-)Kommunikation &amp; Gewalt(-prävention). Seit 2022 ist er als Gewaltpräventionstrainer, Dozent für pädagogische Fachkräfte und pädagogischer Lehrgangsleiter tätig.</p>
             <!-- OFFEN: Für Henrik Bornhöft liegt kein eindeutig zuordenbares Foto vor. Siehe OFFEN.md A-10. -->
+            <span class="hazard hazard-person" aria-hidden="true"></span>
           </div>
           <div class="person-bilder bild-auf">
             <img src="/assets/bilder/portrait-sw-kapuze.webp" alt="Henrik Bornhöft im Porträt" width="567" height="756" loading="lazy" decoding="async">
@@ -328,6 +329,7 @@
             <p class="rolle">Controlling &amp; Wh2-selfness</p>
             <p>…ist Mutter von zwei Söhnen und war bereits in diversen Branchen, darunter Marketing, Qualitätsmanagement, Verwaltung und kulturelle Kinder- und Jugendbildung tätig.</p>
             <p>Vor über 20 Jahren führte sie der Weg zum Yoga. Sofort war ihr klar, dass dies von nun an ihr Leben begleiten würde. Seit 2009 ist sie zertifizierte Yogalehrerin und bietet neben Yoga-Kursen als zertifizierte Klangtherapeutin auch Klangschlalen-Meditationen, -Reisen und -Massagen an.</p>
+            <span class="hazard hazard-person" aria-hidden="true"></span>
           </div>
           <div class="person-bilder bild-auf">
             <img src="/assets/bilder/barbara-nissen.webp" alt="Barbara Nissen mit Klangschalen" width="567" height="378" loading="lazy" decoding="async">
@@ -365,7 +367,7 @@
         </article>
         <article class="marke reveal">
           <div class="marke-bild">
-            <img class="foto" src="/assets/bilder/fortbildung-seminarraum.webp" alt="" width="1600" height="1163" loading="lazy" decoding="async">
+            <img class="foto" src="/assets/bilder/fortbildung-seminarraum.webp" alt="" width="1600" height="1163" loading="lazy" decoding="async" srcset="/assets/bilder/fortbildung-seminarraum-480.webp 480w, /assets/bilder/fortbildung-seminarraum-800.webp 800w, /assets/bilder/fortbildung-seminarraum-1200.webp 1200w, /assets/bilder/fortbildung-seminarraum.webp 1600w" sizes="100vw">
             <img class="marke-schrift" src="/assets/bilder/marke-nextlevel.webp" alt="Wh2-next level" width="726" height="332" loading="lazy" decoding="async">
           </div>
           <div class="marke-text">
@@ -391,11 +393,11 @@
 
 </main>
 
-<footer>
+<footer aria-label="Seitenfuß">
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand reveal">
-        <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²">
+        <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²" width="943" height="181">
         <p>Die Akademie für Selbstbehauptung: Kampfkunst, Gewaltprävention, Coaching und Selfness in Büdelsdorf und Umgebung.</p>
       </div>
       <div class="footer-col reveal">

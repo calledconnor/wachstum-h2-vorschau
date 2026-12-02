@@ -1,19 +1,47 @@
 (function(){
   "use strict";
 
-  /* ---------- Mobile-Menü ---------- */
+  /* ---------- Mobile-Menü ----------
+     Das geschlossene Menue steht im HTML auf aria-hidden="true" und inert.
+     Dadurch ist es weder fuer die Tastatur noch fuer einen Screenreader
+     erreichbar, solange es zu ist. Beim Oeffnen fallen beide Zustaende weg,
+     der Fokus wandert in das Menue und kehrt beim Schliessen auf den
+     Menueknopf zurueck. Escape schliesst. */
   var toggle = document.querySelector('.nav-toggle');
   var mobileMenu = document.querySelector('.mobile-menu');
   var mobileClose = document.querySelector('.mobile-menu-close');
+
+  function menueOeffnen(){
+    mobileMenu.classList.add('open');
+    mobileMenu.removeAttribute('inert');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    if (toggle) toggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    var ziel = mobileClose || mobileMenu.querySelector('a');
+    if (ziel) ziel.focus();
+  }
+  function menueSchliessen(fokusZurueck){
+    mobileMenu.classList.remove('open');
+    mobileMenu.setAttribute('inert', '');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    if (fokusZurueck && toggle) toggle.focus();
+  }
+
   if (toggle && mobileMenu) {
-    toggle.addEventListener('click', function(){ mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden'; });
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', 'mobilmenue');
+    mobileMenu.id = mobileMenu.id || 'mobilmenue';
+    toggle.addEventListener('click', menueOeffnen);
+    if (mobileClose) mobileClose.addEventListener('click', function(){ menueSchliessen(true); });
+    mobileMenu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ menueSchliessen(false); });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) menueSchliessen(true);
+    });
   }
-  if (mobileClose && mobileMenu) {
-    mobileClose.addEventListener('click', function(){ mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
-  }
-  document.querySelectorAll('.mobile-menu a').forEach(function(a){
-    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
-  });
 
   /* Scroll-Reveal liegt jetzt in js/bewegung.js */
 

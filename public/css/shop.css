@@ -71,7 +71,10 @@
 /* Vergleichstabelle */
 .shop-compare{ margin-top:var(--s5); border:1px solid var(--line); background:#fff; }
 .shop-compare h3{ margin:0; padding:var(--s3); border-bottom:1px solid var(--line); font-size:1.05rem; }
-.shop-compare .scroll{ overflow-x:auto; }
+/* Der waagerecht scrollbare Tabellenrahmen ist ein <section>, damit er mit
+   der Tastatur erreichbar ist. Die Grundregel fuer section setzt Innenabstand,
+   den dieser Rahmen nicht haben darf. */
+.shop-compare .scroll{ overflow-x:auto; padding:0; }
 .shop-compare table{ width:100%; min-width:520px; border-collapse:collapse; }
 .shop-compare th, .shop-compare td{ padding:12px var(--s3); border-bottom:1px solid var(--line-2);
   text-align:center; font-size:.92rem; }
@@ -104,9 +107,9 @@
 dialog.shop-modal{ width:min(620px,calc(100vw - 32px)); max-height:calc(100vh - 48px);
   padding:0; border:1px solid var(--ink); border-radius:var(--radius); background:var(--paper); color:var(--ink); }
 dialog.shop-modal::backdrop{ background:rgba(10,10,10,.6); }
-.shop-modal header{ display:flex; align-items:flex-start; justify-content:space-between;
+.shop-modal .modal-kopf{ display:flex; align-items:flex-start; justify-content:space-between;
   gap:var(--s3); padding:var(--s4) var(--s4) var(--s2); }
-.shop-modal header h2{ margin:0; font-size:1.25rem; }
+.shop-modal .modal-kopf h2{ margin:0; font-size:1.25rem; }
 .shop-modal .modal-body{ padding:0 var(--s4) var(--s4); overflow:auto; }
 .shop-modal .close{ font:inherit; cursor:pointer; flex:none; width:44px; height:44px;
   display:grid; place-items:center; background:none; border:1px solid var(--line); border-radius:var(--radius); }

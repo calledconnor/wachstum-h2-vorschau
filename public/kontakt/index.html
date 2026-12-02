@@ -81,9 +81,9 @@
 <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></symbol>
 </svg>
 
-<header class="site-header">
+<header class="site-header" aria-label="Seitenkopf">
   <div class="wrap">
-    <a href="/" class="brand"><img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung"></a>
+    <a href="/" class="brand"><img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung" width="943" height="181"></a>
     <nav class="site-nav" aria-label="Hauptnavigation">
       <ul>
         <li><a href="/">Home</a></li>
@@ -123,15 +123,15 @@
       <a href="/kontakt/" class="btn btn-outline btn-sm">Kontakt</a>
       <a href="/kontakt/" class="btn btn-primary btn-sm" data-track="cta_header_probetraining">Kostenloses Probetraining</a>
     </div>
-    <button class="nav-toggle" aria-label="Menü öffnen"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <button type="button" class="nav-toggle" aria-label="Menü öffnen"><svg class="icon"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<div class="mobile-menu" aria-hidden="true">
+<div class="mobile-menu" id="mobilmenue" aria-hidden="true" inert>
   <div class="wrap">
     <div class="mobile-menu-head">
-      <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²">
-      <button class="mobile-menu-close" aria-label="Menü schließen"><svg class="icon"><use href="#i-close"/></svg></button>
+      <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²" width="943" height="181">
+      <button type="button" class="mobile-menu-close" aria-label="Menü schließen"><svg class="icon"><use href="#i-close"/></svg></button>
     </div>
     <ul>
       <li><a href="/">Home</a></li>
@@ -162,6 +162,7 @@
   </div>
 </div>
 
+<main id="inhalt" tabindex="-1">
 <header class="hero hero-sub">
   <div class="photo-loop single" aria-hidden="true">
     <img src="/assets/bilder/nils-hadenfeld.webp" alt="" width="567" height="790" decoding="async" fetchpriority="high">
@@ -173,8 +174,6 @@
     <p class="slogan">Ob Probetraining, Beratungsanfrage oder Fortbildungskonzept: schreib uns kurz, wir melden uns.</p>
   </div>
 </header>
-
-<main id="inhalt" tabindex="-1">
   <section>
     <div class="wrap contact-grid">
       <div class="contact-info reveal">
@@ -196,7 +195,7 @@
           <svg class="icon"><use href="#i-phone"/></svg>
           <div>
             <h2>Telefon</h2>
-            <p><a href="tel:+4943311340064">04331 / 13 400 64</a></p>
+            <p><a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a></p>
           </div>
         </div>
         <div class="contact-info-item">
@@ -209,11 +208,7 @@
       </div>
 
       <div class="reveal">
-        <form id="kontakt-form" action="https://formsubmit.co/info@wachstum-h2.de" method="POST">
-          <input type="hidden" name="_subject" value="Neue Nachricht über die Webseite">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" style="position:absolute; left:-9999px" tabindex="-1" autocomplete="off">
+        <form id="kontakt-form" data-formular="mailto" data-ziel="info@wachstum-h2.de" data-betreff="Nachricht über die Webseite" action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
           <div class="field-row" style="margin-bottom:var(--s3);">
             <div class="field-group">
               <label for="name">Name</label>
@@ -239,7 +234,7 @@
             <textarea class="field-input" id="nachricht" name="nachricht" required></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-block" data-track="cta_kontakt_absenden">Nachricht senden <svg class="icon"><use href="#i-arrow"/></svg></button>
-          <p class="form-note" id="kontakt-form-note">Deine Nachricht geht direkt per E-Mail an info@wachstum-h2.de.</p>
+          <p class="form-note" id="kontakt-form-note">Der Knopf öffnet dein Mailprogramm mit der fertigen Nachricht an info@wachstum-h2.de. Es wird kein Formulardienst eingeschaltet.</p>
         </form>
         <div class="shop-note reveal" id="kontakt-form-success" style="display:none; margin-top:var(--s3);">
           <svg class="icon"><use href="#i-check"/></svg>
@@ -254,11 +249,11 @@
   </section>
 </main>
 
-<footer>
+<footer aria-label="Seitenfuß">
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand reveal">
-        <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²">
+        <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²" width="943" height="181">
         <p>Die Akademie für Selbstbehauptung: Kampfkunst, Gewaltprävention, Coaching und Selfness in Büdelsdorf und Umgebung.</p>
       </div>
       <div class="footer-col reveal">
@@ -317,6 +312,7 @@
 <script src="/js/script.js"></script>
 <script src="/js/bewegung.js"></script>
 <script src="/js/interaktiv.js"></script>
+<script src="/js/formular.js"></script>
 
 <script type="application/ld+json">
 {

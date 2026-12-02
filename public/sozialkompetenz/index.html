@@ -82,9 +82,9 @@
 <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></symbol>
 </svg>
 
-<header class="site-header">
+<header class="site-header" aria-label="Seitenkopf">
   <div class="wrap">
-    <a href="/" class="brand"><img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung"></a>
+    <a href="/" class="brand"><img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung" width="943" height="181"></a>
     <nav class="site-nav" aria-label="Hauptnavigation">
       <ul>
         <li><a href="/">Home</a></li>
@@ -124,15 +124,15 @@
       <a href="/kontakt/" class="btn btn-outline btn-sm">Kontakt</a>
       <a href="/kontakt/" class="btn btn-primary btn-sm" data-track="cta_header_probetraining">Kostenloses Probetraining</a>
     </div>
-    <button class="nav-toggle" aria-label="Menü öffnen"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <button type="button" class="nav-toggle" aria-label="Menü öffnen"><svg class="icon"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<div class="mobile-menu" aria-hidden="true">
+<div class="mobile-menu" id="mobilmenue" aria-hidden="true" inert>
   <div class="wrap">
     <div class="mobile-menu-head">
-      <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²">
-      <button class="mobile-menu-close" aria-label="Menü schließen"><svg class="icon"><use href="#i-close"/></svg></button>
+      <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²" width="943" height="181">
+      <button type="button" class="mobile-menu-close" aria-label="Menü schließen"><svg class="icon"><use href="#i-close"/></svg></button>
     </div>
     <ul>
       <li><a href="/">Home</a></li>
@@ -163,9 +163,10 @@
   </div>
 </div>
 
+<main id="inhalt" tabindex="-1">
 <header class="hero hero-sub">
   <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/kinder-ausgrenzung.webp" alt="" width="1600" height="1066" decoding="async" fetchpriority="high">
+    <img src="/assets/bilder/kinder-ausgrenzung.webp" alt="" width="1600" height="1066" decoding="async" fetchpriority="high" srcset="/assets/bilder/kinder-ausgrenzung-480.webp 480w, /assets/bilder/kinder-ausgrenzung-800.webp 800w, /assets/bilder/kinder-ausgrenzung-1200.webp 1200w, /assets/bilder/kinder-ausgrenzung.webp 1600w" sizes="100vw">
   </div>
 <div class="wrap hero-inner">
     <div class="breadcrumb"><a href="/">Home</a> <svg class="icon" style="width:.7em;height:.7em"><use href="#i-chevron"/></svg> Sozialkompetenz-Training</div>
@@ -174,8 +175,6 @@
     <p class="slogan">Für Einrichtungen der Jugend- und Eingliederungshilfe, mit Fokus auf der Selbstwertstärkung der Klient*innen.</p>
   </div>
 </header>
-
-<main id="inhalt" tabindex="-1">
   <section>
     <div class="wrap">
       <article class="angebot reveal">
@@ -185,7 +184,7 @@
           <p>Das Sozialkompetenz-Training richtet sich an Einrichtungen der Jugend- und Eingliederungshilfe. Das Training ist situativ ausgerichtet und der Fokus des liegt in der Selbstwertstärkung der Klient*innen.</p>
           <p>Durch eine positive Aufmerksamkeits-Fokussierung, Ressourcenaktivierung und einen Methodenmix aus Selbsterfahrungsübungen, dialogorientierten Interventionen und Rollenspielen wird das Selbstwirksamkeitsgefühl der Teilnehmenden gestärkt.</p>
         </div>
-        <div class="angebot-bild bild-auf"><img src="/assets/bilder/kinder-ausgrenzung.webp" alt="Kinder in einer Gruppensituation" width="1600" height="1066" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/kinder-ausgrenzung.webp" alt="Kinder in einer Gruppensituation" width="1600" height="1066" loading="lazy" decoding="async" srcset="/assets/bilder/kinder-ausgrenzung-480.webp 480w, /assets/bilder/kinder-ausgrenzung-800.webp 800w, /assets/bilder/kinder-ausgrenzung-1200.webp 1200w, /assets/bilder/kinder-ausgrenzung.webp 1600w" sizes="100vw"></div>
       </article>
 
       <h2 style="margin-top:var(--s6)">Die Trainings können mit unterschiedlichen Schwerpunkten gebucht werden</h2>
@@ -226,18 +225,18 @@
   <section style="padding:0 0 clamp(28px,3.4vw,44px)">
     <div class="wrap">
       <div class="bilderband bilderband--breit reveal bild-auf">
-        <figure><img src="/assets/bilder/gewaltpraevention-gruppe.webp" alt="Gruppenarbeit im Sozialkompetenz-Training" width="1600" height="1082" loading="lazy" decoding="async"></figure>
+        <figure><img src="/assets/bilder/gewaltpraevention-gruppe.webp" alt="Gruppenarbeit im Sozialkompetenz-Training" width="1600" height="1082" loading="lazy" decoding="async" srcset="/assets/bilder/gewaltpraevention-gruppe-480.webp 480w, /assets/bilder/gewaltpraevention-gruppe-800.webp 800w, /assets/bilder/gewaltpraevention-gruppe-1200.webp 1200w, /assets/bilder/gewaltpraevention-gruppe.webp 1600w" sizes="(max-width: 820px) 342px, 1136px"></figure>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer>
+<footer aria-label="Seitenfuß">
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand reveal">
-        <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²">
+        <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum²" width="943" height="181">
         <p>Die Akademie für Selbstbehauptung: Kampfkunst, Gewaltprävention, Coaching und Selfness in Büdelsdorf und Umgebung.</p>
       </div>
       <div class="footer-col reveal">

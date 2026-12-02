@@ -43,3 +43,9 @@
 # 4) Alte WordPress-Sitemaps auf die neue Sitemap
 /wp-sitemap.xml           /sitemap.xml             301
 /wp-sitemap-*.xml         /sitemap.xml             301
+
+# 5) WordPress-Autorenarchive. Beide stehen in der Live-Sitemap, haben aber
+#    keine Entsprechung mehr. Sie gehen auf die Startseite.
+/author/nils/             /                        301
+/author/marco/            /                        301
+/author/*                 /                        301

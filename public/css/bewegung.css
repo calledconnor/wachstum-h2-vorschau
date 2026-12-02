@@ -156,7 +156,8 @@ dialog.lupe .lupe-flaeche img{
 }
 .nach-oben.sichtbar{ opacity:1; transform:none; pointer-events:auto; }
 .nach-oben:hover{ background:var(--copper-dim); }
-.nach-oben .icon{ width:18px; height:18px; transform:rotate(-90deg); }
+/* Das Sprite-Chevron zeigt nach unten, 180 Grad machen daraus einen Pfeil nach oben. */
+.nach-oben .icon{ width:18px; height:18px; transform:rotate(180deg); }
 
 /* ---------- Kopieren-Knopf ---------- */
 .kopieren{
@@ -172,3 +173,9 @@ dialog.lupe .lupe-flaeche img{
 @media (prefers-reduced-motion:reduce){
   .nach-oben{ transition:none; }
 }
+
+/* Der Kopieren-Knopf bleibt klein, seine Trefferflaeche wird unsichtbar
+   auf 45 px Hoehe gezogen. So passt er neben eine Textzeile und ist
+   trotzdem mit dem Daumen zu treffen. */
+.kopieren{ position:relative; }
+.kopieren::after{ content:''; position:absolute; left:0; right:0; top:-9px; bottom:-9px; }
