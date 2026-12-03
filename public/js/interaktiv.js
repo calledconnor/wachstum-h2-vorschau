@@ -206,9 +206,13 @@
 
 /* ------------------------------------------------------------------
    6. Hero zeigt, worauf man zeigt
-   Die Leistungslisten auf der Startseite tragen je ein Foto. Beim
-   Zeigen oder beim Tastaturfokus blendet es ueber das Hero-Bild.
-   Es wird erst geladen, wenn man wirklich darauf zeigt.
+   Die Leistungslisten auf der Startseite tragen je ein Foto. Es wird
+   erst eingeblendet, wenn der Zeiger kurz auf einem Eintrag liegen
+   bleibt — nicht schon beim blossen Darueberfahren. Beim Scrollen
+   passiert gar nichts: sonst wechselt das Bild hektisch, nur weil die
+   Seite unter einem stehenden Zeiger durchlaeuft. Genau das war der
+   Fehler. Mit der Tastatur erscheint das Bild sofort, dort ist der
+   Fokus eine bewusste Entscheidung.
    ------------------------------------------------------------------ */
 (function () {
   var ebene = document.querySelector('.hero-wechsel');
@@ -216,7 +220,17 @@
   if (!ebene || !links.length) return;
   if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
 
-  var aus = null;
+  var VERZUG = 380;   /* so lange muss der Zeiger ruhig liegen */
+  var RUHE   = 350;   /* so lange nach dem letzten Scrollen bleibt es still */
+  var warte = null, aus = null, scrollt = false, scrollAus = null;
+
+  window.addEventListener('scroll', function () {
+    scrollt = true;
+    clearTimeout(warte);
+    clearTimeout(scrollAus);
+    scrollAus = setTimeout(function () { scrollt = false; }, RUHE);
+  }, { passive: true });
+
   function zeige(a) {
     clearTimeout(aus);
     var quelle = a.getAttribute('data-hero-bild');
@@ -225,14 +239,23 @@
       ebene.setAttribute('alt', a.getAttribute('data-hero-text') || '');
     }
     ebene.classList.add('sichtbar');
+    ebene.dataset.fuer = quelle;
   }
   function verberge() {
+    clearTimeout(warte);
     aus = setTimeout(function () { ebene.classList.remove('sichtbar'); }, 160);
   }
+
   links.forEach(function (a) {
-    a.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') zeige(a); });
-    a.addEventListener('focus', function () { zeige(a); });
+    a.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || scrollt) return;
+      if (ebene.dataset.fuer === a.getAttribute('data-hero-bild')
+          && ebene.classList.contains('sichtbar')) return;     /* steht schon */
+      clearTimeout(warte);
+      warte = setTimeout(function () { if (!scrollt) zeige(a); }, VERZUG);
+    });
     a.addEventListener('pointerleave', verberge);
+    a.addEventListener('focus', function () { zeige(a); });
     a.addEventListener('blur', verberge);
   });
 })();

@@ -1073,3 +1073,42 @@ Ergebnis, gemessen am unteren Rand des letzten Listeneintrags:
 
 Die Trefferflaechen bleiben bei mindestens 44 px, auch auf dem
 flachsten geprueften Bildschirm.
+
+## Nachtrag · Bildwechsel, Hero, Ueberlappung
+
+**Der Bildwechsel war zu hektisch.** Das Foto im Hero erschien schon,
+wenn der Zeiger ueber einen Eintrag huschte — und vor allem beim
+Scrollen: der Zeiger steht still, die Seite laeuft darunter durch, und
+der Browser meldet fuer jeden Eintrag, der vorbeikommt, ein
+`pointerenter`. Das Bild sprang dadurch mehrmals pro Sekunde um.
+
+Jetzt gilt:
+
+* Das Bild kommt erst, wenn der Zeiger **380 ms ruhig** auf einem
+  Eintrag liegt.
+* **Waehrend des Scrollens passiert gar nichts**, und auch 350 ms
+  danach noch nicht.
+* Mit der Tastatur erscheint es weiterhin sofort — dort ist der Fokus
+  eine bewusste Entscheidung, kein Zufall.
+
+Geprueft mit echten Zeigerbewegungen: kurzes Ueberfahren zeigt nichts,
+Liegenbleiben zeigt das Bild, Scrollen mit stehendem Zeiger zeigt
+nichts.
+
+**Der Scroll-Hinweis lag auf dem Knopf.** Das „weiter ↓" am unteren
+Hero-Rand war absolut positioniert und ueberdeckte den Knopf
+„Aktuelle Seminare" — je nach Bildschirm um 23 bis 50 px. Der Hinweis
+ist entfernt. Er stand nicht auf der Live-Seite, war reine Zugabe, und
+der Knopf darunter sagt dasselbe deutlicher.
+
+**Hero noch einmal kleiner.** Ueberschrift bis 4,1 rem statt 4,6,
+engere Abstaende, kleinerer Knopf, kleinere Spaltenueberschriften.
+
+| Bildschirm | Hero-Hoehe vorher | jetzt | Platz unter dem Hero |
+|---|---|---|---|
+| 1366 x 768 | 724 px (33 px Ueberstand) | **629 px** | 62 px sichtbar |
+| 1600 x 900 | 750 px | **652 px** | 171 px |
+| 1920 x 1080 | 824 px | **724 px** | 279 px |
+
+Der Knopf „Aktuelle Seminare" ist auf allen drei Groessen vollstaendig
+sichtbar, nichts liegt mehr uebereinander.
