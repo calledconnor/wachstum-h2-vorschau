@@ -235,8 +235,10 @@
     clearTimeout(aus);
     var quelle = a.getAttribute('data-hero-bild');
     if (ebene.getAttribute('src') !== quelle) {
+      /* alt bleibt leer: die Ebene ist Kulisse, der Linktext daneben sagt
+         schon, worum es geht. Haette sie einen alt-Text, wuerde der bei
+         einem fehlenden Bild als grauer Text im Hero stehen. */
       ebene.setAttribute('src', quelle);
-      ebene.setAttribute('alt', a.getAttribute('data-hero-text') || '');
     }
     ebene.classList.add('sichtbar');
     ebene.dataset.fuer = quelle;

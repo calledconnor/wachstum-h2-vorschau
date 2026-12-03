@@ -1112,3 +1112,26 @@ engere Abstaende, kleinerer Knopf, kleinere Spaltenueberschriften.
 
 Der Knopf „Aktuelle Seminare" ist auf allen drei Groessen vollstaendig
 sichtbar, nichts liegt mehr uebereinander.
+
+## Nachtrag · Der graue Text im Hero
+
+Beim Zeigen auf einen Eintrag erschien oben im Hero grauer Text statt
+des Bildes, zum Beispiel „Figuren einer systemischen Aufstellung".
+
+Das war kein Textfehler, das war ein **fehlendes Bild**. Drei der zehn
+Fotos wurden unter einer Adresse mit `-800` angefordert, die es nicht
+gibt: die 800er-Fassungen werden nur fuer Bilder ueber 900 px Breite
+erzeugt, und `defence-training-echt`, `systemische-arbeit-figuren` und
+`fortbildung-wh2-weste` sind schmaler. Der Browser fand nichts und
+zeigte stattdessen den Alternativtext an — das war der graue Text.
+
+Zwei Korrekturen:
+
+1. Die drei Eintraege zeigen jetzt auf die vorhandene Datei. Alle zehn
+   Adressen wurden einzeln geprueft.
+2. Die Wechselebene bekommt **keinen** Alternativtext mehr. Sie ist
+   reine Kulisse, der Linktext daneben sagt schon, worum es geht. Damit
+   kann dort auch kuenftig kein Text erscheinen, falls ein Bild fehlt.
+
+Geprueft: alle zehn Eintraege einzeln angefahren — jedes Bild laedt,
+erscheint, kein Alternativtext, keine HTTP-Fehler.
