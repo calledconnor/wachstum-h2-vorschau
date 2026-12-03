@@ -159,18 +159,6 @@
    fixed-Trick, der auf iOS ohnehin nicht greift.
    ------------------------------------------------------------------ */
 .marken{
-  /* Heller, fast neutraler Grauton als Grund — davor stehen die Pflanzen
-     in Gruen. So wirken die weissen Karten nicht wie Flicken auf einer
-     gruenen Flaeche, und das Gruen bleibt trotzdem erkennbar. */
-  --grund-oben:#F3F4F1; --grund-mitte:#E7E9E4; --grund-unten:#D4D8CF;
-  --grund-licht:#FCFDFB;
-  --grund-blatt-fern:#C2CDBB;  --grund-blatt-fern-hell:#D8E0D2;
-  --grund-blatt-mitte:#A6B59D; --grund-blatt-mitte-hell:#BECAB6;
-  --grund-blatt-nah:#7A8B72;   --grund-blatt-nah-hell:#9AAA91;
-  --grund-blatt-nah-tief:#5B6A54;
-  --grund-blatt-nah2:#8B9A83;
-  --grund-licht-blatt:#FFFFFF;
-  --grund-rippe:#56644E; --grund-stiel:#64725C; --grund-halm:#8C9B84;
   position:relative; isolation:isolate; overflow:hidden;
   padding:clamp(36px,4.2vw,68px) 0;
   color:var(--ink);
@@ -179,37 +167,22 @@
 .marken-grund-svg{ display:block; width:100%; height:100%; }
 .marken .wrap{ position:relative; z-index:1; }
 
-/* Die vier Ebenen treiben unterschiedlich schnell — daraus entsteht Tiefe */
-.grund-ebene{
-  transform:translate3d(0, calc(var(--grund-scroll,0px) * var(--t)), 0);
-  will-change:transform;
+/* Der Hintergrund ist jetzt ein fertig weichgezeichnetes Bild (8 KB).
+   Vorher stand hier ein Inline-SVG mit drei Gauss-Weichzeichnern, vier
+   Parallaxebenen und 40 Einzelanimationen. Das hat auf dem iPhone den
+   Hauptthread blockiert — gemessen 1450 ms. Die Unschaerfe steckt jetzt
+   im Bild, nicht im Browser. Darunter liegt eine Grundfarbe, damit beim
+   Laden nie Weiss oder Schwarz aufblitzt. */
+.marken-grund{
+  position:absolute; inset:0; z-index:0;
+  background:#E7E9E4;
+  overflow:hidden;
 }
-.grund-ebene--fern { --t:.10; animation:grundTreibenA 64s ease-in-out infinite alternate; }
-.grund-ebene--mitte{ --t:.26; animation:grundTreibenB 48s ease-in-out infinite alternate; }
-.grund-ebene--keim { --t:.46; animation:grundWiegen   22s ease-in-out infinite alternate; }
-.grund-ebene--halme{ --t:.72; animation:grundTreibenB 30s ease-in-out infinite alternate reverse; }
-@keyframes grundTreibenA{ from{ translate:0 0; } to{ translate:-26px 12px; } }
-
-/* Jedes Blatt wiegt sich um seinen Ansatz, mit eigener Phase und eigenem
-   Ausschlag. Dadurch bewegt sich die Pflanze als Ganzes unregelmaessig,
-   wie im Luftzug, und nicht im Gleichtakt. */
-.blatt{
-  transform-box:fill-box; transform-origin:0 50%;
-  animation:blattWiegen 7s ease-in-out infinite alternate;
-  animation-delay:calc(var(--phase, 0s) * -1);
+.marken-grund img{
+  width:100%; height:100%;
+  object-fit:cover; object-position:center top;
+  display:block;
 }
-@keyframes blattWiegen{
-  from{ rotate:calc(var(--amp, 2deg) * -1); }
-  to  { rotate:var(--amp, 2deg); }
-}
-.halm{
-  transform-box:fill-box; transform-origin:50% 100%;
-  animation:blattWiegen 5.5s ease-in-out infinite alternate;
-  animation-delay:calc(var(--phase, 0s) * -1);
-}
-@keyframes grundTreibenB{ from{ translate:0 0; } to{ translate:18px -10px; } }
-@keyframes grundWiegen  { from{ rotate:-.8deg; } to{ rotate:.8deg; } }
-.grund-ebene--keim{ transform-box:fill-box; transform-origin:50% 100%; }
 
 .marken-grid{
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
@@ -232,10 +205,13 @@
 }
 .marke p{
   margin:0; flex:1;
-  text-align:justify; hyphens:auto;
+  /* Blocksatz erzeugte grosse Luecken und viele Trennstriche.
+     Linksbuendig liest sich ruhiger. */
+  text-align:left; hyphens:auto;
   /* Enger gesetzt als vorher: die vier Karten waren 756 px hoch,
      damit war der Abschnitt laenger als ein Bildschirm. */
-  font-size:.875rem; line-height:1.5; color:var(--ink-soft);
+  font-size:.875rem; line-height:1.55; color:var(--ink-soft);
+  max-width:65ch;
 }
 .marke-knopf{
   align-self:center; border-radius:3px; margin-top:var(--s2);
@@ -267,12 +243,20 @@
     scrollbar-width:thin;
   }
   .marken-grid > .marke{ scroll-snap-align:start; }
+  /* Wichtig: In der Wischleiste liegen Karte 3 und 4 ausserhalb des
+     Ausschnitts. Mit dem Einblend-Effekt blieben sie auf Deckkraft 0
+     haengen, bis man sie herangewischt hat — genau das sah auf dem
+     iPhone aus wie eine leere Karte, die nachlaedt. Hier also kein
+     Einblenden. */
+  .marken-grid > .marke.reveal,
+  .marken-grid > .marke.reveal.in{
+    opacity:1; transform:none; transition:none; will-change:auto;
+  }
   .marke{ padding:22px 20px 18px; }
   .marke p{ font-size:.9rem; line-height:1.55; }
   .marken-grid:focus-visible{ outline:3px solid var(--copper-dim); outline-offset:4px; }
 }
 @media (prefers-reduced-motion:reduce){
-  .grund-ebene, .blatt, .halm{ animation:none; transform:none; rotate:none; }
   .marke:hover{ transform:none; }
 }
 

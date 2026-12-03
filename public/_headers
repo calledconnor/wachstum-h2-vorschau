@@ -52,17 +52,30 @@ https://:project.pages.dev/*
   # Die eigenen Dateien duerfen nicht von fremden Seiten eingebunden werden.
   Cross-Origin-Resource-Policy: same-origin
 
+# Dateien mit festem Inhalt duerfen lange liegen bleiben. Schriften und
+# Bilder tragen ihren Namen dauerhaft, deshalb ein Jahr und "immutable".
+# CSS und JS aendern sich beim Umbau, deshalb eine Woche mit
+# stale-while-revalidate: der Besucher bekommt sofort die alte Fassung
+# und im Hintergrund wird die neue geholt.
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/*
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=31536000, immutable
 
 /css/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /js/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# HTML nur kurz, sonst sehen Besucher nach einer Aenderung tagelang die
+# alte Seite.
+/*.html
+  Cache-Control: public, max-age=300, must-revalidate
+
+/
+  Cache-Control: public, max-age=300, must-revalidate
 
 # Die Sitemap darf eingebunden werden, damit Suchmaschinen sie lesen.
 /sitemap.xml

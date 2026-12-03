@@ -127,13 +127,13 @@ html{ scroll-behavior:smooth; scroll-padding-top:96px; }
 .zoombar{ cursor:zoom-in; }
 .zoombar:focus-visible{ outline:3px solid var(--copper); outline-offset:3px; }
 dialog.lupe{
-  width:min(1100px,calc(100vw - 32px)); max-height:calc(100vh - 40px);
+  width:min(1100px,calc(100vw - 32px)); max-height:calc(100svh - 40px);
   padding:0; border:0; background:transparent; overflow:visible;
 }
 dialog.lupe::backdrop{ background:rgba(10,10,10,.88); }
 dialog.lupe .lupe-flaeche{ display:block; }
 dialog.lupe .lupe-flaeche img{
-  width:100%; height:auto; max-height:calc(100vh - 110px);
+  width:100%; height:auto; max-height:calc(100svh - 110px);
   object-fit:contain; display:block; background:var(--ink-deep);
 }
 .lupe-text{ margin:10px 2px 0; color:var(--paper); font-size:.85rem; line-height:1.5; }
@@ -180,23 +180,3 @@ dialog.lupe .lupe-flaeche img{
 .kopieren{ position:relative; }
 .kopieren::after{ content:''; position:absolute; left:0; right:0; top:-9px; bottom:-9px; }
 
-/* ------------------------------------------------------------------
-   Leichte Neigung unter dem Zeiger
-   Fotos kippen ein paar Grad in die Richtung, in die man zeigt, und
-   heben sich dabei minimal an. Das ist der Unterschied zwischen einem
-   Bild, das im Text klebt, und einem, das im Raum steht. Nur mit
-   Zeigegeraet, nicht auf dem Handy, und nicht bei „weniger Bewegung".
-   ------------------------------------------------------------------ */
-[data-neigen]{
-  --nx:0deg; --ny:0deg; --nz:0px;
-  transform-style:preserve-3d;
-  transform:perspective(900px) rotateX(var(--nx)) rotateY(var(--ny)) translateZ(var(--nz));
-  transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1);
-  will-change:transform;
-}
-[data-neigen].neigt{ transition-duration:.12s; }
-[data-neigen].neigt{ box-shadow:0 22px 48px -26px rgba(10,10,10,.55); }
-
-@media (prefers-reduced-motion:reduce){
-  [data-neigen]{ transform:none; transition:none; }
-}

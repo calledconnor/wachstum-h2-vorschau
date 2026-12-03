@@ -104,7 +104,7 @@
 .shop-infolinks button:hover{ border-color:var(--ink); }
 .shop-infolinks .icon{ width:16px; height:16px; color:var(--copper); }
 
-dialog.shop-modal{ width:min(620px,calc(100vw - 32px)); max-height:calc(100vh - 48px);
+dialog.shop-modal{ width:min(620px,calc(100vw - 32px)); max-height:calc(100svh - 48px);
   padding:0; border:1px solid var(--ink); border-radius:var(--radius); background:var(--paper); color:var(--ink); }
 dialog.shop-modal::backdrop{ background:rgba(10,10,10,.6); }
 .shop-modal .modal-kopf{ display:flex; align-items:flex-start; justify-content:space-between;

@@ -85,15 +85,11 @@ def falter(nr, x, y, s, dreh, dauer, verzug, weite, hoehe, tiefe):
 sitzend = [
     falter(1, 300, 150, 1.05, -18, 5.2, .0,  14,  -10, 'nah'),
     falter(2, 372, 128, .88,  12, 6.1, .7,  10,   -8, 'nah'),
-    falter(3, 262, 212, .78, -32, 5.6, 1.4,  9,   -7, 'fern'),
 ]
 fliegend = [
     falter(4, 430, 196, 1.20,  -8, 13.0, .0,  360, -300, 'nah'),
     falter(5, 452, 150, .92, -22, 16.0, 2.6, 330, -270, 'mittel'),
     falter(6, 408, 112, .76, -14, 18.5, 5.2, 300, -250, 'fern'),
-    falter(7, 486, 232, 1.02, -26, 15.0, 7.8, 340, -280, 'mittel'),
-    falter(8, 520, 176, .70, -10, 20.0, 10.4, 290, -240, 'fern'),
-    falter(9, 358,  96, .62, -30, 17.5, 13.0, 310, -260, 'fern'),
 ]
 
 SVG = f'''<div class="szene-wachstum" data-szene>
@@ -117,17 +113,26 @@ SVG = f'''<div class="szene-wachstum" data-szene>
         <stop offset="1"   stop-color="var(--szene-stamm-tief)"/>
       </linearGradient>
       <clipPath id="szene-kopf"><path d="{KOPF}"/></clipPath>
-      <filter id="szene-weich" x="-30%" y="-30%" width="160%" height="160%">
-        <feGaussianBlur stdDeviation="9"/>
-      </filter>
+      <radialGradient id="szene-bodenschatten" cx="50%" cy="50%" r="50%">
+        <stop offset="0"   stop-color="var(--szene-schatten)" stop-opacity=".34"/>
+        <stop offset="1"   stop-color="var(--szene-schatten)" stop-opacity="0"/>
+      </radialGradient>
+      <!-- Frueher stand hier ein feGaussianBlur. SVG-Filter rechnet iOS auf
+           der CPU, bei jedem Bildaufbau. Derselbe weiche Eindruck entsteht
+           mit einem Verlauf, der nichts kostet. -->
+      <radialGradient id="szene-dunstlauf" cx="50%" cy="50%" r="50%">
+        <stop offset="0"   stop-color="var(--szene-dunst)" stop-opacity=".75"/>
+        <stop offset=".62" stop-color="var(--szene-dunst)" stop-opacity=".35"/>
+        <stop offset="1"   stop-color="var(--szene-dunst)" stop-opacity="0"/>
+      </radialGradient>
     </defs>
 
     <rect x="150" y="70" width="390" height="480" fill="url(#szene-grund)"/>
 
     <!-- Ebene 1: weit hinten, bewegt sich am wenigsten -->
     <g class="ebene ebene--fern" data-tiefe="0.25">
-      <ellipse cx="{KOPF_X}" cy="{KOPF_Y+6}" rx="186" ry="168"
-               fill="var(--szene-dunst)" filter="url(#szene-weich)" opacity=".55"/>
+      <ellipse cx="{KOPF_X}" cy="{KOPF_Y+6}" rx="210" ry="190"
+               fill="url(#szene-dunstlauf)"/>
     </g>
 
     <!-- Ebene 2: der Baum -->
@@ -150,7 +155,7 @@ SVG = f'''<div class="szene-wachstum" data-szene>
     <!-- Ebene 3: Topf, ganz vorn -->
     <g class="ebene ebene--nah" data-tiefe="1">
       <ellipse cx="{STAMM_X+2}" cy="516" rx="124" ry="17"
-               fill="var(--szene-schatten)" opacity=".30" filter="url(#szene-weich)"/>
+               fill="url(#szene-bodenschatten)"/>
       <path d="M{STAMM_X-78} 398 L{STAMM_X+82} 398 L{STAMM_X+60} 508
                C{STAMM_X+58} 514 {STAMM_X+40} 518 {STAMM_X+2} 518
                C{STAMM_X-36} 518 {STAMM_X-54} 514 {STAMM_X-56} 508 Z"

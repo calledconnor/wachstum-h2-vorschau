@@ -147,65 +147,7 @@
 })();
 
 /* ------------------------------------------------------------------
-   5. Wachstums-Szene: Tiefe und ein Knopf
-   Drei Ebenen der Vektorszene folgen dem Zeiger und dem Scrollen
-   unterschiedlich stark — daraus entsteht Raumwirkung. Der Knopf
-   laesst alle Schmetterlinge zugleich aufsteigen. Wer
-   "weniger Bewegung" eingestellt hat, bekommt eine ruhige Szene.
-   ------------------------------------------------------------------ */
-(function () {
-  var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var szenen = document.querySelectorAll('[data-szene]');
-  if (!szenen.length || ruhig) return;
-
-  szenen.forEach(function (szene) {
-    var grenze = 16;                       /* hoechstens 16 px Versatz */
-    var zeigerX = 0, zeigerY = 0, laeuft = false;
-
-    function setze() {
-      laeuft = false;
-      szene.style.setProperty('--px', zeigerX.toFixed(1) + 'px');
-      szene.style.setProperty('--py', zeigerY.toFixed(1) + 'px');
-    }
-    function anfordern() {
-      if (!laeuft) { laeuft = true; requestAnimationFrame(setze); }
-    }
-
-    szene.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return;        /* auf dem Handy stoert das */
-      var r = szene.getBoundingClientRect();
-      zeigerX = ((e.clientX - r.left) / r.width - .5) * 2 * grenze;
-      zeigerY = ((e.clientY - r.top) / r.height - .5) * 2 * grenze;
-      anfordern();
-    });
-    szene.addEventListener('pointerleave', function () {
-      zeigerX = 0; zeigerY = 0; anfordern();
-    });
-
-    /* Scrollen: die Szene bekommt Tiefe, waehrend sie durchs Bild zieht */
-    var sichtbar = false;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (eintraege) {
-        sichtbar = eintraege[0].isIntersecting;
-      }, { threshold: 0 }).observe(szene);
-    } else { sichtbar = true; }
-
-    var scrollLaeuft = false;
-    window.addEventListener('scroll', function () {
-      if (!sichtbar || scrollLaeuft) return;
-      scrollLaeuft = true;
-      requestAnimationFrame(function () {
-        scrollLaeuft = false;
-        var r = szene.getBoundingClientRect();
-        var mitte = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
-        szene.style.setProperty('--scroll', (mitte * -34).toFixed(1) + 'px');
-      });
-    }, { passive: true });
-  });
-})();
-
-/* ------------------------------------------------------------------
-   6. Hero zeigt, worauf man zeigt
+   5. Hero zeigt, worauf man zeigt
    Die Leistungslisten auf der Startseite tragen je ein Foto. Es wird
    erst eingeblendet, wenn der Zeiger kurz auf einem Eintrag liegen
    bleibt — nicht schon beim blossen Darueberfahren. Beim Scrollen
@@ -263,80 +205,7 @@
 })();
 
 /* ------------------------------------------------------------------
-   7. Fotos neigen sich zum Zeiger
-   Gilt fuer Personenfotos, Markenkacheln und Bilderbaender. Die
-   Neigung ist klein (hoechstens 4 Grad), sie soll Raum andeuten, nicht
-   auffallen. Beruehrung und „weniger Bewegung" bleiben aussen vor.
-   ------------------------------------------------------------------ */
-(function () {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
-
-  var auswahl = '.person-bilder img, .marke, .bilderband figure, .inhaltsbild, .angebot-bild';
-  var felder = document.querySelectorAll(auswahl);
-  if (!felder.length) return;
-
-  var MAX = 4;   /* Grad */
-  felder.forEach(function (el) {
-    el.setAttribute('data-neigen', '');
-    var warten = false;
-    el.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch' || warten) return;
-      warten = true;
-      requestAnimationFrame(function () {
-        warten = false;
-        var r = el.getBoundingClientRect();
-        var mx = (e.clientX - r.left) / r.width - .5;
-        var my = (e.clientY - r.top) / r.height - .5;
-        el.classList.add('neigt');
-        el.style.setProperty('--ny', (mx * MAX * 2).toFixed(2) + 'deg');
-        el.style.setProperty('--nx', (-my * MAX * 2).toFixed(2) + 'deg');
-        el.style.setProperty('--nz', '8px');
-      });
-    });
-    el.addEventListener('pointerleave', function () {
-      el.classList.remove('neigt');
-      el.style.setProperty('--nx', '0deg');
-      el.style.setProperty('--ny', '0deg');
-      el.style.setProperty('--nz', '0px');
-    });
-  });
-})();
-
-/* ------------------------------------------------------------------
-   8. Hintergrund des Markenabschnitts
-   Vier Ebenen bewegen sich beim Scrollen verschieden schnell. Die
-   Live-Seite macht das mit background-attachment:fixed — das ruckelt
-   und greift auf iOS gar nicht. Hier rechnet JavaScript einen Wert
-   aus, CSS verteilt ihn auf die Ebenen.
-   ------------------------------------------------------------------ */
-(function () {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var abschnitt = document.querySelector('.marken');
-  if (!abschnitt || !abschnitt.querySelector('.marken-grund')) return;
-
-  var sichtbar = false, laeuft = false;
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { sichtbar = e[0].isIntersecting; },
-      { rootMargin: '150px' }).observe(abschnitt);
-  } else { sichtbar = true; }
-
-  function rechnen() {
-    laeuft = false;
-    var r = abschnitt.getBoundingClientRect();
-    /* -1 wenn der Abschnitt unten hereinkommt, +1 wenn er oben verschwindet */
-    var lage = (r.top + r.height / 2 - window.innerHeight / 2) / (window.innerHeight + r.height) * 2;
-    abschnitt.style.setProperty('--grund-scroll', (lage * -120).toFixed(1) + 'px');
-  }
-  window.addEventListener('scroll', function () {
-    if (!sichtbar || laeuft) return;
-    laeuft = true; requestAnimationFrame(rechnen);
-  }, { passive: true });
-  rechnen();
-})();
-
-/* ------------------------------------------------------------------
-   9. Markenkarten auf dem Handy seitlich wischbar
+   6. Markenkarten auf dem Handy seitlich wischbar
    Untereinander waren die vier Karten fast drei Bildschirme hoch. Auf
    schmalen Bildschirmen liegen sie nebeneinander in einer Wischleiste.
    Damit sie auch mit der Tastatur erreichbar bleibt, bekommt die
