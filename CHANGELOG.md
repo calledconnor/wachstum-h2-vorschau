@@ -1044,3 +1044,32 @@ war danach nirgends mehr in Gebrauch.
 
 Der Nachweis ist ein Link mit 44 px Trefferflaeche und sichtbarem
 Fokusrahmen, nicht nur ein Bild.
+
+## Nachtrag · Hero passt jetzt auf den Bildschirm
+
+Auf einem 1366 x 768-Laptop ragte der Hero 148 px ueber den unteren
+Bildrand: die letzten Eintraege der Kundenlisten waren abgeschnitten.
+
+Ursache: alle Abstaende und Schriftgroessen dort hingen nur an der
+Fenster**breite** (`vw`). Auf einem breiten, aber flachen Bildschirm
+wurde dadurch alles gross gerechnet, obwohl die Hoehe knapp war.
+
+Jetzt haengen sie an der Fenster**hoehe** (`vh`):
+
+| | vorher | jetzt |
+|---|---|---|
+| Ueberschrift | bis 96 px | bis 74 px, auf flachen Schirmen 69 px |
+| Innenabstand oben | bis 80 px | bis 56 px |
+| Kundenflaeche, Abstaende | 48 / 52 px | 34 / 40 px |
+| Zeilenhoehe der Listen | fest 56 px | 44–54 px, nie unter 44 |
+
+Ergebnis, gemessen am unteren Rand des letzten Listeneintrags:
+
+| Bildschirm | vorher | jetzt |
+|---|---|---|
+| 1366 x 768 | **148 px abgeschnitten** | 92 px Luft |
+| 1440 x 900 | 16 px abgeschnitten | 203 px Luft |
+| 1920 x 1080 | 164 px Luft | 313 px Luft |
+
+Die Trefferflaechen bleiben bei mindestens 44 px, auch auf dem
+flachsten geprueften Bildschirm.
