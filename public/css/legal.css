@@ -104,3 +104,19 @@
 .legal-doc details h4{ font-size:.8rem; text-transform:uppercase; letter-spacing:.05em;
   color:var(--ink-soft); margin:12px 0 4px; }
 .legal-doc details h5{ font-size:.78rem; margin:8px 0 2px; }
+
+/* Gestaltungsnachweis: Marke und Name nebeneinander, nicht als Kasten. */
+.design-credit{ margin:0; }
+.design-credit a{
+  display:inline-flex; align-items:center; gap:12px;
+  min-height:44px; padding:2px 0;
+  color:var(--ink); text-decoration:none;
+}
+.design-credit img{ width:40px; height:40px; border-radius:9px; flex:none; }
+.design-credit span{
+  font-weight:600;
+  border-bottom:1px solid transparent;
+  transition:border-color .2s var(--ease), color .2s var(--ease);
+}
+.design-credit a:hover span{ color:var(--copper-dim); border-bottom-color:var(--copper-dim); }
+.design-credit a:focus-visible{ outline:3px solid var(--copper-dim); outline-offset:3px; }

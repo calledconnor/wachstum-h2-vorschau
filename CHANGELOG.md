@@ -1028,3 +1028,19 @@ Kind im Umhang — beides vorhandene Aufnahmen, beides naeher am Thema.
 html-validate 0 Fehler · axe-core 0 Verstoesse (26 Seiten, 390 + 1280 px)
 · keine JS-Fehler · alle JSON-LD gueltig · kein waagerechtes Scrollen ·
 kein leeres Bild.
+
+## Nachtrag · Gestaltungsnachweis
+
+Im Impressum und in den AGB stand unter „Design & Umsetzung" noch die
+alte Agentur: Link auf `webdesigner-rendsburg.de` und das Logo von
+NOK-Design. Beides ist raus.
+
+Dort steht jetzt die Bildmarke von **Skalwerk** mit Namen, verlinkt auf
+`skalwerk.de`. Die Marke stammt aus dem Skalwerk-Portal selbst
+(`favicon.svg`, 258 Byte, Braun `#382A21` mit Creme `#F0E5D3`) und ist
+als `assets/inhalt/logo-skalwerk.svg` abgelegt — Vektor, also scharf in
+jeder Groesse. Das alte NOK-Logo wurde aus dem Projekt geloescht, es
+war danach nirgends mehr in Gebrauch.
+
+Der Nachweis ist ein Link mit 44 px Trefferflaeche und sichtbarem
+Fokusrahmen, nicht nur ein Bild.
