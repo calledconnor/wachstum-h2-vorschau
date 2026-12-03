@@ -1,0 +1,308 @@
+/* ==================================================================
+   Bausteine, die auf mehreren Seiten vorkommen.
+   Entsprechen den Elementor-Widgets der Live-Seite:
+   Angebotsblock, Preis, Trainingsplan, Referenz, Video, Akkordeon.
+   ================================================================== */
+
+/* ---------- Angebotsblock: Text neben Bild, abwechselnd ---------- */
+.angebot{
+  display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:clamp(24px,4vw,56px); align-items:center;
+  padding:clamp(26px,3.4vw,44px) 0;
+  border-top:1px solid var(--line);
+}
+.angebot:first-of-type{ border-top:0; padding-top:0; }
+.angebot:nth-of-type(even) .angebot-bild{ order:-1; }
+.angebot h2{ font-size:clamp(1.45rem,2.8vw,2rem); margin:0 0 var(--s2); }
+.angebot h3{ font-size:1.12rem; margin:var(--s3) 0 6px; }
+.angebot p{ line-height:1.65; margin:0 0 12px; }
+/* Bildhoehe deckeln, sonst treibt das Bild den ganzen Block in die Hoehe */
+.angebot-bild img{
+  width:100%; height:auto; max-height:340px; object-fit:cover;
+  display:block; border:1px solid var(--line);
+}
+.angebot-bild figcaption{ margin-top:var(--s1); font-size:.8rem; color:var(--ink-soft); }
+
+/* ---------- Preisangabe ---------- */
+.preis{
+  display:inline-flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+  margin:var(--s2) 0 0; padding:10px 16px;
+  border:1px solid var(--line); border-left:3px solid var(--copper);
+  background:#fff;
+}
+.preis b{ font-size:1.15rem; font-variant-numeric:tabular-nums; color:var(--copper-dim); }
+.preis span{ font-size:.88rem; color:var(--ink-soft); }
+
+/* ---------- Hinweiszeile ---------- */
+.hinweis{
+  display:flex; align-items:flex-start; gap:10px;
+  margin:var(--s3) 0 0; padding:12px 16px;
+  background:var(--paper-soft); border:1px solid var(--line);
+  font-size:.95rem;
+}
+.hinweis .icon{ width:17px; height:17px; color:var(--copper); flex:none; margin-top:2px; }
+
+/* ---------- Orte als Aufzählung ---------- */
+.orte{ list-style:none; margin:var(--s2) 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.orte li{
+  padding:5px 11px; border:1px solid var(--line); border-radius:var(--radius);
+  font-size:.85rem; color:var(--ink-soft); background:#fff;
+}
+
+/* ---------- Trainingsplan ---------- */
+/* Wochenplan: die Tage nebeneinander statt 26 Zeilen untereinander.
+   Das spart rund 1.300px Hoehe und man sieht die Woche auf einen Blick. */
+.plan{
+  display:grid; gap:var(--s3) var(--s4);
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  align-items:start;
+}
+.plan-tag{ break-inside:avoid; }
+.plan-tag > h3{
+  font-size:1.05rem; margin:0 0 var(--s1); padding-bottom:8px;
+  border-bottom:2px solid var(--ink); display:inline-block; min-width:140px;
+}
+.plan-liste{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+.plan-liste li{
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  gap:var(--s2) var(--s3); align-items:baseline;
+  padding:9px 0; border-bottom:1px solid var(--line-2);
+}
+.plan-liste li:last-child{ border-bottom:0; }
+.plan-kurs{ font-weight:600; }
+.plan-ort{ display:block; font-weight:400; font-size:.86rem; color:var(--ink-soft); margin-top:2px; }
+.plan-zeit{
+  font-variant-numeric:tabular-nums; font-weight:600; font-size:.92rem;
+  color:var(--copper-dim); white-space:nowrap; text-align:right;
+}
+.plan-neu{
+  display:inline-block; margin-right:7px; padding:2px 7px;
+  /* weiss auf #E8631F sind 3,36:1, auf #A84413 sind es 6,0:1 (WCAG AA) */
+  background:var(--copper-dim); color:#fff; border-radius:var(--radius);
+  font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  vertical-align:middle;
+}
+
+/* ---------- Referenz / Zitat ---------- */
+.referenzen{ display:grid; gap:var(--s3); grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+.referenz{
+  margin:0; padding:clamp(20px,3vw,30px);
+  background:#fff; border:1px solid var(--line); border-left:3px solid var(--copper);
+}
+.referenz blockquote{ margin:0 0 var(--s3); padding:0; border:0; font-size:1rem; line-height:1.65; }
+.referenz figcaption{ font-size:.86rem; color:var(--ink-soft); line-height:1.5; }
+.referenz figcaption b{ display:block; color:var(--ink); font-weight:600; }
+
+/* ---------- Video erst nach Klick ---------- */
+.video{ margin:var(--s4) 0 0; }
+.video-rahmen{
+  position:relative; aspect-ratio:16/9; width:100%;
+  background:var(--ink-deep); border:1px solid var(--line);
+  display:grid; place-items:center; overflow:hidden;
+}
+.video-rahmen img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.5; }
+.video-rahmen iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.video-start{
+  position:relative; z-index:2; cursor:pointer; font:inherit;
+  display:inline-flex; align-items:center; gap:12px;
+  min-height:56px; padding:0 26px;
+  background:var(--copper-dim); color:#fff; border:0; border-radius:999px;
+  font-weight:700; font-size:1rem;
+}
+.video-start:hover{ background:#8C360D; }
+.video-start .icon{ width:20px; height:20px; }
+.video-hinweis{
+  margin:var(--s2) 0 0; font-size:.82rem; color:var(--ink-soft); line-height:1.55;
+}
+
+/* ---------- Akkordeon ---------- */
+.akkordeon{ border:1px solid var(--line); background:#fff; }
+.akkordeon details{ border-bottom:1px solid var(--line); }
+.akkordeon details:last-child{ border-bottom:0; }
+.akkordeon summary{
+  display:flex; align-items:center; justify-content:space-between; gap:var(--s2);
+  min-height:60px; padding:14px var(--s3); cursor:pointer;
+  font-weight:600; list-style:none;
+}
+.akkordeon summary::-webkit-details-marker{ display:none; }
+.akkordeon summary .icon{ width:16px; height:16px; color:var(--copper); flex:none; transition:transform .2s var(--ease); }
+.akkordeon details[open] summary .icon{ transform:rotate(180deg); }
+.akkordeon .inhalt{ padding:0 var(--s3) var(--s3); }
+.akkordeon .inhalt p{ margin:0 0 var(--s2); line-height:1.7; }
+
+/* ---------- Leistungsliste (Fortbildungsangebot o. ae.) ---------- */
+.leistungen{ list-style:none; margin:var(--s2) 0 0; padding:0; display:grid; gap:2px; }
+.leistungen li{
+  display:flex; align-items:flex-start; gap:10px;
+  padding:6px 0; border-bottom:1px solid var(--line-2); line-height:1.5;
+}
+.leistungen li:last-child{ border-bottom:0; }
+.leistungen .icon{ width:15px; height:15px; color:var(--copper); flex:none; margin-top:4px; }
+
+/* ---------- Themenkacheln (Icon-Box der Live-Seite) ---------- */
+.themen{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:var(--s2); }
+.thema{
+  display:flex; flex-direction:column; gap:12px;
+  padding:clamp(18px,2.4vw,24px); background:#fff; border:1px solid var(--line);
+}
+.thema:hover{ border-color:var(--ink); }
+.thema h3{ font-size:1.05rem; margin:0; }
+.thema p{ margin:0; color:var(--ink-soft); font-size:.94rem; line-height:1.6; flex:1; }
+.thema a{ align-self:flex-start; }
+
+@media (max-width:780px){
+  .angebot{ grid-template-columns:1fr; }
+  .angebot:nth-of-type(even) .angebot-bild{ order:0; }
+  .plan-liste li{ grid-template-columns:1fr; gap:4px; }
+  .plan-zeit{ text-align:left; }
+}
+@media (prefers-reduced-motion:reduce){
+  .akkordeon summary .icon{ transition:none; }
+}
+
+/* ------------------------------------------------------------------
+   Grid-Blowout verhindern. Grid- und Flex-Kinder haben von Haus aus
+   min-width:auto und koennen dadurch breiter werden als ihre Spur.
+   Eine lange Eyebrow-Zeile hat so auf dem Handy die Seite gesprengt
+   (416 px Inhalt in einer 327 px breiten Spalte).
+   ------------------------------------------------------------------ */
+.angebot > *,
+.ueberuns-grid > *,
+.person > *,
+.themen > *,
+.referenzen > *,
+.kunden-split > *{ min-width:0; }
+
+/* Die Eyebrow darf umbrechen, der Strich bleibt am Zeilenanfang */
+.eyebrow{ flex-wrap:wrap; }
+.eyebrow::before{ align-self:center; }
+
+/* ---------- Bilderband: zwei bis vier Bilder nebeneinander ---------- */
+.bilderband{
+  display:grid; gap:var(--s2);
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  margin:var(--s3) 0 0;
+}
+.bilderband figure{ margin:0; overflow:hidden; }
+.bilderband img{
+  width:100%; height:100%; display:block;
+  aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line);
+}
+.bilderband figcaption{ margin-top:6px; font-size:.78rem; color:var(--ink-soft); line-height:1.45; }
+/* Einzelbild-Band: bewusst flach, damit es auf kurzen Seiten nicht
+   die halbe Seitenhoehe frisst. */
+.bilderband--breit{ grid-template-columns:1fr; }
+/* Feste Hoehe statt aspect-ratio: zusammen mit height:100% aus der
+   Grundregel kam sonst die volle Bildhoehe heraus (1113px statt 300px). */
+.bilderband--breit img{ aspect-ratio:auto; height:clamp(200px,24vw,300px); object-fit:cover; }
+.bilderband--portraits img{ aspect-ratio:3/4; }
+
+/* Inhaltsbild im Fliesstext */
+.inhaltsbild{ margin:var(--s4) 0 0; overflow:hidden; }
+.inhaltsbild img{
+  width:100%; height:auto; max-height:420px; object-fit:cover;
+  display:block; border:1px solid var(--line);
+}
+.inhaltsbild figcaption{ margin-top:6px; font-size:.78rem; color:var(--ink-soft); }
+
+/* ==================================================================
+   Wachstums-Szene
+   Ersetzt das Stockfoto „Baum im Topf mit Schmetterlingen". Gleiches
+   Motiv, aber als Vektorszene: scharf in jeder Groesse, 1/20 der
+   Dateigroesse, in den Hausfarben statt im Rot des Fotos — und sie
+   bewegt sich. Drei Ebenen reagieren unterschiedlich stark auf Zeiger
+   und Scrollen, dadurch entsteht Tiefe. Keine Bibliothek.
+   ================================================================== */
+.szene-wachstum{
+  --szene-hell:        #FAFAF9;
+  --szene-dunkel:      #E4E2DE;
+  --szene-dunst:       #D9D5CE;
+  --szene-kopf:        #E9E5DE;
+  --szene-kante:       #B9B3A8;
+  --szene-ast:         #4A443C;
+  --szene-blatt:       #A84413;
+  --szene-blatt-hell:  #E8631F;
+  --szene-stamm-hell:  #6B6258;
+  --szene-stamm:       #4A443C;
+  --szene-stamm-tief:  #332F29;
+  --szene-topf-hell:   #C9682F;
+  --szene-topf-mitte:  #A84413;
+  --szene-topf-tief:   #76300E;
+  --szene-topf-rand:   #B85620;
+  --szene-topf-linie:  #76300E;
+  --szene-topf-glanz:  #E8A77C;
+  --szene-erde:        #3A332B;
+  --szene-schatten:    #0A0A0A;
+  --px:0px; --py:0px; --scroll:0px;
+  position:relative;
+  isolation:isolate;
+}
+.szene-svg{ display:block; width:100%; height:auto; border-radius:2px; overflow:visible; }
+/* Der Rahmen schneidet die Falter sonst am Bildrand ab. */
+.szene-wachstum{ overflow:visible; }
+.ueberuns-bild, .angebot-bild, .bilderband figure:has(.szene-wachstum){ overflow:visible; }
+
+/* Ebenen: je naeher, desto staerker die Verschiebung */
+.ebene{ transition:transform .5s cubic-bezier(.22,1,.36,1); }
+.ebene--fern { --f:.22; }
+.ebene--mitte{ --f:.55; }
+.ebene--nah  { --f:1;   }
+.ebene{
+  transform:translate(calc(var(--px) * var(--f)),
+                      calc(var(--py) * var(--f) + var(--scroll) * var(--f) * .25));
+}
+
+/* Die Krone wiegt sich, als stuende der Baum im Luftzug */
+.krone{
+  transform-box:fill-box; transform-origin:50% 100%;
+  animation:szeneWiegen 11s ease-in-out infinite alternate;
+}
+@keyframes szeneWiegen{
+  from{ transform:rotate(-.7deg); }
+  to  { transform:rotate(.7deg); }
+}
+
+/* --- Schmetterlinge --- */
+.falter{
+  transform:translate(var(--x), var(--y)) rotate(var(--dreh)) scale(var(--s));
+  animation:szeneFlug var(--dauer) var(--verzug) ease-in-out infinite alternate;
+}
+/* Die drei in der Krone flattern auf der Stelle. Die sechs anderen steigen
+   auf, ziehen aus dem Bild und beginnen von vorn — ohne sichtbaren Sprung,
+   weil sie am Anfang und am Ende durchsichtig sind. */
+.falter-gruppe--fliegend .falter{
+  animation:szeneDavon var(--dauer) var(--verzug) linear infinite;
+}
+@keyframes szeneDavon{
+  0%  { transform:translate(var(--x), var(--y))
+                 rotate(var(--dreh)) scale(var(--s)); opacity:0; }
+  10% { opacity:1; }
+  72% { opacity:1; }
+  100%{ transform:translate(calc(var(--x) + var(--weite)), calc(var(--y) + var(--hoehe)))
+                 rotate(calc(var(--dreh) - 20deg)) scale(calc(var(--s) * .82)); opacity:0; }
+}
+@keyframes szeneFlug{
+  from{ transform:translate(var(--x), var(--y))
+                  rotate(var(--dreh)) scale(var(--s)); }
+  to  { transform:translate(calc(var(--x) + var(--weite)), calc(var(--y) + var(--hoehe)))
+                  rotate(calc(var(--dreh) - 14deg)) scale(var(--s)); }
+}
+.fluegel{ fill:var(--szene-blatt); transform-box:fill-box; }
+.fluegel--l{ transform-origin:100% 50%; animation:szeneSchlag .42s ease-in-out infinite alternate; }
+.fluegel--r{ transform-origin:0% 50%;   animation:szeneSchlag .42s ease-in-out infinite alternate; }
+.falter--mittel .fluegel{ fill:var(--szene-blatt-hell); }
+.falter--fern   .fluegel{ fill:var(--szene-blatt-hell); opacity:.62; }
+.falter--fern   .fluegel--l,
+.falter--fern   .fluegel--r{ animation-duration:.56s; }
+.falter--mittel .fluegel--l,
+.falter--mittel .fluegel--r{ animation-duration:.48s; }
+@keyframes szeneSchlag{
+  from{ transform:scaleX(1); }
+  to  { transform:scaleX(.28); }
+}
+.falter-leib{ stroke:var(--szene-stamm); stroke-width:2.4; stroke-linecap:round; }
+
+@media (prefers-reduced-motion:reduce){
+  .krone, .falter, .fluegel--l, .fluegel--r{ animation:none; }
+  .ebene{ transition:none; transform:none; }
+}

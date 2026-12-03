@@ -1,0 +1,51 @@
+# --- Cloudflare Pages: Weiterleitungen -------------------------------------
+# 1) WooCommerce zieht auf die Subdomain. Alles unter den Shop-Pfaden der
+#    Hauptdomain geht dauerhaft (301) auf dieselbe Adresse unter
+#    shop.wachstum-hoch-zwei.de. Reihenfolge zaehlt: erste Regel gewinnt.
+
+/product/*            https://shop.wachstum-hoch-zwei.de/product/:splat            301
+/product-category/*   https://shop.wachstum-hoch-zwei.de/product-category/:splat   301
+/product-tag/*        https://shop.wachstum-hoch-zwei.de/product-tag/:splat        301
+/cart                 https://shop.wachstum-hoch-zwei.de/cart/                     301
+/cart/*               https://shop.wachstum-hoch-zwei.de/cart/:splat                301
+/checkout             https://shop.wachstum-hoch-zwei.de/checkout/                 301
+/checkout/*           https://shop.wachstum-hoch-zwei.de/checkout/:splat            301
+/my-account           https://shop.wachstum-hoch-zwei.de/my-account/               301
+/my-account/*         https://shop.wachstum-hoch-zwei.de/my-account/:splat          301
+
+# WordPress-Infrastruktur, die mit WooCommerce umzieht
+/wp-admin/*           https://shop.wachstum-hoch-zwei.de/wp-admin/:splat           301
+/wp-login.php         https://shop.wachstum-hoch-zwei.de/wp-login.php              301
+/wp-content/*         https://shop.wachstum-hoch-zwei.de/wp-content/:splat         301
+/wp-json/*            https://shop.wachstum-hoch-zwei.de/wp-json/:splat            301
+
+# 2) Alte .html-Adressen aus dem Repo auf die neuen Ordner-URLs
+/index.html               /                        301
+/defence.html             /defence/                301
+/selfness.html            /selfness/               301
+/kindertanz-yoga.html     /kindertanz-yoga/        301
+/coaching.html            /coaching/               301
+/nextlevel.html           /nextlevel/              301
+/gewaltpraevention.html   /gewaltpraevention/      301
+/sozialkompetenz.html     /sozialkompetenz/        301
+/deeskalation-amt.html    /deeskalation-amt/       301
+/teamberatung.html        /teamberatung/           301
+/kontakt.html             /kontakt/                301
+/shop.html                /shop/                   301
+/aktuelle-seminare.html   /aktuelle-kurse/         301
+/aktuelle-seminare        /aktuelle-kurse/         301
+
+# 3) WordPress-Standardbeitrag und leere Kategorie-Archive
+/2025/09/17/hello-world/  /                        301
+/category/uncategorized/  /                        301
+/category/*               /                        301
+
+# 4) Alte WordPress-Sitemaps auf die neue Sitemap
+/wp-sitemap.xml           /sitemap.xml             301
+/wp-sitemap-*.xml         /sitemap.xml             301
+
+# 5) WordPress-Autorenarchive. Beide stehen in der Live-Sitemap, haben aber
+#    keine Entsprechung mehr. Sie gehen auf die Startseite.
+/author/nils/             /                        301
+/author/marco/            /                        301
+/author/*                 /                        301

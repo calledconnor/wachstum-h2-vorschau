@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Ferienprogramm 2027 · Power Kids · Wachstum²</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ferienprogramm von Wachstum² in Büdelsdorf: Selbstbehauptung, Kampfkunst und Bewegung für Kinder, Jugendliche und Erwachsene in den Schulferien. Jetzt Platz sichern.">
+<link rel="canonical" href="https://wachstum-hoch-zwei.de/ferienprogramm/">
+
+<link rel="icon" href="fotos/wachstum-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="fotos/wachstum-icon.png">
+<meta name="theme-color" content="#F5F5F4">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wachstum² · Akademie für Selbstbehauptung">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Ferienprogramm 2027 · Power Kids · Wachstum²">
+<meta property="og:description" content="Ferienprogramm von Wachstum² in Büdelsdorf: Selbstbehauptung, Kampfkunst und Bewegung für Kinder, Jugendliche und Erwachsene in den Schulferien. Jetzt Platz sichern.">
+<meta property="og:url" content="https://wachstum-hoch-zwei.de/ferienprogramm/">
+<meta property="og:image" content="https://wachstum-hoch-zwei.de/ferienprogramm-og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ferienprogramm 2027 · Power Kids · Wachstum²">
+<meta name="twitter:description" content="Ferienprogramm von Wachstum² in Büdelsdorf: Selbstbehauptung, Kampfkunst und Bewegung für Kinder, Jugendliche und Erwachsene in den Schulferien. Jetzt Platz sichern.">
+<meta name="twitter:image" content="https://wachstum-hoch-zwei.de/ferienprogramm-og-image.jpg">
+
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+  /* ============================================================
+     DESIGN TOKENS — Wachstum² CI (Farben bereits festgelegt)
+     8pt-Raster, Hairlines statt Schatten, scharfe Kanten statt Bento.
+     ============================================================ */
+  :root{
+    --ink:        #141414;
+    --ink-soft:   #1F1F1F;
+    --ink-deep:   #0A0A0A;
+    --paper:      #F5F5F4;
+    --paper-soft: #EDEDEB;
+    --copper:     #E8631F;
+    --copper-light:#F0854A;
+    --copper-dim: #A84413;  /* an styles.css angeglichen: 5,12:1 auf #ededeb */
+
+    --line:      rgba(20,20,20,.12);
+    --line-2:    rgba(20,20,20,.08);
+    --line-dark: rgba(245,245,244,.16);
+    --line-dark-2: rgba(245,245,244,.1);
+
+    --font-display:'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-body:'Manrope', ui-sans-serif, system-ui, sans-serif;
+    /* Bewusst kein eigenes Monospace-Face mehr für Zahlen/Labels — Manrope mit
+       tabular-nums an den relevanten Stellen wirkt eingebunden statt "vom Terminal". */
+    --font-mono:var(--font-body);
+
+    /* Spacing-Skala (verbindlich, keine Ad-hoc-Werte im Markup):
+       4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 px — dieselben --s1..--s9-Namen
+       bleiben im ganzen Dokument in Gebrauch, nur die Werte sind neu gemappt. */
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+
+    --radius-sm:12px;   /* Badge / Button */
+    --radius-lg:20px;   /* Kachel */
+    --radius:12px;      /* Formularfelder u. Ä. — vorher scharfkantig, jetzt auf Radius-Skala */
+
+    --max:1200px;
+    --container-pad:20px;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  @media (min-width:768px){ :root{ --container-pad:32px; } }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  .skip-link{
+    position:absolute; top:-100px; left:var(--s3); z-index:100;
+    background:var(--copper); color:#fff; padding:var(--s2) var(--s4);
+    border-radius:var(--radius-sm); font-weight:600;
+    transition:top .2s ease;
+  }
+  .skip-link:focus{ top:var(--s3); }
+  html{scroll-behavior:smooth;}
+  html,body{ overflow-x:clip; }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;} }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:15.5px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  button{font:inherit; cursor:pointer; background:none; border:0;}
+
+  h1,h2,h3,h4{
+    font-weight:700;
+    line-height:1.15;
+    text-wrap:balance;
+    margin:0;
+    letter-spacing:-.01em;
+  }
+  h1,h2{ font-family:var(--font-display); letter-spacing:-.02em; }
+  h1{ font-size:clamp(2rem, 5vw, 3.5rem); }
+  h3,h4{ font-family:var(--font-body); font-weight:700; letter-spacing:-.01em; line-height:1.2; }
+  h3,h4{ font-size:1.25rem; }
+  p{margin:0; line-height:1.6;}
+
+  .wrap{max-width:var(--max); margin-inline:auto; padding-inline:var(--container-pad);}
+
+  /* ---------- Icons (Lucide/Phosphor-Stil, eigenes Set) ---------- */
+  .icon{ width:1em; height:1em; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; vertical-align:-.15em; }
+  .icon-lg{ width:1.4em; height:1.4em; }
+
+  /* ---------- Eyebrow: schlichtes Label, keine Pille, keine Punkte ---------- */
+  .eyebrow{
+    display:flex; align-items:center; gap:var(--s1);
+    font-family:var(--font-mono);
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--copper-dim);
+  }
+  .eyebrow::before{ content:""; width:20px; height:1px; background:var(--copper); flex:none; }
+  .hero .eyebrow{ color:var(--copper-light); }
+  .on-dark .eyebrow{ color:var(--copper-light); }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.6em;
+    padding:.9em 1.6em;
+    min-height:48px;
+    border-radius:var(--radius-sm);
+    border:1px solid transparent;
+    font-weight:600;
+    font-size:.94rem;
+    letter-spacing:-.005em;
+    transition:transform .25s var(--ease), background .2s ease, border-color .2s ease, color .2s ease, box-shadow .3s ease;
+  }
+  .btn:focus-visible{ outline:2px solid var(--copper-light); outline-offset:3px; }
+  .btn .icon{ transition:transform .25s var(--ease); }
+  .btn:hover .icon{ transform:translate(3px,-3px); }
+  @media (hover:hover) and (pointer:fine){ .btn:hover{ transform:translateY(-1px); } }
+  .btn-primary{ /* heller Text auf #E8631F schafft nur 3,08:1, auf #A84413 sind es 6,0:1 */
+    background:var(--copper-dim); color:var(--paper); box-shadow:0 4px 16px rgba(168,68,19,.25); }
+  .btn-primary:hover{ background:var(--copper-dim); box-shadow:0 6px 24px rgba(232,99,31,.4); }
+  /* Im Hero deutlich wärmerer Glow statt eines Farbverlaufs — der Blick soll
+     zuerst hier landen. */
+  .hero .btn-primary{ box-shadow:0 8px 28px rgba(232,99,31,.4), 0 0 48px rgba(232,99,31,.18); }
+  .hero .btn-primary:hover{ box-shadow:0 10px 36px rgba(232,99,31,.55), 0 0 64px rgba(232,99,31,.3); }
+  .btn-ghost{ background:transparent; border-color:var(--line-dark); color:var(--paper); }
+  .btn-ghost:hover{ border-color:var(--paper); }
+  .btn-outline{ background:transparent; border-color:var(--ink); color:var(--ink); }
+  .btn-outline:hover{ background:var(--ink); color:var(--paper); }
+  .btn-block{ width:100%; justify-content:center; }
+  .btn-sm{ padding:.6em 1.1em; font-size:.82rem; }
+
+  /* ============================================================
+     HERO — asymmetrisch, Typografie als Bildträger
+     ============================================================ */
+  .hero{
+    position:relative;
+    background:var(--ink-deep);
+    color:var(--paper);
+    padding:clamp(40px,10vw,104px) 0 0;
+    overflow:clip;
+  }
+  @media (max-width:640px){ .hero{ padding-top:40px; } }
+
+  /* ---- Hintergrund-Fotoloop: 4 Fotos, Duoton in der Markenfarbe, ruhige
+     Überblendung + leichter Zoom. Kein echtes Video nötig, wirkt aber wie eins. ---- */
+  .hero-bg{ position:absolute; inset:0; z-index:0; }
+  .hero-bg img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0; transform:scale(1.02);
+    filter:grayscale(1) contrast(1.15) brightness(.85);
+    animation:heroFrame 32s infinite;
+  }
+  .hero-bg img:nth-child(1){ animation-delay:0s; }
+  .hero-bg img:nth-child(2){ animation-delay:-8s; }
+  .hero-bg img:nth-child(3){ animation-delay:-16s; }
+  .hero-bg img:nth-child(4){ animation-delay:-24s; }
+  @keyframes heroFrame{
+    0%   { opacity:0; transform:scale(1.02); }
+    4%   { opacity:1; }
+    26%  { opacity:1; transform:scale(1.12); }
+    30%  { opacity:0; }
+    100% { opacity:0; transform:scale(1.12); }
+  }
+  .hero-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(165deg, var(--ink-deep) 0%, var(--copper-dim) 100%);
+    mix-blend-mode:color;
+  }
+  .hero-bg::before{
+    content:"";
+    position:absolute; inset:0; z-index:1;
+    background:
+      radial-gradient(1000px 500px at 85% -10%, rgba(232,99,31,.2), transparent 65%),
+      linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,.55) 55%, var(--ink-deep) 100%);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-bg img{ animation:none; opacity:0; transform:none; }
+    .hero-bg img:first-child{ opacity:1; }
+  }
+  /* Unter 768px nur noch 2 Fotos statt 4 (spart Ladezeit auf kleinen Screens). Die
+     4-Bilder-Kurve oben ist für einen 25%-Versatz gebaut (8s Versatz bei 32s Dauer,
+     Bild bleibt 30% des Zyklus lang sichtbar) — bei nur 2 Bildern mit 50%-Versatz
+     reicht dasselbe 30%-Sichtfenster nicht mehr aus: 2×30% < 100%, es entsteht eine
+     echte Lücke, in der kein Bild sichtbar ist und der reine Orange/Dunkel-Verlauf
+     durchscheint. Eigene Kurve mit 54%-Sichtfenster schließt die Lücke rechnerisch
+     (2×54% > 100%, garantiert Überlappung statt Leerraum). */
+  @media (max-width:767px){
+    .hero-bg img:nth-child(3), .hero-bg img:nth-child(4){ display:none; }
+    .hero-bg img{ animation-name:heroFrameMobile; animation-duration:16s; }
+    .hero-bg img:nth-child(1){ animation-delay:0s; }
+    .hero-bg img:nth-child(2){ animation-delay:-8s; }
+  }
+  @keyframes heroFrameMobile{
+    0%   { opacity:0; transform:scale(1.02); }
+    8%   { opacity:1; }
+    46%  { opacity:1; transform:scale(1.08); }
+    54%  { opacity:0; }
+    100% { opacity:0; transform:scale(1.08); }
+  }
+
+  .hero-inner{ position:relative; z-index:1; display:grid; gap:var(--s3); max-width:640px; padding-bottom:var(--s6); }
+  @media (max-width:640px){ .hero-inner{ gap:var(--s2); padding-bottom:var(--s4); } }
+  .hero h1{
+    font-size:clamp(2rem, 5vw, 3.5rem);
+    letter-spacing:-.03em;
+  }
+  .hero h1 .accent{
+    display:block;
+    color:var(--copper-light);
+    font-weight:700;
+  }
+  .hero .slogan{
+    font-size:clamp(1rem,1.6vw,1.15rem);
+    color:rgba(245,245,244,.68);
+    max-width:38ch;
+    line-height:1.6;
+    padding-left:var(--s3);
+    border-left:1px solid var(--line-dark);
+  }
+  .hero-ctas{ display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s1); }
+
+  .audience-pick{
+    margin-top:var(--s3); padding-top:var(--s4);
+    border-top:1px solid var(--line-dark);
+    display:grid; gap:var(--s2);
+  }
+  @media (max-width:640px){ .audience-pick{ margin-top:var(--s2); padding-top:var(--s3); } }
+  .audience-pick .label{ font-weight:600; color:rgba(245,245,244,.6); font-size:.9rem; }
+  .audience-row{ display:flex; flex-wrap:wrap; gap:var(--s2); }
+  @media (max-width:640px){ .audience-row{ flex-wrap:nowrap; } .audience-btn{ flex:1; min-width:0; } }
+  /* ---- Große Line-Art-Illustration statt kleinem Icon: gibt den beiden
+     Wegweiser-Kacheln Charakter, Text bleibt unten links verankert. ---- */
+  .audience-btn{
+    position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:flex-end; gap:2px;
+    min-height:132px;
+    padding:var(--s3);
+    border:1px solid var(--line-dark);
+    color:var(--paper);
+    font-weight:600;
+    text-align:left;
+    transition:border-color .2s ease, transform .3s var(--ease);
+  }
+  .audience-btn:hover{ border-color:var(--copper-light); transform:translateY(-2px); }
+  .audience-btn strong{ font-weight:700; }
+  .audience-illustration{
+    position:absolute; top:-8px; right:-10px; z-index:0;
+    width:88px; height:88px;
+    stroke:var(--copper-light); stroke-width:1.3; fill:none;
+    stroke-linecap:round; stroke-linejoin:round;
+    opacity:.85;
+    transition:transform .35s var(--ease);
+  }
+  .audience-btn:hover .audience-illustration{ transform:scale(1.08) rotate(-3deg); }
+  .audience-btn .tag{ position:relative; z-index:1; font-family:var(--font-mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(245,245,244,.6); display:block; }
+  .audience-btn strong{ position:relative; z-index:1; }
+
+  /* ---------- Schwebendes Glas-Badge: ein echter, geprüfter Fakt statt eines
+     Countdowns ohne echten Anmeldeschluss-Anker. Frosted-Glass-Effekt in den
+     Markenfarben statt Neon — backdrop-filter statt Farbverlauf. ---------- */
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:8px; width:fit-content;
+    margin-top:var(--s2);
+    padding:10px 16px;
+    background:rgba(20,20,20,.5);
+    backdrop-filter:blur(14px) saturate(150%);
+    -webkit-backdrop-filter:blur(14px) saturate(150%);
+    border:1px solid rgba(245,245,244,.16);
+    border-radius:999px;
+    font-size:.82rem;
+    color:rgba(245,245,244,.85);
+    box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+  .hero-badge .icon{ color:var(--copper-light); flex:none; }
+  .hero-badge strong{ color:var(--paper); font-weight:700; }
+
+  /* ---------- Sekundärer Hero-CTA als schlichter Textlink, damit der Blick
+     eindeutig beim primären Button bleibt. ---------- */
+  .hero-cta-secondary{
+    display:inline-flex; align-items:center;
+    font-size:.9rem; font-weight:600; color:rgba(245,245,244,.7);
+    text-decoration:underline; text-underline-offset:3px;
+    transition:color .2s ease;
+  }
+  .hero-cta-secondary:hover{ color:var(--paper); }
+
+  /* ============================================================
+     SECTION SCAFFOLD — großzügiger Whitespace
+     ============================================================ */
+  /* Sektions-Padding: 48px mobil, 80px ab 768px, 96px ab 1200px */
+  section{ padding:48px 0; }
+  @media (min-width:768px){ section{ padding:80px 0; } }
+  @media (min-width:1200px){ section{ padding:96px 0; } }
+  .section-head{ display:grid; gap:var(--s2); max-width:640px; margin-bottom:var(--s5); }
+  .section-head h2{ font-size:clamp(1.6rem,3.5vw,2.5rem); letter-spacing:-.02em; text-wrap:balance; }
+  .section-head p{ color:var(--ink-soft); font-size:1rem; max-width:52ch; }
+  .section-head.on-dark p{ color:rgba(245,245,244,.62); }
+  .divider{ height:1px; background:var(--line); border:0; margin:0; }
+  .on-dark{ color:var(--paper); }
+
+  /* ============================================================
+     FERIEN-AUSWAHL — gestaffelt, nicht symmetrisch
+     ============================================================ */
+  .season-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  @media (max-width:820px){ .season-grid{ grid-template-columns:1fr; } }
+  .season-card{
+    position:relative;
+    background:var(--paper);
+    padding:var(--s5) var(--s4);
+    display:grid; gap:var(--s2);
+    text-align:left;
+    transition:background .25s ease, padding-top .3s var(--ease);
+  }
+  .season-card:nth-child(2){ padding-top:calc(var(--s5) + var(--s4)); }
+  @media (max-width:820px){ .season-card:nth-child(2){ padding-top:var(--s5); } }
+  .season-card:hover{ background:var(--ink); color:var(--paper); }
+  .season-card:hover .dates{ color:var(--copper-light); }
+  .season-card:hover .note{ color:rgba(245,245,244,.55); }
+  .season-card .idx{ position:absolute; top:var(--s3); right:var(--s3); color:var(--copper); opacity:.55; }
+  .season-card .idx .icon{ width:1.5em; height:1.5em; }
+  .season-card:hover .idx{ color:var(--copper-light); opacity:1; }
+  .season-card .dates{ font-family:var(--font-body); font-variant-numeric:tabular-nums; font-weight:600; font-size:.8rem; color:var(--copper-dim); transition:color .25s ease; }
+  .season-card h3{ font-size:1.6rem; letter-spacing:-.02em; }
+  .season-card .note{ font-size:.86rem; color:var(--ink-soft); transition:color .25s ease; }
+  .season-card .go{ display:flex; align-items:center; gap:6px; font-weight:600; font-size:.88rem; color:var(--copper-dim); margin-top:var(--s1); }
+  .season-card:hover .go{ color:var(--copper-light); }
+
+  /* ============================================================
+     TOGGLE / FILTER
+     ============================================================ */
+  /* Horizontal scrollbare Leiste statt Umbruch — bleibt auf jeder Breite eine Zeile,
+     mit scroll-snap und einem Tap-Target von mindestens 44px. */
+  .toggle-row{
+    display:flex; gap:var(--s2); margin-bottom:var(--s5);
+    overflow-x:auto; overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;
+    padding-bottom:var(--s2);
+    -webkit-overflow-scrolling:touch;
+  }
+  .toggle-chip{
+    flex:none;
+    scroll-snap-align:start;
+    min-height:44px;
+    display:inline-flex; align-items:center;
+    padding:.55em 1.2em;
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    font-weight:600; font-size:.86rem;
+    color:var(--ink-soft);
+    transition:all .2s ease;
+  }
+  .toggle-chip[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .toggle-chip:hover{ border-color:var(--ink); }
+
+  /* ============================================================
+     ZIELGRUPPEN-SUBHEADER — sticky, mit Zählerchip und Akzentlinie,
+     trennt "Kinder & Jugendliche" optisch klar von "Eltern & Erwachsene"
+     ============================================================ */
+  .audience-subheader{
+    position:sticky; top:0; z-index:5;
+    background:var(--paper);
+    margin-top:var(--s7);
+    padding:var(--s4) 0 var(--s3);
+    border-top:4px solid var(--group-accent, var(--copper));
+    display:flex; align-items:center; gap:var(--s3);
+  }
+  .week-group > .audience-subheader:first-child{ margin-top:0; }
+  .audience-subheader h3{ font-size:1.05rem; }
+  .audience-subheader .chip{
+    font-family:var(--font-mono); font-size:.75rem; font-weight:600;
+    padding:4px 10px; border-radius:var(--radius-sm);
+    background:var(--paper-soft); color:var(--ink-soft); flex:none;
+  }
+  .audience-subheader::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .audience-subheader.audience--kinder{ --group-accent:var(--copper-dim); }
+  .audience-subheader.audience--erwachsene{ --group-accent:#3B5A8A; }
+
+  /* Unterschiedlicher Rahmenton je Zielgruppe, direkt an der Karte sichtbar */
+  .offer-grid.group--kinder .offer-card{ border-color:rgba(184,78,23,.3); }
+  .offer-grid.group--erwachsene .offer-card{ border-color:rgba(59,90,138,.3); }
+
+  /* ============================================================
+     OFFER GRID — jede Kachel identisch aufgebaut (verbindliches Skelett)
+     ============================================================ */
+  .offer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(320px,1fr));
+    gap:var(--s5);
+    align-items:stretch;
+  }
+  @media (min-width:768px){ .offer-grid{ gap:var(--s6); } }
+
+  .offer-card{
+    position:relative;
+    display:flex; flex-direction:column;
+    height:100%;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    scroll-margin-top:24px;
+    transition:transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  @media (hover:hover) and (pointer:fine){
+    .offer-card:hover{ transform:translateY(-4px) scale(1.012); box-shadow:0 16px 32px rgba(20,20,20,.14); }
+    .offer-card:hover .offer-card-photo img{ transform:scale(1.04); }
+  }
+
+  /* ---- Slot 1: Bild, immer 16:9 — Karten ohne Foto bekommen ein Fallback-Panel
+     im Saison-Farbverlauf mit Angebots-Icon, die Bildhöhe fehlt nie. ---- */
+  .offer-card-photo{ aspect-ratio:16/9; overflow:hidden; flex:none; background:var(--paper-soft); }
+  .offer-card-photo img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s var(--ease); }
+  .offer-card-fallback{
+    aspect-ratio:16/9; flex:none;
+    display:grid; place-items:center;
+    background:var(--season-accent, var(--copper));
+  }
+  .offer-card-fallback .icon{ width:2.2rem; height:2.2rem; color:#fff; opacity:.92; }
+
+  .offer-card-body{ position:relative; padding:var(--s5); display:flex; flex-direction:column; gap:var(--s3); flex:1 1 auto; overflow:hidden; }
+  /* ---- Line-Art-Wasserzeichen: dasselbe dünne Icon-Set, das schon für die
+     Meta-Zeilen genutzt wird, hier großformatig und sehr dezent im Hintergrund
+     — verleiht jeder Karte Charakter, ohne die Lesbarkeit zu stören. ---- */
+  .offer-card-body::before{
+    content:""; position:absolute; top:-18px; right:-18px;
+    width:96px; height:96px;
+    background-color:var(--ink);
+    opacity:.045;
+    -webkit-mask-image:var(--card-icon, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='9' cy='8' r='3.2' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Ccircle cx='17.5' cy='9' r='2.4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Cpath d='M15.5 20c.2-2.9 1.9-4.9 4-5.6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E"));
+    mask-image:var(--card-icon, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='9' cy='8' r='3.2' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Ccircle cx='17.5' cy='9' r='2.4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Cpath d='M15.5 20c.2-2.9 1.9-4.9 4-5.6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E"));
+    -webkit-mask-size:contain; mask-size:contain;
+    -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+    pointer-events:none;
+  }
+  .offer-grid.group--erwachsene .offer-card-body{
+    --card-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  /* ---- Slot 2: Zielgruppen-Chip + Preis, eine Zeile ---- */
+  .offer-card-toprow{ display:flex; align-items:center; justify-content:space-between; gap:var(--s3); }
+  .offer-zielgruppe{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:.75rem; font-weight:600; color:var(--copper-dim);
+    text-transform:uppercase; letter-spacing:.04em;
+    padding:3px 10px; border-radius:var(--radius-sm); background:var(--paper-soft);
+  }
+  .price-tag{ font-family:var(--font-body); font-variant-numeric:tabular-nums; font-weight:600; font-size:.94rem; color:var(--copper); white-space:nowrap; }
+  .price-tag .unit{ opacity:.65; font-weight:500; font-size:.86em; }
+  .price-tag.tbd{ color:#A9A69F; font-style:italic; font-weight:500; }
+
+  /* ---- Slot 3: Titel, max. 2 Zeilen ---- */
+  .offer-card h3{
+    font-size:1.25rem; letter-spacing:-.01em;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+
+  /* ---- Slot 4: Beschreibung, min-height für 3 Zeilen, danach abgeschnitten ---- */
+  .offer-desc{
+    color:var(--ink-soft); font-size:1rem; line-height:1.6;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+    min-height:calc(1.6em * 3);
+  }
+
+  .offer-trainer{ display:flex; align-items:center; gap:8px; font-size:.875rem; color:var(--ink-soft); }
+  .offer-trainer .icon{ color:var(--copper-dim); }
+  .offer-trainer-avatar{ width:24px; height:24px; border-radius:999px; object-fit:cover; flex:none; }
+
+  /* ---- Slot 5: Meta-Block — Datum / Uhrzeit / Dauer / Ort, je eigene Zeile,
+     fehlende Werte als gedimmter Platzhalter, nie weggelassen ---- */
+  .offer-meta{
+    display:grid; gap:6px;
+    font-size:.875rem; color:var(--ink-soft);
+    padding-top:var(--s2); border-top:1px solid var(--line-2);
+  }
+  .offer-meta span{ display:flex; align-items:center; gap:8px; }
+  .offer-meta .icon{ color:#B5B3AE; flex:none; }
+  .offer-meta .ph{ color:#A9A69F; font-style:italic; }
+
+  /* ---- Slot 6: ein klarer Primär-Button, per margin-top:auto immer unten
+     bündig. Sekundäre Aktion als schlichter Textlink, nicht als zweiter
+     gleichwertiger Button — sonst Entscheidungslähmung. ---- */
+  .offer-cta-row{
+    margin-top:auto; padding-top:var(--s3);
+    display:grid; gap:var(--s2); justify-items:start;
+  }
+  .offer-cta-row .btn{ width:100%; min-width:0; justify-content:center; }
+  .offer-question-link{
+    font-size:.84rem; font-weight:600; color:var(--ink-soft);
+    text-decoration:underline; text-underline-offset:2px;
+    transition:color .2s ease;
+  }
+  .offer-question-link:hover{ color:var(--copper-dim); }
+
+  /* ============================================================
+     SAISON-AKKORDEON — jede Ferienzeit als eigener, aufklappbarer Block,
+     mit dezentem Saison-Muster (max. 8% Deckkraft) im Kopfbereich
+     ============================================================ */
+  .season-block{ border:1px solid var(--line); background:var(--paper); border-radius:var(--radius-lg); overflow:hidden; }
+  .season-block + .season-block{ margin-top:var(--s5); }
+  .season-block-head{
+    /* Raster statt Flex: Ueberschrift und Datum sind jetzt Geschwister
+       (ein <h2> darf nicht in einem <span> stecken). Das Aussehen bleibt:
+       Icon links, Titel ueber Datum, Pfeil rechts. */
+    display:grid; grid-template-columns:auto 1fr auto;
+    grid-template-areas:"icon titel pfeil" "icon datum pfeil";
+    row-gap:2px; column-gap:var(--s3);
+    align-items:center;
+    position:relative;
+    list-style:none; cursor:pointer;
+    padding:var(--s5);
+    background:var(--ink); color:var(--paper);
+    overflow:hidden;
+  }
+  .season-block-head::-webkit-details-marker{ display:none; }
+  .season-block-head::before{
+    content:""; position:absolute; inset:0; z-index:0;
+    background-repeat:repeat; opacity:.08; mix-blend-mode:screen;
+  }
+  .season-block-head > *{ position:relative; z-index:1; }
+  .season-block-head .season-icon{ grid-area:icon; color:var(--paper); flex:none; }
+  .season-block-head .season-title{ grid-area:titel; align-self:end; flex:1; display:grid; gap:2px; }
+  .season-block-head h2{ font-size:1.3rem; color:var(--paper); }
+  .season-block-head .season-dates{ grid-area:datum; align-self:start; font-size:.875rem; color:rgba(245,245,244,.7); font-variant-numeric:tabular-nums; }
+  .season-block-head .chevron{ grid-area:pfeil; transition:transform .3s var(--ease); flex:none; color:var(--paper); }
+  .season-block[open] .season-block-head .chevron{ transform:rotate(180deg); }
+
+  /* Drei klar unterscheidbare Saison-Bereiche: eigene Akzentfarbe je Klasse,
+     als CSS-Variable weitergereicht (auch an Fallback-Panels ohne Foto). */
+  .season-block.season--herbst{ --season-accent:#C9622B; --season-accent-dim:#7A3B15; }
+  .season-block.season--ostern{ --season-accent:#5C9271; --season-accent-dim:#33553F; }
+  .season-block.season--sommer{ --season-accent:#2C93A8; --season-accent-dim:#165764; }
+  .season-block.season--herbst .season-block-head{ background:linear-gradient(120deg, var(--ink) 45%, var(--season-accent-dim) 160%); }
+  .season-block.season--ostern .season-block-head{ background:linear-gradient(120deg, var(--ink) 45%, var(--season-accent-dim) 160%); }
+  .season-block.season--sommer .season-block-head{ background:linear-gradient(120deg, var(--ink) 45%, var(--season-accent-dim) 160%); }
+  /* Blattmuster (Herbst) */
+  .season-block.season--herbst .season-block-head::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M8 30c11 0 22-6 22-22 0 0-14 0-20 8-5 6-5 14-2 14Z' fill='none' stroke='%23F5F5F4' stroke-width='2'/%3E%3C/svg%3E");
+    background-size:64px 64px;
+  }
+  /* Blüten-/Eimuster (Ostern) */
+  .season-block.season--ostern .season-block-head::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cellipse cx='16' cy='16' rx='9' ry='12' fill='none' stroke='%23F5F5F4' stroke-width='2'/%3E%3Ccircle cx='42' cy='40' r='5' fill='none' stroke='%23F5F5F4' stroke-width='2'/%3E%3C/svg%3E");
+    background-size:56px 56px;
+  }
+  /* Wasser-/Sonnenmuster (Sommer) */
+  .season-block.season--sommer .season-block-head::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='%23F5F5F4' stroke-width='2'/%3E%3Cpath d='M0 40q7-6 14 0t14 0t14 0t14 0' fill='none' stroke='%23F5F5F4' stroke-width='2'/%3E%3C/svg%3E");
+    background-size:60px 60px;
+  }
+
+  .season-block-body{ padding:var(--s5); display:grid; gap:var(--s6); }
+  @media (min-width:768px){ .season-block-body{ padding:var(--s6); } }
+
+  /* Ruhiger Leerzustand — für einzelne Ferienwochen ohne Angebot UND für ganze
+     Ferienzeiten, für die noch nichts feststeht (dasselbe Muster statt einer
+     leeren Sektion). */
+  .week-empty, .season-placeholder-note{
+    display:flex; align-items:center; gap:var(--s3);
+    padding:var(--s5); border:1px dashed var(--line); border-radius:var(--radius-lg);
+    color:var(--ink-soft); font-size:.95rem; font-style:italic;
+  }
+  .week-empty .icon, .season-placeholder-note .icon{ color:var(--season-accent, var(--copper)); flex:none; }
+
+  .week-group{ display:grid; gap:var(--s3); }
+  /* Wenn kein Zielgruppen-Subheader dazwischen sitzt (nur eine Zielgruppe in der Woche
+     vertreten), bekommt das Raster trotzdem etwas Luft zum Wochen-Header darüber. */
+  .week-header + .offer-grid{ margin-top:var(--s3); }
+
+  /* ---- Ferienwochen-Header, immer dreizeilig: Nummer / Datum / KW ---- */
+  .week-header{
+    display:grid; gap:2px;
+    padding-bottom:var(--s2); border-bottom:1px solid var(--line);
+  }
+  .week-header .week-num{ font-weight:700; font-size:1rem; color:var(--copper-dim); /* der Saisonton lag bei 3,65:1 */ }
+  .week-header .week-dates{ font-size:.95rem; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .week-header .week-kw{ font-size:.8rem; color:#716D65; /* 2,22:1 -> 4,72:1 */ }
+  /* Nicht-terminierte Sammelgruppe: gleicher Look, aber ohne KW-Zeile */
+  .week-header.week-header--misc .week-num{ color:var(--copper-dim); }
+
+  /* ============================================================
+     VIDEOS
+     ============================================================ */
+  .video-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s3); }
+  @media (max-width:820px){ .video-grid{ grid-template-columns:1fr; } }
+  .video-card{
+    border:1px solid var(--line-dark);
+    aspect-ratio:16/9;
+    display:grid; place-items:center; justify-items:center;
+    background:var(--ink); color:rgba(245,245,244,.5);
+    text-align:center; padding:var(--s3);
+  }
+  .video-card .play{
+    width:52px; height:52px; border-radius:999px; border:1px solid var(--line-dark);
+    display:grid; place-items:center; color:var(--copper-light); margin-bottom:var(--s2);
+  }
+  .video-card strong{ color:var(--paper); font-size:.92rem; font-weight:600; }
+  .video-card span{ font-size:.76rem; margin-top:4px; }
+
+  /* ============================================================
+     BENEFITS — konkrete Szenen statt abstrakter Stichwortliste
+     ============================================================ */
+  .benefits{ background:var(--ink); color:var(--paper); }
+  .scene-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s5); }
+  @media (max-width:820px){ .scene-grid{ grid-template-columns:1fr; } }
+  .scene-item{
+    padding-top:var(--s4); border-top:1px solid var(--line-dark);
+    display:grid; gap:var(--s3);
+  }
+  .scene-item .icon{ color:var(--copper-light); }
+  .scene-item p{ font-size:1.05rem; line-height:1.5; color:rgba(245,245,244,.9); }
+
+  /* ============================================================
+     WARUM POWER KIDS
+     ============================================================ */
+  .why-grid{ max-width:640px; }
+  .why-quote{
+    padding-top:var(--s2);
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(1.3rem,2.6vw,1.7rem);
+    line-height:1.35;
+    color:var(--ink);
+    position:relative;
+  }
+  .why-quote::before{ content:"„"; color:var(--copper); }
+  .why-quote::after{ content:"“"; color:var(--copper); }
+  .why-quote-src{ margin-top:var(--s3); font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); }
+
+  /* ---- Echtes Trainingsfoto, unbearbeitet (kein Duoton) — bewusst der eine Moment
+     auf der Seite, an dem ein Foto ohne Stilfilter für sich steht. ---- */
+  .why-photo{
+    border:1px solid var(--line);
+    padding:var(--s1);
+    margin-bottom:var(--s4);
+  }
+  .why-photo img{ width:100%; height:auto; display:block; }
+
+  /* ============================================================
+     FAQ
+     ============================================================ */
+  .faq-list{ display:grid; max-width:800px; border-top:1px solid var(--line); }
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-item summary{
+    list-style:none; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center; gap:var(--s3);
+    padding:var(--s3) 0; font-weight:600; font-size:1rem;
+  }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary .icon{ color:var(--copper); transition:transform .25s var(--ease); flex:none; }
+  .faq-item[open] summary .icon{ transform:rotate(45deg); }
+  .faq-item .a{ padding:0 0 var(--s4); color:var(--ink-soft); font-size:.94rem; max-width:64ch; }
+  .faq-note{ margin-top:var(--s4); font-size:.84rem; color:var(--ink-soft); font-style:italic; }
+
+  /* ============================================================
+     ANMELDUNG
+     ============================================================ */
+  .signup{ background:var(--paper-soft); }
+  .signup-grid{ display:grid; grid-template-columns:.8fr 1.2fr; gap:var(--s7); align-items:start; }
+  .signup-grid > *{ min-width:0; }
+  @media (max-width:1020px){ .signup-grid{ grid-template-columns:1fr; gap:var(--s5); } }
+  .signup-side ul{ list-style:none; margin:var(--s4) 0 0; padding:0; display:grid; gap:var(--s2); min-width:0; }
+  .signup-side li{ position:relative; padding-left:28px; font-size:.94rem; color:var(--ink-soft); }
+  .signup-side li .icon{ position:absolute; left:0; top:.2em; color:var(--copper); }
+
+  form.card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:clamp(var(--s4),4vw,var(--s5));
+    display:grid; gap:var(--s3);
+  }
+  form.card > *{ min-width:0; }
+  .field{ display:grid; gap:6px; min-width:0; }
+  .field label{ font-size:.8rem; font-weight:600; color:var(--ink-soft); }
+  .field input, .field select{
+    font:inherit; font-size:16px; /* verhindert automatisches Zoomen bei Fokus auf iOS */
+    min-height:48px;
+    padding:.8em .9em;
+    border:1px solid var(--line); border-radius:var(--radius);
+    background:#fff;
+    color:var(--ink);
+    width:100%;
+    min-width:0;
+  }
+  .field input:focus, .field select:focus{ outline:2px solid var(--copper); outline-offset:1px; border-color:var(--copper); }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s2); min-width:0; }
+  .field-row > *{ min-width:0; }
+  @media (max-width:520px){ .field-row{ grid-template-columns:1fr; } }
+  .kid-fields{ display:grid; gap:var(--s2); padding:var(--s2) var(--s2) 0; border-top:1px dashed var(--line); }
+  .kid-fields legend{ font-family:var(--font-mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--copper-dim); padding:0; margin-bottom:var(--s1); }
+  .form-foot{ font-size:.76rem; color:#716d65; /* 4,72:1 statt 3,28:1 */ line-height:1.6; }
+  .consent-field{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:.82rem; color:var(--ink-soft); line-height:1.5;
+    cursor:pointer;
+  }
+  .consent-field input{ margin-top:3px; flex:none; width:16px; height:16px; accent-color:var(--copper); }
+  .consent-field a{ text-decoration:underline; color:var(--ink); }
+  .programm-confirm{
+    display:flex; align-items:center; gap:6px;
+    margin-top:6px; font-size:.82rem; font-weight:600; color:var(--copper-dim);
+  }
+  .programm-confirm .icon{ flex:none; }
+  .signup-phone{ margin-top:var(--s4); font-size:.94rem; color:var(--ink-soft); }
+  .signup-phone a{ font-weight:700; color:var(--ink); text-decoration:underline; }
+  .offer-recurring-badge{
+    display:inline-flex; align-items:center; gap:5px; width:fit-content;
+    font-size:.7rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:#7A6A2E; background:#F5EBC9; padding:3px 9px; border-radius:var(--radius-sm);
+  }
+  .thankyou{ display:none; text-align:center; padding:var(--s5) var(--s3); }
+  .thankyou.show{ display:block; }
+  .thankyou .mark{ width:48px; height:48px; border:1px solid var(--copper); color:var(--copper); display:grid; place-items:center; margin:0 auto var(--s3); }
+  form.card.hidden{ display:none; }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer{ background:var(--ink-deep); color:rgba(245,245,244,.5); padding:var(--s5) 0; border-top:1px solid var(--line-dark); }
+  footer .wrap{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--s3); font-size:.82rem; }
+  footer strong{ color:var(--paper); font-family:var(--font-display); }
+  footer .foot-contact{ display:flex; flex-direction:column; gap:4px; }
+  footer .foot-links{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3); }
+  footer .foot-links a{ color:rgba(245,245,244,.5); transition:color .2s ease; }
+  footer .foot-links a:hover{ color:var(--paper); }
+  footer .foot-social{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line-dark); border-radius:999px; color:rgba(245,245,244,.82); transition:border-color .2s ease, color .2s ease; }
+  footer .foot-social:hover{ border-color:var(--copper-light); color:var(--copper-light); }
+
+  /* ============================================================
+     MOBILE STICKY CTA
+     ============================================================ */
+  .sticky-cta{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    display:none;
+    padding:var(--s2); background:var(--ink);
+    border-top:1px solid var(--line-dark);
+  }
+  .sticky-cta a{ width:100%; }
+  @media (max-width:680px){ .sticky-cta{ display:flex; } body{ padding-bottom:76px; } }
+
+  /* reveal-on-scroll */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s var(--ease), transform .6s var(--ease); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  ::selection{ background:var(--copper); color:var(--paper); }
+
+  /* DSGVO-Checkbox gross genug zum Treffen (WCAG 2.5.8). Das verknuepfte
+     Label vergroessert die Klickflaeche zusaetzlich. */
+  .form-consent input[type="checkbox"],
+  input#f-consent{
+    width:24px; height:24px; min-width:24px; min-height:24px;
+    accent-color:var(--copper); cursor:pointer; flex:none;
+  }
+  label[for="f-consent"]{ cursor:pointer; }
+
+/* ------------------------------------------------------------------
+   Runde 8 · Trefferflaechen (WCAG 2.5.5, Ziel 44 x 44 px)
+   Gemessen bei 360 px. Nur die Trefferflaeche waechst, nicht die Optik.
+   ------------------------------------------------------------------ */
+.skip-link{ padding:16px var(--s3); }
+.hero-cta-secondary{ min-height:44px; }
+.offer-question-link{ display:inline-flex; align-items:center; min-height:44px; }
+footer .foot-links a{ display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
+footer .foot-contact a{ display:inline-flex; align-items:center; min-height:44px; }
+.consent-field a{ display:inline-block; padding-block:3px; }
+
+/* ------------------------------------------------------------------
+   Seitenkopf
+   Diese Seite stand frueher voellig allein: kein Logo, keine
+   Navigation, kein Weg zurueck. Wer hier landete, kam nur ueber den
+   Zurueck-Knopf des Browsers wieder heraus. Der Kopf ist bewusst
+   schlank gehalten, damit die Seite ihre eigene Wirkung behaelt.
+   ------------------------------------------------------------------ */
+.ferien-kopf{
+  position:sticky; top:0; z-index:60;
+  background:rgba(250,250,249,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.ferien-kopf .wrap{
+  display:flex; align-items:center; gap:var(--s3);
+  min-height:62px;
+}
+.ferien-marke{ display:inline-flex; align-items:center; min-height:44px; flex:none; }
+.ferien-marke img{ height:32px; width:auto; display:block; }
+.ferien-nav ul{ display:flex; gap:clamp(10px,1.6vw,22px); list-style:none; margin:0; padding:0; }
+.ferien-nav a{
+  display:inline-flex; align-items:center; min-height:44px; min-width:44px;
+  font-size:.9rem; font-weight:600; color:var(--ink);
+  transition:color .2s ease;
+}
+.ferien-nav a:hover{ color:var(--copper-dim); }
+.ferien-zurueck{
+  display:none; align-items:center; gap:6px;
+  min-height:44px; font-size:.9rem; font-weight:600; color:var(--ink);
+}
+.ferien-zurueck::before{ content:"\2190"; font-size:1.05em; }
+.ferien-zurueck:hover{ color:var(--copper-dim); }
+.ferien-kopf-cta{ margin-left:auto; flex:none; font-size:.85rem; padding:.5em 1em; min-height:44px; }
+
+@media (max-width:980px){
+  .ferien-nav{ display:none; }
+  .ferien-zurueck{ display:inline-flex; }
+}
+@media (max-width:520px){
+  .ferien-kopf-cta{ display:none; }
+  .ferien-zurueck{ margin-left:auto; }
+}
+
+/* Fuer dieses Angebot gibt es kein passendes Foto. Statt eines leeren
+   Farbblocks mit Symbol steht hier eine gezeichnete Szene im selben
+   16:9-Rahmen wie die Fotos: eine offene Hand, von Ringen umgeben.
+   Die Ringe gehen langsam nach aussen, wie eine Schutzzone. */
+.offer-card-zeichnung{ aspect-ratio:16/9; overflow:hidden; flex:none; }
+.offer-card-zeichnung svg{ display:block; width:100%; height:100%; }
+.schutzhand{ transform-box:fill-box; transform-origin:50% 100%;
+  animation:handHeben 6s ease-in-out infinite alternate; }
+@keyframes handHeben{ from{ translate:0 2px; } to{ translate:0 -4px; } }
+.ring{ transform-box:fill-box; transform-origin:50% 50%;
+  animation:ringWachsen 4.5s ease-out infinite; }
+.ring--2{ animation-delay:1.5s; }
+.ring--3{ animation-delay:3s; }
+@keyframes ringWachsen{
+  0%  { scale:.78; opacity:0; }
+  25% { opacity:.45; }
+  100%{ scale:1.18; opacity:0; }
+}
+@media (prefers-reduced-motion:reduce){
+  .schutzhand, .ring{ animation:none; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "SportsActivityLocation"],
+  "@id": "https://wachstum-hoch-zwei.de/#business",
+  "name": "Wachstum² – Akademie für Selbstbehauptung",
+  "image": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "logo": "https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png",
+  "url": "https://wachstum-hoch-zwei.de/",
+  "telephone": "+49 4331 1340064",
+  "email": "info@wachstum-h2.de",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Fehmarnstraße 16",
+    "postalCode": "24782",
+    "addressLocality": "Büdelsdorf",
+    "addressRegion": "Schleswig-Holstein",
+    "addressCountry": "DE"
+  },
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=100090748542231",
+    "https://www.instagram.com/wachstumhoch2/",
+    "https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q"
+  ],
+  "foundingDate": "2023",
+  "description": "Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://wachstum-hoch-zwei.de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ferienprogramm 2027",
+      "item": "https://wachstum-hoch-zwei.de/ferienprogramm/"
+    }
+  ]
+}
+</script>
+<!-- Event-Schema nur für Angebote mit echtem, bestätigtem Termin — kein Fantasiedatum
+     in strukturierten Daten. Stand 13.09.2026: die fünf terminierten Angebote der
+     2. Ferienwoche. Die KiYo-Schnupperstunde bewusst ohne Preisangabe, weil Nils dafür
+     keinen Preis geliefert hat. Sobald die 1. Ferienwoche steht, hier ergänzen. -->
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<!-- ============================================================
+     ICON-SPRITE — eigenes, filigranes Set (Lucide/Phosphor-Stil)
+     ============================================================ -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M15.5 20c.2-2.9 1.9-4.9 4-5.6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M11.5 3.5H5a1.5 1.5 0 0 0-1.5 1.5v6.5c0 .4.2.8.4 1.1l9 9c.6.6 1.5.6 2.1 0l6.5-6.5c.6-.6.6-1.5 0-2.1l-9-9c-.3-.3-.7-.4-1.1-.5Z"/><circle cx="8.2" cy="8.2" r="1.3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c7 0 14-4 14-14 0 0-9 0-13 5-3 4-3 9-1 9Z"/><path d="M5 19c0-4 2-8 6-10"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M12 3c2 0 3 2 2 4-1-1-3-1-4 0-1-2 0-4 2-4Z"/><path d="M21 12c0 2-2 3-4 2 1-1 1-3 0-4 2-1 4 0 4 2Z"/><path d="M12 21c-2 0-3-2-2-4 1 1 3 1 4 0 1 2 0 4-2 4Z"/><path d="M3 12c0-2 2-3 4-2-1 1-1 3 0 4-2 1-4 0-4-2Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z"/></symbol>
+  <!-- Karate/Yoga: Tabler Icons (tabler.io/icons), MIT-Lizenz, unverändert übernommen -->
+  <symbol id="i-karate" viewBox="0 0 24 24"><path d="M3 9l4.5 1l3 2.5"/><path d="M13 21v-8l3 -5.5"/><path d="M8 4.5l4 2l4 1l4 3.5l-2 3.5"/><path d="M15.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></symbol>
+  <symbol id="i-yoga" viewBox="0 0 24 24"><path d="M4 20h4l1.5 -3"/><path d="M17 20l-1 -5h-5l1 -7"/><path d="M4 10l4 -1l4 -1l4 1.5l4 1.5"/><path d="M10.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></symbol>
+</svg>
+
+<!-- ============================================================ -->
+<!-- HERO -->
+<!-- ============================================================ -->
+<header class="ferien-kopf" aria-label="Seitenkopf">
+  <div class="wrap">
+    <a class="ferien-marke" href="/">
+      <img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung" width="943" height="181">
+    </a>
+    <nav class="ferien-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/defence/">Defence</a></li>
+        <li><a href="/selfness/">Selfness</a></li>
+        <li><a href="/nextlevel/">Next Level</a></li>
+        <li><a href="/aktuelle-kurse/">Aktuelle Kurse</a></li>
+        <li><a href="/kontakt/">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a class="ferien-zurueck" href="/">Zur Website</a>
+    <a class="btn btn-primary ferien-kopf-cta" href="/kontakt/">Probetraining</a>
+  </div>
+</header>
+<main id="main">
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="fotos/ringen-raufen.webp" alt="" fetchpriority="high" width="709" height="531">
+    <img src="fotos/selbstschutz-training.webp" alt="" fetchpriority="low" width="1600" height="1066" srcset="fotos/selbstschutz-training-480.webp 480w, fotos/selbstschutz-training-800.webp 800w, fotos/selbstschutz-training-1200.webp 1200w, fotos/selbstschutz-training.webp 1600w" sizes="100vw">
+    <img src="fotos/wh2-training-collage.webp" alt="" loading="lazy" width="1536" height="1024" srcset="fotos/wh2-training-collage-480.webp 480w, fotos/wh2-training-collage-800.webp 800w, fotos/wh2-training-collage-1200.webp 1200w, fotos/wh2-training-collage.webp 1536w" sizes="(max-width: 820px) 340px, 1280px">
+    <img src="fotos/kind-thumbs-up.webp" alt="" loading="lazy" width="1600" height="1067" srcset="fotos/kind-thumbs-up-480.webp 480w, fotos/kind-thumbs-up-800.webp 800w, fotos/kind-thumbs-up-1200.webp 1200w, fotos/kind-thumbs-up.webp 1600w" sizes="(max-width: 820px) 318px, 1280px">
+  </div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">WH² Akademie · Büdelsdorf</span>
+    <h1>Ferienprogramm für Kinder, Jugendliche <span class="accent">&amp; Erwachsene</span></h1>
+    <p class="slogan">Kampfkunst, Selbstbehauptung und Bewegung in kleinen Gruppen bei erfahrenen Trainern.</p>
+
+    <div class="hero-ctas">
+      <a href="#ferienauswahl" class="btn btn-primary" data-track="cta_hero_main">Ferienprogramm auswählen <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a href="#anmeldung" class="hero-cta-secondary">Direkt zur Anmeldung</a>
+    </div>
+
+    <div class="hero-badge reveal">
+      <svg class="icon"><use href="#i-check"/></svg>
+      <span><strong>8 Angebote</strong> für Kinder, Jugendliche und Erwachsene &#183; Termine für die Osterferien folgen</span>
+    </div>
+
+    <div class="audience-pick">
+      <span class="label">Was suchst du?</span>
+      <div class="audience-row">
+        <a href="#kinder" class="audience-btn" data-track="audience_kinder">
+          <svg class="audience-illustration" aria-hidden="true"><use href="#i-karate"/></svg>
+          <span class="tag">Ferien-Angebote</span>
+          <strong>Für Kinder &amp; Jugendliche</strong>
+        </a>
+        <a href="#erwachsene" class="audience-btn" data-track="audience_erwachsene">
+          <svg class="audience-illustration" aria-hidden="true"><use href="#i-yoga"/></svg>
+          <span class="tag">Kurse &amp; Workshops</span>
+          <strong>Für Eltern &amp; Erwachsene</strong>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <!-- ============================================================ -->
+  <!-- 2. FERIEN-AUSWAHL -->
+  <!-- ============================================================ -->
+  <section id="ferienauswahl">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Ferienzeiten</span>
+        <h2>Für welche Ferien planst du?</h2>
+        <p>Wähle einen Zeitraum. Das passende Programm dazu findest du direkt darunter im Angebotskatalog.</p>
+      </div>
+      <div class="season-grid">
+        <a href="#saison-ostern" class="season-card reveal js-season-link" data-target="saison-ostern" data-track="season_ostern">
+          <span class="idx"><svg class="icon"><use href="#i-flower"/></svg></span>
+          <span class="dates">30.03. – 09.04.2027</span>
+          <h3>Osterferien 2027</h3>
+          <p class="note">Programm für diesen Zeitraum wird in Kürze final bestätigt.</p>
+          <span class="go">Angebote ansehen <svg class="icon"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="#saison-sommer" class="season-card reveal js-season-link" data-target="saison-sommer" data-track="season_sommer">
+          <span class="idx"><svg class="icon"><use href="#i-sun"/></svg></span>
+          <span class="dates">03.07. – 14.08.2027</span>
+          <h3>Sommerferien 2027</h3>
+          <p class="note">Programm für diesen Zeitraum wird in Kürze final bestätigt.</p>
+          <span class="go">Angebote ansehen <svg class="icon"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 3 / 6 / 7. ANGEBOTE + PROGRAMM IM DETAIL -->
+  <!-- ============================================================ -->
+  <section id="angebote">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Angebote</span>
+        <h2>Unsere Ferienangebote im Überblick</h2>
+        <p>Nach Ferienzeit sortiert und einzeln aufklappbar. Innerhalb jeder Ferienzeit nach Ferienwoche geordnet, mit konkretem Datum statt nur Kalenderwoche: praktisch für Social Media, Google oder den Newsletter.</p>
+      </div>
+
+      <div class="toggle-row reveal" role="group" aria-label="Zielgruppe filtern">
+        <button type="button" class="toggle-chip" aria-pressed="true" data-filter="alle">Alle Angebote</button>
+        <button type="button" class="toggle-chip" aria-pressed="false" data-filter="kinder">Kinder &amp; Jugendliche</button>
+        <button type="button" class="toggle-chip" aria-pressed="false" data-filter="erwachsene">Eltern &amp; Erwachsene</button>
+      </div>
+
+      <div class="season-accordion-list">
+
+        
+
+        <!-- ============ OSTERFERIEN 2027 ============ -->
+        <details class="season-block season--ostern reveal" id="saison-ostern" name="ferienzeit" open>
+          <summary class="season-block-head">
+            <svg class="icon icon-lg season-icon"><use href="#i-flower"/></svg>
+            <h2 class="season-title">Osterferien 2027</h2>
+              <span class="season-dates">30.03. – 09.04.2027</span>
+            <svg class="icon chevron"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="season-block-body">
+            <div class="season-placeholder-note"><svg class="icon icon-lg"><use href="#i-flower"/></svg>Das Programm für die Osterferien steht noch nicht fest. Wird nach Rücksprache mit Nils ergänzt, sobald Termine, Preise und Trainer feststehen.</div>
+          </div>
+        </details>
+
+        <!-- ============ SOMMERFERIEN 2027 ============ -->
+        <details class="season-block season--sommer reveal" id="saison-sommer" name="ferienzeit">
+          <summary class="season-block-head">
+            <svg class="icon icon-lg season-icon"><use href="#i-sun"/></svg>
+            <h2 class="season-title">Sommerferien 2027</h2>
+              <span class="season-dates">03.07. – 14.08.2027</span>
+            <svg class="icon chevron"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="season-block-body">
+            <div class="season-placeholder-note"><svg class="icon icon-lg"><use href="#i-sun"/></svg>Das Programm für die Sommerferien steht noch nicht fest. Wird nach Rücksprache mit Nils ergänzt, sobald Termine, Preise und Trainer feststehen.</div>
+          </div>
+        </details>
+
+      </div>
+        <div class="angebots-katalog">
+          <div class="week-group">
+              <div class="week-header week-header--misc">
+                <strong class="week-num">Weitere Angebote</strong>
+                <span class="week-dates">Die Termine geben wir je Ferienzeit bekannt</span>
+              </div>
+
+              <div class="audience-subheader audience--kinder" id="kinder">
+                <h3>Kinder &amp; Jugendliche</h3>
+                <span class="chip">3 Angebote</span>
+              </div>
+              <div class="offer-grid group--kinder">
+
+                <article class="offer-card reveal" id="angebot-kiyo" data-audience="kinder">
+                  <div class="offer-card-photo"><img src="/assets/bilder/b2b-team.webp" alt="Kinder jubeln gemeinsam" width="480" height="427" loading="lazy" decoding="async" srcset="/assets/bilder/b2b-team.webp 480w" sizes="(max-width: 820px) 318px, 390px"></div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Kinder 4–8 Jahre</span>
+                      <!-- KLAEREN Preis: Nils' Preisliste vom 19.08.2026 nennt 34 EUR/Kind/Monat, auf der Seite
+                         standen 35 EUR (aus Website-Recherche). Auf Nils' eigene Zahl korrigiert. -->
+                      <span class="price-tag">34 €<span class="unit">/Monat</span></span>
+                    </div>
+                    <span class="offer-recurring-badge">Laufender Kurs, auch außerhalb der Ferien</span>
+                    <h3>KiYo: Kindertanz &amp; Yoga</h3>
+                    <p class="offer-desc">Bewegung, Freude und Fantasie: kreativer Kindertanz und Yoga-Elemente für Körpergefühl, Konzentration und Ausgeglichenheit, behutsam angeleitet und ohne Leistungsdruck.</p>
+                    <div class="offer-trainer"><img class="offer-trainer-avatar" src="fotos/kiyo-kindertanz.webp" alt="Tina Witt" width="960" height="960" srcset="fotos/kiyo-kindertanz-480.webp 480w, fotos/kiyo-kindertanz-800.webp 800w, fotos/kiyo-kindertanz.webp 960w" sizes="(max-width: 820px) 318px, 333px"> Leitung: Tina Witt</div>
+                    <div class="offer-meta">
+                      <span><svg class="icon"><use href="#i-calendar"/></svg>Reguläre Zeiten: Mo &amp; Mi</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>Mo/Mi 14:15–15:15 (4–6 J.), 15:30–16:30 (6–8 J.)</span>
+                      <span><svg class="icon"><use href="#i-calendar"/></svg>Als Workshop und als Schnupperstunde buchbar</span>
+                      <span><svg class="icon"><use href="#i-pin"/></svg>WH² Akademie, Büdelsdorf</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_kiyo" data-offer="KiYo – Kindertanz & Yoga">Platz sichern · 34 € <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="KiYo – Kindertanz & Yoga">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+                <!-- KLAEREN Preis: Seite zeigt 9 EUR/Person. Nils' Liste vom 19.08.2026 nennt
+                     "Mitschnacken durch Fremde: 45 Min., 90 EUR" (vermutlich Preis je Gruppenbuchung,
+                     daneben "Kompaktangebot Gewaltpraevention: 2 Std., 16 EUR/Kind"). Nicht geaendert,
+                     weil unklar ist, ob 9 EUR der Einzelpreis fuer Ferienanmeldungen ist. Von Nils bestaetigen lassen. -->
+                <article class="offer-card reveal" id="angebot-mitschnacken" data-audience="kinder">
+                  <div class="offer-card-photo"><img src="fotos/kind-thumbs-up.webp" alt="Kind zeigt selbstbewusst den Daumen hoch" width="1600" height="1067" srcset="fotos/kind-thumbs-up-480.webp 480w, fotos/kind-thumbs-up-800.webp 800w, fotos/kind-thumbs-up-1200.webp 1200w, fotos/kind-thumbs-up.webp 1600w" sizes="(max-width: 820px) 318px, 1280px"></div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Kinder &amp; Jugendliche</span>
+                      <span class="price-tag">9 €<span class="unit">/Person</span></span>
+                    </div>
+                    <h3>Mitschnacken durch Fremde</h3>
+                    <p class="offer-desc">Was tun, wenn Fremde ansprechen? Altersgerechtes Präventionstraining, das Kindern echte Handlungssicherheit gibt, ohne Angst zu erzeugen.</p>
+                    <div class="offer-meta">
+                      <span class="ph"><svg class="icon"><use href="#i-calendar"/></svg>Termin folgt</span>
+                      <span class="ph"><svg class="icon"><use href="#i-clock"/></svg>Termin folgt</span>
+                      <span class="ph"><svg class="icon"><use href="#i-clock"/></svg>Dauer folgt</span>
+                      <span class="ph"><svg class="icon"><use href="#i-pin"/></svg>Ort folgt</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_mitschnacken" data-offer="Mitschnacken durch Fremde">Platz sichern · 9 € <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Mitschnacken durch Fremde">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- KLAEREN Preis: Seite zeigt 10 EUR, Nils' Liste nennt 34 EUR/Monat fuer den laufenden Kurs.
+                     Unterschiedliche Sache (Ferien-Einzelstunde vs. Monatsbeitrag) - vermutlich richtig,
+                     aber nie bestaetigt. -->
+                <article class="offer-card reveal" id="angebot-muaythai" data-audience="kinder">
+                  <div class="offer-card-photo"><img src="/assets/bilder/defence-training-echt.webp" alt="Training in der Wachstum²-Halle" width="709" height="531" loading="lazy" decoding="async" srcset="/assets/bilder/defence-training-echt.webp 709w" sizes="(max-width: 820px) 318px, 390px"></div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Kinder &amp; Jugendliche</span>
+                      <span class="price-tag">10 €</span>
+                    </div>
+                    <h3>Muay Thai</h3>
+                    <p class="offer-desc">Thai-Boxen für Einsteiger: Technik, Kondition und Disziplin unter Anleitung erfahrener Trainer.</p>
+                    <div class="offer-trainer"><svg class="icon"><use href="#i-users"/></svg> Leitung: Michèle Morell</div>
+                    <div class="offer-meta">
+                      <span class="ph"><svg class="icon"><use href="#i-calendar"/></svg>Termin folgt</span>
+                      <span class="ph"><svg class="icon"><use href="#i-clock"/></svg>Termin folgt</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>1 Std.</span>
+                      <span><svg class="icon"><use href="#i-pin"/></svg>WH² Akademie, Büdelsdorf</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_muaythai" data-offer="Muay Thai">Platz sichern · 10 € <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Muay Thai">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="audience-subheader audience--erwachsene" id="erwachsene">
+                <h3>Eltern &amp; Erwachsene</h3>
+                <span class="chip">5 Angebote</span>
+              </div>
+              <div class="offer-grid group--erwachsene">
+
+                <article class="offer-card reveal" id="angebot-selbstschutz-frauen" data-audience="erwachsene">
+                  <div class="offer-card-photo"><img src="/assets/bilder/selbstverteidigung-training.webp" alt="Frau wehrt einen Angriff im Training ab" width="1600" height="1068" loading="lazy" decoding="async" srcset="/assets/bilder/selbstverteidigung-training-480.webp 480w, /assets/bilder/selbstverteidigung-training-800.webp 800w, /assets/bilder/selbstverteidigung-training-1200.webp 1200w, /assets/bilder/selbstverteidigung-training.webp 1600w" sizes="(max-width: 820px) 318px, 390px"></div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Frauen &amp; Mädchen</span>
+                      <span class="price-tag">49 €</span>
+                    </div>
+                    <h3>Selbstschutz für Frauen &amp; Mädchen</h3>
+                    <p class="offer-desc">Klare Handlungsstrategien für den Ernstfall, vermittelt in ruhiger Atmosphäre. Keine Kampfsport-Erfahrung nötig, jede kann in ihrem eigenen Tempo einsteigen.</p>
+                    <div class="offer-meta">
+                      <span class="ph"><svg class="icon"><use href="#i-calendar"/></svg>Termin folgt</span>
+                      <span class="ph"><svg class="icon"><use href="#i-clock"/></svg>Termin folgt</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>3 Std.</span>
+                      <span><svg class="icon"><use href="#i-pin"/></svg>WH² Akademie, Büdelsdorf</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_selbstschutz_frauen" data-offer="Selbstschutz für Frauen & Mädchen">Platz sichern · 49 € <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Selbstschutz für Frauen & Mädchen">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- KLAEREN Preis: Seite zeigt 15 EUR/Teilnehmer. Nils' Liste vom 19.08.2026 nennt nur eine
+                     10er-Karte fuer 131 EUR (= 13,10 EUR je Einheit). 15 EUR als Einzelpreis ist
+                     plausibel, steht so aber nirgends. Von Barbara Nissen / Nils bestaetigen lassen. -->
+                <article class="offer-card reveal" id="angebot-klangschalen" data-audience="erwachsene">
+                  <div class="offer-card-photo"><img src="/assets/bilder/klangschalen-anwendung.webp" alt="Klangschale wird auf dem Körper angeschlagen" width="631" height="742" loading="lazy" decoding="async" srcset="/assets/bilder/klangschalen-anwendung.webp 631w" sizes="(max-width: 820px) 318px, 390px"></div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Eltern &amp; Erwachsene</span>
+                      <span class="price-tag">15 €<span class="unit">/Teilnehmer</span></span>
+                    </div>
+                    <span class="offer-recurring-badge">Laufender Kurs, auch außerhalb der Ferien</span>
+                    <h3>Klangschalen</h3>
+                    <p class="offer-desc">Entspannung durch Klang: eine ruhige Auszeit für Körper und Geist während der hektischen Ferienzeit.</p>
+                    <div class="offer-trainer"><svg class="icon"><use href="#i-users"/></svg> Leitung: Barbara Nissen</div>
+                    <div class="offer-meta">
+                      <span class="ph"><svg class="icon"><use href="#i-calendar"/></svg>Ferientermin folgt (reguläre Termine: 24.04./22.05./09.10./20.11.)</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>15:00–16:30 Uhr</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>1,5 Std.</span>
+                      <span><svg class="icon"><use href="#i-pin"/></svg>WH² Akademie, Büdelsdorf</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_klangschalen" data-offer="Klangschalen">Platz sichern · 15 € <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:office@wachstum-h2.de" data-mailto-offer="Klangschalen" data-mailto-to="office@wachstum-h2.de">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="offer-card reveal" id="angebot-selbstschutz-senioren" data-audience="erwachsene">
+                  <div class="offer-card-zeichnung">
+                    <svg viewBox="0 0 320 180" role="img" aria-label="Gezeichnetes Sinnbild: eine offene Hand, von schützenden Ringen umgeben">
+                      <defs>
+                        <linearGradient id="senior-grund" x1="0" y1="0" x2=".4" y2="1">
+                          <stop offset="0" stop-color="#F6F2EE"/><stop offset="1" stop-color="#E7DED6"/>
+                        </linearGradient>
+                        <linearGradient id="senior-hand" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#C9682F"/><stop offset="1" stop-color="#A84413"/>
+                        </linearGradient>
+                      </defs>
+                      <rect width="320" height="180" fill="url(#senior-grund)"/>
+                      <g class="schutzringe" fill="none" stroke="#A84413" stroke-linecap="round">
+                        <circle class="ring ring--1" cx="160" cy="98" r="48" stroke-width="2.4" opacity=".5"/>
+                        <circle class="ring ring--2" cx="160" cy="98" r="66" stroke-width="2"   opacity=".34"/>
+                        <circle class="ring ring--3" cx="160" cy="98" r="84" stroke-width="1.6" opacity=".2"/>
+                      </g>
+                      <g class="schutzhand" stroke="url(#senior-hand)" stroke-linecap="round" fill="none">
+                        <path d="M160 128 L160 128" stroke-width="0"/>
+                        <rect x="142" y="100" width="40" height="34" rx="13" fill="url(#senior-hand)" stroke="none"/>
+                        <path d="M148 104 L146 66" stroke-width="8.5"/>
+                        <path d="M160 102 L159 56" stroke-width="8.5"/>
+                        <path d="M172 102 L174 60" stroke-width="8.5"/>
+                        <path d="M182 106 L188 76" stroke-width="8"/>
+                        <path d="M143 112 L124 96" stroke-width="8"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Senioren</span>
+                      <span class="price-tag">49 €</span>
+                    </div>
+                    <h3>Selbstschutz für Senioren</h3>
+                    <p class="offer-desc">Sicherheit im Alltag: einfache, wirkungsvolle Techniken für ein gutes Gefühl unterwegs. Keine Eile, keine Vorführung, jeder übt so oft er mag.</p>
+                    <div class="offer-meta">
+                      <span class="ph"><svg class="icon"><use href="#i-calendar"/></svg>Termin folgt</span>
+                      <span class="ph"><svg class="icon"><use href="#i-clock"/></svg>Termin folgt</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>3 Std.</span>
+                      <span><svg class="icon"><use href="#i-pin"/></svg>WH² Akademie, Büdelsdorf</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_selbstschutz_senioren" data-offer="Selbstschutz für Senioren">Platz sichern · 49 € <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Selbstschutz für Senioren">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- KLAEREN Preis: Seite zeigt 25 EUR. Nils' Liste vom 19.08.2026 nennt
+                     "Elternworkshops: 2 Std., 250 EUR" - Faktor 10 Unterschied. Plausibel, wenn 250 EUR
+                     der Preis je gebuchtem Workshop ist und 25 EUR der Preis je Teilnehmer. Nicht
+                     geaendert, aber vor dem Livegang zwingend von Nils bestaetigen lassen. -->
+                <article class="offer-card reveal" id="angebot-elternworkshops" data-audience="erwachsene">
+                  <div class="offer-card-photo"><img src="/assets/bilder/elternfortbildung.webp" alt="Beratungsgespräch mit Eltern" width="480" height="320" loading="lazy" decoding="async" srcset="/assets/bilder/elternfortbildung.webp 480w" sizes="(max-width: 820px) 318px, 390px"></div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Eltern</span>
+                      <span class="price-tag">25 €</span>
+                    </div>
+                    <h3>Elternworkshops</h3>
+                    <p class="offer-desc">Drei Workshops rund um Erziehung, Grenzen und Selbstbehauptung, im Austausch mit unseren Pädagogen.</p>
+                    <div class="offer-trainer"><svg class="icon"><use href="#i-users"/></svg> Leitung: Henrik Bornhöft</div>
+                    <div class="offer-meta">
+                      <span class="ph"><svg class="icon"><use href="#i-calendar"/></svg>Termin folgt</span>
+                      <span class="ph"><svg class="icon"><use href="#i-clock"/></svg>Termin folgt</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>2 Std.</span>
+                      <span class="ph"><svg class="icon"><use href="#i-pin"/></svg>Ort folgt</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_elternworkshops" data-offer="Elternworkshops">Platz sichern · 25 € <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Elternworkshops">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="offer-card reveal" id="angebot-waldbaden" data-audience="erwachsene">
+                  <div class="offer-card-photo"><img src="/assets/bilder/meditation-breit.webp" alt="Meditation draußen in der Natur" width="1800" height="734" loading="lazy" decoding="async" srcset="/assets/bilder/meditation-breit-480.webp 480w, /assets/bilder/meditation-breit-800.webp 800w, /assets/bilder/meditation-breit-1200.webp 1200w, /assets/bilder/meditation-breit.webp 1800w" sizes="(max-width: 820px) 318px, 390px"></div>
+                  <div class="offer-card-body">
+                    <div class="offer-card-toprow">
+                      <span class="offer-zielgruppe">Eltern &amp; Erwachsene</span>
+                      <span class="price-tag">49 €</span>
+                    </div>
+                    <h3>Waldbaden</h3>
+                    <p class="offer-desc">Bewusstes Innehalten im Wald: Achtsamkeit und Naturerlebnis als Ausgleich zum Alltag.</p>
+                    <div class="offer-meta">
+                      <span class="ph"><svg class="icon"><use href="#i-calendar"/></svg>Termin folgt</span>
+                      <span class="ph"><svg class="icon"><use href="#i-clock"/></svg>Termin folgt</span>
+                      <span><svg class="icon"><use href="#i-clock"/></svg>3 Std.</span>
+                      <span class="ph"><svg class="icon"><use href="#i-pin"/></svg>Ort folgt</span>
+                    </div>
+                    <div class="offer-cta-row">
+                      <a href="#anmeldung" class="btn btn-primary" data-track="offer_waldbaden" data-offer="Waldbaden">Platz sichern · 49 € <svg class="icon"><use href="#i-arrow"/></svg></a>
+                      <a class="offer-question-link" href="mailto:info@wachstum-h2.de" data-mailto-offer="Waldbaden">Frage stellen</a>
+                    </div>
+                  </div>
+                </article>
+
+              </div>
+            </div>
+        </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VIDEOS -->
+  <!-- ============================================================ -->
+  <section id="videos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Videos</span>
+        <h2>Einblicke in die WH² Akademie</h2>
+        <p>Kurze Produkt- und Erklärvideos vom WH²-YouTube-Kanal, eingebunden aus den echten Kanal-Uploads. Ein Video für YouTube, Homepage und Social Media gleichzeitig nutzbar.</p>
+      </div>
+      <div class="video-grid">
+        <a class="video-card reveal" href="https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q" target="_blank" rel="noopener">
+          <span class="play"><svg class="icon"><use href="#i-play"/></svg></span>
+          <strong>Was ist WH² Defence?</strong>
+          <span>Video folgt · zum YouTube-Kanal</span>
+        </a>
+        <a class="video-card reveal" href="https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q" target="_blank" rel="noopener">
+          <span class="play"><svg class="icon"><use href="#i-play"/></svg></span>
+          <strong>Ringen &amp; Raufen im Ferienprogramm</strong>
+          <span>Video folgt · zum YouTube-Kanal</span>
+        </a>
+        <a class="video-card reveal" href="https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q" target="_blank" rel="noopener">
+          <span class="play"><svg class="icon"><use href="#i-play"/></svg></span>
+          <strong>Einblick in die WH² Akademie</strong>
+          <span>Video folgt · zum YouTube-Kanal</span>
+        </a>
+      </div>
+      <p class="faq-note">Weitere Videos folgen in Kürze auf unserem YouTube-Kanal.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 4. WAS ERWARTET DIE KINDER -->
+  <!-- ============================================================ -->
+  <section class="benefits">
+    <div class="wrap">
+      <div class="section-head on-dark reveal">
+        <span class="eyebrow">Was erwartet die Kinder?</span>
+        <h2>Mehr als Beschäftigung in den Ferien</h2>
+      </div>
+      <div class="scene-grid">
+        <div class="scene-item reveal">
+          <svg class="icon icon-lg"><use href="#i-check"/></svg>
+          <p>Dein Kind lernt, laut und deutlich Nein zu sagen, und übt es, bis es sitzt.</p>
+        </div>
+        <div class="scene-item reveal">
+          <svg class="icon icon-lg"><use href="#i-check"/></svg>
+          <p>Nach den Tagen im Programm kennt es mehrere neue Kinder mit Namen.</p>
+        </div>
+        <div class="scene-item reveal">
+          <svg class="icon icon-lg"><use href="#i-check"/></svg>
+          <p>Es kommt müde nach Hause, ausgepowert vom Training, nicht aufgedreht vom Handy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 5. WARUM POWER KIDS -->
+  <!-- ============================================================ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Warum Power Kids?</span>
+        <h2>Was unsere Angebote auszeichnet</h2>
+      </div>
+      <div class="why-grid">
+        <div class="reveal">
+          <div class="why-photo"><img src="fotos/wh2-training-collage.webp" alt="Training bei Wachstum²" width="1536" height="1024" srcset="fotos/wh2-training-collage-480.webp 480w, fotos/wh2-training-collage-800.webp 800w, fotos/wh2-training-collage-1200.webp 1200w, fotos/wh2-training-collage.webp 1536w" sizes="(max-width: 820px) 340px, 1280px"></div>
+          <p class="why-quote">Ferien dürfen Spaß machen – und Kinder können gleichzeitig etwas fürs Leben mitnehmen.</p>
+          <p class="why-quote-src">Nils Hadenfeld, Wachstum²</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 8. ELTERN-VERTRAUEN / FAQ -->
+  <!-- ============================================================ -->
+  <section id="vertrauen">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Bevor es losgeht</span>
+        <h2>Fragen, die Eltern uns oft stellen</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>Wer betreut die Angebote? <svg class="icon"><use href="#i-plus"/></svg></summary>
+          <p class="a">Alle Kurse werden von erfahrenen WH2-Trainern geleitet, die mit der jeweiligen Altersgruppe vertraut sind, u. a. Tina Witt (KiYo), Michèle Morell (Muay Thai), Nils Hadenfeld (Defence) und Henrik Bornhöft (Elternworkshops). Für die übrigen Angebote ergänzen wir das Trainerteam hier in Kürze.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Wie läuft die Betreuung ab? <svg class="icon"><use href="#i-plus"/></svg></summary>
+          <p class="a">In kleinen Gruppen, mit klarer Struktur und viel individueller Aufmerksamkeit. Kein Kind wird zum Mitmachen gedrängt, gerade beim ersten Mal darf jedes Kind sein eigenes Tempo finden.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Welche Kleidung wird benötigt? <svg class="icon"><use href="#i-plus"/></svg></summary>
+          <p class="a">Bequeme Sportkleidung reicht in der Regel aus. Angebotsspezifische Hinweise (z. B. für Muay Thai oder Defence) ergänzen wir direkt bei der jeweiligen Kachel.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Was müssen Kinder mitbringen? <svg class="icon"><use href="#i-plus"/></svg></summary>
+          <p class="a">Bequeme Kleidung und etwas zu trinken. Weitere Details folgen je nach Angebot.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Was passiert bei Krankheit oder Verhinderung? <svg class="icon"><use href="#i-plus"/></svg></summary>
+          <p class="a">Melde dich in dem Fall einfach kurz bei uns unter info@wachstum-h2.de oder telefonisch, wir finden gemeinsam eine Lösung.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Wie erfahre ich, ob noch Plätze frei sind? <svg class="icon"><use href="#i-plus"/></svg></summary>
+          <p class="a">Nach dem Absenden des Anmeldeformulars meldet sich das WH2-Team direkt mit einer Bestätigung, inklusive Hinweis, falls ein Angebot bereits ausgebucht ist.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 9. ANMELDUNG -->
+  <!-- ============================================================ -->
+  <section class="signup" id="anmeldung">
+    <div class="wrap signup-grid">
+      <div class="signup-side reveal">
+        <span class="eyebrow">Anmeldung</span>
+        <h2 style="margin-top:var(--s2); font-size:clamp(1.7rem,3.4vw,2.4rem);">In 2 Minuten den Platz sichern</h2>
+        <p style="margin-top:var(--s3); color:var(--ink-soft);">Einfach Angebot wählen, Kontaktdaten eintragen: wir melden uns zur Bestätigung zurück.</p>
+        <ul>
+          <li><svg class="icon"><use href="#i-check"/></svg>Keine Zahlung nötig, wir bestätigen deine Anmeldung per E-Mail</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Rückmeldung direkt per E-Mail</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Änderungen jederzeit über info@wachstum-h2.de möglich</li>
+        </ul>
+        <p class="signup-phone">Lieber kurz anrufen? <a href="tel:+4943311340064">04331&nbsp;13&nbsp;400&nbsp;64</a></p>
+      </div>
+
+      <div>
+        <form class="card" id="signup-form" data-formular="mailto" data-erfolg="#thankyou" data-ziel="info@wachstum-h2.de" data-betreff="Neue Ferienprogramm-Anmeldung" action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
+          <div class="field-row">
+            <div class="field">
+              <label for="f-eltern">Name (Eltern / Ansprechpartner)</label>
+              <input id="f-eltern" name="ansprechpartner" type="text" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="f-programm">Gewünschtes Ferienprogramm</label>
+              <select id="f-programm" name="programm" required>
+                <option value="" disabled selected>Bitte wählen</option>
+                <optgroup label="Kinder & Jugendliche">
+                  <option>KiYo – Kindertanz &amp; Yoga</option>
+                  <option>Kindertanz-Workshop</option>
+                  <option>KiYo-Schnupperstunde</option>
+                  <option>Ringen &amp; Raufen</option>
+                  <option>Power Kids</option>
+                  <option>Mitschnacken durch Fremde</option>
+                  <option>Muay Thai</option>
+                  <option>Defence-Kennenlernstunde</option>
+                </optgroup>
+                <optgroup label="Eltern & Erwachsene">
+                  <option>Selbstschutz für Frauen &amp; Mädchen</option>
+                  <option>Klangschalen</option>
+                  <option>Selbstschutz für Senioren</option>
+                  <option>Elternworkshops</option>
+                  <option>Waldbaden</option>
+                </optgroup>
+              </select>
+              <p class="programm-confirm" id="programm-confirm" style="display:none;"><svg class="icon"><use href="#i-check"/></svg><span></span></p>
+            </div>
+          </div>
+
+          <fieldset class="kid-fields" id="kid-fields" style="border:none; margin:0;">
+            <legend>Bei Kinder-Angeboten</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-kind">Name des Kindes</label>
+                <input id="f-kind" name="kind" type="text" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="f-alter">Alter des Kindes</label>
+                <input id="f-alter" name="alter" type="number" min="0" max="18" inputmode="numeric">
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="f-ferienzeit">Ferienzeit</label>
+            <select id="f-ferienzeit" name="ferienzeit" required>
+              <option value="" disabled selected>Bitte wählen</option>
+              <option>Osterferien 2027 (30.03.–09.04.)</option>
+              <option>Sommerferien 2027 (03.07.–14.08.)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-mail">E-Mail</label>
+              <input id="f-mail" name="email" type="email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="f-tel">Telefonnummer (optional)</label>
+              <input id="f-tel" name="telefon" type="tel" autocomplete="tel">
+            </div>
+          </div>
+
+          <label class="consent-field">
+            <input type="checkbox" id="f-consent" name="datenschutz_akzeptiert" required>
+            <span>Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben (bei Kinder-Angeboten inkl. Name und Alter des Kindes) zur Bearbeitung dieser Anmeldung einverstanden.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block" data-track="cta_platz_sichern">Platz sichern</button>
+          <p class="form-foot" id="signup-form-note">Deine Anmeldung geht direkt per E-Mail an info@wachstum-h2.de.</p>
+          <p class="form-foot" id="signup-form-error" style="display:none; color:var(--copper-dim);">Da ist etwas schiefgelaufen. Schreib uns stattdessen direkt an <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a>.</p>
+        </form>
+
+        <div class="thankyou card" id="thankyou">
+          <div class="mark"><svg class="icon icon-lg"><use href="#i-check"/></svg></div>
+          <h3 style="font-size:1.2rem; margin-bottom:var(--s2);">Fast geschafft!</h3>
+          <p style="color:var(--ink-soft);">Dein Mailprogramm hat die Anmeldung fertig vorbereitet. Schick die Mail ab, dann melden wir uns mit einer Bestätigung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer aria-label="Seitenfuß">
+  <div class="wrap">
+    <div class="foot-contact">
+      <span><a href="/"><strong>Wachstum²</strong></a> · WH2 Defence &amp; Next Level</span>
+      <span><a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a> · <a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a></span>
+    </div>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/wachstumhoch2/" class="foot-social" aria-label="Instagram" target="_blank" rel="noopener"><svg class="icon"><use href="#i-instagram"/></svg></a>
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<aside class="sticky-cta" aria-label="Schnellanmeldung">
+  <a href="#anmeldung" class="btn btn-primary" data-track="cta_sticky_mobile">Platz sichern</a>
+</aside>
+
+<script src="/js/formular.js" defer></script>
+<script src="/js/ferienprogramm.js" defer></script>
+</body>
+</html>

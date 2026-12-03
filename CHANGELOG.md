@@ -1,0 +1,1137 @@
+# Changelog – Abweichungen vom Live-Stand
+
+Jede Abweichung vom Live-Stand steht hier. Alles, was nicht hier steht, ist 1:1
+uebernommen. Format: **Seite | alt | neu | Grund**.
+
+## 1. Preise im Shop-Schaufenster
+
+Entscheidung vom 2026-11-30 (Connor): Das Schaufenster zeigt **Bruttopreise mit
+MwSt-Hinweis**, nicht die Nettopreise der Live-Seite.
+
+Befund: Die Live-Produktseiten zeigen Nettopreise, und der Container fuer den
+Steuerhinweis (`div.woocommerce-de_price_taxrate`) ist **leer** — German Market
+gibt also keine Steuerangabe aus. Netto x 1,19 ergibt exakt die runden Preise
+aus Nils' Preisliste, der Kunde zahlt an der Kasse den Bruttobetrag.
+
+| Seite | alt (live, netto) | neu (brutto) | Grund |
+|---|---|---|---|
+| /shop/ Hoodie „DEFENCE“ Grau | 37,82 € | 45,00 € | Verbraucherpreis muss der Gesamtpreis inkl. MwSt. sein |
+| /shop/ Hoodie „DEFENCE“ Kids Grau | 29,41 € | 35,00 € | wie oben |
+| /shop/ Zipper-Hoodie „DEFENCE“ Grau | 49,58 € | 59,00 € | wie oben |
+| /shop/ Result-Steppweste recycelt | 57,98 € | 69,00 € | wie oben |
+| /shop/ T-Shirt „DEFENCE“ Erwachsene (blau/schwarz/weiss) | 21,01 € | 25,00 € | wie oben |
+| /shop/ T-Shirt „Techniker“ Weinrot | 21,01 € | 25,00 € | wie oben |
+| /shop/ T-Shirt „DEFENCE“ Kids (1-4 / 5-8 / 9-10) | 15,97 € | 19,00 € | wie oben |
+| /shop/ T-Shirt „Glück gestalten“ Kids | 15,55 € | 18,50 € | wie oben |
+| /shop/ Trainingshose mit/ohne Bündchen | 26,88–27,72 € | 31,99–32,99 € | wie oben |
+| /shop/ WH²-Sport Shorts „DEFENCE“ | 21,00 € | 24,99 € | wie oben |
+| /shop/ Wh2-Faustschoner (Lat Sao) | 10,08 € | 11,99 € | wie oben |
+| /shop/ Becher WACHSTUM-DEFENCE | 8,07 € | 9,60 € | wie oben |
+| /shop/ Schlüsselband Wachstum | 7,56 € | 9,00 € | wie oben |
+
+Zusaetzlich: Der alte `shop.html` im Repo hatte den Faustschoner mit **12,00 €**.
+Richtig ist **11,99 €** (10,08 x 1,19). Korrigiert.
+
+Jeder Eintrag in `public/assets/shop/products.json` traegt beide Werte:
+`preis` (brutto, angezeigt) und `preis_netto_live` (Nettowert der Live-Seite),
+damit der Abgleich jederzeit nachvollziehbar ist.
+
+**Diese Abweichung verschwindet, sobald German Market auf Bruttopreise
+umgestellt ist.** → OFFEN.md, Punkt A-1.
+
+## 2. Titel und Meta-Beschreibungen
+
+Die Live-Seite hat auf allen Inhaltsseiten **keine Meta-Beschreibung** und
+Titel, die nur der kleingeschriebene Slug sind. Zusaetzlich fehlt auf den
+Elementor-Seiten die H1 ganz — die Ueberschrift ist dort ein `<p>`.
+
+| Seite | alt (live) | neu | Grund |
+|---|---|---|---|
+| /defence/ | `defence – wachstum-hoch-zwei.de` | `Wh2-defence · Wachstum²` | Titel war der reine Slug, kleingeschrieben |
+| /selfness/ | `selfness – wachstum-hoch-zwei.de` | `Wh2-selfness · Wachstum²` | wie oben |
+| /coaching/ | `coaching – wachstum-hoch-zwei.de` | `Wh2-coaching · Wachstum²` | wie oben |
+| /nextlevel/ | `nextlevel – wachstum-hoch-zwei.de` | `Wh2-next Level · Wachstum²` | wie oben |
+| /gewaltpraevention/ | `gewaltprävention – …` | `Wh2-Gewaltprävention · Wachstum²` | wie oben |
+| /sozialkompetenz/ | `sozialkompetenz – …` | `Wh2-Sozialkompetenz-Training · Wachstum²` | wie oben |
+| /deeskalation-amt/ | `deeskalation-amt – …` | `Deeskalation im Amt · Wachstum²` | wie oben |
+| /kontakt/ | `kontakt – …` | `Kontakt · Wachstum²` | wie oben |
+| /wh2-selfness-b2b/ | `Wh2-selfness-b2b – …` | `Wh2-selfness B2B · Wachstum²` | wie oben |
+| alle Inhaltsseiten | keine Meta-Beschreibung | je eine eigene Beschreibung | fehlte komplett |
+| alle Elementor-Seiten | H1 war ein `<p>` | genau eine echte `<h1>` | Ueberschriftenhierarchie war kaputt |
+
+Diese Titel und Beschreibungen stammen aus dem bestehenden Repo-Stand, der
+bereits sauber getextet war. Inhaltlich wurde nichts dazuerfunden.
+
+## 3. Rechtstexte: sichtbarer Muster-Haftungshinweis entfernt
+
+| Seite | alt | neu | Grund |
+|---|---|---|---|
+| /datenschutz/, /versand__lieferung/, /zahlungsweisen/, /widerruf/, /cookie-richtlinie-eu/ u. a. | roter Absatz „Haftungshinweis: Das nachstehende Muster ist von …“ | Absatz entfernt | Interner Hinweis des Mustertext-Anbieters. Er richtet sich an den Betreiber, nicht an Besucher, und gehoert nicht auf eine oeffentliche Seite. Der eigentliche Rechtstext ist unveraendert. |
+
+Die **23 roten Bearbeitungshinweise** in der Datenschutzerklaerung wurden
+**nicht** entfernt, sondern als Kasten „Noch anzupassen:“ sichtbar markiert
+(`span.muster-hinweis`). Live standen sie als roter Text ohne Erklaerung
+mitten im Rechtstext; ohne Markierung waeren sie nach der Migration nicht mehr
+von echtem Erklaerungstext zu unterscheiden.
+
+Sonst wurde an den Rechtstexten **kein Wort** geaendert. → OFFEN.md, Punkt A-2.
+
+## 4. URLs und Struktur
+
+| alt | neu | Grund |
+|---|---|---|
+| `aktuelle-seminare.html` | `/aktuelle-kurse/` | Live-URL gewinnt |
+| alle `*.html` im Wurzelverzeichnis | `ordner/index.html` | Ordner-URLs mit Schraegstrich wie live |
+| relative Links (`kontakt.html`) | wurzelrelativ (`/kontakt/`) | funktioniert aus jeder Ordnertiefe |
+| Dateien im Wurzelverzeichnis | alles unter `/public` | Ausgabeordner fuer Cloudflare Pages |
+
+## 5. Technik und Datenschutz
+
+| alt | neu | Grund |
+|---|---|---|
+| Google Fonts per `<link>` | Manrope + Work Sans lokal unter `/fonts/` (196 KB, woff2) | DSGVO: kein Verbindungsaufbau zu Google; zugleich schneller |
+| `robots.txt`: `Disallow: /` | `Allow: /` + Sitemap | die Sperre war fuer die Vorschau gedacht und haette live den Index blockiert |
+| `<meta name="robots" content="noindex, nofollow">` auf allen Seiten | entfernt | wie oben. Die Vorschau wird jetzt ueber `public/_headers` gesperrt (`X-Robots-Tag: noindex` nur fuer `*.pages.dev`) |
+| 404-Seite | behaelt `noindex, follow` | bei Fehlerseiten korrekt |
+| Produktfotos als JPG/PNG, 300 x 300 px | WebP, 800 x 800 px, mit `width`/`height` und `loading="lazy"` | schaerfer auf Retina und trotzdem kleiner (16 Fotos = 290 KB) |
+| Warenkorb-Link `#` im Kopf | direkt auf `shop.wachstum-hoch-zwei.de/cart/` | der Link ging live ins Leere |
+| Hauptbutton orange `#E8631F` | `#B84E17` (Hover `#9E4011`) | Weisser Text auf `#E8631F` erreicht nur **3,09:1**. Gefordert sind 4,5:1, `#B84E17` erreicht **4,65:1**. `#B84E17` war bereits als `--copper-dim` im Design angelegt, die Marke bleibt also erhalten |
+| Fuss-Ueberschriften `rgba(245,245,244,.4)` | `.55` | 3,55:1 auf 5,81:1 angehoben |
+| Tap-Flaechen 28–40 px (Burger, Fuss-Links, Social-Symbole) | mind. 44 x 44 px | Mindestgroesse fuer Finger auf dem Handy |
+| kein Sprunglink | „Zum Inhalt springen“ vor dem Kopf | Tastaturbedienung: Navigation ueberspringen |
+| Fokus nur per Browser-Standard | `outline: 3px solid` in Kupfer | Fokus muss klar sichtbar sein |
+
+## 6. Shop-Schaufenster: Optik gegenueber Nils' Vorlage
+
+Struktur, Reihenfolge, Texte und Inhalte der Vorlage sind uebernommen. Geaendert
+wurde nur die Optik, auf Wunsch („weniger nach KI aussehen“) und nach der
+Gestaltungsregel des Auftrags:
+
+| Element der Vorlage | neu | Grund |
+|---|---|---|
+| dunkler Hintergrund mit Orange-Verlaeufen | Papierweiss der Website | ein Guss mit dem Rest der Seite |
+| kursive Versal-Ueberschriften | normale Ueberschriften wie auf der Website | KI-Optik |
+| schraege Orange-Balken vor Ueberschriften | entfernt | KI-Optik |
+| Abschnittsnummern 01–05 | entfernt | KI-Optik |
+| „Bestseller“-Banderole am mittleren Paket | entfernt | Die Auszeichnung ist nicht belegt; das Paket ist noch nicht einmal bestellbar |
+| Shine-Animation ueber dem Button | entfernt | KI-Optik |
+| Glassmorphism in der Bereichsleiste | schlichte Leiste mit Rahmen | KI-Optik |
+| `mix-blend-mode: multiply` auf Produktfotos | entfernt | hat weisse Fotohintergruende grau eingefaerbt |
+| Schnellansicht-Pop-up mit Warenkorb-Formular | entfernt | Auf der statischen Seite gibt es keinen Warenkorb. „Ausfuehrung waehlen“ fuehrt zur WooCommerce-Produktseite |
+| Warenkorb-Zaehler im Kopf | nur Symbol, kein Zaehler | ohne Warenkorb-Logik waere jeder Zaehler erfunden |
+| Vorschau-Hinweisleiste (`pv-note`), Platzhalter-Kopf und -Fuss | entfernt | durch Kopf und Fuss der Website ersetzt |
+| Produkt-Detailansichten (`#p-…`, `produkt.html`) | entfernt | Detailseite ist die WooCommerce-Produktseite |
+
+Texte der Vorlage, die **unveraendert** uebernommen sind: Vorteilsleiste,
+Bereichsnamen, Paketnamen und -inhalte, Vergleichstabelle, Filterbeschriftungen,
+Schuelergrad-Frage, Waschtipps (inklusive des augenzwinkernden Tons),
+Versand-Dialog, Onlineakademie-Teaser, W²-Teaser, Probetraining-Band.
+
+
+---
+
+# Runde 2 — weniger KI-Optik, echte Fotos (2026-12-01)
+
+Grundlage: die Anti-Slop-Regeln aus dem Vault
+(`04_Wissen/Build-Workflow und Anti-Slop-Regeln`) und die Slop-Pruefliste aus
+der Prompt-Bibliothek. Das beigelegte PDF „Motion Graphics with Claude Code"
+behandelt Reel-Animationen und passt inhaltlich nicht auf eine Website; nur sein
+Grundgedanke (Punkt „Editorial Grain": handgemachte Textur statt glatter,
+KI-aussehender Oberflaeche) deckt sich mit den Vault-Regeln und wurde befolgt.
+
+## 1. Generierte Bilder entfernt
+
+Sechs Bilder waren KI-Grafiken mit **eingebranntem Text** — Punkt 6 und 10 der
+Slop-Pruefliste (Text als Pixel, Stockfoto-Menschen, die es nicht gibt).
+Bei `omaopa.png` ist das Wachstum²-Logo auf dem Shirt sichtbar verzerrt.
+
+| entfernt | ersetzt durch | wo |
+|---|---|---|
+| `defence-muaythai-kids.png` | `defence-training-echt.webp` (echtes Foto: Trainer im Wachstum²-defence-Shirt, Kinder im Hintergrund) | Startseite, 404 |
+| `defence-omaopa.png` | `fortbildung-wh2-weste.webp` (echte Fortbildung, Wachstum²-Weste) | Startseite, /defence/, 404 |
+| `selfness-waldbaden.png` | `selfness-klangschalen.webp` (echte Klangschalen-Anwendung) | /selfness/ |
+| `defence-kindertraining.png`, `defence-muaythai.png`, `defence-erwachsenentraining.png` | ersatzlos (waren ungenutzt) | — |
+| `kinder-superhelden-gruppe` | `ringen-raufen.webp` (echtes Training) | Startseite, Ferienprogramm-Hero |
+| `muay-thai-kids`, `selbstschutz-frauen`, `selbstschutz-senioren` (Ferienprogramm) | das **bereits vorhandene** Fallback-Muster mit Icon, wie bei 5 der 13 Angebotskarten | /ferienprogramm/ |
+
+Fuer die drei Ferienprogramm-Angebote gibt es kein passendes echtes Foto. Ein
+unpassendes echtes Foto waere schlechter als keines, deshalb das Fallback.
+→ OFFEN.md, Punkt A-9.
+
+## 2. Schwarzer Hero ersetzt
+
+Vorher hatten **13 Seiten einen nackten schwarzen Hero** und die Startseite gar
+kein Foto. Jetzt:
+
+- Alle Inhaltsseiten tragen echte Fotos von der Live-Seite, als Duoton in der
+  Markenfarbe, mit langsamem Ken-Burns-Zoom. Das ist der **eine** Bewegungs-
+  moment der Seite (Anti-Slop-Regel 4: „Eine Idee pro Seite").
+- Rechts- und Infoseiten bekommen einen ruhigen **hellen** Kopf (`.hero-legal`)
+  statt eines schwarzen Blocks. Ein Foto waere dort Dekoration ohne Aussage.
+- 19 echte Fotos von der Live-Seite geholt, semantisch benannt, als WebP
+  (853 KB gesamt). Keine `clipdealer-`-Dateinamen mehr im Quelltext.
+
+## 3. Slop-Marker entfernt
+
+| alt | neu | Grund |
+|---|---|---|
+| Radial-Verlauf in Orange ueber dem Hero | entfernt | „Farbverlaeufe" stehen auf der Slop-Pruefliste; die Tiefe kommt jetzt aus dem Foto |
+| Farbverlauf auf den Ferienprogramm-Fallback-Kacheln | flache Markenfarbe | wie oben |
+| Duoton auf voller Staerke | 62 % | das Foto soll wie ein Foto wirken, nicht wie ein Filter |
+
+## 4. Eine Schriftfamilie
+
+| alt | neu | Grund |
+|---|---|---|
+| Manrope (Ueberschriften) + Work Sans (Text) | **nur Manrope** | Deine Entscheidung aus Runde 4 im Vault: „nur noch eine Schrift-Familie (Manrope)". Nebeneffekt: Schriftpaket von 196 KB auf 92 KB halbiert |
+
+## 5. Kontrast und Bedienbarkeit nachgezogen
+
+| alt | neu | Grund |
+|---|---|---|
+| Eyebrow `--copper-dim` auf dem Foto-Hero | `rgba(245,245,244,.94)` | copper-dim erreichte nur **2,6:1**, copper-light je nach Foto 3,1–3,9:1. Beides zu wenig fuer 11-px-Text. Jetzt ueber 7:1. Der kupferne Strich davor bleibt als Akzent |
+| Scrim oben 35 % | 46 % | damit auch helle Fotos Text sicher tragen |
+| Hauptnavigation 19 px hoch | Trefferflaeche 44 px (Schriftgroesse unveraendert) | Tap-Ziel |
+| Social-Symbole im Ferienprogramm 34 px | 44 px, Kontrast .6 → .82 | wie oben |
+| DSGVO-Checkbox 16 px | 24 px (WCAG 2.5.8 AA), Label 301 x 118 px klickbar | wie oben |
+| lange nackte URLs in der Datenschutzerklaerung | umbrechen (`overflow-wrap`) | sprengten auf 375 px die Seite (639 px breit) |
+
+## 6. Shop
+
+Aus Nils' Vorlage nachgezogen: die **Starterpakete sind auf dem Handy wischbar**
+(Scroll-Snap), mit Hinweis. Auf dem Desktop bleibt das Raster.
+
+Nicht uebernommen wurde die Schnellansicht mit Warenkorb-Formular — auf der
+statischen Seite gibt es keinen Warenkorb, die Detailseite ist WooCommerce.
+
+## 7. 21st.dev
+
+Als Muster-Quelle angesehen, **kein Code uebernommen**: die Komponenten dort
+sind React/Tailwind, das Projekt ist bewusst Vanilla, und die Lizenz haengt am
+einzelnen Beitrag. Die Bewegung beschraenkt sich bewusst auf den Ken-Burns-Hero
+und das schon vorhandene, dezente Scroll-Reveal.
+
+
+---
+
+# Runde 3 — Startseite auf den Live-Aufbau zurueckgefuehrt (2026-12-01)
+
+**Korrektur eines Fehlers von mir.** Ich hatte auf dem bereits umgestalteten
+Repo-Stand aufgebaut statt auf dem Live-Aufbau. Die Startseite sah dadurch aus
+wie eine neue Seite, nicht wie die verbesserte alte.
+
+## Startseite jetzt 1:1 im Live-Aufbau
+
+| Abschnitt | vorher (mein Nachbau) | jetzt (wie live) |
+|---|---|---|
+| Hero | linksbuendig, „Wachstum² staerkt Menschen, die wachsen wollen" + zwei CTA-Knoepfe | zentriert, nur **„Wachstum²"** + „die Akademie fuer Selbstbehauptung" mit dem orangen Schraegstreifen-Band |
+| Hero-Bild | Fortbildungsfoto | das Live-Foto (Kreidetafel mit gezeichneten Armen), Titel **und** Kundenblock liegen auf demselben Bild |
+| darunter | Service-Kacheln | **Geschaeftskunden | Privatkunden** nebeneinander, je mit Einleitung und Linkliste, Doppel-Chevron vor jedem Eintrag |
+| | — | zentrierter Knopf „Aktuelle Seminare" |
+| Ueber uns | Kurzfassung | dreispaltig wie live: Team-Qualifikationen, Fliesstext, Schmetterlings-Bild |
+| Das sind wir | fehlte | Nils Hadenfeld, Henrik Bornhoeft, Barbara Nissen mit den Live-Texten |
+| Markenbereiche | fehlten | vier Kacheln defence / selfness / next level / coaching mit den Live-Schriftzuegen, Live-Texten und „Mehr Infos" |
+
+Alle Texte sind woertlich von live. Das orange Band ist als CSS nachgebaut
+statt als Bild, damit es scharf bleibt und mitskaliert.
+
+## Bilder, die nicht zum Text passten
+
+| Seite | vorher | jetzt | Grund |
+|---|---|---|---|
+| /shop/ | Seminarraum | Foto mit getragener Wachstum²-Kleidung | ein Seminarraum sagt nichts ueber Trainingsbekleidung |
+| /teamberatung/ | Aufstellungsfiguren (doppelt mit /coaching/) | Team im Gespraech | zwei Seiten hatten dasselbe Bild |
+
+## Personenfotos bewusst zurueckhaltend
+
+Live haengen unter „Nils Hadenfeld" vier Fotos, von denen mindestens zwei andere
+Personen zeigen. Wer darauf wer ist, laesst sich von aussen nicht sicher sagen.
+Zugeordnet wurden deshalb nur die eindeutigen Dateien (`Nils-neu`, `Barbara2`).
+Henrik Bornhoeft steht vorerst ohne Foto. → OFFEN.md, Punkt A-10.
+
+## Korrektur am Inventar
+
+Die Live-Seite hat **doch ein Cookie-Banner** („Einwilligung verwalten",
+Consent-Tool). Mein erster Abruf per `curl` sah es nicht, weil es per
+JavaScript nachgeladen wird. URL-INVENTAR.md Abschnitt 6 und OFFEN.md B-2
+sind entsprechend korrigiert.
+
+
+---
+
+# Runde 4 — vollstaendiger Nachbau (2026-12-01)
+
+Grundlage: PLAN.md. Alle 13 Live-Inhaltsseiten wurden im Browser gerendert
+erfasst, nicht nur als HTML abgerufen. Quellen liegen in `_quelle/`.
+
+## Textdeckung gegen live
+
+| Seite | vorher | jetzt |
+|---|---:|---:|
+| /defence/ | 25 % | **103 %** |
+| /nextlevel/ | 34 % | **103 %** |
+| /selfness/ | 37 % | **110 %** |
+| /aktuelle-kurse/ | 49 % | **108 %** |
+| /coaching/ | 51 % | **98 %** |
+| /sozialkompetenz/ | 63 % | **96 %** |
+| /deeskalation-amt/ | 91 % | **98 %** |
+
+Nachgetragen wurden unter anderem: alle Preise (32 €, 35 €, 38 €, 49 €,
+70 €, 15 €), die acht Trainingsorte, der komplette Wochen-Trainingsplan mit
+**26 Terminen an 5 Tagen**, das Fortbildungsangebot mit 8 Punkten, zwei
+Seminare mit je vollstaendiger Inhaltsliste (17 und 16 Punkte), die vier
+Module der Fachkraft-Weiterbildung (35 Punkte) und der Pflichthinweis auf
+`/coaching/`, dass die Beratung keine Psychotherapie ersetzt.
+
+## Echte Referenzen, die vorher fehlten
+
+| Seite | Referenz |
+|---|---|
+| /nextlevel/ | Maike Förster & Dr. Lena Steidtmann, IBAF |
+| /nextlevel/ | Julia Hillerkuß & Tim Reininghaus, Brücke Flensburg gGmbH |
+| /sozialkompetenz/ | Sabine Bsdurrek, Rendsburger Werkstätten |
+| /deeskalation-amt/ | Carola Herzberg, Amt Mittelholstein |
+| /aktuelle-kurse/ | Swenja Büchmann, Diplom-Pädagogin |
+
+## Bilder
+
+Alle Live-Bilder in **Originalaufloesung** gezogen statt der verkleinerten
+Varianten: 60 Dateien, 29 MB Quellmaterial. Daraus 36 WebP mit sprechenden
+Namen, zusammen **3 MB**. Neu dabei und vorher nie geladen:
+`woman-in-actoin-on-self-defense-training` (echtes Selbstverteidigungsfoto),
+`modern-empty-crossfit-gym-or-fitness-studio`, `elternfortbildung`,
+`Wh2-Fobiplan26` (Fortbildungsplan), `meditation`, `IMG_0532-2-1`.
+Die Aufloesungen stiegen deutlich, etwa das Superhelden-Foto von
+1024 × 683 auf 1600 × 1067.
+
+## Neue Bausteine
+
+- **Video erst nach Klick.** `/gewaltpraevention/` bindet das Live-Video
+  `xrZ87a9QFVY` ein. Vor dem Klick geht **kein** Aufruf an YouTube, danach
+  nur an `youtube-nocookie.com` — gemessen.
+- **Akkordeon** fuer die vier Module der Fachkraft-Weiterbildung.
+- **Trainingsplan** aus `_quelle/trainingsplan.json`, auf /defence/ und
+  /selfness/ aus derselben Quelle gespeist.
+- **Preis-, Hinweis-, Orte-, Referenz- und Themenbaustein** in
+  `css/bausteine.css`.
+
+## Gefundene und behobene Fehler
+
+| Fehler | Ursache |
+|---|---|
+| Horizontales Scrollen auf /sozialkompetenz/ und /aktuelle-kurse/ | Grid-Blowout: Flex-Kinder haben `min-width:auto`, eine lange Eyebrow-Zeile sprengte die Spalte (416 px Inhalt in 327 px Spur) |
+| Horizontales Scrollen, zweite Ursache | Das geschlossene Mobilmenue stand per `translateX(100%)` rechts neben der Seite und vergroesserte den Scrollbereich. Jetzt `visibility:hidden`, dazu `overflow-x:clip` als Absicherung |
+| Uhrzeiten im Trainingsplan bei 4,33:1 | `--copper-dim` war `#B84E17` und zu hell fuer die graue Flaeche. Jetzt `#A84413`: 5,12:1 dort, 6,00:1 auf Weiss, und der Button verbessert sich von 4,65:1 auf 6,00:1 |
+
+## Prueflauf
+
+17 Seiten bei 375, 768 und 1280 px: kein horizontales Scrollen, keine
+kaputten Bilder, kein Bild ohne Alt-Text, genau eine H1 je Seite, Schrift
+ueberall Manrope, **keine externen Aufrufe**. 89 Text/Hintergrund-Paare
+gemessen, alle ueber 4,5:1, schlechtester Wert 5,12:1.
+
+
+---
+
+# Runde 5 — Bewegung, weniger Leerraum, Bilder vervollstaendigt (2026-12-01)
+
+## React: bewusst nicht
+
+Auf Nachfrage entschieden: **kein React**. Der Masterprompt legt „kein
+Framework, kein Build-Schritt" fest, und bei einer Migration, deren Zweck SEO
+ist, waere clientseitiges Rendern ein Risiko. Die Bewegung ist in Vanilla
+gebaut, ohne Build und ohne zusaetzliches Framework-Gewicht.
+
+## Leerraum: gemessen statt geschaetzt
+
+Seitenhoehen gegen die Live-Seite verglichen. Ursache war
+`section{ padding:128px 0 }`, also 256px je Abschnitt.
+
+| Seite | vorher | jetzt | live |
+|---|---:|---:|---:|
+| /defence/ | 1,74 × | **1,39 ×** | 4.455 px |
+| /selfness/ | 1,61 × | **1,24 ×** | 3.885 px |
+| /teamberatung/ | 1,58 × | **1,67 ×** | 1.553 px |
+| /sozialkompetenz/ | 1,40 × | **1,52 ×** | 1.922 px |
+| /home/ | 1,21 × | **1,22 ×** | 5.516 px |
+
+Geaendert: Abschnittsluft von 128px auf `clamp(44px,5.5vw,80px)`,
+Angebotsbloecke von 64px auf `clamp(26px,3.4vw,44px)`, Bildhoehe gedeckelt,
+und der **Wochenplan steht jetzt mehrspaltig** statt 26 Zeilen untereinander —
+das allein spart rund 1.300px und man sieht die Woche auf einen Blick.
+
+Die Seiten, die jetzt wieder etwas hoeher liegen, tragen dafuer den Foto-Hero
+und die nachgetragenen Bilder, die live dort nicht stehen.
+
+## Bewegung
+
+Neu in `css/bewegung.css` und `js/bewegung.js`:
+
+- **Einblenden beim Scrollen**, gestaffelt nach Position unter den
+  Geschwistern, mit Varianten (von links, von rechts, ruhig).
+- **Bilder ziehen sich auf**: leichter Zoom und Saettigung beim Erscheinen.
+- **Zaehlwerk** auf /defence/ — und zwar nur mit Zahlen, die auf der Seite
+  selbst stehen: 8 Trainingsorte, 26 Trainingszeiten, 4 × Probetraining.
+- **Lesefortschritt** oben, nur auf Seiten laenger als 2,2 Bildschirme.
+- **Mitlaufende Abschnittsleiste** auf /defence/, /nextlevel/ und
+  /aktuelle-kurse/, die den aktiven Abschnitt markiert.
+- **Tiefe beim Zeigen** auf Karten, Pfeil wandert im Knopf,
+  sanftes Springen zu Ankern.
+
+Bei `prefers-reduced-motion` ist **alles** sofort sichtbar, ohne Uebergang,
+ohne Fortschrittsbalken — geprueft.
+
+## Bilder: 0 Luecken
+
+Abgleich je Seite gegen die Live-Bildliste. Vorher fehlten 24 Bilder,
+jetzt **keines mehr**:
+
+| Seite | nachgetragen |
+|---|---|
+| / | vier Team-Aufnahmen als Galerie |
+| /selfness/ | yoga-paar, meditation |
+| /coaching/ | elternfortbildung |
+| /nextlevel/ | Seminarraum breit, Gruppenarbeit, Aufstellungsfiguren |
+| /gewaltpraevention/ | Seminarraum, Gruppenarbeit, Kindergruppe |
+| /aktuelle-kurse/ | vier Bilder |
+| /wh2-selfness-b2b/ | drei Bilder |
+| /sozialkompetenz/, /deeskalation-amt/, /teamberatung/ | je ein Inhaltsbild |
+
+Die vier Team-Aufnahmen auf der Startseite stehen bewusst **ohne Namen**:
+welche Person auf welchem Bild ist, laesst sich von aussen nicht sicher sagen.
+→ OFFEN.md A-10.
+
+## Gefundene Fehler
+
+| Fehler | Ursache |
+|---|---|
+| Bilderband 1.113px statt 300px hoch | `height:100%` aus der Grundregel und `aspect-ratio` widersprachen sich |
+| Bausteine ohne Wirkung auf 11 Seiten | `bausteine.css` war nur auf den neu gebauten Seiten eingebunden |
+
+
+---
+
+# Runde 6 — Hero, Kacheln, Personenfotos, Textordnung, SEO (2026-12-02)
+
+## Personenfotos geklaert
+
+Vorher stand Henrik Bornhoeft ohne Foto da, weil die Zuordnung unklar war.
+Durch Messen der Live-Seite ist sie jetzt belegt: die Bilder liegen dort
+paarweise auf derselben Hoehe wie der jeweilige Name.
+
+| Person | Fotos |
+|---|---|
+| Nils Hadenfeld | `WhatsApp-2023`, `Nils-neu-1` |
+| **Henrik Bornhoeft** | `bild2-sw`, `bild-1-sw` |
+| Barbara Nissen | `Barbara2`, `Bewerbung-1` |
+
+Die anonyme Sammelgalerie ist entfallen, jede Person hat ihre zwei Bilder.
+
+## Hero
+
+- Titel kommt aus der Unschaerfe heran, die Claim-Woerter folgen einzeln
+- Das orange Band zieht sich von links auf
+- Das Hero-Foto bewegt sich beim Scrollen langsamer als die Seite
+- Hinweis „weiter" am unteren Rand
+
+## Kundenblock
+
+Beim Zeigen faehrt ein kupferner Balken von unten in die Zeile, der Eintrag
+rueckt ein und bekommt einen leichten Hintergrund.
+
+## Die vier Markenkacheln
+
+Vorher: leerer Kasten mit Schriftzug und Text — genau die Optik, die du als
+langweilig beschrieben hast. Jetzt: **echtes Foto als Grund**, Duoton in der
+Markenfarbe, Schriftzug darueber, ganze Kachel klickbar, Foto zoomt beim
+Zeigen.
+
+| Kachel | Foto |
+|---|---|
+| defence | Trainer im Wachstum²-Shirt |
+| selfness | Yoga-Gruppe |
+| next level | Seminarraum |
+| coaching | Aufstellungsfiguren |
+
+## Textordnung
+
+Der Bereich „Über uns" war eine Wand: links eine Spalte mit rund 40
+Aufzaehlungspunkten. Jetzt zuerst der Fliesstext neben dem Bild, darunter die
+Qualifikationen als Kartenraster (vier Karten nebeneinander). **Kein Wort
+geaendert**, nur anders angeordnet.
+
+## Schwarzer Balken unten
+
+Der Markenbereich (fast schwarz, 64px Luft unten) stiess direkt an die
+Fusszeile (gleiche Farbe, 96px Luft oben) — zusammen **160px leeres Schwarz**
+ohne erkennbare Trennung. Jetzt 44px und 56px mit sichtbarer Naht.
+
+## SEO — besser als das Original
+
+Das Original hat auf den Inhaltsseiten **keine** Meta-Beschreibung, Titel sind
+der kleingeschriebene Slug, und es gibt keine strukturierten Daten ausser dem
+WordPress-Standard.
+
+| Punkt | vorher bei mir | jetzt |
+|---|---|---|
+| Beschreibungen ausserhalb 70–165 Zeichen | 9 Seiten | **0** |
+| Seiten ohne `BreadcrumbList` | 25 | **0** |
+| Ungueltiges JSON-LD | — | **0** |
+| 404-Seite ohne Open Graph | ja | ergaenzt |
+| Ueberschriften-Spruenge (h1→h3, h2→h4) | 25 Seiten | **0** |
+| Seiten ohne genau eine H1 | 0 | 0 |
+
+Die Spruenge hatten drei Ursachen: die `h4` der Navigations-Ausklappmenues
+standen im DOM vor der H1 (jetzt Label statt Ueberschrift, weil
+Navigationsgruppen keine Dokumentueberschriften sind), die Fusszeilen-Spalten
+waren `h4` hinter `h2` (jetzt `h2`), und die Info-Karten sowie Angebotskacheln
+sprangen eine Ebene zu tief.
+
+Sitemap traegt jetzt ein aktuelles `lastmod`.
+
+
+---
+
+# Runde 7 — Über uns zurueck auf 1:1, interaktive Elemente (2026-12-02)
+
+## Zurueckgenommen: das Kartenraster
+
+In Runde 6 hatte ich „Über uns" in ein Kartenraster mit eigener Ueberschrift
+„Wer dahintersteht" umgebaut, weil vorher „zu viel Text" als Problem genannt
+worden war. Auf Rueckmeldung zurueckgenommen: der Abschnitt steht wieder
+**genau im Live-Aufbau** — Qualifikationen in der linken Spalte, Fliesstext in
+der Mitte, Bild rechts. Die erfundene Zwischenueberschrift ist weg.
+
+Geblieben ist nur die Lesbarkeit: die Eintraege reagieren beim Zeigen
+(Strich waechst, Text wird dunkler). Am Aufbau und an den Worten nichts.
+
+## Vier interaktive Elemente, jedes mit Zweck
+
+| Element | Wo | Was es bringt |
+|---|---|---|
+| **Tagesfilter im Trainingsplan** | /defence/, /selfness/ | „Ganze Woche, Mo–Fr" mit Zaehler: 26 Zeiten in der Woche, 7 am Donnerstag. Beantwortet die haeufigste Frage direkt |
+| **Bilder gross ansehen** | alle Seiten mit Fotos | Klick oder Tastatur oeffnet das Bild formatfuellend mit Bildunterschrift, Escape schliesst |
+| **Zurueck nach oben** | Seiten laenger als 3 Bildschirme | erscheint erst nach dem Scrollen, setzt den Tastaturfokus mit zurueck |
+| **Kontaktdaten kopieren** | neben Mail- und Telefonlinks | ein Klick, Rueckmeldung „kopiert" |
+
+Alle vier sind mit Tastatur bedienbar und haben Beschriftungen fuer
+Vorlesesoftware.
+
+## Gefundener Fehler
+
+Das Lupen-Fenster hatte ein leeres `<img>` im Dokument. Das zaehlt als
+kaputtes Bild und schlug im Prueflauf auf acht Seiten an. Das Bild wird jetzt
+erst beim Oeffnen erzeugt und beim Schliessen wieder entfernt.
+
+---
+
+# Runde 8 · Schlussdurchgang: gemessen statt geschaetzt
+
+Diesmal wurde nichts nach Gefuehl geaendert. Jede Zeile unten steht fuer einen
+Befund aus einem Messlauf (Playwright, axe-core, html-validate, Lighthouse)
+und wurde nach der Aenderung erneut gemessen.
+
+## Der wichtigste Fund: ein Drittanbieter im Formular
+
+Die beiden Formulare (`/kontakt/`, `/ferienprogramm/`) schickten ihre Daten an
+**formsubmit.co**, einen Dienst in den USA. Das war weder abgesprochen noch in
+der Datenschutzerklaerung genannt und verstiess gegen Regel 6 des
+Masterprompts. Beide Formulare bauen jetzt im Browser eine fertige Mail an
+`info@wachstum-h2.de` und oeffnen das Mailprogramm. Es verlaesst kein
+Datensatz den Rechner des Besuchers, ausser er schickt die Mail selbst ab.
+Ohne JavaScript greift das `action="mailto:…"` des Formulars.
+
+Der Text unter dem Kontaktformular sagt das jetzt auch: vorher stand dort
+„Deine Nachricht geht direkt per E-Mail", was nicht stimmte.
+Die Dankesmeldung im Ferienprogramm sagt nicht mehr „Danke fuer deine
+Anmeldung", sondern „Fast geschafft — schick die Mail ab".
+
+Sobald ein eigenes Backend steht (OFFEN.md B-1), wird nur das Ziel getauscht.
+
+## Zwoelf Seiten hatten kein Mobilmenue
+
+Auf allen Rechts- und Infoseiten (AGB, Datenschutz, Impressum, Widerruf,
+Versand, Zahlungsweisen, Cookie-Richtlinie, Bestellung, Vertrag widerrufen,
+zwei AGB-Varianten, Selfness-B2B) gab es den Menueknopf, aber kein Menue
+dahinter. Auf dem Handy passierte beim Tippen nichts. Das Menue ist jetzt auf
+allen 26 Seiten vorhanden.
+
+Dabei wurde die Bedienung des Menues nachgebessert:
+
+| vorher | jetzt |
+|---|---|
+| `aria-hidden="true"` stand fest im HTML, auch wenn das Menue offen war | wird beim Oeffnen und Schliessen umgeschaltet |
+| die Links im geschlossenen Menue waren mit der Tabulatortaste erreichbar | geschlossenes Menue ist `inert` |
+| kein `aria-expanded` am Knopf | Knopf meldet seinen Zustand |
+| Escape schloss nicht | Escape schliesst und setzt den Fokus zurueck |
+| Fokus blieb hinter dem Menue | Fokus wandert in das Menue und kommt zurueck |
+
+## HTML-Validierung: 413 Fehler auf 0
+
+Gemessen mit `html-validate` (Regelsatz „recommended" plus WCAG-Regeln) ueber
+alle 26 Seiten.
+
+| Fehler | Anzahl | Was dahintersteckte |
+|---|---|---|
+| `hidden-focusable` | 266 | das dauerhaft `aria-hidden` Mobilmenue (siehe oben) |
+| `unique-landmark` | 54 | Kopf- und Fussbereich ohne Namen; zusaetzlich lag der Hero-`<header>` **vor** `<main>` und war damit eine zweite Banner-Landmarke. Der Hero steht jetzt in `<main>`, wo die H1 hingehoert |
+| `no-implicit-button-type` | 43 | 43 Schaltflaechen ohne `type` — in einem Formular haetten sie es abgeschickt |
+| `aria-label-misuse` | 16 | Beschriftung auf `<div>`/`<span>` ohne Rolle → `role="group"` bzw. `role="img"` |
+| `no-raw-characters` | 14 | nicht kodierte `&` im Text |
+| `tel-non-breaking` | 11 | Telefonnummern konnten mitten in der Nummer umbrechen |
+| `element-permitted-content` | 9 | `<div>` in `<summary>` (Cookie-Tabelle von live) und ein `<h2>` in einem `<span>` (Ferienprogramm) |
+
+Dabei ist mir selbst ein Fehler unterlaufen: die Umwandlung der `&` traf auch
+`&&` **innerhalb** der Skripte. Die Ferienprogramm-Seite warf danach einen
+Syntaxfehler. Gefunden hat ihn Lighthouse („Browser errors in console"),
+behoben und mit einem Lauf ueber alle 26 Seiten geprueft: keine JS-Fehler,
+alle JSON-LD-Bloecke gueltig.
+
+## Barrierefreiheit: axe-core findet nichts mehr
+
+Gemessen mit axe-core (wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice) auf
+26 Seiten bei 390 und 1280 px, mit abgeschalteten Animationen — sonst misst
+das Werkzeug halb eingeblendeten Text und meldet Geisterfehler.
+
+| Befund | Behebung |
+|---|---|
+| Kontrast: weisser Text auf `#E8631F` = 3,08:1 | ueberall `--copper-dim` `#A84413` = 6,0:1 (Nav-Plakette, Neu-Plakette, Knoepfe im Ferienprogramm, Sprunglink) |
+| Kontrast: `#8a8781` auf hellem Grund = 3,28:1 | `#716D65` = 4,72:1 |
+| Kontrast: Scroll-Hinweis im Hero = 3,6:1 | Deckkraft .72 → .96 |
+| `--copper-dim` war im Ferienprogramm noch `#B84E17` | an `styles.css` angeglichen |
+| `role="tablist"` mit normalen Knoepfen darin | `role="group"`, die Knoepfe tragen schon `aria-pressed` |
+| `role="alert"` auf einer `<ul>` | Rolle auf einen umschliessenden `<div>` |
+| 10 Felder im Widerrufsformular ohne Beschriftung | die `<label for>` zeigten ins Leere, weil die Felder keine `id` hatten (Fehler stammt aus German Market) |
+| waagerecht scrollbare Vergleichstabelle | als `<section tabindex="0">` mit Namen, damit sie per Tastatur scrollbar ist |
+| schwebender Anmeldeknopf ausserhalb jeder Landmarke | `<aside>` mit Namen |
+
+## Trefferflaechen
+
+Gemessen bei 360 px (die vom Masterprompt geforderte Untergrenze), Ziel
+44 x 44 px. Vorher 104 Befunde, jetzt 28 — und die 28 sind geprueft:
+
+* **Kopieren-Knopf** (68 x 28 px sichtbar): die Trefferflaeche ist per
+  Pseudoelement auf 68 x 46 px gezogen. Mit `elementFromPoint` 7 px ober- und
+  unterhalb nachgemessen: beide Male trifft man den Knopf.
+* **Links in den Cookie- und Rechtstabellen** (30 px hoch): die Tabelle hat
+  ueber 60 Zeilen und kommt 1:1 von live. 44 px wuerden sie unlesbar machen.
+  Sie erfuellen die AA-Schwelle von 24 px aus WCAG 2.5.8.
+* **Einwilligungs-Kaestchen** im Ferienprogramm: 24 x 24 px, zusaetzlich ist
+  das Label anklickbar.
+
+Behoben wurden: Logo im Kopf (34 → 44 px), alle `.btn` (40 → 44 px),
+Warenkorb, Brotkrumen- und Fusszeilen-Links (zu schmal), Sprunglink,
+alle Eingabefelder (21 → 44 px), Absendeknopf im Widerrufsformular.
+
+## Vier Pfeile zeigten in die falsche Richtung
+
+Das Chevron im Sprite (`M6 9l6 6 6-6`) zeigt nach **unten**. Davon ausgehend
+war gedreht worden, als zeige es nach rechts:
+
+| Element | vorher | jetzt |
+|---|---|---|
+| „Zurueck nach oben" | zeigte nach rechts | nach oben |
+| Scroll-Hinweis im Hero | nach links | nach unten |
+| Akkordeon im geoeffneten Zustand | nach links | nach oben |
+| Mobilmenue-Kategorie geoeffnet | schraeg (45°) | nach oben |
+
+## Bilder: 24 JPG raus, feste Groessen rein, mehrere Aufloesungen
+
+* **24 JPG-Dateien** in WebP umgewandelt und die alten geloescht.
+* **14 Bildquellen** hatten keine `width`/`height` — ohne die Angaben springt
+  das Layout beim Laden. Dabei fiel auf: beim Logo im Fussbereich und im
+  Mobilmenue setzte das CSS nur die Hoehe. Mit der neuen Breitenangabe wurde
+  das Logo verzerrt (261 x 32 statt 177 x 34). `width:auto` ergaenzt.
+* **51 Bilder** haben jetzt `srcset` mit 480/800/1200 px und ein `sizes`, das
+  aus der **gemessenen** Anzeigebreite bei 390 und 1280 px stammt — nicht
+  geraten. Ein Handy laedt damit die 800er statt der 1536er Fassung.
+
+Ergebnis Lighthouse mobil: `/aktuelle-kurse/` 88 → 96, Startseite 90 → 96,
+groesstes Element (LCP) 3,9 s → 2,6 s.
+
+## Lighthouse (zum ersten Mal wirklich gemessen)
+
+Lokaler Lauf, Chrome ohne Erweiterungen, je Seite Desktop und Mobil.
+
+| Seite | Leistung (D/M) | Barrierefreiheit | Beste Praxis | SEO |
+|---|---|---|---|---|
+| Startseite | 99 / 96 | 100 | 100 | 100 |
+| /defence/ | 100 / 98 | 100 | 100 | 100 |
+| /shop/ | 100 / 95 | 100 | 100 | 100 |
+| /kontakt/ | 100 / 98 | 100 | 100 | 100 |
+| /agb/ | 100 / 100 | 100 | 100 | 100 |
+| /ferienprogramm/ | 100 / 95 | 100 | 100 | 100 |
+| /selfness/ | 100 / 95 | 100 | 100 | 100 |
+| /aktuelle-kurse/ | 99 / 96 | 100 | 100 | 100 |
+
+Ziel des Masterprompts war ≥ 90 in allen Kategorien. Erreicht.
+
+Was Lighthouse noch anmerkt — „Cache-Dauer", „Komprimierung", „Minifizierung" —
+kommt vom lokalen Testserver. Cloudflare Pages liefert Brotli und Cache-Header
+von sich aus. Die CSS-Dateien bleiben absichtlich lesbar.
+
+## SEO gegen die Live-Seite abgeglichen
+
+Alle 21 Inhalts- und Rechtsseiten einzeln von live geholt und verglichen:
+
+* **Live hat auf keiner einzigen Seite eine Meta-Description.** Keine.
+* **Live hat auf den meisten Seiten keine H1** — auch nicht auf der Startseite.
+* Live-Titel sind WordPress-Standard: `defence – wachstum-hoch-zwei.de`.
+* Canonical fehlt auf `/shop/`.
+
+Damit ist keine Angabe verschlechtert worden, es sind nur fehlende ergaenzt
+worden — genau der Fall, den Regel 4 erlaubt.
+
+**Weiterleitungen:** die Live-Sitemap kennt 58 Adressen. 24 davon sind eigene
+Seiten, 34 gehen per 301 weiter. Ohne Ziel waren noch `/author/nils/` und
+`/author/marco/` — beide stehen in der Live-Sitemap. Sie gehen jetzt auf die
+Startseite. **Keine Live-Adresse ohne Ziel.**
+
+## Gestaltung
+
+* **Das Streifenband fehlte bei den Personen.** Auf der Live-Seite schliesst
+  es jeden der drei Personentexte ab. Es ist das einzige wiederkehrende
+  Erkennungszeichen der Marke und ist jetzt wieder da, mit Aufziehbewegung.
+* **Der Knopf „Mehr Infos" auf den vier Markenkacheln war unsichtbar:**
+  `btn-outline` zeichnet mit der Tintenfarbe, die Kachel ist schwarz.
+* **Die Cookie-Tabelle war eine nackte Browserliste.** Auf live liefert das
+  Cookie-Werkzeug das Aussehen mit; ohne das Werkzeug stand hier ungesetzter
+  Text. Jetzt Karten mit Rahmen und Aufklapppfeil. Kein Wort geaendert.
+* Die Einwilligungsschalter der Cookie-Tabelle hatten `<label for>` ohne
+  passendes Feld. Die `id` ist ergaenzt, die Schalter stehen auf `disabled`,
+  weil ohne Cookie-Werkzeug nichts dahintersteckt (siehe OFFEN.md B-2).
+
+---
+
+# Runde 9 · Der Fehler mit den leeren Bildern, und mehr Bewegung
+
+## Zuerst der Fehler
+
+Auf der Vorschau fehlten Bilder — statt des Fotos stand der Alt-Text da.
+Ursache war meine eigene Aenderung aus Runde 8: `werkzeuge/vorschau-bauen.py`
+schreibt fuer die Vorschau alle wurzelrelativen Pfade (`/assets/…`) in
+relative um, weil die Seite dort unter einem Unterpfad liegt. Das Werkzeug
+kannte aber nur `src` und `href` — das neue `srcset` nicht. Der Browser
+waehlte also einen Kandidaten mit `/assets/…`, der ins Leere lief.
+
+Behoben: `vorschau-bauen.py` schreibt jeden einzelnen `srcset`-Kandidaten um
+**und** prueft ihn beim Bauen mit. Zur Kontrolle wurde die fertige Vorschau
+unter einem Unterpfad ausgeliefert und jede der 26 Seiten bei 390 und 1280 px
+geladen: **kein leeres Bild, kein HTTP-Fehler.** Genau dieser Test hat
+vorher gefehlt.
+
+## Die Schmetterlinge sind jetzt gezeichnet, nicht fotografiert
+
+An drei Stellen (`/`, `/coaching/`, `/aktuelle-kurse/`) stand ein gekauftes
+Stockfoto: Baum im Topf, Kopfsilhouette, rote Schmetterlinge. Es sass als
+rechteckiger Kasten im Text und bewegte sich nicht.
+
+Stattdessen steht dort jetzt eine selbst gebaute Vektorszene mit demselben
+Motiv. Erzeugt von `werkzeuge/szene-bauen.py` (feste Zufallsfolge, also bei
+jedem Lauf dasselbe Bild):
+
+| | Stockfoto | Szene |
+|---|---|---|
+| Dateigroesse | 43 KB WebP | ~9 KB im HTML, kein eigener Abruf |
+| Schaerfe | fest 667 x 564 | beliebig, es ist Vektor |
+| Farben | Rot, fremd zur Marke | Kupfer der Hausfarben |
+| Bewegung | keine | Krone wiegt sich, Fluegel schlagen, Falter fliegen |
+| Tiefe | flach | drei Ebenen folgen Zeiger und Scrollen verschieden stark |
+| Bedienung | — | Knopf „Schmetterlinge auffliegen lassen" |
+
+Aufbau: 62 Aeste, die gezielt auf Punkte **innerhalb** der Kopfsilhouette
+wachsen (beim ersten Versuch streuten sie polar vom Stamm weg, da blieb die
+Silhouette halb leer), 30 Blaetter, 9 Schmetterlinge in drei Tiefenstufen.
+Der Topf ist mit drei Verlaeufen und einem Glanzstreifen modelliert.
+Fuer Vorlesesoftware traegt die Szene `role="img"` mit Titel und
+Beschreibung — denselben Inhalt wie der frueherere Alt-Text.
+Bei „weniger Bewegung" steht alles still und der Knopf verschwindet.
+
+## Das Hero-Foto reagiert auf die Leistungsliste
+
+Zeigt man auf einen Eintrag in „Geschaeftskunden" oder „Privatkunden",
+blendet hinter dem Text das passende Foto ueber das Hero-Bild: bei
+„Deeskalation im Amt" die Stopp-Geste, bei „Wh2 next Level" der Seminarraum,
+bei „Wh2 selfness" das Yoga-Bild. Zehn Eintraege, zehn Fotos — alle schon
+auf der Seite vorhanden, **kein neues Bild, kein neues Wort.** Die Seite
+zeigt damit im Vorbeigehen, was hinter den Namen steckt.
+
+Technisch: die Fotos werden erst geladen, wenn man wirklich darauf zeigt.
+Mit der Tastatur geht es genauso (`focus`). Auf Geraeten ohne Zeiger
+passiert nichts.
+
+Zur Lesbarkeit: die Fotos sind unterschiedlich hell, der weisse Text muss
+auf jedem lesbar bleiben. `brightness(.38)` deckelt den hellsten moeglichen
+Bildpunkt auf 97 von 255 — das sind **6,2:1 gegen Weiss**, unabhaengig vom
+Motiv. Das ist gerechnet, nicht geschaetzt.
+
+## Fotos neigen sich zum Zeiger
+
+Personenfotos, Markenkacheln, Bilderbaender und Inhaltsbilder kippen bis zu
+4 Grad in die Richtung, in die man zeigt, und heben sich dabei 8 px an.
+Klein genug, dass es nicht auffaellt, gross genug, dass die Seite nicht mehr
+wie ein Ausdruck wirkt. Nur mit Zeigegeraet, nicht bei „weniger Bewegung".
+
+## Nachgemessen
+
+| Pruefung | Ergebnis |
+|---|---|
+| Vorschau unter Unterpfad, 26 Seiten, 390 + 1280 px | keine leeren Bilder, keine HTTP-Fehler |
+| html-validate, 26 Seiten | 0 Fehler |
+| axe-core, 26 Seiten, 390 + 1280 px | 0 Verstoesse |
+| JS-Fehler / JSON-LD | keine / alle gueltig |
+| Lighthouse mobil (Start, Coaching, Kurse) | Leistung 94, Barrierefreiheit 100, Beste Praxis 100, SEO 100 |
+| Layoutsprung (CLS) | 0 bis 0,001 |
+
+Beim Einsetzen der Szene hat mein Suchmuster auf allen drei Seiten ein
+schliessendes Tag mitgefressen (25 Fehler im Validator). Gefunden und
+behoben, bevor etwas gepusht wurde.
+
+---
+
+# Runde 10 · Markenabschnitt wie live, Leerraum weg, Sicherheit
+
+## Markenabschnitt: Aufbau von der Live-Seite uebernommen
+
+Die vier Kacheln waren bei mir dunkel mit Foto. Auf der Live-Seite sind
+es **vier weisse Karten** (6 px Radius, 35 px Innenabstand, Logo oben,
+Text im Blocksatz, oranger Knopf „Mehr Infos") vor einem **grossen
+Hintergrundbild**. Nachgemessen im Browser auf live, nicht geraten.
+
+Jetzt genauso — mit einem Unterschied beim Hintergrund.
+
+Das Hintergrundfoto der Live-Seite (`clipdealer_B7028112_mini.jpg`,
+Motiv „new life", ein Keimling) liegt dort **nur in 340 x 227 px** vor
+und wird mit `background-size:cover` auf volle Breite gezogen. Auf
+einem 1440er Bildschirm ist das eine vierfache Vergroesserung — sichtbar
+unscharf. Die Mediathek der Live-Seite kennt keine groessere Fassung
+(geprueft ueber die WordPress-API).
+
+Deshalb steht dort jetzt dasselbe Motiv als Vektorgrafik, gebaut von
+`werkzeuge/marken-grund-bauen.py`: zwei Keimlinge an den Raendern,
+grosse unscharfe Blattformen in den Ecken, Halme am unteren Rand,
+Lichtkegel und Vignette. Vier Ebenen bewegen sich beim Scrollen
+verschieden schnell — das ersetzt `background-attachment:fixed` der
+Live-Seite, das auf iOS ohnehin nicht greift und auf dem Desktop
+ruckelt.
+
+Die Texte, Logos und Ziele der vier Karten sind unveraendert
+uebernommen.
+
+## Leerraum in „Über uns"
+
+Die drei Spalten waren sehr ungleich lang: Qualifikationsliste 1215 px,
+Fliesstext 841 px, Bild 414 px. Rechts standen dadurch rund 800 px
+Nichts.
+
+Zwei Eingriffe, keiner aendert die Reihenfolge der Bloecke:
+
+1. Die Spaltenbreiten sind getauscht (`1.2fr 1fr 0.8fr` statt
+   `1fr 1.15fr 0.85fr`). Die laengste Spalte bekommt mehr Breite und
+   wird dadurch kuerzer, der Fliesstext laenger. Ergebnis: 1172 zu
+   1005 px statt 1215 zu 841.
+2. Die Szene bleibt beim Scrollen stehen (`position:sticky`), solange
+   die Liste daneben weiterlaeuft. Die dritte Spalte ist damit nie leer.
+
+## Sicherheit
+
+Ausgangslage: die Seite ist statisch. Keine Datenbank, kein
+Anmeldebereich, kein Server-Skript, keine gespeicherte Eingabe. Die
+ueblichen Einfallstore (SQL-Injektion, Rechteausweitung, verwundbare
+Plugins) gibt es schlicht nicht. Was bleibt, sind Angriffe ueber den
+Browser des Besuchers.
+
+**Content-Security-Policy, streng.** Damit sie ohne `'unsafe-inline'`
+fuer Skripte auskommt, wurden die letzten beiden Inline-Skripte
+ausgelagert (`js/ferienprogramm.js`, der Rest geloescht). Jetzt gilt:
+
+    script-src 'self'
+
+Kein fremdes Skript kann geladen werden, kein eingeschleuster
+`<script>`-Block wird ausgefuehrt. Damit ist auch ein
+Lieferketten-Angriff ueber ein fremdes CDN ausgeschlossen — es gibt
+keins. `frame-src` laesst genau einen fremden Host zu:
+`youtube-nocookie.com`, und das erst nach einem Klick.
+
+Geprueft: alle 26 Seiten mit genau dieser CSP geladen **und bedient**
+(Formular abschicken, Lupe oeffnen, Video starten, Trainingsplan
+filtern, Menue oeffnen) — **kein einziger Verstoss**.
+
+Dazu kommen: `X-Content-Type-Options`, `Referrer-Policy`,
+`X-Frame-Options` + `frame-ancestors` (Clickjacking),
+`Permissions-Policy` (Kamera, Mikrofon, Ort, Bezahlen, USB, Sensoren
+und Googles Topics-API alle aus), `Strict-Transport-Security`
+(zwei Jahre, inkl. Subdomains), `Cross-Origin-Opener-Policy` und
+`Cross-Origin-Resource-Policy` (mit Ausnahme fuer die
+Vorschaubilder, sonst zeigt das Teilen in sozialen Netzen nichts).
+
+**Ein echter Fehler gefunden:** Auf `/kontakt/` lag noch ein
+Skriptrest aus der formsubmit.co-Zeit. Er schickte das Formular per
+`fetch` an `form.action` — seit Runde 8 ist das `mailto:`, was nie
+funktionieren kann. Sichtbar war: Mailprogramm oeffnet sich **und**
+darunter erscheint „Da ist etwas schiefgelaufen". Aufgefallen ist es
+erst durch den CSP-Test (`connect-src` hat den Aufruf blockiert).
+Beide Formulare laufen jetzt ueber **eine** Stelle (`js/formular.js`),
+die auch das Erfolgsfeld schaltet. Dessen Text sagt jetzt die
+Wahrheit: „Fast geschafft: Dein Mailprogramm ist geoeffnet …"
+
+**Weitere Funde und Massnahmen:**
+
+| Pruefung | Ergebnis |
+|---|---|
+| `target="_blank"` ohne `rel="noopener"` | 3 gefunden (Tabnabbing), alle korrigiert |
+| Inline-Eventhandler (`onclick=` usw.) | keine |
+| `eval`, `document.write` | keine |
+| `innerHTML` mit Fremddaten | keine — nur feste Zeichenketten, Bilder ueber `createElement` |
+| unverschluesselte Links (`http://`) | keine |
+| offene Weiterleitungen | keine, alle Ziele zeigen auf die eigene Shop-Subdomain |
+| Zugangsdaten im Projekt | keine |
+| Dateien in `/public`, die nicht hingehoeren | keine |
+
+## SEO
+
+| Pruefung | Ergebnis |
+|---|---|
+| doppelte Seitentitel | keine |
+| doppelte Beschreibungen | keine |
+| Titel- und Beschreibungslaengen | alle im Rahmen (Titel ≤ 65, Beschreibung 50–165 Zeichen) |
+| `canonical` und `og:image` | auf allen Seiten, nur die 404-Seite hat bewusst keins |
+| strukturierte Daten | 25 × BreadcrumbList, 14 × LocalBusiness (eine davon zusaetzlich SportsActivityLocation), 3 × EventSeries, 2 × Event — alle gueltig, kein Pflichtfeld fehlt |
+| Sitemap | 26 Eintraege, alle mit `lastmod`, keine Dubletten, alles HTTPS |
+| 404-Seite | `noindex, follow` |
+| Weiterleitungen | alle 58 Live-Adressen haben ein Ziel |
+| Lighthouse SEO | 100 auf jeder geprueften Seite |
+
+## Nachgemessen
+
+html-validate 0 Fehler · axe-core 0 Verstoesse (26 Seiten, 390 + 1280 px)
+· keine JS-Fehler · alle JSON-LD gueltig · Lighthouse Desktop 99–100 /
+mobil 94–98, Barrierefreiheit, Beste Praxis und SEO durchgehend 100.
+
+## Nachtrag Runde 10 · Pflanzen und Falter
+
+* **Hintergrund heller.** Der Grund war ein kraeftiges Gruengrau, davor
+  wirkten die weissen Karten wie Flicken. Jetzt ist der Grund ein
+  helles, fast neutrales Grau (`#F3F4F1` nach `#D4D8CF`), die Pflanzen
+  bleiben gruen. Dadurch steht das Gruen vor dem Grau statt darin.
+* **Pflanzen sind gezeichnet statt ausgeschnitten.** Jedes Blatt hat
+  jetzt einen Farbverlauf vom hellen Rand zum dunklen Ansatz, eine
+  Lichtsichel auf der Oberseite, eine Mittelrippe und zehn Seitenadern.
+* **Pflanzen bewegen sich.** Jedes Blatt und jeder Halm wiegt sich um
+  seinen eigenen Ansatz, mit eigener Phase und eigenem Ausschlag
+  (0,8 bis 3,4 Grad). Dadurch bewegt sich die Pflanze unregelmaessig wie
+  im Luftzug statt im Gleichtakt.
+* **Knopf an der Schmetterlingsszene entfernt.** Die Falter fliegen von
+  selbst: drei flattern in der Krone, sechs steigen auf und ziehen aus
+  dem Bild hinaus. Am Anfang und am Ende ihrer Bahn sind sie
+  durchsichtig, deshalb gibt es keinen sichtbaren Sprung, wenn die Bahn
+  von vorn beginnt. Der Bildrahmen schneidet sie nicht mehr ab.
+  Geprueft: kein waagerechtes Scrollen bei 360 px, obwohl die Falter
+  ueber den Rand hinausfliegen.
+
+---
+
+# Runde 11 · Ferienprogramm eingegliedert, Bilder, kuerzere Abschnitte
+
+## Markenabschnitt kuerzer
+
+| Breite | vorher | jetzt |
+|---|---|---|
+| 1440 px | 943 px | **700 px** (0,8 Bildschirme) |
+| 768 px | 1366 px | 1028 px |
+| 390 px | 2468 px (**2,7 Bildschirme**) | **636 px** (0,7 Bildschirme) |
+
+Auf dem Handy liegen die vier Karten jetzt **nebeneinander und werden
+gewischt** statt untereinander gestapelt. Jede Karte rastet ein, die
+naechste schaut rechts hervor. Mit der Tastatur ist die Leiste
+erreichbar (`tabindex` und Beschriftung werden nur auf schmalen
+Bildschirmen gesetzt, sonst waere es eine Fokusstation ohne Zweck).
+Kein Wort faellt weg. Am Schreibtisch sind Innenabstand, Schriftgroesse
+und Zeilenabstand enger gesetzt.
+
+Dabei ein alter Fehler gefunden: eine zweite `@media (max-width:720px)`
+weiter unten im Stylesheet setzte `grid-template-columns:1fr` und hat
+die neue Wischleiste ueberschrieben — die erste Karte war dadurch
+140 px breit und 929 px hoch. Die veraltete Regel ist raus.
+
+## Kopfbereiche: Bildausschnitte
+
+Auf `/kontakt/` war vom Portraet nur noch der Mund zu sehen: ein
+hochformatiges Foto in einem breiten, flachen Band wird von
+`object-fit:cover` brutal beschnitten.
+
+* Das Band ist hoeher (`min-height` bis 420 px statt reinem Innenabstand).
+* Jedes Hero-Foto hat jetzt den Bildausschnitt, der zu seinem Motiv
+  passt — zwoelf einzelne Werte, nach Sichtung der Bilder gesetzt.
+* `/kontakt/` bekommt ein Querformat (die Trainingshalle) statt des
+  Portraets. Ein Portraet funktioniert in einem 3:1-Band nicht, egal
+  wie man es verschiebt.
+
+## Ferienprogramm ist jetzt Teil der Website
+
+Die Seite stand voellig allein: kein Logo, keine Navigation, kein Weg
+zurueck. Wer dort landete, kam nur ueber den Zurueck-Knopf des Browsers
+wieder heraus. Sie hat jetzt einen schlanken Kopf mit Logo, der
+Hauptnavigation und dem Probetraining-Knopf — auf schmalen
+Bildschirmen stattdessen „← Zur Website". Das eigene Aussehen der Seite
+bleibt unangetastet.
+
+## Vergangene Ferien entfernt
+
+Heute ist der 02.12.2026, die Herbstferien (12.–23.10.2026) sind
+vorbei. Entfernt wurden:
+
+* der ganze Saisonblock „Herbstferien 2026" mit beiden Ferienwochen,
+* die Saison-Kachel im Ueberblick,
+* fuenf `EventSeries`/`Event`-Angaben in den strukturierten Daten, die
+  auf die Oktobertermine zeigten,
+* der Eintrag im Auswahlfeld des Anmeldeformulars,
+* der Hinweis im Kopf („5 Angebote in der 2. Ferienwoche terminiert").
+
+**Nicht** entfernt wurde der Angebotskatalog, der im Herbstblock
+steckte: die acht Angebote (KiYo, Mitschnacken durch Fremde, Muay Thai,
+Selbstschutz fuer Frauen & Maedchen, Klangschalen, Selbstschutz fuer
+Senioren, Elternworkshops, Waldbaden) gelten weiter. Sie stehen jetzt
+als eigener Abschnitt „Unsere Ferienangebote" unter den Ferienzeiten,
+mit dem Hinweis, dass die Termine je Ferienzeit bekanntgegeben werden.
+Die Osterferien 2027 sind aufgeklappt.
+
+Titel und Beschreibung heissen jetzt „Ferienprogramm 2027".
+
+## Bilder fuer die Angebote
+
+Sechs der acht Angebote hatten kein Bild, sondern einen orangen Block
+mit Symbol. Fuenf haben jetzt ein echtes Foto aus dem Bestand, das zum
+Angebot passt:
+
+| Angebot | Foto |
+|---|---|
+| KiYo: Kindertanz & Yoga | Kinder jubeln gemeinsam |
+| Muay Thai | Training in der Halle |
+| Selbstschutz fuer Frauen & Maedchen | Frau wehrt einen Angriff ab |
+| Klangschalen | Klangschale auf dem Koerper |
+| Elternworkshops | Beratungsgespraech |
+| Waldbaden | Meditation draussen in der Natur |
+
+Fuer **Selbstschutz fuer Senioren** gibt es kein passendes Foto. Dort
+steht jetzt eine gezeichnete Szene im selben 16:9-Rahmen: eine offene
+Hand, von Ringen umgeben, die langsam nach aussen wandern.
+
+## Kindertanz & Kinderyoga
+
+Beide Bilder der Seite zeigten dieselbe Portraitaufnahme der Trainerin.
+Der Kopfbereich zeigt jetzt Kinder in Bewegung, das Inhaltsbild ein
+Kind im Umhang — beides vorhandene Aufnahmen, beides naeher am Thema.
+
+## Nachgemessen
+
+html-validate 0 Fehler · axe-core 0 Verstoesse (26 Seiten, 390 + 1280 px)
+· keine JS-Fehler · alle JSON-LD gueltig · kein waagerechtes Scrollen ·
+kein leeres Bild.
+
+## Nachtrag · Gestaltungsnachweis
+
+Im Impressum und in den AGB stand unter „Design & Umsetzung" noch die
+alte Agentur: Link auf `webdesigner-rendsburg.de` und das Logo von
+NOK-Design. Beides ist raus.
+
+Dort steht jetzt die Bildmarke von **Skalwerk** mit Namen, verlinkt auf
+`skalwerk.de`. Die Marke stammt aus dem Skalwerk-Portal selbst
+(`favicon.svg`, 258 Byte, Braun `#382A21` mit Creme `#F0E5D3`) und ist
+als `assets/inhalt/logo-skalwerk.svg` abgelegt — Vektor, also scharf in
+jeder Groesse. Das alte NOK-Logo wurde aus dem Projekt geloescht, es
+war danach nirgends mehr in Gebrauch.
+
+Der Nachweis ist ein Link mit 44 px Trefferflaeche und sichtbarem
+Fokusrahmen, nicht nur ein Bild.
+
+## Nachtrag · Hero passt jetzt auf den Bildschirm
+
+Auf einem 1366 x 768-Laptop ragte der Hero 148 px ueber den unteren
+Bildrand: die letzten Eintraege der Kundenlisten waren abgeschnitten.
+
+Ursache: alle Abstaende und Schriftgroessen dort hingen nur an der
+Fenster**breite** (`vw`). Auf einem breiten, aber flachen Bildschirm
+wurde dadurch alles gross gerechnet, obwohl die Hoehe knapp war.
+
+Jetzt haengen sie an der Fenster**hoehe** (`vh`):
+
+| | vorher | jetzt |
+|---|---|---|
+| Ueberschrift | bis 96 px | bis 74 px, auf flachen Schirmen 69 px |
+| Innenabstand oben | bis 80 px | bis 56 px |
+| Kundenflaeche, Abstaende | 48 / 52 px | 34 / 40 px |
+| Zeilenhoehe der Listen | fest 56 px | 44–54 px, nie unter 44 |
+
+Ergebnis, gemessen am unteren Rand des letzten Listeneintrags:
+
+| Bildschirm | vorher | jetzt |
+|---|---|---|
+| 1366 x 768 | **148 px abgeschnitten** | 92 px Luft |
+| 1440 x 900 | 16 px abgeschnitten | 203 px Luft |
+| 1920 x 1080 | 164 px Luft | 313 px Luft |
+
+Die Trefferflaechen bleiben bei mindestens 44 px, auch auf dem
+flachsten geprueften Bildschirm.
+
+## Nachtrag · Bildwechsel, Hero, Ueberlappung
+
+**Der Bildwechsel war zu hektisch.** Das Foto im Hero erschien schon,
+wenn der Zeiger ueber einen Eintrag huschte — und vor allem beim
+Scrollen: der Zeiger steht still, die Seite laeuft darunter durch, und
+der Browser meldet fuer jeden Eintrag, der vorbeikommt, ein
+`pointerenter`. Das Bild sprang dadurch mehrmals pro Sekunde um.
+
+Jetzt gilt:
+
+* Das Bild kommt erst, wenn der Zeiger **380 ms ruhig** auf einem
+  Eintrag liegt.
+* **Waehrend des Scrollens passiert gar nichts**, und auch 350 ms
+  danach noch nicht.
+* Mit der Tastatur erscheint es weiterhin sofort — dort ist der Fokus
+  eine bewusste Entscheidung, kein Zufall.
+
+Geprueft mit echten Zeigerbewegungen: kurzes Ueberfahren zeigt nichts,
+Liegenbleiben zeigt das Bild, Scrollen mit stehendem Zeiger zeigt
+nichts.
+
+**Der Scroll-Hinweis lag auf dem Knopf.** Das „weiter ↓" am unteren
+Hero-Rand war absolut positioniert und ueberdeckte den Knopf
+„Aktuelle Seminare" — je nach Bildschirm um 23 bis 50 px. Der Hinweis
+ist entfernt. Er stand nicht auf der Live-Seite, war reine Zugabe, und
+der Knopf darunter sagt dasselbe deutlicher.
+
+**Hero noch einmal kleiner.** Ueberschrift bis 4,1 rem statt 4,6,
+engere Abstaende, kleinerer Knopf, kleinere Spaltenueberschriften.
+
+| Bildschirm | Hero-Hoehe vorher | jetzt | Platz unter dem Hero |
+|---|---|---|---|
+| 1366 x 768 | 724 px (33 px Ueberstand) | **629 px** | 62 px sichtbar |
+| 1600 x 900 | 750 px | **652 px** | 171 px |
+| 1920 x 1080 | 824 px | **724 px** | 279 px |
+
+Der Knopf „Aktuelle Seminare" ist auf allen drei Groessen vollstaendig
+sichtbar, nichts liegt mehr uebereinander.
+
+## Nachtrag · Der graue Text im Hero
+
+Beim Zeigen auf einen Eintrag erschien oben im Hero grauer Text statt
+des Bildes, zum Beispiel „Figuren einer systemischen Aufstellung".
+
+Das war kein Textfehler, das war ein **fehlendes Bild**. Drei der zehn
+Fotos wurden unter einer Adresse mit `-800` angefordert, die es nicht
+gibt: die 800er-Fassungen werden nur fuer Bilder ueber 900 px Breite
+erzeugt, und `defence-training-echt`, `systemische-arbeit-figuren` und
+`fortbildung-wh2-weste` sind schmaler. Der Browser fand nichts und
+zeigte stattdessen den Alternativtext an — das war der graue Text.
+
+Zwei Korrekturen:
+
+1. Die drei Eintraege zeigen jetzt auf die vorhandene Datei. Alle zehn
+   Adressen wurden einzeln geprueft.
+2. Die Wechselebene bekommt **keinen** Alternativtext mehr. Sie ist
+   reine Kulisse, der Linktext daneben sagt schon, worum es geht. Damit
+   kann dort auch kuenftig kein Text erscheinen, falls ein Bild fehlt.
+
+Geprueft: alle zehn Eintraege einzeln angefahren — jedes Bild laedt,
+erscheint, kein Alternativtext, keine HTTP-Fehler.
