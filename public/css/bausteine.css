@@ -106,7 +106,7 @@
   position:relative; z-index:2; cursor:pointer; font:inherit;
   display:inline-flex; align-items:center; gap:12px;
   min-height:56px; padding:0 26px;
-  background:var(--copper-dim); color:#fff; border:0; border-radius:999px;
+  background:var(--copper-dim); color:#fff; border:0; border-radius:var(--radius);
   font-weight:700; font-size:1rem;
 }
 .video-start:hover{ background:#8C360D; }
@@ -306,3 +306,12 @@
   .krone, .falter, .fluegel--l, .fluegel--r{ animation:none; }
   .ebene{ transition:none; transform:none; }
 }
+
+/* Querverweis auf HRT von den thematisch passenden Leistungsseiten. */
+.hrt-hinweis-block{ background:var(--paper-soft); padding:var(--s4) 0; }
+.hrt-querverweis{
+  margin:0; max-width:65ch; line-height:1.65;
+  border-left:3px solid var(--copper-dim); padding-left:var(--s3);
+}
+.hrt-querverweis a{ font-weight:700; color:var(--copper-dim); }
+.hrt-querverweis a:hover{ color:var(--ink); }

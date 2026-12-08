@@ -1,0 +1,473 @@
+/* ==================================================================
+   HRT – Handlungsorientiertes Ressourcentraining
+   Inhalt und Reihenfolge stammen aus Nils' Entwurf, die Gestaltung aus
+   DESIGN.md. Nils' Entwurf arbeitet mit Kursiv-Grossbuchstaben,
+   schraegen Balken, Verlaeufen und Glanzeffekten — das bleibt draussen.
+   Uebernommen ist sein Petrol als einzige neue Farbe, weil das Video
+   darin gehalten ist.
+   ================================================================== */
+.hrt-hero,
+#distanzen,
+#referenzen,
+#beratung{
+  --petrol:#081517;          /* gemessen aus dem Logo-Video */
+  --petrol-soft:#0E2124;
+}
+
+/* ---------- Kopfbereich mit dem Logo-Video ---------- */
+.hrt-hero{
+  position:relative;
+  background:var(--petrol);
+  color:var(--paper);
+  padding:clamp(24px,3vh,56px) 0 clamp(32px,4vh,64px);
+  overflow:clip;
+}
+.hrt-hero-raster{
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(24px,4vw,56px); align-items:center;
+}
+.hrt-hero-marke{
+  position:relative;
+  --zx:0px; --zy:0px;
+  translate:var(--zx) var(--zy);
+  transition:translate .45s cubic-bezier(.16,1,.3,1);
+}
+/* Die Marke ist fuer helle Flaechen gezeichnet. Sie sitzt deshalb auf
+   einer Papierflaeche im dunklen Kopf, genau wie die weissen Karten im
+   Rest der Seite. Die Flaeche hat denselben Ton wie das Video, beides
+   geht nahtlos ineinander ueber. */
+.hrt-hero-video{
+  background:var(--paper);
+  padding:clamp(16px,2.2vw,30px) clamp(18px,2.6vw,34px);
+  border-radius:var(--radius);
+}
+.hrt-hero-video video{
+  width:100%; height:auto; display:block;
+  aspect-ratio:1200 / 304;
+  border-radius:0;
+}
+/* Die Wortmarke steht fuer Suchmaschinen und Vorlesesoftware im
+   Dokument. Sichtbar ist sie nicht: das Video zeigt sie bereits. */
+.hrt-wortmarke{
+  position:absolute; width:1px; height:1px;
+  overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+/* Auf dem dunklen Petrol erreicht --copper-dim nur 3,09:1. Der helle
+   Kupferton kommt dort auf 6,2:1. */
+.hrt-hero .eyebrow,
+.hrt-dunkel .eyebrow{ color:var(--copper-light); }
+
+/* Der Kopieren-Knopf wird vom Skript neben Telefon- und Mailadressen
+   gesetzt. Seine Standardfarbe ist fuer helle Flaechen gedacht, auf dem
+   dunklen Petrol waere sie unlesbar (1,12:1). */
+.hrt-hero .kopieren,
+.hrt-dunkel .kopieren{ color:rgba(245,245,244,.75); border-color:rgba(245,245,244,.28); }
+.hrt-hero .kopieren:hover,
+.hrt-dunkel .kopieren:hover{ color:var(--sand); border-color:var(--sand); }
+.hrt-hero .kopieren.fertig,
+.hrt-dunkel .kopieren.fertig{ color:var(--copper-light); border-color:var(--copper-light); }
+.hrt-hero .breadcrumb{ color:rgba(245,245,244,.55); }
+.hrt-hero .breadcrumb a{ color:rgba(245,245,244,.78); }
+.hrt-hero h1{
+  font-size:clamp(1.9rem,min(4.2vw,5vh),3rem);
+  line-height:1.12; letter-spacing:-.02em; max-width:19ch;
+  margin-top:6px;
+}
+.hrt-lead{
+  margin-top:var(--s2); max-width:52ch;
+  color:rgba(245,245,244,.82); line-height:1.6;
+}
+.hrt-hero-aktion{
+  display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s3);
+  margin-top:var(--s3);
+}
+.hrt-tel{
+  display:inline-flex; align-items:center; min-height:44px;
+  font-weight:700; color:var(--paper);
+  border-bottom:1px solid rgba(245,245,244,.4);
+}
+.hrt-tel:hover{ border-bottom-color:var(--copper-light); color:var(--copper-light); }
+.hrt-merkmale{
+  display:flex; flex-wrap:wrap; gap:var(--s1) var(--s4);
+  list-style:none; margin:var(--s4) 0 0; padding:0;
+  color:rgba(245,245,244,.72); font-size:.9rem;
+}
+.hrt-merkmale li{ position:relative; padding-left:16px; }
+.hrt-merkmale li::before{
+  content:''; position:absolute; left:0; top:.62em;
+  width:7px; height:2px; background:var(--copper);
+}
+
+/* Beim Scrollen tritt das Logo zurueck, die Ueberschrift nach vorn.
+   Scroll-Driven Animation: der Browser rechnet das selbst, kein
+   JavaScript, kein Scroll-Listener. Browser ohne Unterstuetzung
+   zeigen den Kopf einfach statisch. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference){
+    .hrt-hero-marke{
+      animation:hrtLogoZurueck linear both;
+      animation-timeline:view();
+      animation-range:exit 0% exit 100%;
+      transform-origin:50% 30%;
+    }
+    @keyframes hrtLogoZurueck{
+      from{ transform:none;                      opacity:1; }
+      to  { transform:translateY(-14%) scale(.78); opacity:.15; }
+    }
+  }
+}
+
+/* ---------- Ankernavigation ---------- */
+.hrt-anker{
+  position:sticky; top:var(--kopfhoehe,76px); z-index:40;
+  background:rgba(245,245,244,.94);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(6px);
+}
+.hrt-anker ul{
+  display:flex; gap:clamp(4px,1.4vw,18px);
+  list-style:none; margin:0; padding:0;
+  overflow-x:auto; scrollbar-width:none;
+}
+.hrt-anker ul::-webkit-scrollbar{ display:none; }
+.hrt-anker a{
+  display:inline-flex; align-items:center; min-height:46px;
+  padding:0 2px; white-space:nowrap;
+  font-size:.88rem; font-weight:600; color:var(--ink-soft);
+  border-bottom:2px solid transparent;
+}
+.hrt-anker a:hover{ color:var(--copper-dim); }
+.hrt-anker a.aktiv{ color:var(--ink); border-bottom-color:var(--copper-dim); }
+
+/* ---------- Flaechen ---------- */
+.hrt-hell{ background:var(--paper-soft); }
+.hrt-dunkel{ background:var(--petrol); color:var(--paper); }
+.hrt-dunkel h2, .hrt-dunkel h3, .hrt-dunkel strong{ color:var(--paper); }
+.hrt-dunkel .eyebrow{ color:var(--copper-light); }
+.hrt-dunkel .hrt-absatz{ color:rgba(245,245,244,.82); }
+.hrt-absatz{ max-width:65ch; line-height:1.65; margin-top:var(--s2); }
+.hrt-unter{ margin-top:var(--s5); font-size:clamp(1.15rem,2vw,1.5rem); }
+.hrt-ust{ margin-top:var(--s2); font-size:.82rem; color:var(--ink-soft); }
+.hrt-dunkel .hrt-ust{ color:rgba(245,245,244,.6); }
+
+.hrt-geschult{ background:var(--ink); color:var(--paper); padding:var(--s3) 0; }
+.hrt-geschult .hrt-klein{
+  font-size:.7rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--copper-light); margin:0 0 4px;
+}
+.hrt-geschult p{ margin:0; color:rgba(245,245,244,.78); font-size:.93rem; line-height:1.6; }
+
+/* ---------- Warum jetzt ---------- */
+.hrt-zwei{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:var(--s3); margin-top:var(--s4);
+}
+.hrt-notiz{
+  padding:var(--s3); background:var(--paper);
+  border:1px solid var(--line); border-radius:var(--radius);
+}
+.hrt-dunkel .hrt-notiz{ background:var(--petrol-soft); border-color:rgba(245,245,244,.14); }
+.hrt-notiz h3{ font-size:1rem; margin:0 0 6px; color:var(--copper-dim); }
+.hrt-dunkel .hrt-notiz h3{ color:var(--copper-light); }
+.hrt-notiz p{ margin:0 0 8px; line-height:1.6; font-size:.95rem; }
+.hrt-notiz p:last-child{ margin-bottom:0; }
+
+.hrt-szenen{
+  list-style:none; margin:var(--s4) 0 0; padding:0;
+  display:grid; gap:var(--s2);
+  counter-reset:szene;
+}
+.hrt-szenen li{
+  counter-increment:szene;
+  position:relative; padding-left:38px;
+  font-size:clamp(1.05rem,2vw,1.3rem); font-weight:600;
+}
+.hrt-szenen li::before{
+  content:counter(szene); position:absolute; left:0; top:.1em;
+  width:24px; height:24px; display:grid; place-items:center;
+  font-size:.74rem; font-weight:700; color:var(--copper-dim);
+  border:1px solid var(--copper-dim); border-radius:50%;
+}
+.hrt-pointe{ font-weight:600; }
+
+.hrt-zielgruppen{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:var(--s3); margin-top:var(--s4);
+}
+.hrt-zielgruppen h3{ font-size:1rem; margin:0 0 4px; }
+.hrt-zielgruppen p{ margin:0; color:var(--ink-soft); font-size:.92rem; line-height:1.55; }
+
+/* ---------- Die sechs Module ---------- */
+.hrt-module{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:var(--s3); margin-top:var(--s4);
+}
+.hrt-modul{
+  display:flex; flex-direction:column; gap:8px;
+  padding:var(--s3); background:var(--paper-soft);
+  border:1px solid var(--line); border-radius:var(--radius);
+}
+.hrt-hell .hrt-modul{ background:var(--paper); }
+.hrt-modul-nr{
+  font-size:.78rem; font-weight:800; letter-spacing:.08em;
+  color:var(--copper-dim);
+}
+.hrt-modul h3{ font-size:1.05rem; line-height:1.3; margin:0; }
+.hrt-modul h3 span{
+  display:block; font-size:.78rem; font-weight:600;
+  color:var(--ink-soft); letter-spacing:.02em; margin-top:2px;
+}
+.hrt-modul p{ margin:0; flex:1; font-size:.92rem; line-height:1.6; color:var(--ink-soft); }
+.hrt-vertiefen{
+  align-self:flex-start; margin-top:4px;
+  min-height:44px; padding:0 2px;
+  font:inherit; font-size:.86rem; font-weight:600;
+  background:none; border:0; cursor:pointer;
+  color:var(--copper-dim);
+  border-bottom:1px solid var(--copper-dim);
+}
+.hrt-vertiefen:hover{ color:var(--ink); border-bottom-color:var(--ink); }
+
+.hrt-weg{
+  margin-top:var(--s4); padding-top:var(--s3);
+  border-top:1px solid var(--line);
+  font-size:.92rem; color:var(--ink-soft); line-height:1.8;
+}
+.hrt-weg span{
+  font-weight:700; color:var(--ink);
+}
+.hrt-weg span:not(:first-child){ margin-left:var(--s3); }
+
+/* ---------- Die fuenf Distanzen ---------- */
+.hrt-distanzen{
+  display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr);
+  gap:var(--s5); align-items:center; margin-top:var(--s4);
+}
+.hrt-ringe{ width:100%; height:auto; color:var(--copper-light); }
+.hrt-ring-nr text{ font-size:15px; font-weight:700; }
+.hrt-zonen{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s2); counter-reset:zone; }
+.hrt-zonen li{ display:flex; gap:var(--s2); align-items:flex-start; }
+.hrt-zone-nr{
+  flex:none; width:26px; height:26px; display:grid; place-items:center;
+  font-size:.76rem; font-weight:700;
+  color:var(--petrol); background:var(--copper-light); border-radius:50%;
+}
+.hrt-zonen strong{ display:block; font-size:1rem; }
+.hrt-zonen span span, .hrt-zonen div span{
+  display:block; color:rgba(245,245,244,.74); font-size:.92rem; line-height:1.55;
+}
+.hrt-grundsatz{
+  margin-top:var(--s4); padding:var(--s3);
+  background:var(--petrol-soft); border-left:3px solid var(--copper);
+  line-height:1.65;
+}
+.hrt-grundsatz strong{ display:block; color:var(--copper-light); font-size:.8rem;
+  letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px; }
+
+/* ---------- Drei Wege ---------- */
+.hrt-wege{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s3); margin-top:var(--s4); align-items:stretch;
+}
+.hrt-weg-nr{ font-size:.78rem; font-weight:700; color:var(--ink-soft); margin:0; }
+.hrt-wege article{
+  display:flex; flex-direction:column; gap:10px;
+  padding:var(--s4) var(--s3) var(--s3);
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+}
+.hrt-weg--empfohlen{ border-color:var(--copper-dim); border-width:2px; }
+.hrt-empfehlung{
+  margin:0; font-size:.76rem; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--copper-dim);
+}
+.hrt-wege h3{ font-size:1.1rem; line-height:1.3; margin:0; }
+.hrt-wege article > p{ margin:0; font-size:.92rem; line-height:1.6; color:var(--ink-soft); }
+.hrt-preis{ margin:6px 0 0 !important; }
+.hrt-preis strong{ font-size:1.6rem; line-height:1.1; display:block; }
+.hrt-preis span{ font-size:.84rem; color:var(--ink-soft); }
+.hrt-wege ul{ list-style:none; margin:4px 0 0; padding:0; flex:1; display:grid; gap:6px; }
+.hrt-wege li{ position:relative; padding-left:16px; font-size:.9rem; line-height:1.5; }
+.hrt-wege li::before{
+  content:''; position:absolute; left:0; top:.6em; width:7px; height:2px; background:var(--copper-dim);
+}
+.hrt-wege .btn{ align-self:stretch; justify-content:center; margin-top:8px; }
+
+/* ---------- Eckdaten, Videos, Kompass ---------- */
+.hrt-eckdaten{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:var(--s3); margin:var(--s4) 0 0;
+}
+.hrt-eckdaten div{ padding-top:var(--s2); border-top:2px solid var(--copper-dim); }
+.hrt-eckdaten dt{ font-size:1.7rem; font-weight:800; line-height:1; }
+.hrt-eckdaten dd{ margin:6px 0 0; font-size:.9rem; color:var(--ink-soft); line-height:1.55; }
+
+.hrt-videos{ list-style:none; margin:var(--s3) 0 0; padding:0; display:grid; gap:0; }
+.hrt-videos li{
+  display:grid; grid-template-columns:auto 1fr; gap:4px var(--s3);
+  padding:var(--s2) 0; border-top:1px solid var(--line);
+}
+.hrt-videos li:last-child{ border-bottom:1px solid var(--line); }
+.hrt-video-dauer{
+  grid-row:span 2; align-self:center;
+  font-size:.74rem; font-weight:700; color:var(--copper-dim); white-space:nowrap;
+}
+.hrt-videos strong{ font-size:1rem; }
+.hrt-videos span:not(.hrt-video-dauer){ font-size:.9rem; color:var(--ink-soft); line-height:1.55; }
+
+.hrt-kompass{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:var(--s4); margin-top:var(--s5); align-items:start;
+}
+.hrt-kompass p{ margin-top:var(--s2); line-height:1.65; color:var(--ink-soft); }
+.hrt-kompass-karte{
+  padding:var(--s3); background:var(--ink); color:var(--paper); border-radius:var(--radius);
+}
+.hrt-kompass-karte strong{ display:block; font-size:1.05rem; }
+.hrt-kompass-karte > span{ display:block; font-size:.84rem; color:rgba(245,245,244,.7); margin-bottom:var(--s2); }
+.hrt-kompass-karte ul{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.hrt-kompass-karte li{
+  font-size:.9rem; padding:7px 0; border-top:1px solid rgba(245,245,244,.14);
+}
+
+/* ---------- Tagesablauf als Zeitleiste ---------- */
+.hrt-ablauf{ list-style:none; margin:var(--s4) 0 0; padding:0; counter-reset:none; }
+.hrt-ablauf li{
+  display:grid; grid-template-columns:minmax(118px,auto) 1fr; gap:var(--s3);
+  padding:var(--s3) 0; border-top:1px solid var(--line);
+}
+.hrt-ablauf li:last-child{ border-bottom:1px solid var(--line); }
+.hrt-ablauf time{
+  font-size:clamp(1rem,1.6vw,1.2rem); font-weight:700;
+  font-variant-numeric:tabular-nums; color:var(--copper-dim);
+}
+.hrt-ablauf strong{ display:block; font-size:1.02rem; }
+.hrt-ablauf-unter{
+  display:block; font-size:.78rem; font-weight:600; color:var(--ink-soft); margin-top:1px;
+}
+.hrt-ablauf p{ margin:6px 0 0; font-size:.92rem; line-height:1.6; color:var(--ink-soft); }
+
+.hrt-preisbox{
+  margin-top:var(--s5); padding:var(--s4);
+  background:var(--paper-soft); border:1px solid var(--line); border-radius:var(--radius);
+}
+.hrt-hell .hrt-preisbox{ background:var(--paper); }
+.hrt-preisbox-titel{ margin:0; font-weight:700; }
+.hrt-preisbox ul{ list-style:none; margin:var(--s2) 0; padding:0; display:grid; gap:6px; }
+.hrt-preisbox li{ position:relative; padding-left:16px; font-size:.93rem; line-height:1.55; }
+.hrt-preisbox li::before{
+  content:''; position:absolute; left:0; top:.6em; width:7px; height:2px; background:var(--copper-dim);
+}
+
+/* ---------- Vertiefungsmodule ---------- */
+.hrt-vertiefungen{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:var(--s3); margin-top:var(--s4);
+}
+.hrt-vertiefung{
+  padding:var(--s3); background:var(--paper);
+  border:1px solid var(--line); border-radius:var(--radius);
+}
+.hrt-vertiefung h4{ font-size:1.02rem; line-height:1.3; margin:6px 0 10px; }
+.hrt-vertiefung h4 span{
+  display:block; font-size:.78rem; font-weight:600; color:var(--ink-soft); margin-top:2px;
+}
+.hrt-vertiefung ul{ list-style:none; margin:0; padding:0; display:grid; gap:5px; }
+.hrt-vertiefung li{ position:relative; padding-left:15px; font-size:.9rem; line-height:1.5; }
+.hrt-vertiefung li::before{
+  content:''; position:absolute; left:0; top:.58em; width:6px; height:2px; background:var(--copper-dim);
+}
+.hrt-ergebnis{ margin:var(--s2) 0 0; font-size:.88rem; line-height:1.55; color:var(--ink-soft); }
+.hrt-stunden{ list-style:none; margin:var(--s2) 0 0; padding:0; display:grid; gap:7px; }
+.hrt-stunden li{ display:grid; grid-template-columns:72px 1fr; gap:var(--s2); font-size:.92rem; }
+.hrt-stunden span{ font-weight:700; color:var(--copper-dim); font-variant-numeric:tabular-nums; }
+
+/* ---------- Termine ---------- */
+.hrt-termine{ list-style:none; margin:var(--s4) 0 0; padding:0; }
+.hrt-termin{
+  display:grid; grid-template-columns:minmax(130px,auto) 1fr auto auto;
+  gap:var(--s2) var(--s3); align-items:center;
+  padding:var(--s3) 0; border-top:1px solid var(--line);
+}
+.hrt-termin:last-child{ border-bottom:1px solid var(--line); }
+.hrt-termin time{ font-weight:700; font-variant-numeric:tabular-nums; color:var(--copper-dim); }
+.hrt-termin strong{ display:block; }
+.hrt-termin span{ font-size:.9rem; color:var(--ink-soft); }
+.hrt-termin-preis{ font-weight:700; }
+.hrt-leer{
+  margin:var(--s4) 0 0; padding:var(--s3);
+  background:var(--paper); border:1px dashed var(--line); border-radius:var(--radius);
+  line-height:1.6;
+}
+.hrt-wissen{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:var(--s3); margin-top:var(--s3);
+}
+.hrt-wissen h4{ font-size:.95rem; margin:0 0 4px; color:var(--copper-dim); }
+.hrt-wissen p{ margin:0; font-size:.92rem; line-height:1.6; color:var(--ink-soft); }
+
+/* ---------- Zitat, Dozent, FAQ ---------- */
+.hrt-zitat{ margin:0; max-width:36ch; }
+.hrt-zitat p{
+  margin:0; font-size:clamp(1.3rem,3vw,2rem); line-height:1.35; font-weight:600;
+}
+.hrt-zitat footer{ margin-top:var(--s2); color:rgba(245,245,244,.7); font-size:.92rem; }
+.hrt-rolle{ margin-top:6px; color:var(--copper-dim); font-weight:600; }
+.hrt-quali{ list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.hrt-quali li{ position:relative; padding-left:16px; font-size:.95rem; line-height:1.5; }
+.hrt-quali li::before{
+  content:''; position:absolute; left:0; top:.6em; width:7px; height:2px; background:var(--copper-dim);
+}
+.hrt-faq{ margin-top:var(--s4); }
+.hrt-faq-eintrag{ border-top:1px solid var(--line); }
+.hrt-faq-eintrag:last-child{ border-bottom:1px solid var(--line); }
+.hrt-faq-eintrag summary{
+  display:flex; align-items:center; justify-content:space-between; gap:var(--s2);
+  min-height:56px; padding:var(--s2) 0; cursor:pointer;
+  font-weight:600; list-style:none;
+}
+.hrt-faq-eintrag summary::-webkit-details-marker{ display:none; }
+.hrt-faq-eintrag summary::after{
+  content:''; flex:none; width:9px; height:9px;
+  border-right:2px solid var(--copper-dim); border-bottom:2px solid var(--copper-dim);
+  transform:rotate(45deg) translateY(-2px);
+  transition:transform .25s var(--ease);
+}
+.hrt-faq-eintrag[open] summary::after{ transform:rotate(-135deg) translateY(-2px); }
+.hrt-faq-eintrag p{ margin:0 0 var(--s3); max-width:65ch; line-height:1.65; color:var(--ink-soft); }
+
+/* ---------- Dialog Vertiefungsmodul ---------- */
+.hrt-dialog{
+  width:min(560px,calc(100vw - 32px));
+  padding:var(--s4); border:1px solid var(--line); border-radius:var(--radius);
+  background:var(--paper); color:var(--ink);
+}
+.hrt-dialog::backdrop{ background:rgba(10,10,10,.6); }
+.hrt-dialog h2{ font-size:1.3rem; margin:4px 0 var(--s2); }
+.hrt-dialog p{ margin:0 0 var(--s2); line-height:1.65; }
+.hrt-dialog ul{ margin:0 0 var(--s2); padding-left:18px; line-height:1.65; }
+.hrt-dialog-zu{
+  position:absolute; top:10px; right:10px;
+  width:44px; height:44px; display:grid; place-items:center;
+  background:none; border:0; cursor:pointer; color:var(--ink-soft);
+}
+.hrt-dialog-zu:hover{ color:var(--copper-dim); }
+
+/* ---------- Schmale Bildschirme ---------- */
+@media (max-width:900px){
+  .hrt-hero-raster{ grid-template-columns:1fr; gap:var(--s3); }
+  .hrt-wege{ grid-template-columns:1fr; }
+  .hrt-weg--empfohlen{ order:-1; }
+  .hrt-distanzen{ grid-template-columns:1fr; gap:var(--s3); }
+  .hrt-ringe{ max-width:280px; margin:0 auto; }
+}
+@media (max-width:620px){
+  .hrt-ablauf li{ grid-template-columns:1fr; gap:4px; }
+  .hrt-termin{ grid-template-columns:1fr; }
+  .hrt-videos li{ grid-template-columns:1fr; }
+  .hrt-video-dauer{ grid-row:auto; }
+  .hrt-merkmale{ gap:6px var(--s3); }
+}
+@media (prefers-reduced-motion:reduce){
+  .hrt-hero-marke{ animation:none; }
+  .hrt-faq-eintrag summary::after{ transition:none; }
+}

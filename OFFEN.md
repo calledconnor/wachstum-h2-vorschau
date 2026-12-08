@@ -314,3 +314,35 @@ Deshalb gibt es `werkzeuge/vorschau-bauen.py`: es schreibt eine Kopie nach
   Muster-Haftungshinweis). Fuer die schon vorher im Repo liegenden Seiten
   wurde **kein** Satz-fuer-Satz-Abgleich gemacht, weil deren Texte bereits
   ueberarbeitet waren und nicht mehr dem Live-Stand entsprechen sollen.
+
+---
+
+## D. HRT-Seite (Runde 12)
+
+### D-1 · Termine fehlen noch
+`data/hrt-termine.json` ist leer, auf der Seite steht „Neue Termine
+folgen – jetzt unverbindlich vormerken". Sobald die Termine feststehen,
+nach `docs/HRT-PFLEGE.md` eintragen. Erst dann erscheinen auch die
+`Event`-Angaben fuer Google.
+
+### D-2 · Mailadresse auf der HRT-Seite
+Alle Anfragen gehen an `info@wachstum-h2.de`, wie im Rest der Seite.
+Du wolltest die Adresse noch klaeren (siehe A-?: `info@wachstum-h2.de`
+gegen `info@wachstum-hoch-zwei.de`). Wenn sie sich aendert, steht sie
+an genau einer Stelle: `MAIL` oben in `werkzeuge/hrt-bauen.py`.
+
+### D-3 · Preise sind Startpreise aus dem Entwurf
+590 € Videokurs pro Team, 1.800 € Tagesseminar, 225 € pro Person im
+offenen Seminar, 125 € Vertiefungsmodul. Unveraendert aus Nils'
+Entwurf uebernommen, nicht gegen eine Preisliste geprueft.
+
+### D-4 · Zitat ohne Quelle
+„Ein zuverlässiger und kompetenter Anbieter." — Amt Mittelholstein.
+Steht so im Entwurf. Woher es stammt (Schreiben, Bewertung, Gespraech)
+ist nicht hinterlegt. Falls es als Referenz oeffentlich steht, waere
+eine Freigabe sinnvoll.
+
+### D-5 · Fotos stammen aus dem Entwurf
+Schulungsraum, Gebaeude: aus Nils' Entwurf herausgeloest. Aufloesung
+begrenzt (1050 px bzw. 1000 px Breite). Bessere Originale wuerden der
+Seite guttun, noetig ist es nicht.

@@ -1135,3 +1135,99 @@ Zwei Korrekturen:
 
 Geprueft: alle zehn Eintraege einzeln angefahren — jedes Bild laedt,
 erscheint, kein Alternativtext, keine HTTP-Fehler.
+
+---
+
+# Runde 12 · HRT-Seite, Startseiten-Teaser, Navigation
+
+Grundlage ist Nils' Entwurf (`referenz/hrt/HRT-Landingpage.html`, eine
+einzelne HTML-Datei mit eingebetteten Bildern) und sein Logo-Video.
+Beides liegt unveraendert im Repo, wird aber nicht ausgeliefert.
+
+## Die Seite /hrt/
+
+Neu: `public/hrt/index.html`, gebaut von `werkzeuge/hrt-bauen.py`.
+Rahmen (Kopf, Navigation, Fusszeile) kommt aus einer vorhandenen Seite,
+damit nichts doppelt gepflegt wird.
+
+Inhalt woertlich aus dem Entwurf: sechs Module, die fuenf
+Selbstschutz-Distanzen, drei Wege (Videokurs, Tagesseminar,
+Vertiefungsmodul), der Tagesablauf von 9 bis 16 Uhr, die
+Vertiefungsmodule, „Gut zu wissen", das Zitat des Amts Mittelholstein,
+der Absatz zu Nils Hadenfeld und sechs haeufige Fragen.
+
+Nichts hinzuerfunden. Zwei Abweichungen, beide gewollt:
+
+1. **Seitentitel** fuer Google um Ort ergaenzt: „HRT – Handlungs-
+   orientiertes Ressourcentraining | Wachstum² Büdelsdorf".
+2. **Termine.** Im Entwurf stehen drei Seminare mit dem Platzhalter
+   `[DATUM]`. Du hast gesagt: Termine folgen. Also steht dort jetzt
+   „Neue Termine folgen – jetzt unverbindlich vormerken" mit
+   Mail-Knopf. Das Bauskript bricht ab, falls je ein `[DATUM]` in die
+   fertige Seite geraet.
+
+## Der Kopfbereich
+
+Das Logo-Video ist **neu gerechnet**, nicht das aus dem Entwurf
+uebernommen (`werkzeuge/hrt-intro-bauen.py`): Signet und Schriftzug
+werden aus den extrahierten Bildern Einzelbild fuer Einzelbild
+aufgebaut, 90 Bilder, 3 Sekunden, dann setzt ffmpeg MP4 und WebM
+daraus zusammen. 25 KB statt 334 KB, und der Ausschnitt sitzt eng an
+der Marke statt mit viel Leerraum drumherum.
+
+Die Marke ist fuer helle Flaechen gezeichnet — das „HR" ist dunkles
+Schiefergrau. Auf dem dunklen Petrol des Kopfbereichs waere es
+unlesbar gewesen (Kontrast 1,3:1). Deshalb laeuft das Video auf
+Papierweiss und sitzt als helle Karte im dunklen Kopf, wie die weissen
+Karten im Rest der Seite. Die Marke bleibt unveraendert, nur ihr
+Untergrund ist der richtige.
+
+Bewegung: das Video laeuft **einmal**, wenn es in den Blick kommt
+(kein `autoplay`, kein Ton). Beim Scrollen tritt die Karte zurueck —
+das rechnet der Browser selbst ueber `animation-timeline: view()`,
+ohne Scroll-Listener. Die Maus zieht die Karte um hoechstens 12 px
+mit. Bei „Bewegung reduzieren" steht alles still.
+
+## Navigation und Startseite
+
+* HRT steht im Menue unter „Für Einrichtungen, Schule & Unternehmen",
+  Ferienprogramm unter „Für Privatpersonen".
+* Der auffaellige Ferienprogramm-Knopf in der Kopfzeile ist weg; er
+  stand neben vier anderen Knoepfen und war einer zu viel.
+* Auf der Startseite liegen drei Karten (HRT, Ferienprogramm, Shop)
+  ueber „Ueber uns". Inhalt aus `data/teaser.json`, eine Karte laesst
+  sich mit `"sichtbar": false` ausblenden.
+* Querverweise von `/gewaltpraevention/`, `/deeskalation-amt/` und
+  `/teamberatung/` auf die HRT-Seite.
+* `/hrt/` steht in der Sitemap (jetzt 27 Adressen).
+
+## Zwei Dinge aus dem Entwurf korrigiert
+
+* Schlusszeichen beim Zitat des Amts war ein gerades `"` statt `“`.
+* Ueber „Am Ende weiß Ihr Team, wo es weitergehen soll." fehlte die
+  Zeile „Das Ergebnis" aus dem Entwurf — ergaenzt.
+
+## Gemessen
+
+| | Ergebnis |
+|---|---|
+| HTML-Validator, alle 27 Seiten | 0 Fehler |
+| axe (Barrierefreiheit), 26 Seiten x 2 Breiten | 0 Verstoesse |
+| Lighthouse mobil `/hrt/` | Leistung 98 · Barrierefreiheit 100 · Beste Praxis 100 · SEO 100 |
+| Lighthouse PC `/hrt/` | 100 · 100 · 100 · 100 |
+| Lighthouse mobil Startseite | 94 · 100 · 100 · 100 |
+| Textabgleich gegen den Entwurf | 414 Zeilen, 17 nicht woertlich — davon 13 die `[DATUM]`-Termine, der Rest Zeilenumbrueche |
+| Tastatur | Dialog mit Enter auf, Escape zu, Fokus kehrt zum Knopf zurueck; FAQ mit Enter |
+| Bilder | alle 7 laden, alle mit Alternativtext und fester Groesse |
+| Links auf der Seite | kein `href="#"`, kein totes Ziel, kein `pages.dev` |
+
+Zwei Kontrastfehler unterwegs gefunden und behoben: die Kupferzeile
+ueber den Ueberschriften kam auf dunklem Petrol nur auf 3,09:1, der
+vom Skript gesetzte „kopieren"-Knopf sogar nur auf 1,12:1. Beide
+nutzen auf dunklen Flaechen jetzt helle Toene (7,2:1 und 9,8:1).
+
+## Pflege
+
+`docs/HRT-PFLEGE.md` erklaert, wie Termine eingetragen werden und wie
+die drei Karten auf der Startseite geaendert werden. Kurz: zwei
+JSON-Dateien aendern, zwei Skripte laufen lassen.

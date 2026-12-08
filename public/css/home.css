@@ -384,3 +384,36 @@
      zweites Loch entsteht, darf er den Rest der Spalte ausfuellen. */
   .ueberuns-text{ padding-bottom:var(--s3); }
 }
+
+/* ------------------------------------------------------------------
+   Drei Angebote direkt nach dem Hero
+   Inhalt kommt aus data/teaser.json, damit die Ferienkarte ausserhalb
+   der Saison ohne Codeaenderung verschwinden kann. Gleiche Kartenhoehe,
+   ein Knopf je Karte, auf dem Handy untereinander — keine Wischleiste
+   und keine Scroll-Animation.
+   ------------------------------------------------------------------ */
+.angebote-teaser{ background:var(--paper-soft); }
+.angebote-raster{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s3); margin-top:var(--s4); align-items:stretch;
+}
+.angebot-karte{
+  display:flex; flex-direction:column;
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  overflow:hidden;
+  transition:border-color .3s var(--ease);
+}
+.angebot-karte:hover, .angebot-karte:focus-within{ border-color:var(--copper-dim); }
+.angebot-karte-bild{ aspect-ratio:16/10; overflow:hidden; background:var(--paper-soft); }
+.angebot-karte-bild img{ width:100%; height:100%; object-fit:cover; display:block; }
+.angebot-karte-text{
+  display:flex; flex-direction:column; gap:8px;
+  padding:var(--s3); flex:1;
+}
+.angebot-karte h3{ font-size:1.08rem; line-height:1.3; margin:0; }
+.angebot-karte p{ margin:0; font-size:.92rem; line-height:1.6; color:var(--ink-soft); }
+.angebot-karte-hinweis{ font-weight:700; color:var(--ink) !important; }
+.angebot-karte .btn{ align-self:flex-start; margin-top:auto; }
+
+@media (max-width:1000px){ .angebote-raster{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:680px){ .angebote-raster{ grid-template-columns:1fr; } }

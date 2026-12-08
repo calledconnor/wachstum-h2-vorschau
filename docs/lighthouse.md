@@ -72,3 +72,21 @@ meldet: die Abdeckungsmessung ueber mehrere Seiten ist unzuverlaessig
 (sie meldet `bausteine.css` mit 0 Prozent, obwohl die Datei auf jeder
 Unterseite sichtbar wirkt). Auf so eine Messung hin Regeln zu loeschen,
 wuerde Seiten zerlegen.
+
+## /hrt/ (neu in Runde 12)
+
+| | mobil | PC |
+|---|---|---|
+| Leistung | **98** | **100** |
+| TBT | 30 ms | 0 ms |
+| LCP | 1,8 s | 0,4 s |
+| CLS | 0,018 | 0,001 |
+| Barrierefreiheit | 100 | 100 |
+| Beste Praxis | 100 | 100 |
+| SEO | 100 | 100 |
+
+Die drei verbleibenden Hinweise (CSS nicht minimiert, JS nicht
+minimiert, ungenutztes CSS) sind dieselben wie auf allen anderen
+Seiten und haengen am Testserver: er liefert unkomprimiert, Cloudflare
+liefert Brotli. Minimiert wird bewusst nicht — die Seite hat keinen
+Bauschritt, die Dateien sollen lesbar bleiben.
