@@ -1231,3 +1231,24 @@ nutzen auf dunklen Flaechen jetzt helle Toene (7,2:1 und 9,8:1).
 `docs/HRT-PFLEGE.md` erklaert, wie Termine eingetragen werden und wie
 die drei Karten auf der Startseite geaendert werden. Kurz: zwei
 JSON-Dateien aendern, zwei Skripte laufen lassen.
+
+## Nachtrag · Die Vorzeile ueber den Ueberschriften
+
+Vorher standen ueber jeder Ueberschrift gesperrte Grossbuchstaben in
+Kupfer, mit einem kurzen Strich davor: `— FÜR ALLE, DIE BERUFLICH MIT
+MENSCHEN ARBEITEN`. 72 Stellen auf allen Seiten. Genau so sieht jede
+zweite automatisch erzeugte Seite aus, und du hast es als „KI-Schrift"
+benannt.
+
+Jetzt ist es eine ruhige Vorzeile in normaler Schreibweise, 0,82 rem,
+halbfett, kupferfarben, ohne Strich: `Für alle, die beruflich mit
+Menschen arbeiten`.
+
+Der Text selbst wurde nicht angefasst. Er stand in allen Seiten schon
+richtig geschrieben da — es war allein `text-transform: uppercase` im
+CSS, das ihn in Versalien verwandelt hat. Geaendert wurden drei Regeln
+in `css/styles.css` und `css/bausteine.css`, keine einzige Seite.
+
+Kontrast geprueft: Kupfer auf Papier 5,5:1, helles Kupfer auf Petrol
+7,2:1, Weiss auf den Foto-Kopfbereichen unveraendert. axe meldet
+weiterhin null Verstoesse, der Validator null Fehler.

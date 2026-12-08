@@ -143,7 +143,6 @@
 .hrt-hell{ background:var(--paper-soft); }
 .hrt-dunkel{ background:var(--petrol); color:var(--paper); }
 .hrt-dunkel h2, .hrt-dunkel h3, .hrt-dunkel strong{ color:var(--paper); }
-.hrt-dunkel .eyebrow{ color:var(--copper-light); }
 .hrt-dunkel .hrt-absatz{ color:rgba(245,245,244,.82); }
 .hrt-absatz{ max-width:65ch; line-height:1.65; margin-top:var(--s2); }
 .hrt-unter{ margin-top:var(--s5); font-size:clamp(1.15rem,2vw,1.5rem); }
