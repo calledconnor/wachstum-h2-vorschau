@@ -1252,3 +1252,83 @@ in `css/styles.css` und `css/bausteine.css`, keine einzige Seite.
 Kontrast geprueft: Kupfer auf Papier 5,5:1, helles Kupfer auf Petrol
 7,2:1, Weiss auf den Foto-Kopfbereichen unveraendert. axe meldet
 weiterhin null Verstoesse, der Validator null Fehler.
+
+## Runde 13 · HRT-Seite: Gestaltung ueberarbeitet
+
+Du hast vier Bilder geschickt und gesagt, was nicht passt: das Hero
+soll selbst gerendert sein und sich bewegen, die sechs Module sehen
+nach Maschine aus, die Grafik soll aufgehen, die Preise sind
+langweilig, und der Rest soll mit. Kein Text wurde dabei geaendert.
+
+**Kopfbereich.** Das Video ist raus. An seiner Stelle zeichnet die
+Seite die Marke selbst: fuenf Distanzringe als SVG, die beim Laden
+nacheinander in den Kreis gezogen werden, ein Quadrat und ein Kranz
+aus Teilstrichen, der sich in zwei Minuten einmal dreht, darueber das
+Signet und der Schriftzug, der von links aufgedeckt wird. Das Ganze
+atmet langsam und folgt dem Mauszeiger um wenige Pixel. Beim Scrollen
+tritt es zurueck. Wer „weniger Bewegung" eingestellt hat, sieht alles
+still und vollstaendig.
+
+**Die sechs Module.** Statt sechs einzelner Karten jetzt ein Rahmen
+mit sechs Feldern und Haarlinien dazwischen, wie in Nils' Entwurf. In
+jedem Feld ein selbst gezeichnetes Zeichen (Herz, Wellen, Tausch,
+Sprechblasen, Schild, Ziel), die Nummer oben rechts, die englische
+Unterzeile und gross und blass dasselbe Zeichen im Hintergrund. Der
+Knopf „Vertiefungsmodul" oeffnet die Beschreibung in einem Dialog.
+Darunter der Dreischritt verstehen, ausprobieren, uebertragen.
+
+**Die fuenf Distanzen.** Die Grafik reagiert jetzt. Zeigt man auf eine
+Distanz oder springt mit der Tastatur darauf, tritt ihr Ring hervor,
+die anderen treten zurueck, die Flaeche bis dorthin faerbt sich leicht
+kupfern, und unter dem Bild steht ihr Name. Ein Klick haelt sie fest.
+Die Ziffern sitzen nicht mehr uebereinander, sondern im Abstand von 72
+Grad um die Mitte, jede mit einer Speiche zu ihrem Ring.
+
+**Die Preise.** Nach Nils: die empfohlene Karte ist umgedreht, dunkel
+statt hell, mit kupfernem Schild auf der Kante und kupfernem Knopf.
+Preis gross, Zusatz daneben statt darunter, Haken im Kreis statt
+Striche. Die anderen beiden bleiben ruhig und weiss.
+
+**Der Rest.**
+- Weg 1, 2 und 3 tragen dieselbe Pille mit Ziffer; das bindet sie an
+  die drei Karten im Abschnitt „Angebot finden".
+- Die Eckdaten stehen als Karte neben dem Text, nicht mehr als Reihe
+  darunter.
+- Die sechs Videomodule als Raster mit kupferner Oberlinie und dem
+  Zeichen ihres Moduls.
+- Der HRT-Kompass sieht aus wie das Blatt, das er beschreibt: Nummer,
+  Thema, gepunktete Zeile zum Eintragen.
+- Der Tagesablauf ist eine echte Zeitleiste mit Linie und Punkten;
+  Pausen bekommen einen kleinen offenen Punkt und treten zurueck.
+- Der Preiskasten darunter ist dunkel und schliesst den Abschnitt ab.
+- Die Raumfotos haben jetzt Bildunterschriften und ein einheitliches
+  Seitenverhaeltnis.
+- Das Zitat steht mittig und allein auf der dunklen Flaeche.
+- Der Abschluss ist zentriert, mit den Distanzringen als sehr leisem
+  Muster im Hintergrund.
+
+**Vier Fehler nebenbei behoben.**
+1. `.hrt-weg` gab es zweimal: einmal als Dreischritt unter den Modulen
+   (dreispaltiges Raster), einmal als Preiskarte. Das Raster zerlegte
+   die Preiskarten, Titel und Preise waren unsichtbar. Der Dreischritt
+   heisst jetzt `.hrt-dreischritt`.
+2. Die globale Regel `footer{...}` traf jeden `<footer>`, auch den
+   Quellenhinweis im Zitat — daraus wurde ein schwarzer Kasten. Die
+   Regel gilt jetzt nur noch fuer `footer[aria-label="Seitenfuß"]`.
+3. Die Vertiefungsmodule stylten `h4`, das Markup schreibt `h3`.
+   Deshalb klebten Titel und Unterzeile aneinander
+   („Körper & GesundheitPhysical Training"). Behoben.
+4. `.nur-lesen` stand nur in `css/home.css`, wurde aber auf der
+   HRT-Seite gebraucht — „im Bild zeigen" stand sichtbar in den
+   Zonenknoepfen. Die Regel steht jetzt in `css/styles.css`.
+
+**Kleinigkeiten.** Der Knopf „kopieren" erscheint nicht mehr neben
+Handlungsknoepfen, nur noch neben nackten Kontaktangaben. Verweise auf
+dunklen Flaechen sind unterstrichen und kupfern, also als Verweise zu
+erkennen. Aufzaehlungen tragen durchgehend Punkte statt Striche.
+
+**Geprueft.** html-validate 0 Fehler auf allen 26 Seiten, axe 0
+Verstoesse bei 390 und 1280 px, Lighthouse PC 100/100/100/100 und
+mobil 98/100/100/100 (LCP 1,8 s, CLS 0,008, TBT 0 ms). Tastatur:
+Dialog auf mit Enter, zu mit Escape, Fokus kehrt zum Knopf zurueck;
+die Distanzringe reagieren auf Fokus und Enter. Kein Konsolenfehler.

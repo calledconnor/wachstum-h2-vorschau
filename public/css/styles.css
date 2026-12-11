@@ -450,7 +450,9 @@ a:hover .photo-frame img, .service-card:hover .photo-frame img{ transform:scale(
 /* Fusszeile: vorher 96px Luft oben. Da der Markenbereich darueber ebenfalls
    fast schwarz ist, entstand unten ein 160px hoher leerer schwarzer Balken
    ohne erkennbare Trennung. Jetzt knapper und mit sichtbarer Naht. */
-footer{
+/* Nur der Seitenfuss. Vorher traf diese Regel jeden <footer>, auch
+   den Quellenhinweis in einem <blockquote>. */
+footer[aria-label="Seitenfuß"]{
   background:var(--ink-deep); color:rgba(245,245,244,.5);
   padding-top:clamp(36px,4.5vw,56px);
   border-top:1px solid rgba(245,245,244,.14);
@@ -464,9 +466,9 @@ footer{
 .footer-col ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
 .footer-col a{ font-size:.86rem; color:rgba(245,245,244,.7); transition:color .2s ease; }
 .footer-col a:hover{ color:var(--paper); }
-footer .foot-bottom{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--s3); padding:var(--s4) 0; border-top:1px solid var(--line-dark); font-size:.8rem; }
-footer .foot-social{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line-dark); border-radius:var(--radius); color:rgba(245,245,244,.82); transition:border-color .2s ease, color .2s ease; }
-footer .foot-social:hover{ border-color:var(--copper-light); color:var(--copper-light); }
+footer[aria-label="Seitenfuß"] .foot-bottom{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--s3); padding:var(--s4) 0; border-top:1px solid var(--line-dark); font-size:.8rem; }
+footer[aria-label="Seitenfuß"] .foot-social{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line-dark); border-radius:var(--radius); color:rgba(245,245,244,.82); transition:border-color .2s ease, color .2s ease; }
+footer[aria-label="Seitenfuß"] .foot-social:hover{ border-color:var(--copper-light); color:var(--copper-light); }
 .foot-social-row{ display:flex; gap:var(--s2); }
 
 /* ============================================================
@@ -546,7 +548,7 @@ textarea.field-input{ resize:vertical; min-height:120px; }
 /* Fusszeilen-Links: Textgroesse bleibt, die Trefferflaeche waechst */
 .footer-col ul li{ margin:0; }
 .footer-col ul li a{ display:inline-flex; align-items:center; min-height:44px; padding:2px 0; }
-footer .foot-social .icon{ width:19px; height:19px; }
+footer[aria-label="Seitenfuß"] .foot-social .icon{ width:19px; height:19px; }
 .foot-bottom{ gap:var(--s2); }
 
 /* Brotkrumen */
@@ -675,3 +677,11 @@ button[type=submit], input[type=submit]{ min-height:44px; }
 .photo-loop img[src*="deeskalation-stopp"]        { object-position:50% 46%; }
 .photo-loop img[src*="fortbildung-wh2-weste"]     { object-position:60% 42%; }
 .photo-loop img[src*="fortbildung-gruppe"]        { object-position:50% 42%; }
+
+/* ---------- Nur fuer Vorleseprogramme ----------
+   Stand frueher in home.css. Jetzt global, weil mehrere Seiten
+   Schaltflaechen haben, deren Zweck man sieht, aber nicht liest. */
+.nur-lesen{
+  position:absolute; width:1px; height:1px;
+  overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}

@@ -346,3 +346,10 @@ eine Freigabe sinnvoll.
 Schulungsraum, Gebaeude: aus Nils' Entwurf herausgeloest. Aufloesung
 begrenzt (1050 px bzw. 1000 px Breite). Bessere Originale wuerden der
 Seite guttun, noetig ist es nicht.
+
+### D-6 · Kein Foto von Nils Hadenfeld
+Der Abschnitt „Ihr Dozent" hat kein Portraet, weil im Projekt keines
+liegt und Nils' Entwurf keines enthaelt. Ein ruhiges Portraitfoto
+(hoch, mindestens 900 px breit) wuerde den Abschnitt deutlich
+aufwerten. Ablegen unter `public/assets/hrt/nils.webp`, dann in
+`werkzeuge/hrt-bauen.py` im Abschnitt `#dozent` einsetzen.

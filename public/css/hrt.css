@@ -7,6 +7,7 @@
    darin gehalten ist.
    ================================================================== */
 .hrt-hero,
+#modell,
 #distanzen,
 #referenzen,
 #beratung{
@@ -26,34 +27,68 @@
   display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
   gap:clamp(24px,4vw,56px); align-items:center;
 }
+/* ---------- Die lebende Marke im Kopfbereich ----------
+   Frueher lief hier ein Video. Jetzt zeichnet der Browser dasselbe
+   selbst: fuenf Ringe - es sind die fuenf Selbstschutz-Distanzen, um
+   die es auf dieser Seite geht - ziehen sich von innen nach aussen,
+   das Signet kommt heran, der Schriftzug wird von links aufgedeckt.
+   Danach atmen die Ringe langsam und folgen der Maus. Null Bytes
+   Nutzlast, und bei "Bewegung reduzieren" steht alles still. */
 .hrt-hero-marke{
   position:relative;
+  display:grid; justify-items:center; align-content:center;
+  gap:clamp(10px,1.4vw,18px);
   --zx:0px; --zy:0px;
   translate:var(--zx) var(--zy);
-  transition:translate .45s cubic-bezier(.16,1,.3,1);
+  transition:translate .55s cubic-bezier(.16,1,.3,1);
 }
-/* Die Marke ist fuer helle Flaechen gezeichnet. Sie sitzt deshalb auf
-   einer Papierflaeche im dunklen Kopf, genau wie die weissen Karten im
-   Rest der Seite. Die Flaeche hat denselben Ton wie das Video, beides
-   geht nahtlos ineinander ueber. */
-.hrt-hero-video{
-  background:var(--paper);
-  padding:clamp(16px,2.2vw,30px) clamp(18px,2.6vw,34px);
-  border-radius:var(--radius);
+.hrt-signet{
+  position:relative;
+  width:min(100%,380px); aspect-ratio:1;
+  display:grid; place-items:center;
 }
-.hrt-hero-video video{
-  width:100%; height:auto; display:block;
-  aspect-ratio:1200 / 304;
-  border-radius:0;
+.hrt-ringe-svg{
+  position:absolute; inset:0; width:100%; height:100%;
+  fill:none; overflow:visible;
+  translate:calc(var(--zx) * 1.6) calc(var(--zy) * 1.6);
 }
-/* Die Wortmarke steht fuer Suchmaschinen und Vorlesesoftware im
-   Dokument. Sichtbar ist sie nicht: das Video zeigt sie bereits. */
+.hrt-ring{
+  stroke:var(--copper);
+  stroke-width:1;
+  opacity:calc(.5 - var(--i) * .07);
+  vector-effect:non-scaling-stroke;
+}
+.hrt-signet-rand{ stroke:rgba(247,237,219,.5); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.hrt-quadrat{ stroke:rgba(245,245,244,.13); stroke-width:1; vector-effect:non-scaling-stroke; }
+.hrt-teilstriche path{ stroke:rgba(245,245,244,.2); stroke-width:1; vector-effect:non-scaling-stroke; }
+.hrt-teilstriche{ transform-origin:50% 50%; }
+.hrt-signet-bild{
+  position:relative; width:33%; height:auto; display:block;
+  translate:calc(var(--zx) * -.4) calc(var(--zy) * -.4);
+}
 .hrt-wortmarke{
-  position:absolute; width:1px; height:1px;
-  overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+  width:min(86%,330px); height:auto; display:block;
 }
-/* Auf dem dunklen Petrol erreicht --copper-dim nur 3,09:1. Der helle
-   Kupferton kommt dort auf 6,2:1. */
+
+@media (prefers-reduced-motion:no-preference){
+  .hrt-ringe-svg{ animation:hrtAtmen 11s ease-in-out infinite; }
+  @keyframes hrtAtmen{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.018); } }
+  .hrt-ring{
+    stroke-dasharray:var(--umfang);
+    animation:hrtRingZeichnen 1s cubic-bezier(.2,.75,.3,1) both;
+    animation-delay:calc(var(--i) * .13s);
+  }
+  @keyframes hrtRingZeichnen{
+    from{ stroke-dashoffset:var(--umfang); opacity:0; }
+  }
+  .hrt-teilstriche{ animation:hrtDrehen 120s linear infinite; }
+  @keyframes hrtDrehen{ to{ transform:rotate(360deg); } }
+  .hrt-signet-bild{ animation:hrtSignetAuf .85s cubic-bezier(.16,1,.3,1) both .3s; }
+  @keyframes hrtSignetAuf{ from{ opacity:0; scale:.86; } }
+  .hrt-wortmarke{ animation:hrtWortAuf 1.1s cubic-bezier(.2,.75,.3,1) both .62s; }
+  @keyframes hrtWortAuf{ from{ clip-path:inset(0 100% 0 0); } to{ clip-path:inset(0 0 0 0); } }
+}
+
 .hrt-hero .eyebrow,
 .hrt-dunkel .eyebrow{ color:var(--copper-light); }
 
@@ -73,6 +108,7 @@
   line-height:1.12; letter-spacing:-.02em; max-width:19ch;
   margin-top:6px;
 }
+.hrt-hero h1 em{ font-style:normal; color:var(--copper-light); }
 .hrt-lead{
   margin-top:var(--s2); max-width:52ch;
   color:rgba(245,245,244,.82); line-height:1.6;
@@ -94,8 +130,8 @@
 }
 .hrt-merkmale li{ position:relative; padding-left:16px; }
 .hrt-merkmale li::before{
-  content:''; position:absolute; left:0; top:.62em;
-  width:7px; height:2px; background:var(--copper);
+  content:''; position:absolute; left:0; top:.52em;
+  width:6px; height:6px; border-radius:50%; background:var(--copper);
 }
 
 /* Beim Scrollen tritt das Logo zurueck, die Ueberschrift nach vorn.
@@ -146,6 +182,10 @@
 .hrt-dunkel .hrt-absatz{ color:rgba(245,245,244,.82); }
 .hrt-absatz{ max-width:65ch; line-height:1.65; margin-top:var(--s2); }
 .hrt-unter{ margin-top:var(--s5); font-size:clamp(1.15rem,2vw,1.5rem); }
+/* Steht eine Vorzeile darueber, gehoert der Abstand vor die Vorzeile. */
+.eyebrow + .hrt-unter{ margin-top:0; }
+.hrt-wegkopf + .eyebrow,
+.hrt-videos + .eyebrow{ margin-top:var(--s5); }
 .hrt-ust{ margin-top:var(--s2); font-size:.82rem; color:var(--ink-soft); }
 .hrt-dunkel .hrt-ust{ color:rgba(245,245,244,.6); }
 
@@ -197,187 +237,487 @@
 .hrt-zielgruppen p{ margin:0; color:var(--ink-soft); font-size:.92rem; line-height:1.55; }
 
 /* ---------- Die sechs Module ---------- */
+/* ---------- Die sechs Module ----------
+   Aufbau aus Nils' Entwurf: ein Rahmen, sechs Felder, duenne
+   Trennlinien statt sechs einzelner Kaesten. Jedes Feld traegt sein
+   Zeichen zweimal - klein oben und gross und blass im Hintergrund.
+   Beim Zeigen zeichnet sich das grosse Zeichen nach. */
+.hrt-symbole{ position:absolute; width:0; height:0; overflow:hidden; }
+/* Regeln auf <symbol> erreichen die Kopie im <use> nicht. Erbbare
+   Eigenschaften schon - also stehen sie am umgebenden <svg>. */
+.hrt-modul-zeichen svg,
+.hrt-modul-schatten{
+  fill:none; stroke:currentColor; stroke-width:1.5;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.hrt-modul-schatten{ stroke-width:1; }
 .hrt-module{
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:var(--s3); margin-top:var(--s4);
+  display:grid; grid-template-columns:repeat(3,1fr);
+  margin-top:var(--s4);
+  border:1px solid rgba(245,245,244,.16);
+  border-radius:var(--radius);
+  overflow:hidden;
 }
 .hrt-modul{
-  display:flex; flex-direction:column; gap:8px;
-  padding:var(--s3); background:var(--paper-soft);
-  border:1px solid var(--line); border-radius:var(--radius);
+  position:relative; isolation:isolate; overflow:hidden;
+  display:flex; flex-direction:column; gap:10px;
+  padding:clamp(20px,2.4vw,30px);
+  border-right:1px solid rgba(245,245,244,.16);
+  border-bottom:1px solid rgba(245,245,244,.16);
+  transition:background .25s var(--ease);
 }
-.hrt-hell .hrt-modul{ background:var(--paper); }
+.hrt-modul:nth-child(3n){ border-right:0; }
+.hrt-modul:nth-child(n+4){ border-bottom:0; }
+.hrt-modul:hover,
+.hrt-modul:focus-within{ background:rgba(245,245,244,.035); }
+
+/* Das Zeichen oben: kupferner Strich in einem kupfernen Feld. */
+.hrt-modul-zeichen{
+  width:40px; height:40px; display:grid; place-items:center;
+  border:1px solid rgba(232,99,31,.45);
+  border-radius:var(--radius);
+  color:var(--copper-light);
+}
+.hrt-modul-zeichen svg{ width:21px; height:21px; }
+
+/* Dasselbe Zeichen gross und blass. Es haengt unten rechts halb aus
+   dem Feld heraus, genau wie im Entwurf. */
+.hrt-modul-schatten{
+  position:absolute; z-index:-1; right:-26px; bottom:-30px;
+  width:150px; height:150px;
+  color:rgba(245,245,244,.055);
+  transition:color .3s var(--ease), transform .5s var(--ease);
+}
+.hrt-modul:hover .hrt-modul-schatten,
+.hrt-modul:focus-within .hrt-modul-schatten{
+  color:rgba(232,99,31,.14);
+  transform:translate(-6px,-6px) rotate(-3deg);
+}
 .hrt-modul-nr{
-  font-size:.78rem; font-weight:800; letter-spacing:.08em;
-  color:var(--copper-dim);
+  position:absolute; top:clamp(20px,2.4vw,30px); right:clamp(20px,2.4vw,30px);
+  font-size:.78rem; font-weight:700; letter-spacing:.06em;
+  /* .4 ergab nur 3,61:1 auf Petrol. .62 bringt 7,0:1. */
+  color:rgba(245,245,244,.62);
 }
-.hrt-modul h3{ font-size:1.05rem; line-height:1.3; margin:0; }
+.hrt-modul h3{ font-size:1.08rem; line-height:1.3; margin:6px 0 0; color:var(--paper); }
 .hrt-modul h3 span{
-  display:block; font-size:.78rem; font-weight:600;
-  color:var(--ink-soft); letter-spacing:.02em; margin-top:2px;
+  display:block; font-size:.8rem; font-weight:500;
+  color:rgba(245,245,244,.5); margin-top:3px;
 }
-.hrt-modul p{ margin:0; flex:1; font-size:.92rem; line-height:1.6; color:var(--ink-soft); }
+.hrt-modul p{ margin:0; flex:1; font-size:.93rem; line-height:1.62; color:rgba(245,245,244,.78); }
 .hrt-vertiefen{
-  align-self:flex-start; margin-top:4px;
-  min-height:44px; padding:0 2px;
-  font:inherit; font-size:.86rem; font-weight:600;
+  align-self:flex-start; margin-top:6px;
+  display:inline-flex; align-items:center; gap:9px;
+  min-height:44px; padding:0;
+  font:inherit; font-size:.88rem; font-weight:600;
   background:none; border:0; cursor:pointer;
-  color:var(--copper-dim);
-  border-bottom:1px solid var(--copper-dim);
+  color:var(--copper-light);
 }
-.hrt-vertiefen:hover{ color:var(--ink); border-bottom-color:var(--ink); }
+.hrt-plus{
+  width:22px; height:22px; flex:none; position:relative;
+  border:1px solid currentColor; border-radius:50%;
+  transition:background .2s var(--ease), color .2s var(--ease);
+}
+.hrt-plus::before, .hrt-plus::after{
+  content:""; position:absolute; inset:50% 5px auto 5px;
+  height:1px; background:currentColor;
+}
+.hrt-plus::after{ inset:5px auto 5px 50%; width:1px; height:auto; }
+.hrt-vertiefen:hover .hrt-plus{ background:var(--copper); color:var(--petrol); }
+.hrt-vertiefen:hover{ color:var(--paper); }
 
-.hrt-weg{
-  margin-top:var(--s4); padding-top:var(--s3);
-  border-top:1px solid var(--line);
-  font-size:.92rem; color:var(--ink-soft); line-height:1.8;
+/* Der Dreischritt unter dem Raster. */
+.hrt-dreischritt{
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:var(--s3);
+  margin:var(--s4) 0 0; padding:var(--s3) 0 0;
+  border-top:1px solid rgba(245,245,244,.16);
+  list-style:none;
+  font-size:.92rem; line-height:1.6; color:rgba(245,245,244,.7);
+  counter-reset:schritt;
 }
-.hrt-weg span{
-  font-weight:700; color:var(--ink);
+.hrt-dreischritt li{ counter-increment:schritt; position:relative; padding-left:30px; }
+.hrt-dreischritt li::before{
+  content:counter(schritt); position:absolute; left:0; top:-1px;
+  width:21px; height:21px; display:grid; place-items:center;
+  font-size:.7rem; font-weight:700; color:var(--copper-light);
+  border:1px solid rgba(232,99,31,.5); border-radius:50%;
 }
-.hrt-weg span:not(:first-child){ margin-left:var(--s3); }
+.hrt-dreischritt strong{ color:var(--paper); display:block; }
 
-/* ---------- Die fuenf Distanzen ---------- */
+/* ---------- Die fuenf Distanzen ----------
+   Das Bild reagiert: zeigt man auf eine Distanz, tritt ihr Ring hervor
+   und die anderen treten zurueck. Der Inhalt steht vollstaendig in der
+   Liste daneben, das Bild ist die Zugabe. */
 .hrt-distanzen{
-  display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr);
-  gap:var(--s5); align-items:center; margin-top:var(--s4);
+  display:grid; grid-template-columns:minmax(0,390px) minmax(0,1fr);
+  gap:clamp(24px,4vw,64px); align-items:center; margin-top:var(--s4);
 }
-.hrt-ringe{ width:100%; height:auto; color:var(--copper-light); }
-.hrt-ring-nr text{ font-size:15px; font-weight:700; }
-.hrt-zonen{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s2); counter-reset:zone; }
-.hrt-zonen li{ display:flex; gap:var(--s2); align-items:flex-start; }
+.hrt-ringbild{ margin:0; position:relative; }
+.hrt-ringe{
+  width:100%; height:auto; display:block;
+  fill:none; stroke:var(--copper-light); overflow:visible;
+}
+.hrt-ring-zone{
+  stroke-width:1;
+  opacity:calc(.28 + var(--nah,0) * .55);
+  transform-origin:50% 50%;
+  transition:opacity .3s var(--ease), stroke-width .3s var(--ease), scale .45s var(--ease);
+  vector-effect:non-scaling-stroke;
+}
+.hrt-speiche{
+  stroke:var(--copper-light); stroke-width:1; opacity:.12;
+  transition:opacity .3s var(--ease), stroke-width .3s var(--ease);
+}
+.hrt-speiche.ist-aktiv{ opacity:.7; stroke-width:1.5; }
+.hrt-ringbild[data-aktiv] .hrt-speiche{ opacity:.06; }
+.hrt-ringbild[data-aktiv] .hrt-speiche.ist-aktiv{ opacity:.7; }
+.hrt-ring-zone.ist-aktiv{ fill:rgba(232,99,31,.11); }
+.hrt-ring-marke circle{ fill:var(--petrol); stroke-width:1; opacity:.55; transition:opacity .3s var(--ease); }
+.hrt-ring-marke text{
+  fill:var(--copper-light); stroke:none; font-size:13px; font-weight:700;
+  opacity:.65; transition:fill .3s var(--ease), opacity .3s var(--ease);
+}
+.hrt-mitte circle{ fill:rgba(247,237,219,.1); stroke:rgba(247,237,219,.65); stroke-width:1; }
+.hrt-mitte path{ stroke:rgba(247,237,219,.8); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+
+/* hervorgehoben */
+.hrt-ringbild[data-aktiv] .hrt-ring-zone{ opacity:.16; }
+.hrt-ringbild[data-aktiv] .hrt-ring-marke circle{ opacity:.2; }
+.hrt-ringbild[data-aktiv] .hrt-ring-marke text{ opacity:.25; }
+.hrt-ring-zone.ist-aktiv{ opacity:1; stroke:var(--copper); stroke-width:2.5; scale:1.03; }
+.hrt-ring-marke.ist-aktiv circle{ opacity:1; fill:var(--copper); stroke:var(--copper); }
+.hrt-ring-marke.ist-aktiv text{ opacity:1; fill:var(--petrol); }
+.hrt-ringbild-text{
+  margin-top:var(--s2); text-align:center;
+  font-size:.86rem; color:rgba(245,245,244,.6);
+  min-height:1.5em;
+}
+.hrt-ringbild[data-aktiv] .hrt-ringbild-text{ color:var(--copper-light); font-weight:600; }
+
+.hrt-zonen{ list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+.hrt-zone{
+  width:100%; display:flex; gap:var(--s2); align-items:flex-start;
+  padding:12px 14px; text-align:left;
+  font:inherit; color:inherit; cursor:pointer;
+  background:none; border:0; border-left:2px solid transparent;
+  border-radius:var(--radius);
+  transition:background .22s var(--ease), border-color .22s var(--ease);
+}
+.hrt-zone:hover,
+.hrt-zone:focus-visible{ background:rgba(245,245,244,.05); border-left-color:var(--copper); }
+.hrt-zone[aria-current]{ background:rgba(232,99,31,.1); border-left-color:var(--copper); }
 .hrt-zone-nr{
   flex:none; width:26px; height:26px; display:grid; place-items:center;
   font-size:.76rem; font-weight:700;
   color:var(--petrol); background:var(--copper-light); border-radius:50%;
 }
-.hrt-zonen strong{ display:block; font-size:1rem; }
-.hrt-zonen span span, .hrt-zonen div span{
+.hrt-zone-text strong{ display:block; font-size:1rem; color:var(--paper); }
+.hrt-zone-text > span{
   display:block; color:rgba(245,245,244,.74); font-size:.92rem; line-height:1.55;
 }
+@media (prefers-reduced-motion:reduce){
+  .hrt-ring-zone, .hrt-zone, .hrt-speiche,
+  .hrt-ring-marke circle, .hrt-ring-marke text{ transition:none; }
+  .hrt-ring-zone.ist-aktiv{ scale:1; }
+}
+
 .hrt-grundsatz{
   margin-top:var(--s4); padding:var(--s3);
   background:var(--petrol-soft); border-left:3px solid var(--copper);
   line-height:1.65;
 }
-.hrt-grundsatz strong{ display:block; color:var(--copper-light); font-size:.8rem;
-  letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px; }
+.hrt-grundsatz strong{ display:block; color:var(--copper-light); font-size:.86rem;
+  font-weight:700; margin-bottom:4px; }
 
-/* ---------- Drei Wege ---------- */
+/* ---------- Drei Wege ----------
+   Nach Nils: die empfohlene Karte ist umgedreht, dunkel statt hell,
+   und traegt ihr Schild auf der Kante. Die beiden anderen bleiben
+   ruhig. Kein Countdown, keine Knappheit, nur ein klarer Hinweis,
+   womit die meisten anfangen. */
 .hrt-wege{
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:var(--s3); margin-top:var(--s4); align-items:stretch;
+  gap:var(--s3); margin-top:calc(var(--s4) + 10px); align-items:stretch;
 }
-.hrt-weg-nr{ font-size:.78rem; font-weight:700; color:var(--ink-soft); margin:0; }
 .hrt-wege article{
-  display:flex; flex-direction:column; gap:10px;
+  position:relative; isolation:isolate;
+  display:flex; flex-direction:column; gap:12px;
   padding:var(--s4) var(--s3) var(--s3);
-  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  background:#fff; border:1px solid var(--line); border-radius:4px;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
 }
-.hrt-weg--empfohlen{ border-color:var(--copper-dim); border-width:2px; }
-.hrt-empfehlung{
-  margin:0; font-size:.76rem; font-weight:700; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--copper-dim);
+.hrt-wege article:hover{ box-shadow:0 14px 34px rgba(20,20,20,.1); }
+@media (prefers-reduced-motion:no-preference){
+  .hrt-wege article:hover{ transform:translateY(-4px); }
 }
-.hrt-wege h3{ font-size:1.1rem; line-height:1.3; margin:0; }
+
+/* Die empfohlene Karte */
+.hrt-wege .hrt-weg--empfohlen{
+  /* Die beiden Farbwerte umdefinieren, dann stimmen alle Regeln
+     darunter von selbst: heller Text, helle Haarlinien. */
+  --ink-soft:rgba(245,245,244,.78);
+  --line:rgba(245,245,244,.16);
+  background:var(--ink); border-color:var(--ink); color:var(--paper);
+}
+.hrt-weg--empfohlen::after{
+  /* Ein feiner kupferner Schimmer am oberen Rand, kein Leuchten. */
+  content:''; position:absolute; inset:0 0 auto; height:3px; z-index:0;
+  background:linear-gradient(90deg, var(--copper), var(--copper-light));
+  border-radius:4px 4px 0 0;
+}
+/* Der Klassenselektor allein verliert gegen ".hrt-wege article > p",
+   deshalb hier mit dem Elternteil davor. */
+.hrt-wege .hrt-empfehlung{
+  position:absolute; top:-13px; left:var(--s3); z-index:3; margin:0;
+  padding:5px 12px; border-radius:999px;
+  background:var(--copper-dim); color:#fff;
+  font-size:.74rem; font-weight:700; line-height:1.2;
+}
+.hrt-weg-nr{ margin:0; font-size:.8rem; font-weight:700; color:var(--copper-dim); }
+.hrt-weg--empfohlen .hrt-weg-nr{ color:var(--copper-light); }
+.hrt-wege h3{ font-size:1.18rem; line-height:1.3; margin:0; }
 .hrt-wege article > p{ margin:0; font-size:.92rem; line-height:1.6; color:var(--ink-soft); }
-.hrt-preis{ margin:6px 0 0 !important; }
-.hrt-preis strong{ font-size:1.6rem; line-height:1.1; display:block; }
+
+.hrt-preis{
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 9px;
+  margin:4px 0 0 !important; padding-top:var(--s2);
+  border-top:1px solid var(--line);
+}
+.hrt-preis strong{ font-size:2.1rem; line-height:1; letter-spacing:-.02em; }
+.hrt-weg--empfohlen .hrt-preis strong{ color:var(--paper); }
 .hrt-preis span{ font-size:.84rem; color:var(--ink-soft); }
-.hrt-wege ul{ list-style:none; margin:4px 0 0; padding:0; flex:1; display:grid; gap:6px; }
-.hrt-wege li{ position:relative; padding-left:16px; font-size:.9rem; line-height:1.5; }
+
+.hrt-wege ul{ list-style:none; margin:2px 0 0; padding:0; flex:1; display:grid; gap:9px; align-content:start; }
+.hrt-wege li{ position:relative; padding-left:27px; font-size:.91rem; line-height:1.5; }
 .hrt-wege li::before{
-  content:''; position:absolute; left:0; top:.6em; width:7px; height:2px; background:var(--copper-dim);
+  /* Haken im Kreis, selbst gezeichnet und im Stylesheet mitgeliefert. */
+  content:''; position:absolute; left:0; top:1px; width:18px; height:18px;
+  border-radius:50%; background:rgba(168,68,19,.12) center/11px no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23A84413' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-.hrt-wege .btn{ align-self:stretch; justify-content:center; margin-top:8px; }
+.hrt-weg--empfohlen li::before{
+  background-color:rgba(240,133,74,.16);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23F0854A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.hrt-wege .btn{ align-self:stretch; justify-content:center; margin-top:10px; }
+.hrt-weg--empfohlen .btn-primary{ background:var(--copper); color:var(--ink); }
+.hrt-weg--empfohlen .btn-primary:hover{ background:var(--copper-light); }
 
-/* ---------- Eckdaten, Videos, Kompass ---------- */
+/* ---------- Weg-Marke ----------
+   Die Pille mit der Ziffer steht ueber Weg 1, 2 und 3 und bindet die
+   drei Abschnitte an die drei Karten im Abschnitt "Angebot finden". */
+.hrt-wegmarke{
+  display:inline-flex; align-items:center; gap:11px; margin:0 0 var(--s2);
+  padding:6px 18px 6px 6px; border-radius:999px;
+  background:rgba(168,68,19,.09);
+}
+.hrt-dunkel .hrt-wegmarke{ background:rgba(240,133,74,.13); }
+.hrt-wegmarke-nr{
+  width:34px; height:34px; flex:none; display:grid; place-items:center;
+  border-radius:50%; background:var(--copper-dim); color:#fff;
+  font-size:1rem; font-weight:800;
+}
+.hrt-wegmarke-text{ display:block; font-size:.95rem; font-weight:700; line-height:1.25; }
+.hrt-wegmarke-text span{
+  display:block; font-size:.74rem; font-weight:700; color:var(--copper-dim);
+}
+.hrt-dunkel .hrt-wegmarke-text span{ color:var(--copper-light); }
+
+/* ---------- Eckdaten als Karte ---------- */
+.hrt-wegkopf{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px);
+  gap:clamp(24px,4vw,64px); align-items:start;
+}
+.hrt-wegkopf > div > .hrt-absatz{ margin-left:0; }
 .hrt-eckdaten{
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:var(--s3); margin:var(--s4) 0 0;
+  margin:0; padding:0 var(--s3);
+  background:#fff; border:1px solid var(--line); border-radius:4px;
 }
-.hrt-eckdaten div{ padding-top:var(--s2); border-top:2px solid var(--copper-dim); }
-.hrt-eckdaten dt{ font-size:1.7rem; font-weight:800; line-height:1; }
-.hrt-eckdaten dd{ margin:6px 0 0; font-size:.9rem; color:var(--ink-soft); line-height:1.55; }
+.hrt-hell .hrt-eckdaten{ background:var(--paper); }
+.hrt-eckdaten div{
+  display:grid; grid-template-columns:minmax(96px,auto) 1fr;
+  gap:var(--s2) var(--s3); align-items:baseline;
+  padding:var(--s3) 0; border-top:1px solid var(--line);
+}
+.hrt-eckdaten div:first-child{ border-top:0; }
+.hrt-eckdaten dt{ font-size:1.9rem; font-weight:800; line-height:1; letter-spacing:-.02em; }
+.hrt-eckdaten dd{ margin:0; font-size:.92rem; color:var(--ink-soft); line-height:1.55; }
 
-.hrt-videos{ list-style:none; margin:var(--s3) 0 0; padding:0; display:grid; gap:0; }
+/* ---------- Die sechs Videomodule ----------
+   Als Raster mit kupferner Oberlinie, wie in der Vorlage, dazu das
+   Zeichen des Moduls aus dem Sprite. */
+.hrt-videos{
+  list-style:none; margin:var(--s3) 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s3) var(--s3);
+}
 .hrt-videos li{
-  display:grid; grid-template-columns:auto 1fr; gap:4px var(--s3);
-  padding:var(--s2) 0; border-top:1px solid var(--line);
+  display:grid; align-content:start; gap:6px;
+  padding:var(--s2) 0 0; border-top:2px solid var(--copper-dim);
 }
-.hrt-videos li:last-child{ border-bottom:1px solid var(--line); }
-.hrt-video-dauer{
-  grid-row:span 2; align-self:center;
-  font-size:.74rem; font-weight:700; color:var(--copper-dim); white-space:nowrap;
+.hrt-video-kopf{ display:flex; align-items:center; gap:9px; }
+.hrt-video-zeichen{
+  width:19px; height:19px; flex:none; color:var(--copper-dim);
+  fill:none; stroke:currentColor; stroke-width:1.5;
+  stroke-linecap:round; stroke-linejoin:round;
 }
-.hrt-videos strong{ font-size:1rem; }
-.hrt-videos span:not(.hrt-video-dauer){ font-size:.9rem; color:var(--ink-soft); line-height:1.55; }
+.hrt-video-dauer{ font-size:.75rem; font-weight:700; color:var(--copper-dim); }
+.hrt-videos strong{ font-size:1rem; line-height:1.35; }
+.hrt-videos li > span{ font-size:.9rem; color:var(--ink-soft); line-height:1.55; }
 
+/* ---------- Der HRT-Kompass ----------
+   Eine Karte, die aussieht wie das Blatt, das sie beschreibt: Nummer,
+   Thema, und rechts eine gepunktete Zeile zum Eintragen. */
 .hrt-kompass{
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:var(--s4); margin-top:var(--s5); align-items:start;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:var(--s4); margin-top:var(--s5); align-items:center;
 }
 .hrt-kompass p{ margin-top:var(--s2); line-height:1.65; color:var(--ink-soft); }
 .hrt-kompass-karte{
-  padding:var(--s3); background:var(--ink); color:var(--paper); border-radius:var(--radius);
+  padding:var(--s3); background:#fff;
+  border:1px solid var(--line); border-radius:4px;
+  box-shadow:0 10px 30px rgba(20,20,20,.06);
 }
-.hrt-kompass-karte strong{ display:block; font-size:1.05rem; }
-.hrt-kompass-karte > span{ display:block; font-size:.84rem; color:rgba(245,245,244,.7); margin-bottom:var(--s2); }
-.hrt-kompass-karte ul{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.hrt-kompass-kopf{
+  display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+  gap:4px 16px; margin:0 0 var(--s2) !important;
+  padding-bottom:var(--s2); border-bottom:2px solid var(--ink);
+}
+.hrt-kompass-kopf strong{ font-size:1.05rem; }
+.hrt-kompass-kopf span{ font-size:.78rem; color:var(--ink-soft); }
+.hrt-kompass-karte ul{ list-style:none; margin:0; padding:0; display:grid; }
 .hrt-kompass-karte li{
-  font-size:.9rem; padding:7px 0; border-top:1px solid rgba(245,245,244,.14);
+  display:grid; grid-template-columns:28px minmax(0,auto) minmax(40px,1fr);
+  align-items:baseline; gap:10px;
+  font-size:.92rem; padding:10px 0; border-bottom:1px solid var(--line);
+}
+.hrt-kompass-karte li:last-child{ border-bottom:0; }
+.hrt-kompass-nr{ font-weight:800; color:var(--copper-dim); font-size:.84rem; }
+.hrt-kompass-linie{ border-bottom:1px dotted rgba(20,20,20,.3); }
+
+/* ---------- Die Raeume ----------
+   Drei Fotos gleicher Hoehe mit einer Zeile darunter, damit man
+   weiss, was man sieht. Beim Zeigen hebt sich das Bild leicht. */
+.hrt-raeume figure{ margin:0; }
+.hrt-raeume img{
+  width:100%; aspect-ratio:4/3; object-fit:cover; display:block;
+  border-radius:4px;
+  transition:transform .5s var(--ease);
+}
+.hrt-raeume figure{ overflow:hidden; border-radius:4px; }
+@media (prefers-reduced-motion:no-preference){
+  .hrt-raeume figure:hover img{ transform:scale(1.035); }
+}
+.hrt-raeume figcaption{
+  margin-top:10px; font-size:.84rem; line-height:1.5; color:var(--ink-soft);
 }
 
-/* ---------- Tagesablauf als Zeitleiste ---------- */
-.hrt-ablauf{ list-style:none; margin:var(--s4) 0 0; padding:0; counter-reset:none; }
+/* ---------- Tagesablauf als Zeitleiste ----------
+   Eine durchgehende Linie mit einem Punkt je Programmpunkt. Pausen
+   bekommen einen kleinen offenen Punkt und treten zurueck. */
+.hrt-ablauf{ list-style:none; margin:var(--s4) 0 0; padding:0; }
 .hrt-ablauf li{
-  display:grid; grid-template-columns:minmax(118px,auto) 1fr; gap:var(--s3);
-  padding:var(--s3) 0; border-top:1px solid var(--line);
+  position:relative;
+  display:grid; grid-template-columns:minmax(104px,auto) 26px 1fr; gap:0 var(--s2);
+  padding:var(--s3) 0;
 }
-.hrt-ablauf li:last-child{ border-bottom:1px solid var(--line); }
+.hrt-ablauf li::before{
+  /* die Linie */
+  content:''; position:absolute; top:0; bottom:0;
+  left:calc(104px + var(--s2) + 12px); width:1px; background:var(--line);
+}
+.hrt-ablauf li:first-child::before{ top:50%; }
+.hrt-ablauf li:last-child::before{ bottom:50%; }
+.hrt-ablauf li::after{
+  /* der Punkt */
+  content:''; position:absolute; top:calc(var(--s3) + .45em);
+  left:calc(104px + var(--s2) + 7px);
+  width:11px; height:11px; border-radius:50%;
+  background:var(--copper-dim); box-shadow:0 0 0 4px var(--paper);
+}
+.hrt-hell .hrt-ablauf li::after{ box-shadow:0 0 0 4px var(--paper); }
+.hrt-ablauf .ist-pause::after{
+  width:9px; height:9px; left:calc(104px + var(--s2) + 8px);
+  background:var(--paper); border:1.5px solid var(--line);
+}
 .hrt-ablauf time{
-  font-size:clamp(1rem,1.6vw,1.2rem); font-weight:700;
-  font-variant-numeric:tabular-nums; color:var(--copper-dim);
+  grid-column:1; justify-self:end; padding-top:.1em;
+  font-size:clamp(.95rem,1.5vw,1.1rem); font-weight:700;
+  font-variant-numeric:tabular-nums; color:var(--copper-dim); white-space:nowrap;
 }
+.hrt-ablauf li > div{ grid-column:3; }
+.hrt-ablauf .ist-pause time{ color:var(--ink-soft); font-weight:600; }
+.hrt-ablauf .ist-pause strong{ font-weight:600; color:var(--ink-soft); }
 .hrt-ablauf strong{ display:block; font-size:1.02rem; }
 .hrt-ablauf-unter{
-  display:block; font-size:.78rem; font-weight:600; color:var(--ink-soft); margin-top:1px;
+  display:block; font-size:.78rem; font-weight:600; color:var(--copper-dim); margin-top:2px;
 }
-.hrt-ablauf p{ margin:6px 0 0; font-size:.92rem; line-height:1.6; color:var(--ink-soft); }
+.hrt-ablauf p{ margin:7px 0 0; font-size:.92rem; line-height:1.6; color:var(--ink-soft); max-width:62ch; }
 
+/* ---------- Der Preiskasten unter dem Ablauf ----------
+   Dunkel wie die empfohlene Karte, damit der Abschluss eines langen
+   hellen Abschnitts sitzt. */
 .hrt-preisbox{
+  --ink-soft:rgba(245,245,244,.78);
+  --line:rgba(245,245,244,.16);
   margin-top:var(--s5); padding:var(--s4);
-  background:var(--paper-soft); border:1px solid var(--line); border-radius:var(--radius);
+  background:var(--ink); color:var(--paper);
+  border:1px solid var(--ink); border-radius:4px;
 }
-.hrt-hell .hrt-preisbox{ background:var(--paper); }
-.hrt-preisbox-titel{ margin:0; font-weight:700; }
-.hrt-preisbox ul{ list-style:none; margin:var(--s2) 0; padding:0; display:grid; gap:6px; }
-.hrt-preisbox li{ position:relative; padding-left:16px; font-size:.93rem; line-height:1.55; }
+.hrt-hell .hrt-preisbox{ background:var(--ink); }
+.hrt-preisbox-titel{ margin:0 0 var(--s2); font-weight:700; font-size:1.05rem; }
+.hrt-preisbox .hrt-preis{ padding-top:var(--s2); border-top:1px solid rgba(245,245,244,.16); }
+.hrt-preisbox ul{ list-style:none; margin:var(--s3) 0; padding:0; display:grid; gap:9px; }
+.hrt-preisbox li{ position:relative; padding-left:27px; font-size:.93rem; line-height:1.5; }
 .hrt-preisbox li::before{
-  content:''; position:absolute; left:0; top:.6em; width:7px; height:2px; background:var(--copper-dim);
+  content:''; position:absolute; left:0; top:1px; width:18px; height:18px;
+  border-radius:50%; background:rgba(240,133,74,.16) center/11px no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23F0854A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
+.hrt-preisbox .btn-primary{ background:var(--copper); color:var(--ink); }
+.hrt-preisbox .btn-primary:hover{ background:var(--copper-light); }
 
-/* ---------- Vertiefungsmodule ---------- */
+/* ---------- Vertiefungsmodule ----------
+   Sechs Karten, jede mit ihrer Modulnummer oben und dem Ergebnis
+   unten abgesetzt. Frueher zielten diese Regeln auf h4, das Markup
+   schreibt aber h3 - deshalb klebten Titel und Unterzeile aneinander. */
 .hrt-vertiefungen{
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
   gap:var(--s3); margin-top:var(--s4);
 }
 .hrt-vertiefung{
-  padding:var(--s3); background:var(--paper);
-  border:1px solid var(--line); border-radius:var(--radius);
+  display:flex; flex-direction:column;
+  padding:var(--s3); background:#fff;
+  border:1px solid var(--line); border-radius:4px;
+  transition:box-shadow .35s var(--ease);
 }
-.hrt-vertiefung h4{ font-size:1.02rem; line-height:1.3; margin:6px 0 10px; }
-.hrt-vertiefung h4 span{
-  display:block; font-size:.78rem; font-weight:600; color:var(--ink-soft); margin-top:2px;
+.hrt-vertiefung:hover{ box-shadow:0 12px 28px rgba(20,20,20,.07); }
+.hrt-vertiefung .hrt-modul-nr{
+  position:static; display:block; margin:0 0 2px;
+  font-size:.82rem; font-weight:800; color:var(--copper-dim);
 }
-.hrt-vertiefung ul{ list-style:none; margin:0; padding:0; display:grid; gap:5px; }
-.hrt-vertiefung li{ position:relative; padding-left:15px; font-size:.9rem; line-height:1.5; }
+.hrt-vertiefung h3{ font-size:1.05rem; line-height:1.3; margin:0 0 12px; }
+.hrt-vertiefung h3 span{
+  display:block; margin-top:3px;
+  font-size:.78rem; font-weight:600; color:var(--ink-soft);
+}
+.hrt-vertiefung ul{ list-style:none; margin:0; padding:0; display:grid; gap:7px; flex:1; align-content:start; }
+.hrt-vertiefung li{ position:relative; padding-left:17px; font-size:.9rem; line-height:1.5; }
 .hrt-vertiefung li::before{
-  content:''; position:absolute; left:0; top:.58em; width:6px; height:2px; background:var(--copper-dim);
+  content:''; position:absolute; left:0; top:.52em;
+  width:6px; height:6px; border-radius:50%; background:var(--copper-dim);
 }
-.hrt-ergebnis{ margin:var(--s2) 0 0; font-size:.88rem; line-height:1.55; color:var(--ink-soft); }
-.hrt-stunden{ list-style:none; margin:var(--s2) 0 0; padding:0; display:grid; gap:7px; }
-.hrt-stunden li{ display:grid; grid-template-columns:72px 1fr; gap:var(--s2); font-size:.92rem; }
+.hrt-ergebnis{
+  margin:var(--s3) 0 0 !important; padding-left:12px;
+  border-left:2px solid var(--copper-dim);
+  font-size:.88rem; line-height:1.55; color:var(--ink-soft);
+}
+.hrt-ergebnis strong{ color:var(--ink); }
+.hrt-stunden{ list-style:none; margin:var(--s2) 0 0; padding:0; display:grid; gap:9px; }
+.hrt-stunden li{
+  display:grid; grid-template-columns:76px 1fr; gap:var(--s2);
+  font-size:.92rem; padding-bottom:9px; border-bottom:1px solid var(--line);
+}
+.hrt-stunden li:last-child{ border-bottom:0; padding-bottom:0; }
 .hrt-stunden span{ font-weight:700; color:var(--copper-dim); font-variant-numeric:tabular-nums; }
 
 /* ---------- Termine ---------- */
@@ -405,17 +745,32 @@
 .hrt-wissen p{ margin:0; font-size:.92rem; line-height:1.6; color:var(--ink-soft); }
 
 /* ---------- Zitat, Dozent, FAQ ---------- */
-.hrt-zitat{ margin:0; max-width:36ch; }
-.hrt-zitat p{
-  margin:0; font-size:clamp(1.3rem,3vw,2rem); line-height:1.35; font-weight:600;
+/* Das Zitat steht allein auf der dunklen Flaeche, mittig. Die
+   Anfuehrungszeichen stehen schon im Text, deshalb kein zweites
+   grosses Zeichen als Schmuck. */
+.hrt-zitat{
+  position:relative; margin:0 auto; max-width:min(92%,18em); text-align:center;
 }
-.hrt-zitat footer{ margin-top:var(--s2); color:rgba(245,245,244,.7); font-size:.92rem; }
+.hrt-zitat p{
+  position:relative; margin:0;
+  font-size:clamp(1.5rem,3.4vw,2.4rem); line-height:1.3; font-weight:600;
+  letter-spacing:-.01em;
+}
+.hrt-zitat footer{
+  margin-top:var(--s3); color:rgba(245,245,244,.72); font-size:.92rem;
+}
+.hrt-zitat footer::before{
+  content:''; display:block; width:40px; height:2px; margin:0 auto var(--s2);
+  background:var(--copper);
+}
 .hrt-rolle{ margin-top:6px; color:var(--copper-dim); font-weight:600; }
 .hrt-quali{ list-style:none; margin:0; padding:0; display:grid; gap:7px; }
 .hrt-quali li{ position:relative; padding-left:16px; font-size:.95rem; line-height:1.5; }
 .hrt-quali li::before{
-  content:''; position:absolute; left:0; top:.6em; width:7px; height:2px; background:var(--copper-dim);
+  content:''; position:absolute; left:0; top:.5em;
+  width:6px; height:6px; border-radius:50%; background:var(--copper-dim);
 }
+.hrt-quali{ grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:9px var(--s3); }
 .hrt-faq{ margin-top:var(--s4); }
 .hrt-faq-eintrag{ border-top:1px solid var(--line); }
 .hrt-faq-eintrag:last-child{ border-bottom:1px solid var(--line); }
@@ -452,21 +807,52 @@
 .hrt-dialog-zu:hover{ color:var(--copper-dim); }
 
 /* ---------- Schmale Bildschirme ---------- */
+@media (max-width:1000px){
+  .hrt-videos{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
 @media (max-width:900px){
   .hrt-hero-raster{ grid-template-columns:1fr; gap:var(--s3); }
   .hrt-wege{ grid-template-columns:1fr; }
   .hrt-weg--empfohlen{ order:-1; }
   .hrt-distanzen{ grid-template-columns:1fr; gap:var(--s3); }
-  .hrt-ringe{ max-width:280px; margin:0 auto; }
+  .hrt-ringe{ max-width:300px; margin:0 auto; }
+  .hrt-wegkopf{ grid-template-columns:1fr; gap:var(--s3); }
 }
 @media (max-width:620px){
   .hrt-ablauf li{ grid-template-columns:1fr; gap:4px; }
   .hrt-termin{ grid-template-columns:1fr; }
-  .hrt-videos li{ grid-template-columns:1fr; }
-  .hrt-video-dauer{ grid-row:auto; }
+  .hrt-videos{ grid-template-columns:1fr; gap:var(--s2); }
   .hrt-merkmale{ gap:6px var(--s3); }
+  .hrt-eckdaten div{ grid-template-columns:1fr; gap:4px; padding:var(--s2) 0; }
+  .hrt-kompass-karte li{ grid-template-columns:24px 1fr; }
+  .hrt-kompass-linie{ display:none; }
 }
 @media (prefers-reduced-motion:reduce){
   .hrt-hero-marke{ animation:none; }
   .hrt-faq-eintrag summary::after{ transition:none; }
 }
+
+/* ---------- Abschluss: persoenliche Beratung ----------
+   Mittig gesetzt, mit den Distanzringen als sehr leisem Muster im
+   Hintergrund. Das schliesst den Bogen zum Kopfbereich. */
+#beratung{ position:relative; overflow:hidden; text-align:center; }
+#beratung::before{
+  content:''; position:absolute; inset:-30% -10% auto 50%;
+  translate:-50% 0; aspect-ratio:1; width:min(900px,120%);
+  background:repeating-radial-gradient(circle at 50% 50%,
+    transparent 0 58px, rgba(232,99,31,.1) 58px 59px);
+  opacity:.5; pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 35%, transparent 72%);
+          mask-image:radial-gradient(circle at 50% 50%, #000 35%, transparent 72%);
+}
+#beratung .wrap{ position:relative; }
+#beratung .hrt-absatz{ margin-left:auto; margin-right:auto; }
+#beratung .hrt-hero-aktion{ justify-content:center; }
+
+/* Verweise auf dunklen Flaechen muessen als Verweise zu erkennen sein. */
+.hrt-dunkel a:not(.btn){
+  color:var(--copper-light);
+  text-decoration:underline; text-underline-offset:3px;
+  text-decoration-thickness:1px;
+}
+.hrt-dunkel a:not(.btn):hover{ color:var(--paper); }

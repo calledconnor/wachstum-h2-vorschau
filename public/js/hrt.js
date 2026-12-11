@@ -1,29 +1,13 @@
 /* ------------------------------------------------------------------
-   HRT-Seite: zwei kleine Dinge, mehr braucht die Seite nicht.
-   1. Das Vertiefungsmodul-Fenster (ein echtes <dialog>, deshalb
-      bedient der Browser Escape, Fokusfalle und Hintergrund selbst).
-   2. Der aktive Punkt in der Ankernavigation.
+   HRT-Seite. Die Marke im Kopfbereich und die Ringe zeichnet CSS,
+   hier steht nur, was ohne Skript nicht geht:
+   1. Der Kopfbereich folgt dem Zeiger.
+   2. Das Vertiefungsmodul klappt in der Karte auf.
+   3. Die Distanzringe reagieren auf Zeigen und Tastatur.
+   4. Der aktive Punkt in der Ankernavigation.
    ------------------------------------------------------------------ */
 (function () {
   var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* --- 0. Das Logo-Video laeuft genau einmal, wenn es zu sehen ist ---
-     Kein autoplay-Attribut: das startet auf manchen Geraeten schon beim
-     Laden und gilt als unerwuenschte Bewegung. Hier startet es erst,
-     wenn der Kopfbereich wirklich im Bild ist, und haelt danach auf dem
-     letzten Bild. Wer weniger Bewegung eingestellt hat, sieht nur das
-     Standbild. */
-  var film = document.querySelector('video[data-einmal]');
-  if (film && !ruhig && 'IntersectionObserver' in window) {
-    var gestartet = false;
-    new IntersectionObserver(function (e, beob) {
-      if (!e[0].isIntersecting || gestartet) return;
-      gestartet = true;
-      var v = film.play();
-      if (v && v.catch) v.catch(function () {});   /* Browser darf ablehnen */
-      beob.disconnect();
-    }, { threshold: 0.35 }).observe(film);
-  }
 
   /* --- 0b. Der Kopfbereich folgt dem Zeiger ---
      Eine einzige Bewegung, auf ein Element begrenzt und auf 6 Pixel
@@ -38,8 +22,8 @@
       requestAnimationFrame(function () {
         laeuft = false;
         var r = kopf.getBoundingClientRect();
-        zx = ((e.clientX - r.left) / r.width - .5) * 12;
-        zy = ((e.clientY - r.top) / r.height - .5) * 8;
+        zx = ((e.clientX - r.left) / r.width - .5) * 14;
+        zy = ((e.clientY - r.top) / r.height - .5) * 10;
         marke.style.setProperty('--zx', zx.toFixed(1) + 'px');
         marke.style.setProperty('--zy', zy.toFixed(1) + 'px');
       });
@@ -71,6 +55,46 @@
     /* Klick auf die Flaeche daneben schliesst */
     dialog.addEventListener('click', function (e) {
       if (e.target === dialog) dialog.close();
+    });
+  }
+
+  /* --- 1b. Die fuenf Distanzen ---
+     Zeigen, Tippen oder Tastatur hebt einen Ring hervor. Ohne Skript
+     bleibt die Liste vollstaendig lesbar, nur die Hervorhebung fehlt. */
+  var ringbild = document.querySelector('[data-ringbild]');
+  var zonen = document.querySelectorAll('.hrt-zone');
+  if (ringbild && zonen.length) {
+    var name = ringbild.querySelector('[data-zonenname]');
+    var ruhe = name ? name.textContent : '';
+    var setzen = function (nr) {
+      zonen.forEach(function (z) {
+        var an = z.dataset.zone === nr;
+        if (an) z.setAttribute('aria-current', 'true'); else z.removeAttribute('aria-current');
+      });
+      ringbild.querySelectorAll('[data-zone]').forEach(function (e) {
+        e.classList.toggle('ist-aktiv', e.dataset.zone === nr);
+      });
+      if (nr) ringbild.setAttribute('data-aktiv', nr); else ringbild.removeAttribute('data-aktiv');
+      if (name) {
+        var treffer = document.querySelector('.hrt-zone[data-zone="' + nr + '"] strong');
+        name.textContent = nr && treffer ? treffer.textContent : ruhe;
+      }
+    };
+    /* "fest" merkt sich die angeklickte Zone. Zeigen blendet nur
+       vorübergehend eine andere ein; danach kehrt die feste zurück. */
+    var fest = '';
+    zonen.forEach(function (z) {
+      z.addEventListener('mouseenter', function () { setzen(z.dataset.zone); });
+      z.addEventListener('focus', function () { setzen(z.dataset.zone); });
+      z.addEventListener('click', function () {
+        fest = fest === z.dataset.zone ? '' : z.dataset.zone;
+        setzen(fest || z.dataset.zone);
+      });
+    });
+    var liste = zonen[0].closest('ol');
+    liste.addEventListener('mouseleave', function () { setzen(fest); });
+    liste.addEventListener('focusout', function (e) {
+      if (!liste.contains(e.relatedTarget)) setzen(fest);
     });
   }
 

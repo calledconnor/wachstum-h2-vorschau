@@ -100,7 +100,8 @@ nichts.
 
 | Was | Woher |
 |---|---|
-| Logo-Video im Kopfbereich | `werkzeuge/hrt-intro-bauen.py` — zeichnet aus Signet und Schriftzug 90 Einzelbilder und laesst ffmpeg MP4 und WebM daraus machen. Nur noetig, wenn sich das Logo aendert. |
+| Marke im Kopfbereich | Kein Video mehr. Die Distanzringe zeichnet `werkzeuge/hrt-bauen.py` als SVG direkt in die Seite, Signet und Schriftzug liegen als Bilddateien daneben. |
+| Helle Fassung des Schriftzugs | `werkzeuge/hrt-marke-bauen.py` — hellt die Buchstaben auf die Farben auf, die Nils in seinem eigenen Logo-Video benutzt (Creme `#F7EDDB`, Unterzeile `#C1CBCC`), und baut daraus auch das Teilen-Bild `og/hrt-og.jpg`. Nur noetig, wenn sich das Logo aendert. |
 | Fotos und Logos | `werkzeuge/hrt-medien.py` — loest die Bilder aus Nils' Entwurf heraus und legt sie in drei Groessen ab. |
 | Eintrag in der Navigation | `werkzeuge/navigation-aktualisieren.py` — setzt HRT in allen Seiten ins Menue. |
 | Texte der Module, Distanzen, Ablauf, FAQ | stehen als Konstanten oben in `werkzeuge/hrt-bauen.py`. Wortlaut aus dem Entwurf, nicht erfunden. |

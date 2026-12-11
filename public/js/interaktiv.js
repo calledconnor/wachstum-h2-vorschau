@@ -125,7 +125,10 @@
 
   /* ---------- 4. Kontaktdaten kopieren ---------- */
   document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach(function (a) {
+    /* Nur neben nackten Kontaktangaben, nicht neben Handlungsknoepfen:
+       dort will man schreiben, nicht die Adresse abschreiben. */
     if (a.closest('footer') || a.dataset.kopieren === 'nein') return;
+    if (a.classList.contains('btn')) return;
     var wert = a.getAttribute('href').replace(/^(mailto:|tel:)/, '').split('?')[0];
     if (!wert) return;
     var b = document.createElement('button');
