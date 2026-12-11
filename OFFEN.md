@@ -353,3 +353,8 @@ liegt und Nils' Entwurf keines enthaelt. Ein ruhiges Portraitfoto
 (hoch, mindestens 900 px breit) wuerde den Abschnitt deutlich
 aufwerten. Ablegen unter `public/assets/hrt/nils.webp`, dann in
 `werkzeuge/hrt-bauen.py` im Abschnitt `#dozent` einsetzen.
+
+Seit Runde 14 steht an der Stelle ein sichtbarer Platzhalter im
+Hochformat mit der Zeile „Portraetfoto folgt" (`.hrt-portraet-fehlt`).
+Er faellt auf, verspricht nichts und verschwindet, sobald das Foto da
+ist.

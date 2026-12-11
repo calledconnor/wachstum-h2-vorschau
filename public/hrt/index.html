@@ -306,26 +306,11 @@
     <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
 </svg>
 <header class="hrt-hero" id="top">
-  <div class="wrap hrt-hero-raster">
-    <div class="hrt-hero-text">
-      <div class="breadcrumb"><a href="/">Home</a> <svg class="icon" style="width:.7em;height:.7em"><use href="#i-chevron"/></svg> HRT</div>
-      <span class="eyebrow">Für alle, die beruflich mit Menschen arbeiten</span>
-      <h1>Sicher im Umgang mit Menschen – <em>auch wenn es schwierig wird.</em></h1>
-      <p class="hrt-lead">HRT verbindet Bewegung, Gespräch und praktisches Üben. Für Teams in Ämtern und
-        Betrieben genauso wie für einzelne Menschen, die mehr Ruhe und Klarheit in schwierigen
-        Situationen wollen.</p>
-      <p class="hrt-hero-aktion">
-        <a class="btn btn-primary" href="#auswahl">Passendes Angebot finden <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="hrt-tel" href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>
-      </p>
-      <ul class="hrt-merkmale">
-        <li>Online oder vor Ort</li>
-        <li>Vor Ort für Teams bis rund 20 Personen</li>
-        <li>Ohne Vorkenntnisse</li>
-      </ul>
-    </div>
-    <div class="hrt-hero-marke">
-      <div class="hrt-signet" data-buehne>
+  <!-- Zwei Ebenen hinter dem Text: die Distanzringe, die sich langsam
+       drehen, und darueber die Logo-Animation von Nils. Beide liegen auf
+       demselben Petrol wie der Kopfbereich, deshalb sieht man keine
+       Kante. Beim Scrollen bewegen sie sich verschieden schnell. -->
+  <div class="hrt-hero-grund" aria-hidden="true">
         <svg class="hrt-ringe-svg" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
       <circle class="hrt-signet-rand" cx="300" cy="300" r="99"/>
       <circle class="hrt-ring" style="--i:0; --umfang:741.4" cx="300" cy="300" r="118"/>
@@ -336,27 +321,45 @@
       <rect class="hrt-quadrat" x="217" y="217" width="166" height="166"/>
       <g class="hrt-teilstriche"><path d="M574.0 300.0L590.0 300.0"/><path d="M564.7 370.9L572.4 373.0"/><path d="M537.3 437.0L544.2 441.0"/><path d="M493.7 493.7L499.4 499.4"/><path d="M437.0 537.3L441.0 544.2"/><path d="M370.9 564.7L373.0 572.4"/><path d="M300.0 574.0L300.0 590.0"/><path d="M229.1 564.7L227.0 572.4"/><path d="M163.0 537.3L159.0 544.2"/><path d="M106.3 493.7L100.6 499.4"/><path d="M62.7 437.0L55.8 441.0"/><path d="M35.3 370.9L27.6 373.0"/><path d="M26.0 300.0L10.0 300.0"/><path d="M35.3 229.1L27.6 227.0"/><path d="M62.7 163.0L55.8 159.0"/><path d="M106.3 106.3L100.6 100.6"/><path d="M163.0 62.7L159.0 55.8"/><path d="M229.1 35.3L227.0 27.6"/><path d="M300.0 26.0L300.0 10.0"/><path d="M370.9 35.3L373.0 27.6"/><path d="M437.0 62.7L441.0 55.8"/><path d="M493.7 106.3L499.4 100.6"/><path d="M537.3 163.0L544.2 159.0"/><path d="M564.7 229.1L572.4 227.0"/></g>
         </svg>
-        <img class="hrt-signet-bild" src="/assets/hrt/signet.webp" alt=""
-             width="600" height="600" decoding="async" fetchpriority="high"
-             srcset="/assets/hrt/signet-480.webp 480w, /assets/hrt/signet.webp 600w"
-             sizes="200px">
-      </div>
-      <img class="hrt-wortmarke" src="/assets/hrt/hrt-schriftzug-hell.webp"
-           alt="HRTraining – Handlungsorientiertes Ressourcentraining"
-           width="2154" height="600" decoding="async" fetchpriority="high"
-           srcset="/assets/hrt/hrt-schriftzug-hell-480.webp 480w, /assets/hrt/hrt-schriftzug-hell-800.webp 800w, /assets/hrt/hrt-schriftzug-hell-1200.webp 1200w, /assets/hrt/hrt-schriftzug-hell.webp 2154w"
-           sizes="(max-width: 900px) 78vw, 400px">
+  </div>
+  <div class="hrt-hero-film" aria-hidden="true">
+    <!-- Kein autoplay-Attribut: das Skript startet den Film nur, wenn
+         der Besucher keine reduzierte Bewegung eingestellt hat. Sonst
+         bleibt das Standbild stehen, das ohnehin das fertige Logo
+         zeigt. -->
+    <video class="hrt-film" data-film muted playsinline preload="metadata"
+           width="848" height="480" poster="/assets/hrt/marke-poster.webp">
+      <source src="/assets/hrt/marke.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap hrt-hero-raster">
+    <div class="hrt-hero-text">
+      <div class="breadcrumb"><a href="/">Home</a> <svg class="icon" style="width:.7em;height:.7em"><use href="#i-chevron"/></svg> HRT</div>
+      <span class="eyebrow">Für alle, die beruflich mit Menschen arbeiten</span>
+      <h1>Sicher im Umgang mit Menschen – <em>auch wenn es schwierig wird.</em></h1>
+      <p class="hrt-lead">HRT verbindet Bewegung, Gespräch und praktisches Üben. Für Teams in Ämtern und
+        Betrieben genauso wie für einzelne Menschen, die mehr Ruhe und Klarheit in schwierigen
+        Situationen wollen.</p>
+      <p class="hrt-hero-aktion">
+        <a class="btn btn-primary" href="#auswahl">Passendes Angebot finden <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="hrt-tel" href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>
+      </p>
+      <ul class="hrt-merkmale">
+        <li>Online oder vor Ort</li>
+        <li>Vor Ort für Teams bis rund 20 Personen</li>
+        <li>Ohne Vorkenntnisse</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hrt-hero-fuss">
+    <div class="wrap">
+      <p class="hrt-klein">Bereits geschult</p>
+      <p class="hrt-geschult-liste">Ordnungsamt Rendsburg · Jobcenter Flensburg ·
+        Sozialer Dienst Kieler Umland · Bewährungshilfe Rendsburg · Brücke Rendsburg · THW</p>
     </div>
   </div>
 </header>
 
-<section class="hrt-geschult">
-  <div class="wrap">
-    <h2 class="hrt-klein">Bereits geschult</h2>
-    <p>Ordnungsamt Rendsburg · Jobcenter Flensburg · Sozialer Dienst Kieler Umland ·
-       Bewährungshilfe Rendsburg · Brücke Rendsburg · THW</p>
-  </div>
-</section>
 <nav class="hrt-anker" aria-label="Abschnitte dieser Seite">
   <div class="wrap">
     <ul>
@@ -489,24 +492,25 @@
     <div class="hrt-distanzen">
       <figure class="hrt-ringbild" data-ringbild>
         <svg class="hrt-ringe" viewBox="0 0 440 440" aria-hidden="true" focusable="false">
-    <line class="hrt-speiche" data-zone="1" x1="220" y1="220" x2="220.0" y2="24.0"/>
-    <line class="hrt-speiche" data-zone="2" x1="220" y1="220" x2="370.3" y2="171.2"/>
-    <line class="hrt-speiche" data-zone="3" x1="220" y1="220" x2="290.5" y2="317.1"/>
-    <line class="hrt-speiche" data-zone="4" x1="220" y1="220" x2="171.8" y2="286.3"/>
-    <line class="hrt-speiche" data-zone="5" x1="220" y1="220" x2="176.3" y2="205.8"/>
+    <circle class="hrt-band" data-zone="1" cx="220" cy="220" r="177" stroke-width="38"/>
+    <circle class="hrt-band" data-zone="2" cx="220" cy="220" r="139" stroke-width="38"/>
+    <circle class="hrt-band" data-zone="3" cx="220" cy="220" r="101" stroke-width="38"/>
+    <circle class="hrt-band" data-zone="4" cx="220" cy="220" r="64" stroke-width="36"/>
+    <circle class="hrt-band" data-zone="5" cx="220" cy="220" r="23" stroke-width="46"/>
     <circle class="hrt-ring-zone" data-zone="1" cx="220" cy="220" r="196"/>
     <circle class="hrt-ring-zone" data-zone="2" cx="220" cy="220" r="158"/>
     <circle class="hrt-ring-zone" data-zone="3" cx="220" cy="220" r="120"/>
     <circle class="hrt-ring-zone" data-zone="4" cx="220" cy="220" r="82"/>
     <circle class="hrt-ring-zone" data-zone="5" cx="220" cy="220" r="46"/>
-    <g class="hrt-ring-marke" data-zone="1"><circle cx="220.0" cy="24.0" r="14"/><text x="220.0" y="29.0" text-anchor="middle">1</text></g>
-    <g class="hrt-ring-marke" data-zone="2"><circle cx="370.3" cy="171.2" r="14"/><text x="370.3" y="176.2" text-anchor="middle">2</text></g>
-    <g class="hrt-ring-marke" data-zone="3"><circle cx="290.5" cy="317.1" r="14"/><text x="290.5" y="322.1" text-anchor="middle">3</text></g>
-    <g class="hrt-ring-marke" data-zone="4"><circle cx="171.8" cy="286.3" r="14"/><text x="171.8" y="291.3" text-anchor="middle">4</text></g>
-    <g class="hrt-ring-marke" data-zone="5"><circle cx="176.3" cy="205.8" r="14"/><text x="176.3" y="210.8" text-anchor="middle">5</text></g>
+    <line class="hrt-strahl" x1="220" y1="220" x2="377.5" y2="78.1"/>
+    <g class="hrt-ring-marke" data-zone="1"><circle cx="365.7" cy="88.9" r="15"/><text x="365.7" y="93.9" text-anchor="middle">1</text></g>
+    <g class="hrt-ring-marke" data-zone="2"><circle cx="337.4" cy="114.3" r="15"/><text x="337.4" y="119.3" text-anchor="middle">2</text></g>
+    <g class="hrt-ring-marke" data-zone="3"><circle cx="309.2" cy="139.7" r="15"/><text x="309.2" y="144.7" text-anchor="middle">3</text></g>
+    <g class="hrt-ring-marke" data-zone="4"><circle cx="280.9" cy="165.1" r="15"/><text x="280.9" y="170.1" text-anchor="middle">4</text></g>
+    <g class="hrt-ring-marke" data-zone="5"><circle cx="254.2" cy="189.2" r="15"/><text x="254.2" y="194.2" text-anchor="middle">5</text></g>
           <g class="hrt-mitte">
-            <circle cx="220" cy="220" r="26"/>
-            <path d="M220 206v28M209 214h22M213 234l7-9 7 9"/>
+            <circle cx="220" cy="220" r="27"/>
+            <path d="M220 205v29M208 214h24M212 234l8-9 8 9"/>
           </g>
         </svg>
         <figcaption class="hrt-ringbild-text" data-zonenname>Sie stehen in der Mitte</figcaption>
@@ -677,6 +681,10 @@
     <p class="hrt-absatz">Handlungsorientiertes Ressourcentraining verbindet Bewegung, Gespräch und
       praktisches Üben. An einem Tag durchläuft Ihr Team alle sechs Bereiche – vom eigenen Körper über
       Stress und Emotionen bis zu Kommunikation, Selbstschutz und dem persönlichen nächsten Schritt.</p>
+    <!-- Zeitleiste links, Preiskasten rechts. Der Kasten bleibt beim
+         Scrollen stehen, solange die Zeitleiste laeuft: so ist der
+         Preis die ganze Zeit zu sehen und der Abschnitt wird kuerzer. -->
+    <div class="hrt-tagesraster">
     <ol class="hrt-ablauf">
         <li><time>09:00 – 09:15</time>
           <div><strong>Ankommen und Standortbestimmung</strong><p>Erwartungen, Anliegen aus dem Arbeitsalltag</p></div></li>
@@ -712,6 +720,7 @@
         <li>Danach gezielt mit Vertiefungsmodulen weitermachen</li>
       </ul>
       <a class="btn btn-primary" href="mailto:info@wachstum-h2.de?subject=HRT-Tagesseminar%20anfragen">Tagesseminar anfragen</a>
+    </div>
     </div>
   </div>
 </section>
@@ -799,8 +808,11 @@
   <div class="wrap">
     <span class="eyebrow">Termine</span>
     <h2>Nächste offene Seminare</h2>
-      <p class="hrt-leer">Neue Termine folgen – jetzt unverbindlich vormerken. <a href="mailto:info@wachstum-h2.de?subject=Vormerkung%20offenes%20HRT-Seminar">Per Mail vormerken</a></p>
-    <p class="hrt-ust">Preise pro Person.</p>
+      <div class="hrt-leer">
+        <p>Neue Termine folgen – jetzt unverbindlich vormerken.</p>
+        <p><a class="btn btn-outline" href="mailto:info@wachstum-h2.de?subject=Vormerkung%20offenes%20HRT-Seminar" data-kopieren="nein">Per Mail vormerken</a></p>
+        <p class="hrt-ust">Preise pro Person.</p>
+      </div>
 
     <h3 class="hrt-unter">Gut zu wissen</h3>
     <div class="hrt-wissen">
@@ -812,7 +824,7 @@
     </div>
     <p class="hrt-absatz">Sie möchten mit Ihrem ganzen Team kommen? Dann buchen Sie das Seminar
       exklusiv – bei Ihnen oder in Büdelsdorf.
-      <a href="mailto:info@wachstum-h2.de?subject=HRT-Seminar%20f%C3%BCr%20mein%20Team">Seminar für Ihr Team</a></p>
+      <a href="mailto:info@wachstum-h2.de?subject=HRT-Seminar%20f%C3%BCr%20mein%20Team" data-kopieren="nein">Seminar für Ihr Team</a></p>
   </div>
 </section>
 
@@ -829,22 +841,30 @@
   <div class="wrap">
     <!-- OFFEN: Es liegt kein Portraetfoto von Nils Hadenfeld im Projekt,
          und Nils' Entwurf enthaelt keines. Siehe OFFEN.md, D-6. -->
-    <span class="eyebrow">Ihr Dozent</span>
-    <h2>Nils Hadenfeld</h2>
-    <p class="hrt-rolle">Fachpädagoge für Konfliktkommunikation · Dozent für Gewaltprävention seit
-      über 25 Jahren</p>
-    <p class="hrt-absatz">Inhaber von Wachstum² – Akademie für Selbstbehauptung in Büdelsdorf. Er
-      schult Teams in Verwaltungen, sozialen Diensten und Betrieben – praxisnah, ruhig und ohne
-      Drohkulisse.</p>
-    <div class="hrt-zwei">
-      <ul class="hrt-quali">
+    <div class="hrt-dozent-kopf">
+      <figure class="hrt-portraet-fehlt">
+        <div aria-hidden="true"></div>
+        <figcaption>Porträtfoto folgt</figcaption>
+      </figure>
+      <div>
+        <span class="eyebrow">Ihr Dozent</span>
+        <h2>Nils Hadenfeld</h2>
+        <p class="hrt-rolle">Fachpädagoge für Konfliktkommunikation · Dozent für Gewaltprävention seit
+          über 25 Jahren</p>
+        <p class="hrt-absatz">Inhaber von Wachstum² – Akademie für Selbstbehauptung in Büdelsdorf. Er
+          schult Teams in Verwaltungen, sozialen Diensten und Betrieben – praxisnah, ruhig und ohne
+          Drohkulisse.</p>
+        <ul class="hrt-quali">
         <li>Fachpädagoge für Konfliktkommunikation</li>
         <li>Dozent für Gewaltprävention seit über 25 Jahren</li>
         <li>Lizenzierter Fitnesstrainer DSSV</li>
         <li>Sport- und Fitnesskaufmann</li>
         <li>Lizenzierter Trainer für Waldbaden</li>
         <li>Kampfkunstlehrer, 2. Technikergrad im Wing Chun</li>
-      </ul>
+        </ul>
+      </div>
+    </div>
+    <div class="hrt-zwei hrt-dozent-fuss">
       <div class="hrt-notiz">
         <h3>Entwickler des Wh² Defence Systems</h3>
         <p>Sein eigenes System für Selbstschutz und Selbstbehauptung – aufgebaut in 12 Schülergraden.</p>

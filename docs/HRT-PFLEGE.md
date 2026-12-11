@@ -100,7 +100,8 @@ nichts.
 
 | Was | Woher |
 |---|---|
-| Marke im Kopfbereich | Kein Video mehr. Die Distanzringe zeichnet `werkzeuge/hrt-bauen.py` als SVG direkt in die Seite, Signet und Schriftzug liegen als Bilddateien daneben. |
+| Marke im Kopfbereich | Zwei Ebenen. Hinten die Distanzringe, die `werkzeuge/hrt-bauen.py` als SVG direkt in die Seite zeichnet. Davor Nils' Logo-Animation als Film: `public/assets/hrt/marke.mp4` (848x480, ohne Ton, 40 KB) mit Standbild `marke-poster.webp`. Das Original liegt unter `referenz/hrt/logo-animation.mp4`. |
+| Film neu erzeugen | `ffmpeg -i referenz/hrt/logo-animation.mp4 -an -vf scale=848:-2 -c:v libx264 -crf 30 -movflags +faststart public/assets/hrt/marke.mp4`, Standbild aus dem letzten Einzelbild. Der Film traegt **kein** `autoplay`; `public/js/hrt.js` startet ihn nur, wenn der Besucher keine reduzierte Bewegung eingestellt hat. |
 | Helle Fassung des Schriftzugs | `werkzeuge/hrt-marke-bauen.py` — hellt die Buchstaben auf die Farben auf, die Nils in seinem eigenen Logo-Video benutzt (Creme `#F7EDDB`, Unterzeile `#C1CBCC`), und baut daraus auch das Teilen-Bild `og/hrt-og.jpg`. Nur noetig, wenn sich das Logo aendert. |
 | Fotos und Logos | `werkzeuge/hrt-medien.py` — loest die Bilder aus Nils' Entwurf heraus und legt sie in drei Groessen ab. |
 | Eintrag in der Navigation | `werkzeuge/navigation-aktualisieren.py` — setzt HRT in allen Seiten ins Menue. |

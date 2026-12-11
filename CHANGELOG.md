@@ -1332,3 +1332,77 @@ Verstoesse bei 390 und 1280 px, Lighthouse PC 100/100/100/100 und
 mobil 98/100/100/100 (LCP 1,8 s, CLS 0,008, TBT 0 ms). Tastatur:
 Dialog auf mit Enter, zu mit Escape, Fokus kehrt zum Knopf zurueck;
 die Distanzringe reagieren auf Fokus und Enter. Kein Konsolenfehler.
+
+## Runde 14 · HRT-Seite: Kopfbereich mit Film, Gestaltung nachgezogen
+
+Rueckmeldung: „hero ist zu gross und falsch zentriert ich will das das oben
+gezeigt video im hintergrund der heros aufklappt und sich bewegt wenn man nach
+unten scrollt … bei den preisen wie bei skalwerk arbeiten mit besserer schrift
+und farben, allgemein ist auch der rest der seite lieblos."
+
+**Kein Text wurde geaendert.** Alle Aenderungen betreffen Aufbau, Gestaltung
+und Bewegung.
+
+### Kopfbereich
+| alt | neu | Grund |
+|---|---|---|
+| Signet und Schriftzug als Bilddateien, selbst gezeichnete Ringe darum, Hoehe ungedeckelt | Nils' Logo-Animation als Film (`assets/hrt/marke.mp4`, 848x480, ohne Ton, 40 KB) als eigene Ebene hinter dem Text, dahinter die Ringe; Hoehe auf `clamp(480px, 100svh − Kopfzeile, 760px)` gedeckelt | Der Kopfbereich war hoeher als das Fenster und verdeckte die Knoepfe |
+| Text in zwei Spalten, Spalte 2 trug die Marke | Text eine Spalte, 34 rem breit, mittig in der Flaeche; der Film liegt rechts daneben auf derselben Achse | Der Textblock schrumpfte frueher auf seinen Inhalt zusammen (`margin-inline:auto` an einem Rasterelement) und sass dadurch in der Mitte statt links |
+| Abschnitt „Bereits geschult" als eigener schwarzer Streifen darunter | im Kopfbereich unten, ueber einer Haarlinie | spart eine volle Bildschirmhoehe, wie in Nils' Entwurf |
+
+Bewegung im Kopfbereich: Der Film klappt beim Laden aus der Mitte auf. Beim
+Scrollen haengen Film, Ringe und Text an **einer** gemeinsamen Zeitachse
+(`view-timeline` am Kopfbereich) und laufen mit drei Geschwindigkeiten nach
+oben weg. Rechnet der Browser, kein Scroll-Listener.
+
+Der Film traegt **kein** `autoplay`. `public/js/hrt.js` startet ihn nur, wenn
+keine reduzierte Bewegung eingestellt ist; sonst bleibt das Standbild stehen,
+und das zeigt bereits das fertige Logo. (Der HTML-Pruefer meldet `autoplay`
+auf `<video>` zu Recht als Fehler.)
+
+Damit der Film nicht als helles Rechteck auf der Flaeche steht — er ist auf
+rgb(9,22,24) gerendert und hat innen einen Lichtschein bis rgb(15,28,30) —
+liegt derselbe Schein als Verlauf dahinter und reicht weiter hinaus, und die
+vier Raender des Films laufen weich aus.
+
+Auf Bildschirmen unter 900 px steht der Film **im Fluss**, unter dem Text und
+ueber der Kundenliste. Hinter dem Text waere er dort unleserlich geworden.
+
+### Die fuenf Distanzen
+| alt | neu | Grund |
+|---|---|---|
+| Die fuenf Marken im Abstand von 72 Grad um die Mitte verteilt, eine Speiche je Marke | alle fuenf Marken auf **einem** Strahl nach schraeg oben rechts, eine gestrichelte Achse | im Kreis verteilt las sich keine Reihenfolge; auf einem Strahl ist es eine Skala von innen nach aussen |
+| Hervorhebung = der Ring selbst wird dicker | Hervorhebung = die **Flaeche** zwischen zwei Ringen faerbt sich | eine Distanz ist ein Raum, keine Linie |
+| nur die Liste daneben war bedienbar | die Flaechen im Bild sind selbst Trefferflaechen fuer die Maus | die Grafik sollte interaktiv sein; mit der Tastatur fuehren weiter die Knoepfe |
+
+### Angebot finden (die drei Preiskarten)
+| alt | neu | Grund |
+|---|---|---|
+| „Empfohlen zum Einstieg" als Pille, die halb ueber den oberen Kartenrand ragte | als Band ueber die ganze Kartenbreite, innen oben; alle drei Karten haben oben denselben Streifen | die Pille ragte schief heraus und verschob den Karteninhalt gegen die Nachbarkarten |
+| Karten als Flex-Spalte, Titel/Preis/Liste/Knopf auf unterschiedlicher Hoehe | `subgrid`: alle vier Zeilen liegen in allen drei Karten auf derselben Linie | das war die „schlechte Zentrierung"; Browser ohne subgrid bekommen den alten Aufbau |
+| empfohlene Karte in Schwarz (`--ink`) | in Petrol (`#081517`), Preis in Kupferhell, Ziffern mit festen Ziffernbreiten | dieselbe Farbe wie der Kopfbereich, dadurch ein Haus statt zwei |
+| Preis 2,1 rem | 2,35 rem, engere Laufweite | der Preis ist die Hauptzahl der Karte |
+
+### Uebrige Abschnitte
+| Abschnitt | alt | neu | Grund |
+|---|---|---|---|
+| Warum jetzt | drei Saetze untereinander mit Ziffern im Kreis | drei Spalten, darueber je eine Linie, die von links nach rechts kraeftiger wird | die drei Saetze sind eine Steigerung, das zeigt jetzt auch die Form |
+| Warum jetzt | Schlusssatz wie normaler Fliesstext | mit kupferner Kante links abgesetzt | er ist die Antwort auf die drei Saetze |
+| Fuer wen ist HRT | fuenf Kaesten mit Abstand | ein Register mit Haarlinien | ruhiger, dichter, naeher an Nils' Entwurf |
+| Live vor Ort | Bildunterschriften waren unsichtbar | sichtbar | `.bilderband img{height:100%}` liess das Bild die ganze Figur fuellen, die Unterschrift fiel aus dem beschnittenen Kasten |
+| Tagesseminar | Zeitleiste ueber die ganze Breite, Preiskasten darunter | Zeitleiste links, Preiskasten rechts und beim Scrollen stehenbleibend | die halbe Seite war leer, der Abschnitt 2160 px hoch — jetzt 1775 px |
+| Vertiefungsmodule | sechs Karten mit unterschiedlich hohen Innenzeilen | `subgrid` ueber die Zeilen jeder Dreierreihe | Nummer, Titel, Liste und Ergebniszeile stehen auf einer Linie |
+| Termine | „Neue Termine folgen" als Fliesstext mit Verweis | mittiger Kasten mit gestricheltem Kupferrand und Knopf | es ist ein Leerzustand, kein Fliesstext |
+| Termine | „Gut zu wissen" ungestaltet (Regeln zielten auf `h4`, Markup schreibt `h3`) | Register mit Haarlinien, Ueberschriften in Kupfer | Tippfehler in den Selektoren |
+| Ihr Dozent | kein Hinweis auf das fehlende Foto | sichtbarer Platzhalter im Hochformat, „Portraetfoto folgt"; Daten rechts daneben | fehlende Inhalte bekommen einen sichtbaren Platzhalter (OFFEN.md D-6) |
+| Referenzen | Zitat `max-width:18em` — das rechnete gegen die Schriftgroesse des Elternteils, also 288 px, fuenf Zeilen Stapel | `36rem`, zwei Zeilen | Rechenfehler |
+| Kompass-Block | Textspalte mittig gegen die hohe Karte | oben buendig | zwischen Ueberschrift und Text klaffte ein leeres Feld |
+| Verweise im Fliesstext | nicht als Verweis erkennbar | kupfern und unterstrichen | sie waren nicht zu finden |
+| „Seminar fuer Ihr Team", „Per Mail vormerken" | mit Kopieren-Knopf daneben | ohne (`data-kopieren="nein"`) | daneben steht eine Handlung, keine Kontaktangabe zum Abschreiben |
+
+### Geprueft
+`html-validate` 0 Fehler · axe keine Verstoesse auf 26 Seiten bei 390 und
+1280 px · Lighthouse PC 100/100/100/100 (LCP 0,6 s) · Lighthouse Handy
+98/100/100/100 (LCP 2,0 s, CLS 0,007) · Dialog, Ankernavigation, Distanzzonen
+mit Maus und Tastatur · kein waagerechter Ueberlauf bei 375 und 768 px ·
+reduzierte Bewegung: Film steht, Standbild zeigt das fertige Logo.

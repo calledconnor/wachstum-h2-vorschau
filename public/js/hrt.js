@@ -58,6 +58,20 @@
     });
   }
 
+  /* --- 1a. Die Logo-Animation im Kopfbereich ---
+     Der Film traegt kein autoplay-Attribut. Wer reduzierte Bewegung
+     eingestellt hat, sieht nur das Standbild - und das zeigt bereits
+     das fertige Logo. Alle anderen bekommen den Film, sobald er
+     abspielbar ist. */
+  var film = document.querySelector('[data-film]');
+  if (film && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var ab = function () {
+      var v = film.play();
+      if (v && typeof v.catch === 'function') v.catch(function () {});
+    };
+    if (film.readyState >= 2) ab(); else film.addEventListener('loadeddata', ab, { once: true });
+  }
+
   /* --- 1b. Die fuenf Distanzen ---
      Zeigen, Tippen oder Tastatur hebt einen Ring hervor. Ohne Skript
      bleibt die Liste vollstaendig lesbar, nur die Hervorhebung fehlt. */
@@ -91,6 +105,18 @@
         setzen(fest || z.dataset.zone);
       });
     });
+    /* Auch im Bild selbst laesst sich zeigen und klicken: jede Zone
+       hat dort eine breite Trefferflaeche. Das ist eine Zugabe fuer
+       die Maus - mit der Tastatur fuehren die Knoepfe daneben. */
+    ringbild.querySelectorAll('.hrt-band').forEach(function (b) {
+      b.addEventListener('mouseenter', function () { setzen(b.dataset.zone); });
+      b.addEventListener('click', function () {
+        fest = fest === b.dataset.zone ? '' : b.dataset.zone;
+        setzen(fest || b.dataset.zone);
+      });
+    });
+    ringbild.addEventListener('mouseleave', function () { setzen(fest); });
+
     var liste = zonen[0].closest('ol');
     liste.addEventListener('mouseleave', function () { setzen(fest); });
     liste.addEventListener('focusout', function (e) {

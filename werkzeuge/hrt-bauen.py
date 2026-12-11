@@ -161,8 +161,14 @@ def termine_block():
     d = json.load(open('data/hrt-termine.json', encoding='utf-8'))
     t = d.get('termine', [])
     if not t:
-        return ('      <p class="hrt-leer">Neue Termine folgen – jetzt unverbindlich vormerken. '
-                f'<a href="mailto:{MAIL}?subject=Vormerkung%20offenes%20HRT-Seminar">Per Mail vormerken</a></p>\n')
+        # Noch keine Termine im Datenstand: ein klarer Hinweis mit
+        # Knopf statt einer leeren Liste. Der Text bleibt unveraendert.
+        return ('      <div class="hrt-leer">\n'
+                '        <p>Neue Termine folgen – jetzt unverbindlich vormerken.</p>\n'
+                f'        <p><a class="btn btn-outline" href="mailto:{MAIL}?subject=Vormerkung%20offenes%20HRT-Seminar"'
+                ' data-kopieren="nein">Per Mail vormerken</a></p>\n'
+                '        <p class="hrt-ust">Preise pro Person.</p>\n'
+                '      </div>\n')
     zeilen = []
     for e in t:
         zeilen.append(
@@ -284,6 +290,23 @@ def inhalt():
     # Laden von innen nach aussen, atmen danach langsam und folgen der
     # Maus. Nichts davon kostet eine Datei.
     A(f'''<header class="hrt-hero" id="top">
+  <!-- Zwei Ebenen hinter dem Text: die Distanzringe, die sich langsam
+       drehen, und darueber die Logo-Animation von Nils. Beide liegen auf
+       demselben Petrol wie der Kopfbereich, deshalb sieht man keine
+       Kante. Beim Scrollen bewegen sie sich verschieden schnell. -->
+  <div class="hrt-hero-grund" aria-hidden="true">
+{ringe_svg()}
+  </div>
+  <div class="hrt-hero-film" aria-hidden="true">
+    <!-- Kein autoplay-Attribut: das Skript startet den Film nur, wenn
+         der Besucher keine reduzierte Bewegung eingestellt hat. Sonst
+         bleibt das Standbild stehen, das ohnehin das fertige Logo
+         zeigt. -->
+    <video class="hrt-film" data-film muted playsinline preload="metadata"
+           width="848" height="480" poster="/assets/hrt/marke-poster.webp">
+      <source src="/assets/hrt/marke.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="wrap hrt-hero-raster">
     <div class="hrt-hero-text">
       <div class="breadcrumb"><a href="/">Home</a> <svg class="icon" style="width:.7em;height:.7em"><use href="#i-chevron"/></svg> HRT</div>
@@ -294,7 +317,7 @@ def inhalt():
         Situationen wollen.</p>
       <p class="hrt-hero-aktion">
         <a class="btn btn-primary" href="#auswahl">Passendes Angebot finden <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="hrt-tel" href="tel:{TEL_LINK}">{TEL_ANZEIGE}</a>
+        <a class="hrt-tel" href="tel:{TEL_LINK}" data-kopieren="nein">{TEL_ANZEIGE}</a>
       </p>
       <ul class="hrt-merkmale">
         <li>Online oder vor Ort</li>
@@ -302,35 +325,16 @@ def inhalt():
         <li>Ohne Vorkenntnisse</li>
       </ul>
     </div>
-    <div class="hrt-hero-marke">
-      <div class="hrt-signet" data-buehne>
-{ringe_svg()}
-        <img class="hrt-signet-bild" src="/assets/hrt/signet.webp" alt=""
-             width="600" height="600" decoding="async" fetchpriority="high"
-             srcset="/assets/hrt/signet-480.webp 480w, /assets/hrt/signet.webp 600w"
-             sizes="200px">
-      </div>
-      <img class="hrt-wortmarke" src="/assets/hrt/hrt-schriftzug-hell.webp"
-           alt="HRTraining – Handlungsorientiertes Ressourcentraining"
-           width="2154" height="600" decoding="async" fetchpriority="high"
-           srcset="/assets/hrt/hrt-schriftzug-hell-480.webp 480w, /assets/hrt/hrt-schriftzug-hell-800.webp 800w, /assets/hrt/hrt-schriftzug-hell-1200.webp 1200w, /assets/hrt/hrt-schriftzug-hell.webp 2154w"
-           sizes="(max-width: 900px) 78vw, 400px">
+  </div>
+  <div class="hrt-hero-fuss">
+    <div class="wrap">
+      <p class="hrt-klein">Bereits geschult</p>
+      <p class="hrt-geschult-liste">Ordnungsamt Rendsburg · Jobcenter Flensburg ·
+        Sozialer Dienst Kieler Umland · Bewährungshilfe Rendsburg · Brücke Rendsburg · THW</p>
     </div>
   </div>
 </header>
 
-''')
-    # ---------- Bereits geschult ----------
-    # Steht direkt unter dem Kopf: dunkel bleibt bei dunkel. Die helle
-    # Ankernavigation trennt danach den Kopfbereich vom Inhalt, statt
-    # zwischen zwei dunklen Flaechen zu liegen.
-    A('''<section class="hrt-geschult">
-  <div class="wrap">
-    <h2 class="hrt-klein">Bereits geschult</h2>
-    <p>Ordnungsamt Rendsburg · Jobcenter Flensburg · Sozialer Dienst Kieler Umland ·
-       Bewährungshilfe Rendsburg · Brücke Rendsburg · THW</p>
-  </div>
-</section>
 ''')
 
     A(f'''<nav class="hrt-anker" aria-label="Abschnitte dieser Seite">
@@ -432,22 +436,32 @@ def inhalt():
     # Ring tritt hervor, die anderen treten zurueck, in der Mitte steht
     # ihr Name. Das Bild selbst ist Beiwerk, der ganze Inhalt steht in
     # der Liste daneben und ist auch ohne Skript vollstaendig da.
-    # Die Marken sitzen nicht uebereinander, sondern im Abstand von 72
-    # Grad um die Mitte, damit jede Zahl zu genau einem Ring gehoert.
-    radien = [196, 158, 120, 82, 46]
-    winkel = [-90, -18, 54, 126, 198]
-    ringe, speichen, marken = [], [], []
+    # Alle fuenf Marken sitzen auf einem einzigen Strahl nach schraeg
+    # oben rechts. So liest man die Distanzen wie eine Skala von innen
+    # nach aussen, statt sie im Kreis zusammensuchen zu muessen.
+    # Eine Distanz ist keine Linie, sondern der Raum zwischen zwei
+    # Ringen. Darum bekommt jede Zone eine eigene Flaeche: ein Kreis
+    # mit breiter Linie auf dem mittleren Radius ergibt genau den Ring
+    # zwischen innerer und aeusserer Grenze.
+    grenzen = [196, 158, 120, 82, 46, 0]      # von aussen nach innen
+    w = math.radians(-42)
+    cos_w, sin_w = math.cos(w), math.sin(w)
+    baender, ringe, marken = [], [], []
     for i, (titel, _text) in enumerate(DISTANZEN, 1):
-        r = radien[i - 1]
-        w = math.radians(winkel[i - 1])
-        mx, my = 220 + r * math.cos(w), 220 + r * math.sin(w)
+        aussen, innen = grenzen[i - 1], grenzen[i]
+        mitte_r = (aussen + innen) / 2
+        breite = aussen - innen
+        baender.append(f'    <circle class="hrt-band" data-zone="{i}" cx="220" cy="220" '
+                       f'r="{mitte_r:g}" stroke-width="{breite:g}"/>')
         ringe.append(f'    <circle class="hrt-ring-zone" data-zone="{i}" '
-                     f'cx="220" cy="220" r="{r}"/>')
-        speichen.append(f'    <line class="hrt-speiche" data-zone="{i}" x1="220" y1="220" '
-                        f'x2="{mx:.1f}" y2="{my:.1f}"/>')
+                     f'cx="220" cy="220" r="{aussen}"/>')
+        mx, my = 220 + aussen * cos_w, 220 + aussen * sin_w
         marken.append(f'    <g class="hrt-ring-marke" data-zone="{i}">'
-                      f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="14"/>'
+                      f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="15"/>'
                       f'<text x="{mx:.1f}" y="{my + 5:.1f}" text-anchor="middle">{i}</text></g>')
+    # Der Strahl, auf dem die Marken liegen.
+    speichen = [f'    <line class="hrt-strahl" x1="220" y1="220" '
+                f'x2="{220 + 212 * cos_w:.1f}" y2="{220 + 212 * sin_w:.1f}"/>']
     zonen = []
     for i, (titel, text) in enumerate(DISTANZEN, 1):
         zonen.append(f'''        <li><button type="button" class="hrt-zone" data-zone="{i}">
@@ -464,12 +478,13 @@ def inhalt():
     <div class="hrt-distanzen">
       <figure class="hrt-ringbild" data-ringbild>
         <svg class="hrt-ringe" viewBox="0 0 440 440" aria-hidden="true" focusable="false">
-{chr(10).join(speichen)}
+{chr(10).join(baender)}
 {chr(10).join(ringe)}
+{chr(10).join(speichen)}
 {chr(10).join(marken)}
           <g class="hrt-mitte">
-            <circle cx="220" cy="220" r="26"/>
-            <path d="M220 206v28M209 214h22M213 234l7-9 7 9"/>
+            <circle cx="220" cy="220" r="27"/>
+            <path d="M220 205v29M208 214h24M212 234l8-9 8 9"/>
           </g>
         </svg>
         <figcaption class="hrt-ringbild-text" data-zonenname>Sie stehen in der Mitte</figcaption>
@@ -642,6 +657,10 @@ def inhalt2():
     <p class="hrt-absatz">Handlungsorientiertes Ressourcentraining verbindet Bewegung, Gespräch und
       praktisches Üben. An einem Tag durchläuft Ihr Team alle sechs Bereiche – vom eigenen Körper über
       Stress und Emotionen bis zu Kommunikation, Selbstschutz und dem persönlichen nächsten Schritt.</p>
+    <!-- Zeitleiste links, Preiskasten rechts. Der Kasten bleibt beim
+         Scrollen stehen, solange die Zeitleiste laeuft: so ist der
+         Preis die ganze Zeit zu sehen und der Abschnitt wird kuerzer. -->
+    <div class="hrt-tagesraster">
     <ol class="hrt-ablauf">
 {chr(10).join(zeilen)}
     </ol>
@@ -656,6 +675,7 @@ def inhalt2():
         <li>Danach gezielt mit Vertiefungsmodulen weitermachen</li>
       </ul>
       <a class="btn btn-primary" href="mailto:{MAIL}?subject=HRT-Tagesseminar%20anfragen">Tagesseminar anfragen</a>
+    </div>
     </div>
   </div>
 </section>
@@ -727,8 +747,7 @@ def inhalt3():
   <div class="wrap">
     <span class="eyebrow">Termine</span>
     <h2>Nächste offene Seminare</h2>
-{termine_block()}    <p class="hrt-ust">Preise pro Person.</p>
-
+{termine_block()}
     <h3 class="hrt-unter">Gut zu wissen</h3>
     <div class="hrt-wissen">
       <div><h3>Ort</h3><p>Schulungsraum von Wachstum², Fehmarnstraße 16, 24782 Büdelsdorf</p></div>
@@ -739,7 +758,7 @@ def inhalt3():
     </div>
     <p class="hrt-absatz">Sie möchten mit Ihrem ganzen Team kommen? Dann buchen Sie das Seminar
       exklusiv – bei Ihnen oder in Büdelsdorf.
-      <a href="mailto:{MAIL}?subject=HRT-Seminar%20f%C3%BCr%20mein%20Team">Seminar für Ihr Team</a></p>
+      <a href="mailto:{MAIL}?subject=HRT-Seminar%20f%C3%BCr%20mein%20Team" data-kopieren="nein">Seminar für Ihr Team</a></p>
   </div>
 </section>
 
@@ -756,22 +775,30 @@ def inhalt3():
   <div class="wrap">
     <!-- OFFEN: Es liegt kein Portraetfoto von Nils Hadenfeld im Projekt,
          und Nils' Entwurf enthaelt keines. Siehe OFFEN.md, D-6. -->
-    <span class="eyebrow">Ihr Dozent</span>
-    <h2>Nils Hadenfeld</h2>
-    <p class="hrt-rolle">Fachpädagoge für Konfliktkommunikation · Dozent für Gewaltprävention seit
-      über 25 Jahren</p>
-    <p class="hrt-absatz">Inhaber von Wachstum² – Akademie für Selbstbehauptung in Büdelsdorf. Er
-      schult Teams in Verwaltungen, sozialen Diensten und Betrieben – praxisnah, ruhig und ohne
-      Drohkulisse.</p>
-    <div class="hrt-zwei">
-      <ul class="hrt-quali">
+    <div class="hrt-dozent-kopf">
+      <figure class="hrt-portraet-fehlt">
+        <div aria-hidden="true"></div>
+        <figcaption>Porträtfoto folgt</figcaption>
+      </figure>
+      <div>
+        <span class="eyebrow">Ihr Dozent</span>
+        <h2>Nils Hadenfeld</h2>
+        <p class="hrt-rolle">Fachpädagoge für Konfliktkommunikation · Dozent für Gewaltprävention seit
+          über 25 Jahren</p>
+        <p class="hrt-absatz">Inhaber von Wachstum² – Akademie für Selbstbehauptung in Büdelsdorf. Er
+          schult Teams in Verwaltungen, sozialen Diensten und Betrieben – praxisnah, ruhig und ohne
+          Drohkulisse.</p>
+        <ul class="hrt-quali">
         <li>Fachpädagoge für Konfliktkommunikation</li>
         <li>Dozent für Gewaltprävention seit über 25 Jahren</li>
         <li>Lizenzierter Fitnesstrainer DSSV</li>
         <li>Sport- und Fitnesskaufmann</li>
         <li>Lizenzierter Trainer für Waldbaden</li>
         <li>Kampfkunstlehrer, 2. Technikergrad im Wing Chun</li>
-      </ul>
+        </ul>
+      </div>
+    </div>
+    <div class="hrt-zwei hrt-dozent-fuss">
       <div class="hrt-notiz">
         <h3>Entwickler des Wh² Defence Systems</h3>
         <p>Sein eigenes System für Selbstschutz und Selbstbehauptung – aufgebaut in 12 Schülergraden.</p>
