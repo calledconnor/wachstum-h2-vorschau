@@ -1400,6 +1400,13 @@ ueber der Kundenliste. Hinter dem Text waere er dort unleserlich geworden.
 | Verweise im Fliesstext | nicht als Verweis erkennbar | kupfern und unterstrichen | sie waren nicht zu finden |
 | „Seminar fuer Ihr Team", „Per Mail vormerken" | mit Kopieren-Knopf daneben | ohne (`data-kopieren="nein"`) | daneben steht eine Handlung, keine Kontaktangabe zum Abschreiben |
 
+### Aufgeraeumt
+Seit der Film laeuft, bindet keine Seite den HRT-Schriftzug mehr als Bild
+ein. Entfernt: `hrt-schriftzug-hell-480/-800/-1200.webp` und
+`signet-480.webp` (118 KB). Die helle Fassung `hrt-schriftzug-hell.webp`
+bleibt, das Teilen-Bild `og/hrt-og.jpg` wird daraus gebaut. Der Vorlade-
+Hinweis im Kopf der Seite zeigt jetzt auf das Standbild des Films.
+
 ### Geprueft
 `html-validate` 0 Fehler · axe keine Verstoesse auf 26 Seiten bei 390 und
 1280 px · Lighthouse PC 100/100/100/100 (LCP 0,6 s) · Lighthouse Handy

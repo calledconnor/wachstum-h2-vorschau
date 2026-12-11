@@ -67,7 +67,9 @@ def varianten(im, grund, breiten):
 def main():
     wort = hell_faerben(os.path.join(ZIEL, 'hrt-schriftzug.webp'),
                         os.path.join(ZIEL, 'hrt-schriftzug-hell.webp'))
-    varianten(wort, 'hrt-schriftzug-hell', [480, 800, 1200])
+    # Seit der Film im Kopfbereich laeuft, bindet keine Seite den
+    # Schriftzug mehr als Bild ein. Die Groessenvarianten entfallen;
+    # die helle Fassung bleibt, weil das Teilen-Bild sie braucht.
 
     # Teilen-Bild: Marke auf Petrol, 1200x630
     signet = Image.open(os.path.join(ZIEL, 'signet.webp')).convert('RGBA')

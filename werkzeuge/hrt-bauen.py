@@ -883,7 +883,9 @@ def main():
     kopf = kopf.replace('<link rel="stylesheet" href="/css/bausteine.css">',
                         '<link rel="stylesheet" href="/css/bausteine.css">\n'
                         '<link rel="stylesheet" href="/css/hrt.css">\n'
-                        '<link rel="preload" as="image" href="/assets/hrt/hrt-schriftzug-hell-800.webp" fetchpriority="high">')
+                        # Das Standbild des Logo-Films steht im ersten Bild und
+                        # ist zugleich das, was bei reduzierter Bewegung bleibt.
+                        '<link rel="preload" as="image" href="/assets/hrt/marke-poster.webp" fetchpriority="high">')
     kopf += jsonld() + '\n'
 
     koerper = rahmen[kopf_ende:main_a]
