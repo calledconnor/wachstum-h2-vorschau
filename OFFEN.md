@@ -1,0 +1,360 @@
+# Offene Punkte
+
+Sortiert nach Zustaendigkeit. Stand: 2026-11-30.
+
+---
+
+## A. Nils muss liefern
+
+### A-1 · German Market auf Bruttopreise umstellen — **dringend**
+Die Live-Produktseiten zeigen **Nettopreise** (Hoodie „DEFENCE“ Grau: 37,82 €),
+und der Steuerhinweis-Container von German Market
+(`div.woocommerce-de_price_taxrate`) ist **leer**. Es steht also nirgends
+„inkl. MwSt.“ oder „zzgl. MwSt.“ — nur „zzgl. Versand“ und die Lieferzeit.
+
+Folge: Ein Kunde sieht 37,82 € und zahlt an der Kasse 45,00 €.
+
+Zu tun: In German Market die Preisanzeige auf Brutto umstellen und den
+MwSt-Hinweis aktivieren. Danach stimmen Schaufenster und Shop wieder ueberein
+und Punkt 1 im CHANGELOG entfaellt.
+
+### A-2 · Datenschutzerklaerung enthaelt unausgefuellte Mustertext-Hinweise — **dringend**
+Die Live-Rechtsseiten tragen den Hinweis „Haftungshinweis: Das nachstehende
+Muster ist von einem Rechtsanwalt (drschwenke.de) … Bitte entfernen Sie die
+Hinweise nach der Bearbeitung.“ Dieser Satz richtet sich an den Betreiber und
+wurde entfernt (CHANGELOG, Punkt 3).
+
+Schwerwiegender: In der Datenschutzerklaerung stehen **23 weitere
+Bearbeitungshinweise** des Mustertext-Autors, live als roter Text, mitten im
+Rechtstext. Unter anderem:
+
+- **„XX.XX.20XX“** als Stand der Datenschutzerklaerung — der Platzhalter wurde
+  nie ersetzt
+- „Bitte verwenden Sie bei Einzelunternehmern die Bezeichnung ‚Inhaber/in‘ und
+  nicht ‚Geschaeftsfuehrer/in‘.“
+- „Entfernen Sie den Hinweis auf die Verschluesselung, falls Ihr Angebot nicht
+  verschluesselt ist.“
+- mehrere Hinweise zu Cookie-Einwilligung und Opt-in
+
+Diese Stellen wurden **nicht geloescht**, weil sie im Rechtstext stehen und
+inhaltlich entschieden werden muessen. Sie sind jetzt als Kasten
+„Noch anzupassen:“ sichtbar markiert (`span.muster-hinweis`), damit niemand sie
+fuer Erklaerungstext haelt.
+
+Zu tun:
+1. Stand der Datenschutzerklaerung eintragen (statt `XX.XX.20XX`).
+2. Die 23 Hinweise mit einem Anwalt durchgehen, entscheiden, einarbeiten.
+3. Danach die Markierungen entfernen — in
+   `public/datenschutz/index.html` nach `muster-hinweis` suchen.
+4. Ebenso pruefen: `/widerruf/`, `/allgemeine_geschaeftsbedingungen/` und
+   `/widerruf_fuer_digitale_inhalte/` (Letzteres ist nur relevant, wenn die
+   Onlineakademie wirklich digitale Inhalte verkauft).
+
+Solange die Hinweise drinstehen, ist die Datenschutzerklaerung angreifbar.
+
+### A-3 · Starterpakete in WooCommerce anlegen
+Die drei Pakete stehen im Schaufenster, sind aber in WooCommerce **nicht
+vorhanden**. Preise sind sichtbar als „Preis vorlaeufig“ gekennzeichnet, die
+Buttons fuehren aufs Kontaktformular.
+
+| Paket | Preis (vorlaeufig, aus der Vorlage) | Inhalt |
+|---|---|---|
+| Kleines Starterpaket | 29,00 € | T-Shirt, Broschuere, WH²-Pass |
+| Mittleres Starterpaket | 41,00 € | + Faustschoner |
+| Grosses Starterpaket | 72,99 € | + WH²-Hose |
+
+Zu tun: Produkte anlegen, Preise bestaetigen, Slugs melden. Dann in
+`public/assets/shop/products.json` die Links auf
+`https://shop.wachstum-hoch-zwei.de/product/<slug>/` setzen und die
+Kennzeichnung „Preis vorlaeufig“ entfernen.
+
+### A-4 · Produkt-Slugs beim Umzug unveraendert lassen
+Alle 18 Slugs stehen in URL-INVENTAR.md, Abschnitt 3. Wenn ein Slug sich beim
+Umzug aendert, laeuft die 301-Weiterleitung ins Leere.
+
+Besonders aufpassen: `wh%c2%b2-sport-shorts-defence` enthaelt ein
+URL-kodiertes `²`. Dieser Slug muss **zeichengenau** gleich bleiben.
+
+### A-5 · Zwei Produktfotos fehlen
+`Becher WACHSTUM-DEFENCE` und `Schluesselband Wachstum` haben auf den
+Live-Produktseiten **kein eigenes Foto** — dort laedt nur das Seiten-Icon.
+Im Schaufenster steht an der Stelle der Platzhalter „Produktfoto folgt“.
+
+Zu tun: Je ein Foto liefern, Ablage unter `public/assets/shop-fotos/`
+als `becher-wachstum-defence.webp` und `schluesselband-wachstum.webp`
+(quadratisch, 800 x 800 px).
+
+### A-6 · W²-Freizeitlinie
+Das Polo-Shirt W² Schwarz steht als „Bald erhaeltlich“ im Schaufenster. Es gibt
+in WooCommerce weder Produkt noch Preis. Das Bild stammt aus Nils' Vorlage.
+
+### A-7 · Schriften auf der Shop-Subdomain
+`woocommerce/wh2-shop.css` setzt Manrope und Work Sans. Damit sie dort greifen,
+muessen die woff2-Dateien aus `public/fonts/` **auf die Shop-Subdomain kopiert**
+werden (empfohlen) oder die Hauptdomain muss `Access-Control-Allow-Origin` fuer
+`/fonts/*` senden. Ohne das faellt der Shop auf die Systemschrift zurueck.
+
+### A-8 · Shop-Vorlage lag nicht im Repo
+`_vorlage/shop-neu/` war im Repo nicht vorhanden. Die Vorlage kam stattdessen
+als Artefakt-Link. Bilder (Starterpakete, W²-Polo) sind daraus uebernommen.
+Falls es neuere Staende gibt, bitte ins Repo legen.
+
+### A-9 · Echte Fotos fuer drei Ferienprogramm-Angebote
+Fuer **Muay Thai fuer Kids**, **Selbstschutz fuer Frauen** und **Selbstschutz
+fuer Senioren** gab es nur KI-Banner mit eingebranntem Text. Die Karten zeigen
+jetzt das vorhandene Icon-Fallback, wie 5 der 13 Angebotskarten ohnehin.
+
+Zu tun: Je ein echtes Trainingsfoto liefern. Ablage unter
+`public/ferienprogramm/fotos/`, Seitenverhaeltnis 16:9.
+
+Dasselbe gilt fuer `/defence/`: dort traegt jetzt ein echtes Foto aus dem
+Training den Hero, aber weitere echte Aufnahmen aus Kinder-, Erwachsenen- und
+Muay-Thai-Training wuerden die Seite deutlich tragfaehiger machen.
+
+### A-10 · Personenfotos — erledigt
+Geklaert durch Messung der Live-Seite: die Bilder stehen dort paarweise auf
+derselben Hoehe wie der jeweilige Name.
+
+| Person | Fotos |
+|---|---|
+| Nils Hadenfeld (y 2392) | `WhatsApp-2023` + `Nils-neu-1` (y 2366) |
+| Henrik Bornhoeft (y 2980) | `bild2-sw` + `bild-1-sw` (y 2954) |
+| Barbara Nissen (y 3568) | `Barbara2` + `Bewerbung-1` (y 3542) |
+
+Alle drei sind jetzt korrekt zugeordnet und beschriftet. Offen bleibt nur:
+**Kim Schulz und Michèle Morell** stehen in der Qualifikationsliste, haben
+aber kein Foto. Wenn es welche gibt, bitte liefern.
+
+
+### A-11 · PDF-Konzepte fehlen
+Live gibt es auf `/sozialkompetenz/` und `/deeskalation-amt/` je einen Button
+„Download Konzept" mit einer PDF-Datei. Die Dateien liegen nicht vor. Die
+Buttons fuehren derzeit auf eine Mail-Anfrage.
+
+Zu tun: Beide PDFs liefern, Ablage unter `public/assets/dokumente/`.
+
+### A-12 · Link zum Kursportal SH
+Auf `/aktuelle-kurse/` steht live „Das Programm 2026 beim Kursportal SH" mit
+einem Link. Die genaue Anbieterseite ist von aussen nicht erkennbar, deshalb
+zeigt der Link derzeit auf die Startseite des Kursportals.
+
+Zu tun: Die direkte Anbieter-URL nennen.
+
+---
+
+## B. Connor muss entscheiden
+
+### B-1 · Kontaktformular braucht ein Ziel — **Zwischenloesung steht**
+Es gibt zwei Formulare: `/kontakt/` und die Anmeldung im `/ferienprogramm/`.
+
+**Korrektur aus Runde 8:** Beide schickten ihre Daten an **formsubmit.co**,
+einen Formulardienst in den USA. Das war nicht abgesprochen, stand in keiner
+Datenschutzerklaerung und verstiess gegen die Regel „keine neuen
+Drittanbieter". Das ist raus.
+
+Stand jetzt: beide Formulare bauen im Browser eine fertige Mail an
+`info@wachstum-h2.de` und oeffnen das Mailprogramm. Nichts verlaesst den
+Rechner des Besuchers, ausser er schickt die Mail selbst ab. Ohne JavaScript
+greift das `action="mailto:…"`.
+
+Das funktioniert, ist aber nicht schoen. Zwei Wege nach vorn:
+1. **Cloudflare Pages Function** — eine kleine Serverfunktion im selben
+   Projekt verschickt die Mail ueber einen SMTP-Zugang. Kein Drittanbieter,
+   DSGVO-freundlich, das Formular bleibt auf der Seite. **Empfehlung.**
+2. Formulardienst (Formspree, Formsubmit o. ae.) — schnell eingerichtet, aber
+   neuer Drittanbieter: braucht einen Eintrag in der Datenschutzerklaerung,
+   einen Auftragsverarbeitungsvertrag und deine ausdrueckliche Freigabe.
+
+Wenn die Entscheidung steht, wird nur das Ziel in `public/js/formular.js`
+getauscht. Die Formulare selbst bleiben, wie sie sind.
+
+### B-2 · Cookie-Banner: ja oder nein?
+Korrektur: Die Live-Seite hat **doch ein Consent-Tool** („Einwilligung
+verwalten"). Es wird per JavaScript nachgeladen, deshalb tauchte es im ersten
+`curl`-Abruf nicht auf. Die neue statische Seite setzt selbst **keine Cookies** und laedt
+**keine Drittanbieter** — damit braucht sie auch kein Banner.
+
+Zu entscheiden: Soll die Cookie-Richtlinie bleiben (dann anpassen, weil sie
+Dinge beschreibt, die es nicht mehr gibt) oder verschwinden? WooCommerce auf der
+Subdomain braucht weiter seine eigenen Hinweise.
+
+### B-3 · Datenschutzerklaerung an Cloudflare anpassen
+Die Erklaerung nennt den bisherigen Hoster. Mit dem Umzug kommt
+**Cloudflare Pages** als Auftragsverarbeiter dazu (Server-Logs, IP-Adressen,
+Auslieferung ueber ein Netz mit Standorten ausserhalb der EU).
+
+Zu tun: Abschnitt „Hosting“ ergaenzen, Auftragsverarbeitungsvertrag mit
+Cloudflare abschliessen. Ebenso muss drinstehen, dass der Shop auf einer
+eigenen Subdomain beim bisherigen Hoster laeuft.
+
+### B-4 · Zwei AGB-Seiten
+Live existieren `/agb/` **und** `/allgemeine_geschaeftsbedingungen/` mit
+unterschiedlich langen Texten. Beide wurden uebernommen, damit keine URL
+verloren geht.
+
+Zu entscheiden: Welche ist die gueltige? Die andere sollte per 301 auf sie
+zeigen, sonst konkurrieren zwei Fassungen derselben Sache.
+
+### B-5 · /kindertanz-yoga/ und /ferienprogramm/ sind live 404
+Beide Seiten existieren nur im Repo und liefern live einen Fehler. Sie sind in
+der neuen Sitemap enthalten.
+
+Zu entscheiden: Sollen sie oeffentlich gehen? Das Ferienprogramm nennt Termine
+im Oktober 2026 — pruefen, ob es noch aktuell ist.
+
+### B-6 · Live-/shop/ zeigt nur 10 von 18 Produkten
+Die Live-Shop-Seite listet zehn Produkte, eine Seite 2 gibt es nicht (404). Acht
+Produkte sind also nur ueber Direktlink erreichbar: Becher, Schluesselband und
+die sechs DEFENCE-T-Shirts fuer Erwachsene und Kinder.
+
+Das neue Schaufenster zeigt **alle 18**. Falls einzelne absichtlich versteckt
+waren, bitte sagen.
+
+### B-7 · Google Search Console
+Nach dem Livegang: neue Sitemap einreichen und eine **eigene Property fuer
+`shop.wachstum-hoch-zwei.de`** anlegen, sonst verliert der Shop seine Historie.
+
+---
+
+### B-8 · Sicherheit: was ausserhalb dieser Seite liegt
+
+Die neue Seite selbst ist statisch und bietet kaum Angriffsflaeche
+(Einzelheiten im CHANGELOG, Runde 10). Das Risiko liegt woanders:
+
+1. **Der WooCommerce-Shop** auf `shop.wachstum-hoch-zwei.de` ist
+   weiterhin WordPress — also Datenbank, Anmeldung, Plugins. Dort
+   gehoert hin: Zwei-Faktor-Anmeldung fuer alle Konten, automatische
+   Updates fuer Kern und Plugins, eine Begrenzung der Anmeldeversuche
+   und regelmaessige Sicherungen, die **ausserhalb** des Servers liegen.
+2. **Cloudflare** bringt eine Firewall mit. Sinnvoll sind eine Regel,
+   die `wp-login.php` und `xmlrpc.php` auf der Shop-Subdomain nur aus
+   Deutschland erlaubt, und „Bot Fight Mode".
+3. **Domain**: Registrar-Sperre (Transfer Lock) einschalten und die
+   DNS-Eintraege mit DNSSEC absichern.
+4. **E-Mail**: SPF, DKIM und DMARC fuer `wachstum-h2.de` pruefen —
+   sonst kann jeder Mails im Namen der Akademie verschicken. Das ist
+   der haeufigste Angriff auf kleine Betriebe.
+
+Nichts davon kann ich von hier aus erledigen, alles braucht Zugaenge.
+
+### B-9 · Drei Angaben fuer Google, die ich nicht erfinden darf
+
+Die strukturierten Daten sind vollstaendig und gueltig. Drei Felder
+wuerde Google aber zusaetzlich auswerten, und sie fehlen, weil sie
+nirgends stehen:
+
+* **`openingHours`** — die Oeffnungszeiten der Akademie (nicht die
+  Trainingszeiten, die stehen schon im Plan).
+* **`geo`** — Breiten- und Laengengrad der Fehmarnstrasse 16. Ich
+  setze keine Koordinaten, die ich nicht belegen kann.
+* **`priceRange`** — eine grobe Preisspanne, z. B. „€€".
+
+Dazu: ein **Google-Unternehmensprofil** (frueher „My Business") ist
+fuer die oertliche Suche wichtiger als jede Angabe im Quelltext. Wenn
+es eins gibt, sollte es in `sameAs` verlinkt werden.
+
+## C. Noch nicht erledigt
+
+### Geprueft und in Ordnung
+- **Interne Links:** 27 Seiten, **kein einziger kaputter Link**.
+- **Kauf-Buttons:** alle 19 Shop-Links zeigen auf `shop.wachstum-hoch-zwei.de`.
+- **Canonical und og:url:** auf allen 26 Seiten korrekt.
+- **Horizontales Scrollen:** bei 375, 768 und 1280 px nirgends.
+- **Externe Aufrufe:** keine. Kein Google Fonts, kein YouTube, kein Tracking.
+- **Bilder:** alle haben einen Alt-Text, alle liegen lokal (kein `wp-content` mehr).
+- **Ueberschriften:** genau eine H1 pro Seite, `lang="de"`, ein `<main>`.
+- **Tap-Flaechen:** alle mind. 44 x 44 px bei 375 px Breite.
+- **Kontrast:** Fliesstext 16,9:1, Buttons 4,65:1, Fusszeile 5,8:1 — alle ueber 4,5:1.
+- **Fokus:** 3 px Kupfer-Umrandung, Sprunglink „Zum Inhalt springen“ vorhanden.
+- **Shop-Filter:** Alle 15, T-Shirts 8, Hoodies & Westen 4, Hosen 3, Kids 5,
+  Schuelergrad 5–8 genau 1 Treffer.
+- **Dialoge:** Versand und Waschtipps oeffnen und schliessen sauber.
+- **Screenshots:** je Seite bei 375, 768 und 1280 px in `_pruefung/`.
+
+### Vorschau zum Anschauen
+Die Seite laeuft als privates Artifact:
+`https://claude.ai/artifact/8rSwKTxhhpoNetRmXhrsYq`
+
+Wichtig zum Verstaendnis: `/public` nutzt **wurzelrelative** Pfade
+(`/css/styles.css`, `/defence/`). Das ist richtig fuer Cloudflare Pages unter
+einer eigenen Domain, bricht aber ueberall, wo die Seite unter einem
+**Unterpfad** liegt — im Artifact und auch bei GitHub Pages unter
+`/wachstum-h2-vorschau/`. Dort kommt die Seite sonst ohne CSS und Bilder an.
+
+Deshalb gibt es `werkzeuge/vorschau-bauen.py`: es schreibt eine Kopie nach
+`_vorschau/` mit relativen Pfaden und expliziten `index.html`-Zielen.
+`/public` bleibt unveraendert. Neu bauen mit:
+
+    python3 werkzeuge/vorschau-bauen.py
+
+### Gemessen in Runde 8 (vorher offen)
+- **Lighthouse: erledigt.** Acht Seiten, je Desktop und Mobil. Barrierefreiheit,
+  Beste Praxis und SEO durchgehend **100**, Leistung 95–100 (mobil) und 99–100
+  (Desktop). Ziel war ≥ 90 in allen Kategorien. Zahlen im CHANGELOG, Runde 8.
+- **HTML-Validierung: erledigt.** `html-validate` (Regelsatz „recommended" plus
+  WCAG-Regeln) ueber alle 26 Seiten: von **413 Fehlern auf 0**. `validator.w3.org`
+  ist aus dieser Umgebung weiterhin nicht erreichbar; html-validate prueft
+  dieselbe HTML-Spezifikation.
+- **axe-core: erledigt.** 26 Seiten, 390 und 1280 px, Regelsaetze wcag2a/2aa,
+  wcag21a/21aa und best-practice: **keine Verstoesse**.
+- **JavaScript-Fehler: geprueft.** 26 Seiten geladen, Konsole und
+  `pageerror` mitgeschnitten: keine Fehler, alle JSON-LD-Bloecke gueltig.
+- **SEO gegen live: erledigt.** 21 Seiten einzeln verglichen. Live hat auf
+  keiner Seite eine Meta-Description und auf den meisten keine H1. Es wurde
+  nichts verschlechtert, nur Fehlendes ergaenzt.
+- **Weiterleitungen: vollstaendig.** 58 Adressen in der Live-Sitemap, alle
+  haben ein Ziel.
+
+### Noch offen
+- **Screenshot-Vergleich neben der Live-Seite** wurde nicht Seite fuer Seite
+  gemacht. Die Live-Seite ist Elementor und sieht ohnehin anders aus; der
+  Textabgleich (siehe unten) ist aussagekraeftiger.
+- **Textabgleich gegen live:** erledigt fuer die zwoelf neuen Rechtsseiten
+  (94–99,9 % Deckung, die Differenz ist jeweils genau der entfernte
+  Muster-Haftungshinweis). Fuer die schon vorher im Repo liegenden Seiten
+  wurde **kein** Satz-fuer-Satz-Abgleich gemacht, weil deren Texte bereits
+  ueberarbeitet waren und nicht mehr dem Live-Stand entsprechen sollen.
+
+---
+
+## D. HRT-Seite (Runde 12)
+
+### D-1 · Termine fehlen noch
+`data/hrt-termine.json` ist leer, auf der Seite steht „Neue Termine
+folgen – jetzt unverbindlich vormerken". Sobald die Termine feststehen,
+nach `docs/HRT-PFLEGE.md` eintragen. Erst dann erscheinen auch die
+`Event`-Angaben fuer Google.
+
+### D-2 · Mailadresse auf der HRT-Seite
+Alle Anfragen gehen an `info@wachstum-h2.de`, wie im Rest der Seite.
+Du wolltest die Adresse noch klaeren (siehe A-?: `info@wachstum-h2.de`
+gegen `info@wachstum-hoch-zwei.de`). Wenn sie sich aendert, steht sie
+an genau einer Stelle: `MAIL` oben in `werkzeuge/hrt-bauen.py`.
+
+### D-3 · Preise sind Startpreise aus dem Entwurf
+590 € Videokurs pro Team, 1.800 € Tagesseminar, 225 € pro Person im
+offenen Seminar, 125 € Vertiefungsmodul. Unveraendert aus Nils'
+Entwurf uebernommen, nicht gegen eine Preisliste geprueft.
+
+### D-4 · Zitat ohne Quelle
+„Ein zuverlässiger und kompetenter Anbieter." — Amt Mittelholstein.
+Steht so im Entwurf. Woher es stammt (Schreiben, Bewertung, Gespraech)
+ist nicht hinterlegt. Falls es als Referenz oeffentlich steht, waere
+eine Freigabe sinnvoll.
+
+### D-5 · Fotos stammen aus dem Entwurf
+Schulungsraum, Gebaeude: aus Nils' Entwurf herausgeloest. Aufloesung
+begrenzt (1050 px bzw. 1000 px Breite). Bessere Originale wuerden der
+Seite guttun, noetig ist es nicht.
+
+### D-6 · Kein Foto von Nils Hadenfeld
+Der Abschnitt „Ihr Dozent" hat kein Portraet, weil im Projekt keines
+liegt und Nils' Entwurf keines enthaelt. Ein ruhiges Portraitfoto
+(hoch, mindestens 900 px breit) wuerde den Abschnitt deutlich
+aufwerten. Ablegen unter `public/assets/hrt/nils.webp`, dann in
+`werkzeuge/hrt-bauen.py` im Abschnitt `#dozent` einsetzen.
+
+Seit Runde 14 steht an der Stelle ein sichtbarer Platzhalter im
+Hochformat mit der Zeile „Portraetfoto folgt" (`.hrt-portraet-fehlt`).
+Er faellt auf, verspricht nichts und verschwindet, sobald das Foto da
+ist.

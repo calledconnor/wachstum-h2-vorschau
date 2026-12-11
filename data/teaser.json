@@ -1,0 +1,41 @@
+{
+  "_hinweis": "Die drei Karten auf der Startseite. sichtbar:false blendet eine Karte aus, ohne Code zu aendern. Siehe docs/HRT-PFLEGE.md.",
+  "karten": [
+    {
+      "id": "hrt",
+      "sichtbar": true,
+      "eyebrow": "Für Einrichtungen und Teams",
+      "titel": "HRT – Handlungsorientiertes Ressourcentraining",
+      "text": "Sicher im Umgang mit Menschen, auch wenn es schwierig wird. Sechs Module für Ämter, Schulen, soziale Dienste und Betriebe.",
+      "hinweis": "Videokurs ab 590 € pro Team",
+      "knopf": "Zum HRT",
+      "ziel": "/hrt/",
+      "bild": "/assets/hrt/raum-bestuhlt.webp",
+      "alt": "Schulungsraum mit Stuhlreihen in der Wachstum²-Akademie"
+    },
+    {
+      "id": "ferienprogramm",
+      "sichtbar": true,
+      "eyebrow": "Für Familien",
+      "titel": "Ferienprogramm",
+      "text": "Kampfkunst, Selbstbehauptung und Bewegung in kleinen Gruppen bei erfahrenen Trainern. Acht Angebote für Kinder, Jugendliche und Erwachsene.",
+      "hinweis": "Termine je Ferienzeit",
+      "knopf": "Zum Ferienprogramm",
+      "ziel": "/ferienprogramm/",
+      "bild": "/assets/bilder/b2b-team.webp",
+      "alt": "Kinder jubeln gemeinsam"
+    },
+    {
+      "id": "shop",
+      "sichtbar": true,
+      "eyebrow": "Ausrüstung",
+      "titel": "Wh2-Shop",
+      "text": "Trainingskleidung und Ausrüstung im Defence-Design. Mitglieder bekommen ihre Bestellung kostenfrei im Training übergeben.",
+      "hinweis": "Starterpakete ab 29 €",
+      "knopf": "Zum Shop",
+      "ziel": "/shop/",
+      "bild": "/assets/shop-fotos/starter-mittel.webp",
+      "alt": "Mittleres Starterpaket von Wachstum²"
+    }
+  ]
+}

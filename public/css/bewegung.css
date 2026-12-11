@@ -1,0 +1,182 @@
+/* ==================================================================
+   Bewegung. Zweck vor Effekt:
+   Einbluenden beim Scrollen, Bilder, die sich aufziehen, Zaehlwerke fuer
+   echte Zahlen, ein Lesefortschritt und eine mitlaufende Abschnittsleiste.
+   Alles verstummt bei prefers-reduced-motion.
+   ================================================================== */
+
+/* ---------- Grundlage: Einbluenden ---------- */
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .62s var(--ease), transform .62s var(--ease);
+  will-change:opacity, transform;
+}
+.reveal.in{ opacity:1; transform:none; }
+
+/* Varianten, damit nicht alles gleich hereinkommt */
+.reveal[data-rev="links"]{ transform:translateX(-26px); }
+.reveal[data-rev="rechts"]{ transform:translateX(26px); }
+.reveal[data-rev="ruhig"]{ transform:none; opacity:0; transition-duration:.8s; }
+.reveal[data-rev="links"].in,
+.reveal[data-rev="rechts"].in{ transform:none; }
+
+/* ---------- Bilder ziehen sich auf ---------- */
+.bild-auf{ overflow:hidden; }
+.bild-auf img{
+  transform:scale(1.08);
+  transition:transform 1.1s var(--ease), filter 1.1s var(--ease);
+  filter:saturate(.82);
+}
+.bild-auf.in img{ transform:scale(1); filter:saturate(1); }
+
+/* ---------- Zeilen nacheinander ---------- */
+.staffel > *{
+  opacity:0; transform:translateY(12px);
+  transition:opacity .5s var(--ease), transform .5s var(--ease);
+}
+.staffel.in > *{ opacity:1; transform:none; }
+
+/* ---------- Zaehlwerk ---------- */
+.zahlen{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:var(--s3); margin:var(--s4) 0 0;
+}
+.zahl{ padding:var(--s3) 0; border-top:2px solid var(--copper); }
+.zahl b{
+  display:block; font-size:clamp(2rem,4.5vw,3rem); line-height:1;
+  font-variant-numeric:tabular-nums; letter-spacing:-.03em; color:var(--ink);
+}
+.zahl span{ display:block; margin-top:6px; font-size:.9rem; color:var(--ink-soft); line-height:1.45; }
+.on-dark .zahl b, .marken .zahl b{ color:var(--paper); }
+.on-dark .zahl span, .marken .zahl span{ color:rgba(245,245,244,.75); }
+
+/* ---------- Lesefortschritt ---------- */
+.fortschritt{
+  position:fixed; top:0; left:0; z-index:70;
+  height:3px; width:100%; transform-origin:0 50%; transform:scaleX(0);
+  background:var(--copper); pointer-events:none;
+}
+
+/* ---------- Mitlaufende Abschnittsleiste ---------- */
+.abschnitte{
+  position:sticky; top:0; z-index:19;
+  margin:0 0 var(--s4);
+  padding:10px 0;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:none;
+  border-bottom:1px solid var(--line);
+}
+.abschnitte ul{ list-style:none; display:flex; gap:var(--s1); margin:0; padding:0; overflow-x:auto; scrollbar-width:thin; }
+.abschnitte a{
+  display:flex; align-items:center; min-height:44px; padding:0 14px;
+  border:1px solid var(--line); border-radius:var(--radius);
+  font-size:.86rem; font-weight:600; white-space:nowrap; color:var(--ink-soft);
+  transition:background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+}
+.abschnitte a:hover{ border-color:var(--ink); color:var(--ink); }
+.abschnitte a[aria-current="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+
+/* ---------- Tiefe beim Zeigen ---------- */
+.thema, .shop-card, .marke, .referenz{
+  transition:transform .26s var(--ease), border-color .26s var(--ease), box-shadow .26s var(--ease);
+}
+.thema:hover, .shop-card:hover, .referenz:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 28px -18px rgba(20,20,20,.5);
+}
+.marke:hover{ transform:translateY(-3px); }
+.angebot-bild{ overflow:hidden; }
+.angebot-bild img{ transition:transform .5s var(--ease); }
+.angebot:hover .angebot-bild img{ transform:scale(1.025); }
+
+/* ---------- Knopf: Pfeil wandert ---------- */
+.btn .icon{ transition:transform .22s var(--ease); }
+.btn:hover .icon{ transform:translateX(3px); }
+
+/* ---------- Sanftes Springen zu Ankern ---------- */
+html{ scroll-behavior:smooth; scroll-padding-top:96px; }
+
+/* ---------- Alles aus, wenn gewuenscht ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .reveal, .reveal[data-rev], .staffel > *{
+    opacity:1 !important; transform:none !important; transition:none !important;
+  }
+  .bild-auf img{ transform:none !important; filter:none !important; transition:none !important; }
+  .fortschritt{ display:none; }
+  .thema:hover, .shop-card:hover, .referenz:hover, .marke:hover{ transform:none; box-shadow:none; }
+  .angebot:hover .angebot-bild img{ transform:none; }
+  .btn:hover .icon{ transform:none; }
+}
+
+/* ---------- Tagesfilter im Trainingsplan ---------- */
+.plan-filter{ display:flex; flex-wrap:wrap; gap:var(--s1); margin:0 0 var(--s2); }
+.plan-filter button{
+  font:inherit; font-size:.88rem; font-weight:600; cursor:pointer;
+  min-height:44px; padding:0 16px;
+  border:1px solid var(--line); border-radius:var(--radius);
+  background:#fff; color:var(--ink);
+  transition:background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);
+}
+.plan-filter button:hover{ border-color:var(--ink); }
+.plan-filter button[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.plan-zaehler{ margin:0 0 var(--s3); font-size:.86rem; color:var(--ink-soft); }
+
+/* ---------- Bild vergroessern ---------- */
+.zoombar{ cursor:zoom-in; }
+.zoombar:focus-visible{ outline:3px solid var(--copper); outline-offset:3px; }
+dialog.lupe{
+  width:min(1100px,calc(100vw - 32px)); max-height:calc(100svh - 40px);
+  padding:0; border:0; background:transparent; overflow:visible;
+}
+dialog.lupe::backdrop{ background:rgba(10,10,10,.88); }
+dialog.lupe .lupe-flaeche{ display:block; }
+dialog.lupe .lupe-flaeche img{
+  width:100%; height:auto; max-height:calc(100svh - 110px);
+  object-fit:contain; display:block; background:var(--ink-deep);
+}
+.lupe-text{ margin:10px 2px 0; color:var(--paper); font-size:.85rem; line-height:1.5; }
+.lupe-zu{
+  position:absolute; top:-46px; right:0; z-index:2;
+  width:44px; height:44px; display:grid; place-items:center; cursor:pointer;
+  background:none; border:1px solid rgba(245,245,244,.35); border-radius:var(--radius); color:var(--paper);
+}
+.lupe-zu:hover{ border-color:var(--paper); }
+.lupe-zu .icon{ width:18px; height:18px; }
+
+/* ---------- Zurück nach oben ---------- */
+.nach-oben{
+  position:fixed; right:18px; bottom:18px; z-index:50;
+  width:48px; height:48px; display:grid; place-items:center; cursor:pointer;
+  background:var(--ink); color:var(--paper); border:0; border-radius:var(--radius);
+  box-shadow:0 8px 24px -10px rgba(10,10,10,.6);
+  opacity:0; transform:translateY(12px); pointer-events:none;
+  transition:opacity .25s var(--ease), transform .25s var(--ease), background .18s var(--ease);
+}
+.nach-oben.sichtbar{ opacity:1; transform:none; pointer-events:auto; }
+.nach-oben:hover{ background:var(--copper-dim); }
+/* Das Sprite-Chevron zeigt nach unten, 180 Grad machen daraus einen Pfeil nach oben. */
+.nach-oben .icon{ width:18px; height:18px; transform:rotate(180deg); }
+
+/* ---------- Kopieren-Knopf ---------- */
+.kopieren{
+  font:inherit; font-size:.72rem; font-weight:600; cursor:pointer;
+  margin-left:8px; padding:3px 9px; vertical-align:middle;
+  background:none; color:var(--ink-soft);
+  border:1px solid var(--line); border-radius:var(--radius);
+  transition:border-color .18s var(--ease), color .18s var(--ease);
+}
+.kopieren:hover{ border-color:var(--ink); color:var(--ink); }
+.kopieren.fertig{ border-color:var(--copper); color:var(--copper-dim); }
+
+@media (prefers-reduced-motion:reduce){
+  .nach-oben{ transition:none; }
+}
+
+/* Der Kopieren-Knopf bleibt klein, seine Trefferflaeche wird unsichtbar
+   auf 45 px Hoehe gezogen. So passt er neben eine Textzeile und ist
+   trotzdem mit dem Daumen zu treffen. */
+.kopieren{ position:relative; }
+.kopieren::after{ content:''; position:absolute; left:0; right:0; top:-9px; bottom:-9px; }
+

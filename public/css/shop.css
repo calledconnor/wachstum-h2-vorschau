@@ -1,0 +1,173 @@
+/* ------------------------------------------------------------------
+   Wh2-Shop – Schaufenster. Struktur aus Nils' Vorlage, Optik der Website.
+   Bewusst NICHT uebernommen: kursive Versal-Ueberschriften, schraege
+   Farbbalken, 01–05-Labels, Shine-Animation, Glassmorphism, Bestseller-Badge.
+   Kauf, Warenkorb und Kasse laufen ausschliesslich ueber WooCommerce.
+   ------------------------------------------------------------------ */
+
+.shop-lead{ max-width:62ch; margin:0 0 var(--s4); color:var(--ink-soft); font-size:1.05rem; }
+.shop-usp{ list-style:none; padding:0; margin:0 0 var(--s5); display:flex; flex-wrap:wrap; gap:var(--s2) var(--s4); }
+.shop-usp li{ display:flex; align-items:center; gap:var(--s1); font-size:.92rem; font-weight:600; color:var(--ink-soft); }
+.shop-usp .icon{ width:16px; height:16px; color:var(--copper); flex:none; }
+
+/* Bereichsnavigation */
+.shop-catnav{ position:sticky; top:0; z-index:20; margin:0 0 var(--s5);
+  padding:var(--s2) 0; background:var(--paper); border-bottom:1px solid var(--line); }
+.shop-catnav ul{ list-style:none; margin:0; padding:0; display:flex; gap:var(--s1);
+  overflow-x:auto; scrollbar-width:thin; }
+.shop-catnav a{ display:block; padding:10px 16px; border:1px solid var(--line);
+  border-radius:var(--radius); font-size:.9rem; font-weight:600; white-space:nowrap;
+  color:var(--ink); text-decoration:none; transition:background .18s var(--ease), border-color .18s var(--ease); }
+.shop-catnav a:hover{ background:var(--paper-soft); border-color:var(--ink); }
+.shop-catnav a[aria-current="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+
+/* Abschnitte */
+.shop-sec{ padding-top:var(--s6); scroll-margin-top:80px; }
+.shop-sec > h2{ font-size:clamp(1.5rem,3vw,2rem); margin:0 0 var(--s2); }
+.shop-sec > .sec-intro{ max-width:62ch; margin:0 0 var(--s4); color:var(--ink-soft); }
+
+/* Filter + Schuelergrad */
+.shop-filter{ display:flex; flex-wrap:wrap; gap:var(--s1); margin:0 0 var(--s3); }
+.shop-filter button{ font:inherit; font-size:.88rem; font-weight:600; cursor:pointer;
+  min-height:44px; padding:0 16px; border:1px solid var(--line); border-radius:var(--radius);
+  background:#fff; color:var(--ink); transition:background .18s var(--ease), border-color .18s var(--ease); }
+.shop-filter button:hover{ border-color:var(--ink); }
+.shop-filter button[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.shop-grade{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s1) var(--s2);
+  margin:0 0 var(--s4); padding:var(--s2) var(--s3); border:1px solid var(--line);
+  border-left:3px solid var(--copper); background:#fff; }
+.shop-grade p{ margin:0; font-weight:600; font-size:.92rem; }
+
+/* Produktraster */
+.shop-products{ list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s3); }
+.shop-products li.is-hidden{ display:none; }
+.shop-card{ display:flex; flex-direction:column; height:100%;
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+.shop-card:hover{ border-color:var(--ink); }
+.shop-card .thumb{ display:block; aspect-ratio:1/1; background:var(--paper-soft); }
+.shop-card .thumb img{ width:100%; height:100%; object-fit:contain; display:block; }
+.shop-card .thumb.is-missing{ display:grid; place-items:center; text-align:center;
+  padding:var(--s3); color:var(--ink-soft); font-size:.82rem; line-height:1.4; }
+.shop-card .body{ padding:var(--s3); display:flex; flex-direction:column; gap:6px; flex:1; }
+.shop-card h3{ font-size:.98rem; line-height:1.3; margin:0; }
+.shop-card h3 a{ color:inherit; text-decoration:none; }
+.shop-card h3 a:hover{ text-decoration:underline; text-underline-offset:3px; }
+.shop-card .price{ font-family:var(--font-body); font-variant-numeric:tabular-nums;
+  font-weight:700; color:var(--copper-dim); font-size:1.05rem; }
+.shop-card .meta{ font-size:.76rem; color:var(--ink-soft); line-height:1.45; }
+.shop-card .sizes{ font-size:.76rem; color:var(--ink-soft); }
+.shop-card .btn{ margin-top:auto; align-self:flex-start; }
+
+/* Starterpakete */
+.shop-starter{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.shop-starter .thumb{ aspect-ratio:3/4; }
+.shop-starter .thumb img{ object-fit:cover; }
+.shop-starter .shop-card h3{ font-size:1.1rem; }
+.badge-vorlaeufig{ display:inline-block; align-self:flex-start; padding:3px 8px;
+  border:1px solid var(--copper); border-radius:var(--radius);
+  font-size:.7rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--copper-dim); }
+
+/* Vergleichstabelle */
+.shop-compare{ margin-top:var(--s5); border:1px solid var(--line); background:#fff; }
+.shop-compare h3{ margin:0; padding:var(--s3); border-bottom:1px solid var(--line); font-size:1.05rem; }
+/* Der waagerecht scrollbare Tabellenrahmen ist ein <section>, damit er mit
+   der Tastatur erreichbar ist. Die Grundregel fuer section setzt Innenabstand,
+   den dieser Rahmen nicht haben darf. */
+.shop-compare .scroll{ overflow-x:auto; padding:0; }
+.shop-compare table{ width:100%; min-width:520px; border-collapse:collapse; }
+.shop-compare th, .shop-compare td{ padding:12px var(--s3); border-bottom:1px solid var(--line-2);
+  text-align:center; font-size:.92rem; }
+.shop-compare tbody th{ text-align:left; font-weight:500; color:var(--ink-soft); }
+.shop-compare thead th{ font-weight:700; color:var(--ink); }
+.shop-compare .yes{ color:var(--copper-dim); font-weight:700; }
+.shop-compare .no{ color:rgba(20,20,20,.3); }
+.shop-compare .row-price td{ font-weight:700; color:var(--copper-dim); font-variant-numeric:tabular-nums; }
+.shop-compare tr:last-child th, .shop-compare tr:last-child td{ border-bottom:0; }
+
+/* Teaser (Onlineakademie, W2) */
+.shop-teaser{ border:1px solid var(--line); background:#fff; padding:var(--s5); }
+.shop-teaser .tag{ display:inline-block; margin-bottom:var(--s2); padding:4px 10px;
+  background:var(--paper-soft); border:1px solid var(--line);
+  font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); }
+.shop-teaser h3{ margin:0 0 var(--s2); font-size:1.3rem; }
+.shop-teaser p{ margin:0 0 var(--s3); max-width:62ch; color:var(--ink-soft); }
+.shop-teaser-split{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  gap:var(--s5); align-items:center; }
+.shop-teaser-split img{ width:100%; height:auto; display:block; border:1px solid var(--line); }
+
+/* Waschtipps / Versand */
+.shop-infolinks{ display:flex; flex-wrap:wrap; gap:var(--s2); margin:0 0 var(--s4); }
+.shop-infolinks button{ font:inherit; font-size:.88rem; font-weight:600; cursor:pointer;
+  min-height:44px; padding:0 18px; border:1px solid var(--line); border-radius:var(--radius);
+  background:#fff; color:var(--ink); display:inline-flex; align-items:center; gap:8px; }
+.shop-infolinks button:hover{ border-color:var(--ink); }
+.shop-infolinks .icon{ width:16px; height:16px; color:var(--copper); }
+
+dialog.shop-modal{ width:min(620px,calc(100vw - 32px)); max-height:calc(100svh - 48px);
+  padding:0; border:1px solid var(--ink); border-radius:var(--radius); background:var(--paper); color:var(--ink); }
+dialog.shop-modal::backdrop{ background:rgba(10,10,10,.6); }
+.shop-modal .modal-kopf{ display:flex; align-items:flex-start; justify-content:space-between;
+  gap:var(--s3); padding:var(--s4) var(--s4) var(--s2); }
+.shop-modal .modal-kopf h2{ margin:0; font-size:1.25rem; }
+.shop-modal .modal-body{ padding:0 var(--s4) var(--s4); overflow:auto; }
+.shop-modal .close{ font:inherit; cursor:pointer; flex:none; width:44px; height:44px;
+  display:grid; place-items:center; background:none; border:1px solid var(--line); border-radius:var(--radius); }
+.shop-modal .close:hover{ border-color:var(--ink); }
+.shop-modal .close .icon{ width:18px; height:18px; }
+.wash-list{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s2); }
+.wash-list li{ padding:var(--s3); border:1px solid var(--line); background:#fff; }
+.wash-list strong{ display:block; margin-bottom:4px; }
+.wash-list p{ margin:0; color:var(--ink-soft); font-size:.92rem; }
+.ship-box{ padding:var(--s3); border:1px solid var(--line); background:#fff; margin-bottom:var(--s2); }
+.ship-box.is-free{ border-left:3px solid var(--copper); }
+.ship-box strong{ display:block; margin-bottom:4px; }
+.ship-box p{ margin:0; color:var(--ink-soft); font-size:.95rem; }
+
+/* Responsive */
+@media (max-width:1024px){
+  .shop-products{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .shop-teaser-split{ grid-template-columns:1fr; }
+}
+@media (max-width:720px){
+  .shop-products, .shop-starter{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s2); }
+  .shop-card .body{ padding:var(--s2); }
+  .shop-teaser{ padding:var(--s4) var(--s3); }
+}
+@media (prefers-reduced-motion:reduce){
+  .shop-catnav a, .shop-filter button{ transition:none; }
+}
+
+/* ------------------------------------------------------------------
+   Starterpakete auf dem Handy wischbar — Muster aus Nils' Vorlage.
+   Auf dem Desktop bleibt das Raster, nur unter 720 px wird gewischt.
+   ------------------------------------------------------------------ */
+@media (max-width:720px){
+  .shop-starter{
+    display:flex;
+    gap:var(--s2);
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding-bottom:var(--s2);
+    margin-right:calc(var(--s3) * -1);
+  }
+  .shop-starter::-webkit-scrollbar{ display:none; }
+  .shop-starter > li{
+    flex:0 0 78%;
+    scroll-snap-align:start;
+  }
+  .shop-starter > li:last-child{ margin-right:var(--s3); }
+  /* Hinweis, dass sich hier wischen laesst */
+  .shop-swipe-hint{ display:flex; }
+}
+.shop-swipe-hint{
+  display:none;
+  align-items:center;
+  gap:8px;
+  margin:0 0 var(--s2);
+  font-size:.82rem;
+  color:var(--ink-soft);
+}
+.shop-swipe-hint .icon{ width:15px; height:15px; color:var(--copper-dim); }
