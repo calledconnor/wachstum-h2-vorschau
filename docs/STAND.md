@@ -282,23 +282,30 @@ Stand: 13.12.2026 · Commit siehe Git-Verlauf
 | Paket | Status | Notiz |
 |---|---|---|
 | P0 Aufraeumen | **erledigt** | Interne Notizen, Streifenbalken, doppelte Pfeile, gesperrte Versalien, Tippfehler, `data/kontakt.json`; zwei echte Fehler gefunden (fehlendes `#i-info`-Symbol, 23 tote Sprungmarken im Datenschutz) |
-| P1 Startseite | offen | |
+| P1 Startseite | **erledigt** | Kopfbereich bleibt auf Anweisung unveraendert (Abweichung von P1.1, siehe CHANGELOG); Faktenleiste, „Im Fokus", Stimmen, vier Bereiche, Ueber-uns-Anriss, Schluss neu; Team von der Startseite genommen |
 | P2 `/raeume/` | offen | |
 | P3 Ferienprogramm | offen | |
 | P4 Shop | offen | |
 | P5 HRT nachschaerfen | offen | |
 | P6 Hausstandard-Seiten | offen | |
-| P7 `/ueber-uns/` | offen | |
+| P7 `/ueber-uns/` | **weitgehend erledigt** | Seite steht mit Team, Netzwerk, Stimmen, `AboutPage`+`Organization`-JSON-LD und Sitemap-Eintrag; offen ist nur der Abgleich mit der P7-Liste am Stueck |
 | P8 `/akademie/` + `/probetraining/` | offen | |
 | P9 Navigation, Fuss, Sitemap | offen | |
 | P10 Technische Schulden | offen | |
 | P11 Abschluss | offen | |
 
-Naechster Schritt: P1 — Startseite neu komponieren. Datei
-`public/index.html` (nicht erzeugt, wird von Hand gesetzt),
-Teaser-Daten ueber `data/teaser.json` und `werkzeuge/teaser-bauen.py`.
+Naechster Schritt: P2 — `/raeume/` aus `referenz/nils/vermietung.html`
+und der Preisliste vom 11.12.2026. Fuenf echte Fotos stecken als Base64
+im Entwurf und muessen per Skript nach `public/assets/raeume/`
+herausgeloest werden.
 
-Offene Entscheidungen: siehe `OFFEN.md` E-1 bis E-12.
+`public/index.html` ist **erzeugt** und darf nicht mehr von Hand
+geaendert werden: `python3 werkzeuge/start-bauen.py`. Der Kopfbereich
+liegt unveraendert in `werkzeuge/start-hero.html` und wird nur
+eingesetzt. `/ueber-uns/` entsteht aus `werkzeuge/ueber-uns-bauen.py`
+und `data/team.json`.
+
+Offene Entscheidungen: siehe `OFFEN.md` E-1 bis E-13.
 
 ---
 

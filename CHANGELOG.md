@@ -1512,3 +1512,126 @@ Betroffene Regeln: `.plan-neu`, `.hrt-hero-fuss .hrt-klein`,
 | axe-core, 26 Seiten bei 390 und 1280 px | keine Verstoesse |
 | Text-Waechter | 7 Befunde, alle eingeplant: 6 lange Haekchenlisten (P6), 1 „Portraetfoto folgt" auf `/hrt/` (P5) |
 | Faktenpruefung | 2 Ferienpreise ohne Quelldatei (werden in P3 mit `data/ferien.json` belegt) |
+
+---
+
+## R15 P1 · Startseite neu komponiert, Team auf eine eigene Seite
+
+### Der Kopfbereich bleibt, wie er war
+
+Masterprompt-Punkt P1.1 verlangt, die beiden Linklisten aus dem Hero zu
+nehmen und ihn auf Titel, Unterzeile, einen Satz und zwei Knoepfe zu
+reduzieren. Das war gebaut und ist auf ausdrueckliche Anweisung wieder
+zurueckgenommen worden:
+
+> „An dem Hero aber nichts ändern Startseite sollte dennoch von
+> originalen übernommen werden Hero hat mit gefallen genau wie die
+> Animationen etc."
+
+Der Kopfbereich steht deshalb wortgleich wie vorher, samt Ken-Burns-
+Fahrt, aufziehendem Titel, Claim-Animation und der Foto-Ueberblendung
+beim Zeigen auf einen Listeneintrag. Damit kein spaeterer
+Generatorlauf ihn versehentlich veraendert, liegt er als eigene Datei
+`werkzeuge/start-hero.html` und wird unveraendert eingesetzt, nicht
+erzeugt. Der Anker `/#leistungen` bleibt dadurch gueltig; die 28
+Verweise darauf bleiben unberuehrt.
+
+### Was sich geaendert hat
+
+| Abschnitt | vorher | jetzt |
+|---|---|---|
+| Faktenleiste | fehlte | vier belegte Zahlen (seit 2001, ueber 20 Jahre, 2023, Schleswig-Holstein) |
+| „Im Fokus" | drei gleich grosse Karten | HRT als Zweispalter 7/5, darunter eine Index-Liste mit Ferienprogramm und Shop |
+| Stimmen | fehlte | dunkler Abschnitt mit dem IBAF-Zitat und „Bereits geschult" |
+| Vier Bereiche | Kartenraster mit Zoom beim Zeigen | 2×2-Flaechen mit Haarlinien, Logo, Name, Satz, Pfeil |
+| Team | zweimal auf der Startseite | einmal, auf `/ueber-uns/` |
+| Schluss | gestreifter Warnbalken | ruhiger dunkler Abschnitt mit Telefonnummer |
+
+Geloescht wurden damit die Regeln `.ueberuns-grid`, `.person-liste`,
+`.person-block`, `.person`, `.marken`, `.marken-grund`, `.marken-grid`,
+`.marke`, `.angebote-teaser`, `.angebot-karte`, `.hazard` und
+`.hazard-person` aus `home.css`.
+
+Die Baum-Illustration ist nach `werkzeuge/szene-wachstum.html`
+ausgelagert und wird vom Generator eingesetzt. Sie steht jetzt im
+Abschnitt „Ueber uns" statt im Hero.
+
+### Neue Seite `/ueber-uns/`
+
+Team, Netzwerk und Kundenstimmen stehen genau einmal, auf einer eigenen
+Seite. Qualifikationen als mehrspaltige Liste; wo eine Person mehr als
+sechs Punkte hat, in einem `<details>`. Drei echte Stimmen, keine
+erfundene. JSON-LD: `AboutPage` mit `Organization` als `mainEntity`,
+`@id` = `https://wachstum-hoch-zwei.de/#organisation` — darauf verweisen
+spaeter die anderen Seiten (P9). Eintrag in `sitemap.xml`.
+
+### Neues Baukastenteil
+
+In `bausteine.css` kamen die Teile aus Masterprompt 3.2 dazu: `.index`
+mit `.index-zeile`, `.kopf`, `.fakten`, `.stimme`, `.split` mit `--7-5`,
+`--5-7`, `--8-4`, `.ringe`, `.serie`, `.preis`, `.leer`,
+`.spaltenliste`.
+
+Die **alte** `.preis`-Regel wurde geloescht. Sie hatte einen weissen
+Kasten mit oranger Linkskante und sah dadurch aus wie ein Eingabefeld;
+die Schmuckkante ist ausserdem nach Regel 1.3 nicht erlaubt. Das Markup
+auf drei Seiten wurde auf die neue Fassung umgestellt.
+
+Fuer schmale Spalten gibt es `.index--eng`: Titel, Nutzen und
+Einordnung stehen untereinander, der Pfeil oben rechts. Ohne den
+Modifikator ueberlappten die Zeilen in Spalten unter etwa 530 px.
+
+### Korrekturen aus der Sichtpruefung
+
+* `#i-info` war auf fuenf Seiten benutzt, aber in keiner Symboldatei
+  definiert — das Icon blieb unsichtbar. Symbol ergaenzt auf
+  `/aktuelle-kurse/`, `/coaching/`, `/deeskalation-amt/`, `/selfness/`,
+  `/sozialkompetenz/`.
+* „Videokurs ab590 €" — fehlendes Leerzeichen, im Generator behoben.
+* Der Telefonlink im Schlussabschnitt enthielt den Text „oder anrufen:".
+  html-validate liest jeden Text im `tel:`-Anchor als Nummer. Der Text
+  steht jetzt ausserhalb des Links, die Nummer selbst mit `&nbsp;`.
+
+### Neue Dateien
+
+| Datei | Zweck |
+|---|---|
+| `werkzeuge/start-bauen.py` | erzeugt `public/index.html` |
+| `werkzeuge/start-hero.html` | der unveraenderte Kopfbereich, wird nur eingesetzt |
+| `werkzeuge/szene-wachstum.html` | die Baum-Illustration, ausgelagert |
+| `werkzeuge/geruest.py` | Seitengeruest fuer neue Seiten (Titel, Canonical, og, JSON-LD, Brotkrumen) |
+| `werkzeuge/ueber-uns-bauen.py` | erzeugt `/ueber-uns/` |
+| `data/team.json` | Team, Netzwerk, Stimmen, „Bereits geschult" |
+| `public/css/ueber-uns.css` | nur Seitenspezifisches |
+
+### Gemessen nach P1
+
+| Pruefung | Ergebnis |
+|---|---|
+| html-validate, 29 Seiten | 0 Fehler |
+| Interne Links, Anker, Sitemap | 0 Befunde |
+| axe-core bei 390 und 1280 px | keine Verstoesse |
+| Text-Waechter | unveraendert 7 Befunde, beide Gruppen eingeplant (P5, P6) |
+| Faktenpruefung | unveraendert 2 Ferienpreise ohne Quelldatei (P3) |
+| Lighthouse mobil, Startseite | 96 / 100 / 100 / 100 — LCP 2,6 s, CLS 0, TBT 10 ms |
+| Lighthouse mobil, `/ueber-uns/` | 100 / 100 / 100 / 100 — LCP 1,5 s, CLS 0, TBT 0 ms |
+| Lighthouse Desktop, Startseite | 100 / 100 / 100 / 100 — LCP 0,8 s, CLS 0, TBT 0 ms |
+
+Das Startseiten-Ziel aus Abschnitt 8 ist „mindestens 98". Mobil stehen
+96. Gemessen, nicht geschaetzt: groesstes Element ist das Hero-Foto
+`hero-startseite-1200.webp` (113 KB, mit `fetchpriority="high"` und
+`srcset`), LCP 2,6 s bei FCP 1,8 s. Zwei Gruende, beide ausserhalb von
+P1:
+
+* Der Kopfbereich bleibt auf Anweisung unveraendert. Ein zusaetzliches
+  AVIF waere ein `<picture>`-Element und damit eine Aenderung am
+  Kopfbereich.
+* Gemessen wird gegen `python3 -m http.server`, also HTTP/1.1 ohne
+  Multiplexing. Die fuenf Stilvorlagen (81 KB, unkomprimiert) stehen
+  dort in einer Reihe nacheinander; Cloudflare Pages liefert sie ueber
+  HTTP/2 parallel und komprimiert. Der echte Wert liegt darum hoeher.
+  Belastbar messbar wird das erst auf der Vorschauadresse, und die ist
+  aus dieser Umgebung nicht erreichbar.
+
+Die Stilvorlagen selbst werden in P10 entflochten (45 KB ungenutzte
+Regeln laut Lighthouse). Als Eintrag in `OFFEN.md` E-13 vermerkt.

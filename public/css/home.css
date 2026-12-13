@@ -1,8 +1,19 @@
 /* ==================================================================
-   Startseite — Aufbau 1:1 wie live:
-   Hero (zentriert) › Geschäftskunden | Privatkunden › Aktuelle Seminare
-   › Über uns › Das sind wir › vier Markenbereiche.
-   Verbessert wurden nur Lesbarkeit, Kontrast, Bildgrößen und Mobil-Verhalten.
+   Startseite
+
+   Kopfbereich und die beiden Kundenlisten bleiben so, wie sie waren —
+   samt Foto-Ueberblendung beim Zeigen, Ken-Burns-Fahrt und dem
+   Aufziehen von Titel und Unterzeile. Sie sind in dieser Form
+   gewuenscht.
+
+   Neu ab Runde 15 sind die Abschnitte darunter: Faktenleiste, Im
+   Fokus, Stimmen, die vier Bereiche, Ueber uns in Kurzform und der
+   Schlussabschnitt. Sie bestehen aus den Bausteinen in bausteine.css.
+
+   Abgeloest und geloescht: .ueberuns-grid, .person-liste, .person,
+   .marken-grund, .marken-grid, .angebote-teaser, .angebot-karte. Das
+   Team steht jetzt auf /ueber-uns/, die Angebote stehen als
+   Index-Zeilen im Fokus-Abschnitt.
    ================================================================== */
 
 /* ---------- Hero: Titel UND Kundenblock liegen auf demselben Foto ---------- */
@@ -95,167 +106,8 @@
 .kunden-cta{ margin-top:clamp(12px,1.8vh,26px); text-align:center; }
 .kunden-cta .btn{ font-size:.95rem; padding:.7em 1.9em; }
 
-/* ---------- Über uns ---------- */
-.ueberuns-grid{
-  /* Die Qualifikationsliste ist mit Abstand die laengste Spalte. Sie
-     bekommt mehr Breite, der Fliesstext weniger — damit enden die drei
-     Spalten annaehernd gleich und darunter bleibt kein Loch. */
-  display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);
-  gap:clamp(24px,4vw,52px); align-items:start;
-}
-.person-liste{ display:grid; gap:var(--s4); }
-.person-liste h3{
-  color:var(--copper-dim); font-size:1.02rem; line-height:1.35; margin:0 0 var(--s1);
-}
-.person-liste ul{ list-style:none; margin:0; padding:0; display:grid; gap:3px; }
-.person-liste li{
-  position:relative; padding-left:16px; font-size:.92rem; color:var(--ink-soft); line-height:1.5;
-}
-.person-liste li::before{
-  content:""; position:absolute; left:0; top:.68em; width:8px; height:1px; background:var(--copper);
-}
-.ueberuns-text p{ margin:0 0 var(--s2); line-height:1.7; }
-.ueberuns-text strong{ color:var(--ink); }
-.ueberuns-bild img{ width:100%; height:auto; display:block; border:1px solid var(--line); }
-
-/* ---------- Das sind wir ---------- */
-.person{
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
-  gap:clamp(24px,4vw,56px); align-items:center;
-  padding:clamp(24px,3.4vw,40px) 0; border-top:1px solid var(--line);
-}
-.person:nth-child(even) .person-text{ order:2; }
-.person h3{ font-size:clamp(1.4rem,2.6vw,1.9rem); margin:0 0 var(--s2); }
-.person .rolle{ color:var(--copper-dim); font-weight:600; font-size:.9rem; margin:0 0 var(--s1); }
-.person p{ line-height:1.7; margin:0 0 var(--s2); }
-.person-bilder{ display:grid; grid-template-columns:repeat(2,1fr); gap:var(--s2); }
-.person-bilder img{ width:100%; height:100%; object-fit:cover; aspect-ratio:3/4; display:block; border:1px solid var(--line); }
-.person-bilder.einzeln{ grid-template-columns:1fr; }
-.person-bilder.einzeln img{ aspect-ratio:4/5; }
-
-/* ---------- Vier Markenbereiche ---------- */
-/* Markenbereich: unten knapper, weil die Fusszeile direkt anschliesst
-   und dieselbe Farbe hat. */
-/* ------------------------------------------------------------------
-   Markenabschnitt — Aufbau wie auf der Live-Seite
-   Dort liegen vier weisse Karten (6 px Radius, Logo oben, Text im
-   Blocksatz, oranger Knopf) vor einem grossen Hintergrundbild mit
-   background-attachment:fixed.
-
-   Das Foto der Live-Seite ist nur 340 x 227 px gross und wird auf
-   volle Breite gezogen — sichtbar unscharf. Hier steht dasselbe Motiv
-   als Vektorgrafik: scharf in jeder Groesse und in vier Ebenen, die
-   sich beim Scrollen verschieden schnell bewegen. Das ersetzt den
-   fixed-Trick, der auf iOS ohnehin nicht greift.
-   ------------------------------------------------------------------ */
-.marken{
-  position:relative; isolation:isolate; overflow:hidden;
-  padding:clamp(36px,4.2vw,68px) 0;
-  color:var(--ink);
-}
-.marken-grund{ position:absolute; inset:0; z-index:0; }
-.marken-grund-svg{ display:block; width:100%; height:100%; }
-.marken .wrap{ position:relative; z-index:1; }
-
-/* Der Hintergrund ist jetzt ein fertig weichgezeichnetes Bild (8 KB).
-   Vorher stand hier ein Inline-SVG mit drei Gauss-Weichzeichnern, vier
-   Parallaxebenen und 40 Einzelanimationen. Das hat auf dem iPhone den
-   Hauptthread blockiert — gemessen 1450 ms. Die Unschaerfe steckt jetzt
-   im Bild, nicht im Browser. Darunter liegt eine Grundfarbe, damit beim
-   Laden nie Weiss oder Schwarz aufblitzt. */
-.marken-grund{
-  position:absolute; inset:0; z-index:0;
-  background:#E7E9E4;
-  overflow:hidden;
-}
-.marken-grund img{
-  width:100%; height:100%;
-  object-fit:cover; object-position:center top;
-  display:block;
-}
-
-.marken-grid{
-  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:clamp(14px,1.6vw,24px); align-items:stretch;
-}
-.marke{
-  display:flex; flex-direction:column; gap:var(--s1);
-  background:#fff; border-radius:6px;
-  padding:26px 24px 20px;
-  box-shadow:0 20px 44px -30px rgba(10,10,10,.55);
-  transition:transform .4s var(--ease), box-shadow .4s var(--ease);
-}
-.marke:hover, .marke:focus-within{
-  transform:translateY(-6px);
-  box-shadow:0 30px 60px -32px rgba(10,10,10,.6);
-}
-.marke-logo{
-  display:block; width:min(205px,86%); height:auto;
-  margin:0 auto var(--s1);
-}
-.marke p{
-  margin:0; flex:1;
-  /* Blocksatz erzeugte grosse Luecken und viele Trennstriche.
-     Linksbuendig liest sich ruhiger. */
-  text-align:left; hyphens:auto;
-  /* Enger gesetzt als vorher: die vier Karten waren 756 px hoch,
-     damit war der Abschnitt laenger als ein Bildschirm. */
-  font-size:.875rem; line-height:1.55; color:var(--ink-soft);
-  max-width:65ch;
-}
-.marke-knopf{
-  align-self:center; border-radius:3px; margin-top:var(--s2);
-  font-size:.85rem; min-height:44px;
-}
-
-@media (max-width:1100px){ .marken-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-
-/* ---------- Handy: nebeneinander statt untereinander ----------
-   Vier Karten untereinander ergaben 2468 px — fast drei Bildschirme
-   nur fuer diesen Abschnitt. Jetzt liegen sie nebeneinander und werden
-   seitlich gewischt. Jede Karte rastet ein, die naechste schaut rechts
-   hervor, damit man sieht, dass es weitergeht. Kein Wort faellt weg. */
-@media (max-width:720px){
-  .marken{ padding:28px 0 32px; }
-  .marken .wrap{ padding-right:0; }
-  .marken-grid{
-    display:grid; grid-auto-flow:column;
-    grid-auto-columns:86%; grid-template-columns:none;
-    gap:14px;
-    overflow-x:auto; overscroll-behavior-x:contain;
-    scroll-snap-type:x mandatory;
-    scroll-padding-left:var(--rand, 20px);
-    padding:4px var(--rand, 20px) 14px 0;
-    scrollbar-width:thin;
-  }
-  .marken-grid > .marke{ scroll-snap-align:start; }
-  /* Wichtig: In der Wischleiste liegen Karte 3 und 4 ausserhalb des
-     Ausschnitts. Mit dem Einblend-Effekt blieben sie auf Deckkraft 0
-     haengen, bis man sie herangewischt hat — genau das sah auf dem
-     iPhone aus wie eine leere Karte, die nachlaedt. Hier also kein
-     Einblenden. */
-  .marken-grid > .marke.reveal,
-  .marken-grid > .marke.reveal.in{
-    opacity:1; transform:none; transition:none; will-change:auto;
-  }
-  .marke{ padding:22px 20px 18px; }
-  .marke p{ font-size:.9rem; line-height:1.55; }
-  .marken-grid:focus-visible{ outline:3px solid var(--copper-dim); outline-offset:4px; }
-}
-@media (prefers-reduced-motion:reduce){
-  .marke:hover{ transform:none; }
-}
-
-/* ---------- Mobil ---------- */
-@media (max-width:860px){
-  .ueberuns-grid{ grid-template-columns:1fr; }
-  .ueberuns-bild{ order:-1; }
-}
 @media (max-width:720px){
   .kunden-split{ grid-template-columns:1fr; gap:var(--s5); }
-  .person{ grid-template-columns:1fr; }
-  .person:nth-child(even) .person-text{ order:0; }
-  .person-bilder{ grid-template-columns:repeat(2,1fr); }
 }
 
 /* Hero-Foto bewegt sich beim Scrollen leicht mit (nur wenn erwuenscht) */
@@ -265,33 +117,7 @@
 @media (prefers-reduced-motion:reduce){
   .hero-home h1, .hero-home .claim .wort{ animation:none !important; opacity:1 !important; transform:none !important; filter:none !important; }
   .hero-scroll{ animation:none; }
-  .marke:hover{ transform:none; }
 }
-
-
-/* ------------------------------------------------------------------
-   Über uns wieder im Live-Aufbau: links die Qualifikationen, in der
-   Mitte der Fliesstext, rechts das Bild. Nur die Lesbarkeit ist besser.
-   ------------------------------------------------------------------ */
-.ueberuns-grid > *{ min-width:0; }
-.person-liste{ display:grid; gap:var(--s4); }
-.person-block h3{
-  color:var(--copper-dim); font-size:1rem; line-height:1.35; margin:0 0 8px;
-}
-.person-block ul{ list-style:none; margin:0; padding:0; display:grid; gap:4px; }
-.person-block li{
-  position:relative; padding-left:15px; font-size:.9rem; color:var(--ink-soft); line-height:1.5;
-  transition:color .18s var(--ease), padding-left .18s var(--ease);
-}
-.person-block li::before{
-  content:""; position:absolute; left:0; top:.66em; width:8px; height:1px;
-  background:var(--copper); transition:width .18s var(--ease);
-}
-.person-block li:hover{ color:var(--ink); padding-left:19px; }
-.person-block li:hover::before{ width:12px; }
-.ueberuns-text p{ margin:0 0 var(--s2); line-height:1.7; }
-.ueberuns-text p:first-child{ font-size:1.04rem; }
-.ueberuns-text strong{ color:var(--ink); }
 
 
 /* ------------------------------------------------------------------
@@ -341,50 +167,71 @@
    Leerraum in „Über uns"
    Die drei Spalten sind von Natur aus ungleich lang: die
    Qualifikationsliste misst 1215 px, der Fliesstext 841, die Szene 414.
-   Rechts blieben dadurch 800 px Nichts. Statt den Aufbau zu aendern,
-   wandert die Szene jetzt mit: sie bleibt am oberen Rand stehen,
-   solange die Liste daneben weiterlaeuft. Der Leerraum verschwindet,
-   ohne dass ein Block seinen Platz wechselt.
-   ------------------------------------------------------------------ */
-@media (min-width:1000px){
-  .ueberuns-bild{
-    position:sticky;
-    top:calc(var(--kopfhoehe, 76px) + 24px);
-  }
-  /* Der Fliesstext endet frueher als die Liste. Damit darunter kein
-     zweites Loch entsteht, darf er den Rest der Spalte ausfuellen. */
-  .ueberuns-text{ padding-bottom:var(--s3); }
+
+
+/* ---------- Faktenleiste ---------------------------------------- */
+.start-fakten{ padding-block:0; }
+.start-fakten .fakten dt{ font-size:clamp(1.25rem,2.4vw,1.85rem); }
+
+/* ---------- Im Fokus -------------------------------------------- */
+.start-fokus-gross{ margin-bottom:var(--s6); }
+.start-fokus-kicker{
+  margin:0 0 10px; font-size:.9rem; font-weight:600; color:var(--copper-dim);
+}
+.start-fokus-gross h3{
+  margin:0 0 var(--s3);
+  font-size:clamp(1.4rem,2.8vw,2.1rem); line-height:1.15; letter-spacing:-.025em;
+}
+.start-fokus-gross p{ max-width:46ch; line-height:1.65; }
+.start-fokus-gross .preis{ margin:var(--s3) 0; }
+.start-fokus-gross figure img{ aspect-ratio:4/3; object-fit:cover; }
+
+/* ---------- Stimmen ---------------------------------------------
+   Der dunkle Abschnitt, der das Muster der Seite bricht: ein grosses
+   Zitat, sonst nichts.                                              */
+.start-geschult{
+  margin:var(--s5) 0 0; padding-top:var(--s3);
+  border-top:1px solid var(--line-dark);
+  font-size:.88rem; color:rgba(245,245,244,.7);
 }
 
-/* ------------------------------------------------------------------
-   Drei Angebote direkt nach dem Hero
-   Inhalt kommt aus data/teaser.json, damit die Ferienkarte ausserhalb
-   der Saison ohne Codeaenderung verschwinden kann. Gleiche Kartenhoehe,
-   ein Knopf je Karte, auf dem Handy untereinander — keine Wischleiste
-   und keine Scroll-Animation.
-   ------------------------------------------------------------------ */
-.angebote-teaser{ background:var(--paper-soft); }
-.angebote-raster{
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:var(--s3); margin-top:var(--s4); align-items:stretch;
+/* ---------- Vier Bereiche ---------------------------------------
+   Die Markenlogos sind dunkel auf weissem, deckendem Grund. Sie
+   stehen deshalb auf hellen Flaechen, getrennt durch Haarlinien —
+   kein Kartenrahmen, kein Hintergrundfoto.                          */
+.start-marken{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1px; background:var(--line); border:1px solid var(--line);
 }
-.angebot-karte{
-  display:flex; flex-direction:column;
-  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
-  overflow:hidden;
-  transition:border-color .3s var(--ease);
+.start-marke{
+  background:#fff;
+  display:grid; grid-template-rows:auto 1fr auto; gap:var(--s3);
+  padding:clamp(22px,2.8vw,36px);
 }
-.angebot-karte:hover, .angebot-karte:focus-within{ border-color:var(--copper-dim); }
-.angebot-karte-bild{ aspect-ratio:16/10; overflow:hidden; background:var(--paper-soft); }
-.angebot-karte-bild img{ width:100%; height:100%; object-fit:cover; display:block; }
-.angebot-karte-text{
-  display:flex; flex-direction:column; gap:8px;
-  padding:var(--s3); flex:1;
+.start-marke-logo{
+  width:clamp(150px,18vw,220px); height:auto; display:block;
+  margin:0 0 var(--s1);
 }
-.angebot-karte h3{ font-size:1.08rem; line-height:1.3; margin:0; }
-.angebot-karte p{ margin:0; font-size:.92rem; line-height:1.6; color:var(--ink-soft); }
-.angebot-karte-hinweis{ font-weight:700; color:var(--ink) !important; }
-.angebot-karte .btn{ align-self:flex-start; margin-top:auto; }
+.start-marke p{ margin:0; line-height:1.6; color:var(--ink-soft); }
+.start-marke-link{ margin:0; }
+.start-marke-link a{
+  display:inline-flex; align-items:center; gap:8px;
+  font-weight:600; color:var(--copper-dim);
+}
+.start-marke-link a:hover{ color:var(--ink); }
+.start-marke-link .index-pfeil{ position:static; }
+@media (max-width:760px){
+  .start-marken{ grid-template-columns:minmax(0,1fr); }
+}
 
-@media (max-width:1000px){ .angebote-raster{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:680px){ .angebote-raster{ grid-template-columns:1fr; } }
+/* ---------- Ueber uns kurz --------------------------------------- */
+.start-ueberuns-link{ margin:var(--s5) 0 0; }
+.start-ueberuns-bild{ justify-self:center; width:100%; max-width:420px; }
+
+/* ---------- Schluss ---------------------------------------------- */
+.start-schluss-knoepfe{
+  margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3);
+}
+.start-schluss-tel{ font-size:.95rem; color:rgba(245,245,244,.78); }
+.start-schluss-tel a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.start-schluss-tel a:hover{ color:var(--paper); }

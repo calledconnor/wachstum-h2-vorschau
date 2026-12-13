@@ -1,0 +1,116 @@
+{
+  "_hinweis": "Team und Netzwerk. Texte 1:1 von der Live-Startseite. Nichts erfunden. Bilder nur, wo ein echtes Foto zugeordnet ist (OFFEN A-10, E-8).",
+  "personen": [
+    {
+      "name": "Nils Hadenfeld",
+      "rolle": "Inhaber & Fachbereichsleitung Wh2-defence",
+      "text": [
+        "…ist selbstständiger Trainer und Ausbilder mit 25 Jahren Berufserfahrung. Seit 2001 ist er als Trainer tätig und arbeitet in den Bereichen Selbstbehauptung, Körpersprache und Persönlichkeitsentwicklung.",
+        "Er verfolgt einen generationsübergreifenden Ansatz: praxisnah, verantwortungsbewusst und auf nachhaltige Entwicklung ausgerichtet."
+      ],
+      "bild": "/assets/bilder/portrait-sw-sitzend.webp",
+      "alt": "Nils Hadenfeld im Porträt",
+      "qualifikationen": [
+        "Kampfkunst-Ausbilder",
+        "Gewaltpräventionslehrer",
+        "Dozent für Selbstbehauptung & Resilienz",
+        "Sport- und Fitnesskaufmann",
+        "Lizenzierter Fitnesstrainer des DSSV",
+        "Fachpädagoge für Konfliktkommunikation"
+      ]
+    },
+    {
+      "name": "Henrik Bornhöft",
+      "rolle": "Fachbereichsleitung Wh2-next level",
+      "text": [
+        "… ist Vater von drei Töchtern. Nachdem er über 10 Jahre in den Bereichen Marketing und Projektmanagement tätig war, hat er seit 2015 in sonderpädagogischen und sozialpsychiatrischen Arbeitsfeldern gearbeitet. Dazu absolvierte er diverse Weiterbildungen u.a. in den Bereichen der Sonder- und Arbeitspädagogik, der (Konflikt-)Kommunikation & Gewalt(-prävention).",
+        "Seit 2022 ist er als Gewaltpräventionstrainer, Dozent für pädagogische Fachkräfte und pädagogischer Lehrgangsleiter tätig."
+      ],
+      "bild": "/assets/bilder/portrait-sw-kapuze.webp",
+      "alt": "Henrik Bornhöft im Porträt",
+      "qualifikationen": [
+        "Systemischer Berater",
+        "Traumapädagoge und -fachberater",
+        "Anti-Gewalt-Trainer",
+        "Fachpädagoge für Konfliktkommunikation",
+        "Fachkraft für Gewaltprävention",
+        "Fachkraft für Integrations- & Inklusionsaufgaben",
+        "Fachkraft für Stressmanagement (IHK)",
+        "gFAB (sonderpädagogische Zusatzqualifikation)",
+        "Mediengestalter und -fachwirt",
+        "im Studium Soziale Arbeit B.A."
+      ]
+    },
+    {
+      "name": "Barbara Nissen",
+      "rolle": "Controlling & Wh2-selfness",
+      "text": [
+        "…ist Mutter von zwei Söhnen und war bereits in diversen Branchen, darunter Marketing, Qualitätsmanagement, Verwaltung und kulturelle Kinder- und Jugendbildung tätig.",
+        "Vor über 20 Jahren führte sie der Weg zum Yoga. Sofort war ihr klar, dass dies von nun an ihr Leben begleiten würde. Seit 2009 ist sie zertifizierte Yogalehrerin und bietet neben Yoga-Kursen als zertifizierte Klangtherapeutin auch Klangschalen-Meditationen, -Reisen und -Massagen an."
+      ],
+      "bild": "/assets/bilder/barbara-nissen.webp",
+      "alt": "Barbara Nissen mit Klangschalen",
+      "qualifikationen": [
+        "Bürokauffrau",
+        "Qualitätsmanagementbeauftragte",
+        "Yoga-Lehrerin",
+        "Klangtherapeutin"
+      ]
+    },
+    {
+      "name": "Kim Schulz",
+      "rolle": "Wh2-defence",
+      "text": [],
+      "bild": null,
+      "alt": null,
+      "qualifikationen": [
+        "Wh2-Defence Trainer für Kinder und Jugendliche",
+        "Auszubildender zum Sport- und Fitnesskaufmann"
+      ]
+    },
+    {
+      "name": "Michèle Morell",
+      "rolle": "wh2-defence",
+      "text": [],
+      "bild": null,
+      "alt": null,
+      "qualifikationen": [
+        "Kursleitung für Muay Thai für Kinder, Jugendliche & Frauen"
+      ]
+    }
+  ],
+  "netzwerk": {
+    "einleitung": "Unser multiprofessionelles Netzwerk umfasst Trainer*innen und Dozent*innen aus den Bereichen",
+    "bereiche": [
+      "Traumapädagogik",
+      "Ergotherapie",
+      "Fitnesstraining",
+      "Ernährungsberatung",
+      "Systemik",
+      "Neue Autorität",
+      "verschiedene Kampfkünste",
+      "u.v.m."
+    ]
+  },
+  "stimmen": [
+    {
+      "text": "Dank der Kooperation zwischen WH2 und dem IBAF wird das wichtige Thema der systemischen Gewaltprävention durch die vielfältigen Kompetenzen, die das Team von WH2 mitbringt, Fachkräften der EGH mit Begeisterung und Praxisnähe zugänglich gemacht.",
+      "wer": "Maike Förster & Dr. Lena Steidtmann",
+      "wo": "IBAF (Institut für berufliche Aus- und Fortbildung) – Fachbereich Sonderpädagogik"
+    },
+    {
+      "text": "Durch die ausdrucksstarke und praxisbezogene Gestaltung der Gewaltschutz-Fortbildung konnten alle Teilnehmer*innen – Nutzer*innen sowie Mitarbeiter*innen – neue Handlungsoptionen für Krisenkommunikation erlernen. Sie konnten sich mit interessanten Sichtweisen auf gewaltvolles Handeln aus der Systemik auseinandersetzen und Erfahrungen aus ihrem Lebens- und Arbeitsalltag zur Diskussion und Betrachtung einbringen. Vielen Dank und gerne wieder.",
+      "wer": "Julia Hillerkuß & Tim Reininghaus",
+      "wo": "Koordination Gewaltschutz, Brücke Flensburg gGmbH"
+    },
+    {
+      "text": "Ein zuverlässiger und kompetenter Anbieter.",
+      "wer": "Amt Mittelholstein",
+      "wo": null
+    }
+  ],
+  "geschult": "Ordnungsamt Rendsburg · Jobcenter Flensburg",
+  "_textaenderungen": [
+    "Brücke-Flensburg-Zitat: 'Praxisbezogene' -> 'praxisbezogene' (Grossschreibung mitten im Satz) und '..' am Ende -> '.'. Sonst Wort fuer Wort wie auf /nextlevel/."
+  ]
+}

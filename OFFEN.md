@@ -447,3 +447,29 @@ Einzeltermine; dann schreibe ich beides hin.*
 **Gewaehlt:** auf der Seite stehen die Raeume des Entwurfs mit den
 Preisen der Preisliste; die nur in der Preisliste gelisteten Angebote
 kommen dazu. — *Bitte Namen und Zugehoerigkeit bestaetigen.*
+
+### E-13 · Startseite erreicht mobil 96 statt der geforderten 98
+Der Masterprompt verlangt in Abschnitt 8 fuer Startseite und HRT-Seite
+mindestens 98 Punkte bei Lighthouse mobil. Die Startseite steht bei 96
+(Barrierefreiheit, Best Practices und SEO jeweils 100, CLS 0,
+TBT 10 ms).
+
+Groesstes Element ist das Hero-Foto, LCP 2,6 s. Es hat bereits
+`fetchpriority="high"`, `srcset` mit vier Breiten und `sizes="100vw"`;
+mobil laedt die 1200er Fassung mit 113 KB, also innerhalb des
+Bildbudgets von 250 KB.
+
+Mehr ginge nur mit einem AVIF in einem `<picture>`-Element — und damit
+mit einem Eingriff in den Kopfbereich, der auf ausdrueckliche Anweisung
+unveraendert bleibt.
+
+Dazu kommt ein Messartefakt: gemessen wird gegen `python3 -m
+http.server` (HTTP/1.1, keine Kompression), weil die
+Cloudflare-Vorschauadresse aus dieser Umgebung nicht erreichbar ist.
+Die fuenf Stilvorlagen stehen dort nacheinander in einer Reihe statt
+parallel.
+
+**Gewaehlt:** 96 bleibt stehen, der Kopfbereich bleibt unveraendert.
+— *Wenn der Wert dir wichtiger ist als der unveraenderte Kopfbereich,
+sag Bescheid; dann kommt ein AVIF dazu, ohne dass sich optisch etwas
+aendert.*

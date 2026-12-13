@@ -5,3 +5,7 @@ _pruefung/teile/
 _pruefung/vorschau/
 _pruefung/*.json
 _vorschau/
+
+# Python-Zwischenstaende der Generatoren.
+__pycache__/
+*.pyc

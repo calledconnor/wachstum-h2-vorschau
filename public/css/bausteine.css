@@ -23,15 +23,6 @@
 }
 .angebot-bild figcaption{ margin-top:var(--s1); font-size:.8rem; color:var(--ink-soft); }
 
-/* ---------- Preisangabe ---------- */
-.preis{
-  display:inline-flex; align-items:baseline; gap:8px; flex-wrap:wrap;
-  margin:var(--s2) 0 0; padding:10px 16px;
-  border:1px solid var(--line); border-left:3px solid var(--copper);
-  background:#fff;
-}
-.preis b{ font-size:1.15rem; font-variant-numeric:tabular-nums; color:var(--copper-dim); }
-.preis span{ font-size:.88rem; color:var(--ink-soft); }
 
 /* ---------- Hinweiszeile ---------- */
 .hinweis{
@@ -313,3 +304,255 @@
 }
 .hrt-querverweis a{ font-weight:700; color:var(--copper-dim); }
 .hrt-querverweis a:hover{ color:var(--ink); }
+
+/* ==================================================================
+   DOJO-AKTE · Komponenten-Inventar (Masterprompt Runde 15, 3.2)
+
+   Diese Bausteine ersetzen die Kartenreihen. Sie gehoeren keiner
+   einzelnen Seite, haben deshalb kein Praefix und stehen in DESIGN.md
+   beschrieben. Regeln: nur Token-Farben, Radius 2 px, Bewegung nur
+   ueber transform und opacity, jede Bewegung bei reduzierter Bewegung
+   aus.
+   ================================================================== */
+
+/* ---------- .kopf · Abschnittskopf ------------------------------
+   Kicker in normaler Schreibweise, kein Strich, keine Versalien.    */
+.kopf{ max-width:62ch; margin-bottom:var(--s5); }
+.kopf > .kicker{
+  display:block; margin-bottom:10px;
+  font-size:.9rem; font-weight:600; letter-spacing:0;
+  color:var(--copper-dim);
+}
+.kopf > h2{
+  margin:0;
+  font-size:clamp(1.6rem,3.4vw,2.5rem); line-height:1.1;
+  letter-spacing:-.03em; font-weight:800;
+}
+.kopf > h2 + p{ margin:var(--s3) 0 0; color:var(--ink-soft); line-height:1.65; }
+.kopf--breit{ max-width:none; }
+/* Auf dunklem Grund */
+.auf-dunkel .kopf > .kicker{ color:var(--copper-light); }
+.auf-dunkel .kopf > h2 + p{ color:rgba(245,245,244,.78); }
+
+/* ---------- .index · grosse Zeilen statt Kartenreihen -----------
+   Links der Titel gross, in der Mitte eine Zeile Nutzen, rechts die
+   Einordnung, ganz rechts der Pfeil. Haarlinie dazwischen.          */
+.index{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.index > li{ border-bottom:1px solid var(--line); }
+.index-zeile{
+  position:relative;
+  display:grid; align-items:baseline;
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr) auto;
+  column-gap:clamp(16px,2.6vw,40px); row-gap:4px;
+  padding:clamp(16px,2vw,24px) clamp(10px,1.4vw,18px);
+  margin-inline:calc(-1 * clamp(10px,1.4vw,18px));
+  transition:background-color .22s var(--ease);
+}
+.index-zeile:hover,
+.index-zeile:focus-visible{ background:var(--paper-soft); }
+.index-titel{
+  font-size:clamp(1.15rem,2vw,1.55rem); font-weight:700;
+  letter-spacing:-.02em; line-height:1.2; color:var(--ink);
+}
+.index-nutzen{ font-size:.92rem; line-height:1.5; color:var(--ink-soft); }
+.index-rechts{
+  justify-self:end; text-align:right;
+  font-size:.86rem; color:var(--ink-soft); white-space:nowrap;
+}
+.index-rechts strong{
+  display:block; margin-top:2px; color:var(--ink); font-weight:700;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.index-pfeil{
+  grid-column:3; justify-self:end; align-self:center;
+  width:18px; height:18px; flex:none;
+  color:var(--copper-dim);
+  stroke:currentColor; stroke-width:1.8; fill:none;
+  stroke-linecap:round; stroke-linejoin:round;
+  transition:transform .22s var(--ease);
+}
+.index-zeile:hover .index-pfeil,
+.index-zeile:focus-visible .index-pfeil{ transform:translateX(6px); }
+/* Variante mit Einordnung UND Pfeil: vier Spalten */
+.index-zeile:has(.index-rechts){
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,120px) 18px;
+}
+.index-zeile:has(.index-rechts) .index-pfeil{ grid-column:4; }
+
+/* .index--eng: fuer schmale Spalten (zwei Listen nebeneinander). Titel,
+   Nutzen und Einordnung stehen untereinander, der Pfeil oben rechts.   */
+.index--eng .index-zeile,
+.index--eng .index-zeile:has(.index-rechts){
+  grid-template-columns:minmax(0,1fr) 18px; row-gap:6px;
+}
+.index--eng .index-nutzen{ grid-column:1; }
+.index--eng .index-rechts{ grid-column:1; justify-self:start; text-align:left; font-size:.82rem; }
+.index--eng .index-rechts strong{ display:inline; margin:0; }
+.index--eng .index-pfeil,
+.index--eng .index-zeile:has(.index-rechts) .index-pfeil{
+  grid-column:2; grid-row:1; align-self:start; margin-top:4px;
+}
+.index--eng .index-titel{ font-size:clamp(1.05rem,1.5vw,1.3rem); }
+
+@media (max-width:760px){
+  .index-zeile,
+  .index-zeile:has(.index-rechts){
+    grid-template-columns:minmax(0,1fr) 20px; row-gap:6px;
+  }
+  .index-nutzen{ grid-column:1; }
+  .index-rechts{ grid-column:1; justify-self:start; text-align:left; }
+  .index-rechts strong{ display:inline; }
+  .index-pfeil,
+  .index-zeile:has(.index-rechts) .index-pfeil{ grid-column:2; grid-row:1; align-self:start; }
+}
+@media (prefers-reduced-motion:reduce){
+  .index-zeile, .index-pfeil{ transition:none; }
+  .index-zeile:hover .index-pfeil{ transform:none; }
+}
+/* Auf dunklem Grund */
+.auf-dunkel .index{ border-top-color:var(--line-dark); }
+.auf-dunkel .index > li{ border-bottom-color:var(--line-dark); }
+.auf-dunkel .index-titel{ color:var(--paper); }
+.auf-dunkel .index-nutzen,
+.auf-dunkel .index-rechts{ color:rgba(245,245,244,.72); }
+.auf-dunkel .index-rechts strong{ color:var(--paper); }
+.auf-dunkel .index-pfeil{ color:var(--copper-light); }
+.auf-dunkel .index-zeile:hover,
+.auf-dunkel .index-zeile:focus-visible{ background:rgba(245,245,244,.06); }
+
+/* ---------- .fakten · 2 bis 4 echte Zahlen ---------------------- */
+.fakten{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:1px; margin:0; padding:0;
+  background:var(--line); border:1px solid var(--line);
+}
+.fakten > div{ background:var(--paper); padding:clamp(18px,2.2vw,26px); }
+.fakten dt{
+  font-size:clamp(1.5rem,3vw,2.2rem); font-weight:800;
+  letter-spacing:-.03em; line-height:1;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.fakten dd{ margin:8px 0 0; font-size:.88rem; line-height:1.45; color:var(--ink-soft); }
+.auf-dunkel .fakten{ background:var(--line-dark); border-color:var(--line-dark); }
+.auf-dunkel .fakten > div{ background:var(--ink-deep); }
+.auf-dunkel .fakten dd{ color:rgba(245,245,244,.72); }
+
+/* ---------- .stimme · Grosszitat, ohne Seitenstrich ------------- */
+.stimme{ margin:0; max-width:46rem; }
+.stimme blockquote{
+  margin:0; border:0; padding:0;
+  font-size:clamp(1.2rem,2.4vw,1.75rem); line-height:1.35;
+  letter-spacing:-.015em; font-weight:500; color:var(--ink);
+  text-wrap:balance;
+}
+.stimme figcaption{
+  margin-top:var(--s3); padding-top:var(--s3);
+  border-top:1px solid var(--line);
+  font-size:.86rem; line-height:1.5; color:var(--ink-soft);
+}
+.stimme figcaption b{ display:block; color:var(--ink); font-weight:600; }
+.auf-dunkel .stimme blockquote{ color:var(--paper); }
+.auf-dunkel .stimme figcaption{ border-top-color:var(--line-dark); color:rgba(245,245,244,.72); }
+.auf-dunkel .stimme figcaption b{ color:var(--paper); }
+
+/* ---------- .split · asymmetrischer Zweispalter ----------------- */
+.split{ display:grid; gap:clamp(24px,4vw,64px); align-items:center; }
+.split--7-5{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
+.split--5-7{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); }
+.split--8-4{ grid-template-columns:minmax(0,8fr) minmax(0,4fr); }
+.split--oben{ align-items:start; }
+.split > figure{ margin:0; }
+.split img{ display:block; width:100%; height:auto; }
+@media (max-width:840px){
+  .split--7-5, .split--5-7, .split--8-4{ grid-template-columns:minmax(0,1fr); }
+}
+
+/* ---------- .ringe · Ringmotiv als Signatur --------------------- */
+.ringe{
+  position:absolute; z-index:0; pointer-events:none;
+  color:var(--line);
+}
+.ringe svg{ display:block; width:100%; height:auto; }
+.ringe circle{ fill:none; stroke:currentColor; stroke-width:1; vector-effect:non-scaling-stroke; }
+.auf-dunkel .ringe{ color:var(--line-dark); }
+/* Sehr langsame Drehung, nur am Schreibtisch und nur ohne reduzierte Bewegung. */
+@media (min-width:1025px) and (prefers-reduced-motion:no-preference){
+  .ringe--dreht svg{ animation:ringeDreht 60s linear infinite; transform-origin:50% 50%; }
+}
+@keyframes ringeDreht{ to{ transform:rotate(360deg); } }
+/* Abschnitt, der ein Ringmotiv traegt */
+.mit-ringen{ position:relative; isolation:isolate; overflow:clip; }
+.mit-ringen > .wrap{ position:relative; z-index:1; }
+
+/* ---------- .serie · Bildserie mit Akten-Unterschrift ----------- */
+.serie{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
+  gap:clamp(12px,1.6vw,20px); margin:0; padding:0; list-style:none;
+}
+.serie figure{ margin:0; display:grid; grid-template-rows:auto auto; }
+.serie img{
+  display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover;
+  filter:grayscale(1) contrast(1.05);
+  transition:filter .3s var(--ease);
+}
+.serie figure:hover img{ filter:none; }
+.serie figcaption{
+  padding-top:10px; font-size:.78rem; line-height:1.45; color:var(--ink-soft);
+}
+.serie--hoch img{ aspect-ratio:4/5; }
+.serie--breit img{ aspect-ratio:16/9; }
+@media (prefers-reduced-motion:reduce){
+  .serie img{ transition:none; }
+}
+/* Farbe behalten, wo das Bild selbst der Inhalt ist (Produktfotos). */
+.serie--farbe img{ filter:none; }
+
+/* ---------- .preis · Preis gross, Einheit klein ----------------- */
+.preis{ margin:0; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.preis strong{
+  font-size:clamp(1.5rem,2.6vw,2rem); font-weight:800; line-height:1;
+  letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.preis .einheit{ font-size:.86rem; color:var(--ink-soft); }
+.preis .ust{ flex-basis:100%; margin:6px 0 0; font-size:.78rem; color:var(--ink-soft); }
+.preis--klein strong{ font-size:1.18rem; }
+.auf-dunkel .preis strong{ color:var(--copper-light); }
+.auf-dunkel .preis .einheit,
+.auf-dunkel .preis .ust{ color:rgba(245,245,244,.72); }
+
+/* ---------- .leer · sauberer Leerzustand ------------------------ */
+.leer{
+  display:grid; justify-items:center; gap:var(--s3); text-align:center;
+  padding:clamp(28px,4vw,52px) var(--s3);
+  border:1px dashed var(--copper-dim); border-radius:var(--radius);
+  color:var(--ink-soft);
+}
+.leer p{ margin:0; max-width:46ch; line-height:1.6; }
+.leer p:first-child{ color:var(--ink); font-size:1.02rem; }
+.auf-dunkel .leer{ border-color:var(--copper-light); color:rgba(245,245,244,.78); }
+.auf-dunkel .leer p:first-child{ color:var(--paper); }
+
+/* ---------- .spaltenliste · lange Inhaltslisten ohne Icons ------
+   Loest die Haekchenlisten ab. Feine Linien statt Symbolen.        */
+.spaltenliste{
+  list-style:none; margin:0; padding:0;
+  columns:2; column-gap:clamp(24px,3.4vw,56px);
+}
+.spaltenliste--3{ columns:3; }
+.spaltenliste li{
+  break-inside:avoid;
+  padding:9px 0; border-top:1px solid var(--line-2);
+  font-size:.92rem; line-height:1.45; color:var(--ink-soft);
+}
+.spaltenliste li:first-child{ border-top:0; }
+@media (max-width:860px){ .spaltenliste--3{ columns:2; } }
+@media (max-width:600px){ .spaltenliste, .spaltenliste--3{ columns:1; } }
+.auf-dunkel .spaltenliste li{ border-top-color:var(--line-dark-2); color:rgba(245,245,244,.78); }
+
+/* ---------- Gemeinsames: dunkler Abschnitt --------------------- */
+.auf-dunkel{ background:var(--ink-deep); color:var(--paper); }
+.auf-dunkel h2, .auf-dunkel h3{ color:var(--paper); }
+.auf-dunkel p{ color:rgba(245,245,244,.78); }
+.auf-dunkel .btn-outline{ border-color:rgba(245,245,244,.4); color:var(--paper); }
+.auf-dunkel .btn-outline:hover{ background:var(--paper); color:var(--ink); }

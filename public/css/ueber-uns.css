@@ -1,0 +1,100 @@
+/* ==================================================================
+   /ueber-uns/ (Masterprompt Runde 15, P7)
+
+   Das Team stand bisher zweimal auf der Startseite: einmal als
+   Qualifikationsliste, einmal als Portraetabschnitt. Hier steht es
+   genau einmal — als Akte: Foto links, Text und Qualifikationen
+   rechts, Haarlinie dazwischen.
+   ================================================================== */
+
+/* ---------- Seitenkopf ------------------------------------------ */
+.seiten-kopf{
+  padding:clamp(36px,5vh,72px) 0 clamp(28px,4vh,52px);
+  border-bottom:1px solid var(--line);
+}
+.brotkrumen{ font-size:.82rem; color:var(--ink-soft); margin-bottom:var(--s3); }
+.brotkrumen a{ text-decoration:underline; text-underline-offset:3px; }
+.brotkrumen a:hover{ color:var(--copper-dim); }
+.brotkrumen span[aria-hidden]{ margin:0 6px; color:var(--line); }
+.seiten-kicker{
+  margin:0 0 10px; font-size:.9rem; font-weight:600; color:var(--copper-dim);
+}
+.seiten-kopf h1{
+  margin:0; max-width:18ch;
+  font-size:clamp(2.1rem,5.4vw,3.6rem); line-height:1.05;
+  letter-spacing:-.035em; font-weight:800;
+}
+.seiten-lead{
+  margin:var(--s4) 0 0; max-width:52ch;
+  font-size:clamp(1rem,1.5vw,1.12rem); line-height:1.6; color:var(--ink-soft);
+}
+
+/* ---------- Fakten neben dem Haltungstext ----------------------- */
+.ueber-fakten{ grid-template-columns:minmax(0,1fr); }
+
+/* ---------- Team als Akte --------------------------------------- */
+.person-akte{
+  display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr);
+  gap:clamp(20px,3vw,48px); align-items:start;
+  padding:clamp(26px,3.4vw,44px) 0;
+  border-top:1px solid var(--line);
+}
+/* Ohne Foto nimmt der Text die volle Breite, ruecke ihn aber nicht ein. */
+.person-akte:not(:has(.person-foto)){ grid-template-columns:minmax(0,1fr); }
+.person-foto{ margin:0; }
+.person-foto img{
+  display:block; width:100%; height:auto;
+  aspect-ratio:4/5; object-fit:cover;
+  filter:grayscale(1) contrast(1.05);
+}
+.person-akte h3{
+  margin:0;
+  font-size:clamp(1.25rem,2.2vw,1.65rem); letter-spacing:-.02em; font-weight:700;
+}
+.person-rolle{ margin:4px 0 var(--s3); font-size:.92rem; color:var(--copper-dim); font-weight:600; }
+.person-akte-text p{ max-width:62ch; line-height:1.65; margin:0 0 var(--s3); }
+.person-akte .spaltenliste{ margin-top:var(--s2); }
+.person-quali summary{
+  cursor:pointer; padding:10px 0; font-size:.92rem; font-weight:600;
+  border-top:1px solid var(--line-2);
+}
+.person-quali summary:hover{ color:var(--copper-dim); }
+.person-quali[open] summary{ color:var(--copper-dim); }
+@media (max-width:760px){
+  .person-akte{ grid-template-columns:minmax(0,1fr); }
+  .person-foto{ max-width:220px; }
+}
+
+/* ---------- Netzwerk -------------------------------------------- */
+.ueber-netzwerk{
+  margin-top:var(--s6); padding-top:var(--s5);
+  border-top:1px solid var(--line);
+}
+.ueber-netzwerk h3{
+  margin:0 0 var(--s3); max-width:46ch;
+  font-size:clamp(1.05rem,1.9vw,1.3rem); font-weight:600; line-height:1.4;
+}
+
+/* ---------- Stimmen --------------------------------------------- */
+.ueber-stimmen{ position:relative; }
+.ueber-stimmen-reihe{ display:grid; gap:clamp(28px,4vw,56px); }
+.ueber-stimmen-reihe .stimme + .stimme{ padding-top:clamp(28px,4vw,56px); border-top:1px solid var(--line-dark); }
+.ueber-stimmen-reihe .stimme blockquote{ font-size:clamp(1.1rem,2vw,1.5rem); }
+.ueber-geschult{
+  margin:var(--s6) 0 0; padding-top:var(--s3);
+  border-top:1px solid var(--line-dark);
+  font-size:.88rem; color:rgba(245,245,244,.7);
+}
+@media (min-width:1000px){
+  .ueber-stimmen-reihe{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ueber-stimmen-reihe .stimme + .stimme{ padding-top:0; border-top:0; }
+  .ueber-stimmen-reihe .stimme:first-child{ grid-column:1 / -1; }
+}
+
+/* ---------- Schluss --------------------------------------------- */
+.ueber-schluss-knoepfe{
+  margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3);
+}
+.ueber-tel{ font-size:.95rem; color:var(--ink-soft); }
+.ueber-tel a{ text-decoration:underline; text-underline-offset:3px; }
+.ueber-tel a:hover{ color:var(--copper-dim); }
