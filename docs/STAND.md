@@ -1,0 +1,344 @@
+# Stand der Vorschauseite
+
+Stand: 13.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · letzter Commit
+`719decf` · PR #1 offen · Arbeitsbaum sauber, alles gepusht.
+
+Dieses Dokument ist die Bestandsaufnahme vor der naechsten Umbaurunde.
+Es sagt, was steht, wie es gestaltet ist, wie es technisch gebaut ist
+und was fehlt. Es ersetzt nicht OFFEN.md (dort stehen die Punkte, die
+Nils oder Connor liefern muessen) und nicht CHANGELOG.md (dort steht,
+was wann geaendert wurde).
+
+---
+
+## 1 · Seitenbestand
+
+28 HTML-Dateien in `/public`, 250 Dateien insgesamt, 12 MB, davon 171
+Bild-, Video- und SVG-Dateien. 27 Adressen in der `sitemap.xml`
+(die 404-Seite gehoert nicht hinein). 35 Weiterleitungen in
+`_redirects` fuer die alten Live-Adressen.
+
+### 1.1 Inhaltsseiten
+
+| Adresse | Groesse | Herkunft | Gestaltungsstand |
+|---|---|---|---|
+| `/` | 51 KB | live, 1:1 | **fertig** — eigenes `home.css`, Hero mit Bildwechsel, Markenabschnitt, Schmetterlingsszene, Zaehler |
+| `/nextlevel/` | 30 KB | live, 1:1 | fertig — Hausstandard |
+| `/gewaltpraevention/` | 20 KB | live, 1:1 | fertig — Hausstandard |
+| `/sozialkompetenz/` | 19 KB | live, 1:1 | fertig — Hausstandard |
+| `/deeskalation-amt/` | 18 KB | live, 1:1 | fertig — Hausstandard |
+| `/teamberatung/` | 17 KB | live, 1:1 | fertig — Hausstandard |
+| `/hrt/` | 60 KB | **Entwurf von Nils**, nicht live | **neu gebaut, Runde 14** — eigenes `hrt.css` (46 KB), Logo-Film im Kopf, Distanzringe, Preiskarten |
+| `/defence/` | 28 KB | live, 1:1 | fertig — Hausstandard |
+| `/selfness/` | 24 KB | live, 1:1 | fertig — Hausstandard |
+| `/wh2-selfness-b2b/` | 16 KB | live, 1:1 | fertig — Hausstandard |
+| `/kindertanz-yoga/` | 16 KB | **live 404**, Inhalt aus Menue + Shop rekonstruiert | fertig — Hausstandard, Foto getauscht |
+| `/coaching/` | 36 KB | live, 1:1 | fertig — Hausstandard |
+| `/ferienprogramm/` | 91 KB | **Entwurf von Nils**, live 404 | **Fremdkoerper** — siehe 1.4 |
+| `/aktuelle-kurse/` | 45 KB | live, 1:1 | fertig — Hausstandard, Trainingsplan-Filter |
+| `/shop/` | 45 KB | live, erweitert | **Schaufenster** — eigenes `shop.css`, 18 Produkte, Filter, Dialoge |
+| `/kontakt/` | 18 KB | live, 1:1 | fertig — Formular ohne Ziel (B-1) |
+| `/404.html` | 15 KB | neu | fertig |
+
+### 1.2 Rechtsseiten (12, alle Text 1:1 von live, nicht umgeschrieben)
+
+`/impressum/`, `/datenschutz/` (126 KB), `/agb/`, `/allgemeine_geschaeftsbedingungen/`,
+`/widerruf/`, `/widerruf_fuer_digitale_inhalte/`, `/vertrag-widerrufen/`,
+`/versand__lieferung/`, `/zahlungsweisen/`, `/cookie-richtlinie-eu/`,
+`/bestellung_bestaetigen__absenden/`.
+Gestaltung: gemeinsames `legal.css`, schmale Lesespalte, kein Schmuck.
+Textdeckung gegen live gemessen: 94–99,9 %.
+
+### 1.3 Navigation
+
+Hauptmenue, zwei Gruppen:
+* **Fuer Einrichtungen, Schule & Unternehmen** — Next Level, Gewaltpraevention,
+  Sozialkompetenz, Deeskalation im Amt, Teamberatung, HRT
+* **Fuer Privatpersonen** — defence, selfness, Kindertanz & Kinderyoga,
+  coaching, Ferienprogramm
+
+Daneben: Home, Ueber uns, Shop, Aktuelle Seminare, Kontakt.
+
+### 1.4 Die eine Seite, die aus der Reihe faellt
+
+`/ferienprogramm/` ist nicht ins Haussystem eingebunden:
+
+* laedt **nur** `css/fonts.css`, kein `styles.css`, kein `bausteine.css`
+* traegt **41 KB CSS inline** im `<style>`-Block
+* hat einen **eigenen Seitenkopf** (`.ferien-kopf`) statt des Hausmenues
+* hat einen **eigenen Bilderordner** `public/ferienprogramm/fotos/`
+* Favicon-Pfade sind **relativ** (`fotos/wachstum-icon.png`) statt wurzelrelativ
+
+Das ist so entstanden, weil die Seite aus Nils' fertigem Entwurf
+uebernommen wurde. Sie funktioniert, sie ist barrierefrei und sie
+besteht die Pruefungen — aber sie teilt kein Token, keine Klasse und
+keine Datei mit dem Rest. Jede Designaenderung am Haus geht an ihr
+vorbei. **Das ist der groesste strukturelle Posten fuer die naechste
+Runde.**
+
+---
+
+## 2 · Designsystem
+
+Alles in `public/css/styles.css`, `:root`. `DESIGN.md` haelt es
+redaktionell fest.
+
+### 2.1 Farben
+
+| Token | Wert | Verwendung |
+|---|---|---|
+| `--ink` | `#141414` | Fliesstext, Ueberschriften |
+| `--ink-soft` | `#1F1F1F` | Nebentext |
+| `--ink-deep` | `#0A0A0A` | dunkle Flaechen |
+| `--paper` | `#F5F5F4` | Grundflaeche |
+| `--paper-soft` | `#EDEDEB` | abgesetzte Flaeche |
+| `--copper` | `#E8631F` | **nur Flaeche und Linie, nie Text** |
+| `--copper-light` | `#F0854A` | Akzent auf Dunkel |
+| `--copper-dim` | `#A84413` | **jeder Text und jeder Knopf in Kupfer** |
+
+Grund fuer die Trennung: Weiss auf `#E8631F` erreicht nur **3,08:1** und
+faellt durch WCAG AA. Auf `#A84413` sind es **6,00:1**, auf `--paper-soft`
+**5,12:1**. Darum traegt kein Text und kein Knopf den hellen Kupferton.
+
+Nur auf der HRT-Seite zusaetzlich ein Petrol-Scope, aus dem Logo-Video
+gemessen: `--petrol: #081517`, `--petrol-soft: #0E2124`, gesetzt auf
+`.hrt-hero, #modell, #distanzen, #auswahl, #referenzen, #beratung`.
+
+Linien: `--line` `rgba(20,20,20,.12)`, `--line-2` `.08`, auf Dunkel
+`--line-dark` `rgba(245,245,244,.16)`, `--line-dark-2` `.1`.
+
+### 2.2 Schrift
+
+**Manrope**, Schnitte 400/500/600/700/800 als WOFF2, zusammen 92 KB,
+lokal in `/public/fonts/`, `font-display: swap`. **Kein Google-Abruf.**
+Display und Body sind dieselbe Familie.
+
+| Rolle | Groesse |
+|---|---|
+| Hero-H1 | `clamp(2.2rem, min(7vw,8vh), 4.1rem)` |
+| Seiten-H1 | `clamp(2rem, 5vw, 3.1rem)` |
+| H2 | `clamp(1.3rem, 2.4vw, 1.8rem)` |
+| Fliesstext | `.92–1rem`, Zeilenhoehe 1.5–1.65 |
+| Kleintext | `.74–.88rem` |
+
+Die frueheren **Kupfer-Kleinzeilen in gesperrten Versalien** sind auf
+deinen Wunsch raus. Wo eine Vorzeile bleibt, steht sie in normaler
+Schreibweise ohne Strich.
+
+Preise: `font-variant-numeric: tabular-nums lining-nums`,
+`letter-spacing: -.025em`, `2.35rem`.
+
+### 2.3 Raster, Abstaende, Form
+
+* Spaltenbreite `--max: 1200px`, `.wrap` mit `padding-inline: var(--s4)`
+* Abstandsleiter `--s1`…`--s9`: 8, 16, 24, 32, 48, 64, 96, 128, 160 px
+* Abschnittsrand `section { padding: clamp(44px,5.5vw,80px) 0 }`,
+  unter 640 px `clamp(36px,8vw,52px)`
+* Eckenradius `--radius: 2px` — praktisch Kante. **Keine runden Knoepfe.**
+* `--kopfhoehe: 76px` fuer alles, was `sticky` klebt
+* Beschleunigung `--ease: cubic-bezier(.16,1,.3,1)`
+
+### 2.4 Knoepfe
+
+Zwei Sorten, mehr nicht:
+* `.btn-primary` — Flaeche `--copper-dim`, Schrift weiss
+* `.btn-outline` — durchsichtig, Rand `--ink`; beim Zeigen dreht es um
+
+### 2.5 Bewegung
+
+* `bewegung.js` + `bewegung.css`: einmaliges Einblenden ueber
+  `IntersectionObserver` (`reveal`, `staffel`, `bild-auf`)
+* HRT-Kopf: Film klappt beim Laden auf (`clip-path`), beim Scrollen
+  wandern Film, Grund und Text auf einer Achse weg — ueber
+  `view-timeline-name` + `animation-timeline`, also vom Browser
+  gerechnet, nicht per Skript
+* Distanzringe: Baender reagieren auf Zeiger, Klick und Tastatur
+* Schmetterlinge: 4 Falter, nur `transform`, keine Weichzeichner
+* **Ueberall `prefers-reduced-motion` respektiert** — bei
+  `reduce` startet der Film gar nicht erst
+
+### 2.6 Was bewusst nicht vorkommt
+
+Kursive Versalueberschriften, schiefe Farbbalken, nummerierte
+Abschnittslabels, Glanz-, Glow- und Zoom-Effekte, Glasmorphismus,
+Neonverlaeufe, Emoji als Gestaltung, erfundene Bestseller-Abzeichen,
+Countdowns, kuenstliche Knappheit, Stock- und KI-Bilder. Szenen sind
+selbst gezeichnete SVG.
+
+---
+
+## 3 · Technischer Stand
+
+### 3.1 Architektur
+
+Reines HTML, CSS und JavaScript. **Kein Framework, kein Bauschritt,
+keine npm-Abhaengigkeit im Ergebnis.** Alles Ausgelieferte liegt in
+`/public`, Doku und Werkzeuge daneben. Jede Seite ist
+`ordner/index.html`, interne Links sind wurzelrelativ, Adressen mit
+Schraegstrich am Ende wie live.
+
+### 3.2 CSS
+
+| Datei | Groesse | Regeln | Geltung |
+|---|---|---|---|
+| `styles.css` | 37 KB | 314 | alle Seiten — Token, Grundlage, Kopf, Fuss |
+| `bausteine.css` | 13 KB | 116 | Inhaltsseiten — Karten, Listen, Abschnitte |
+| `bewegung.css` | 7,9 KB | 66 | alle Seiten — Einblenden |
+| `fonts.css` | 1,9 KB | 5 | alle Seiten — `@font-face` |
+| `home.css` | 18 KB | 128 | nur `/` |
+| `hrt.css` | 46 KB | 354 | nur `/hrt/` |
+| `shop.css` | 9,9 KB | 92 | nur `/shop/` |
+| `legal.css` | 5,3 KB | 43 | die 12 Rechtsseiten |
+
+`hrt.css` ist mit 46 KB inzwischen die groesste Datei — groesser als die
+gemeinsame Grundlage. Das ist ein Zeichen dafuer, dass einiges daraus
+ins Hausinventar gehoert.
+
+### 3.3 JavaScript
+
+| Datei | Groesse | Aufgabe |
+|---|---|---|
+| `script.js` | 3,4 KB | Menue, Zurueck-nach-oben |
+| `bewegung.js` | 4,3 KB | Einblenden beim Scrollen |
+| `interaktiv.js` | 9,9 KB | Zaehler, Lupe, Kopieren-Knopf, Filter |
+| `hrt.js` | 6,6 KB | Film starten, Distanzringe, Dialoge |
+| `shop.js` | 3,6 KB | Produktfilter, Dialoge |
+| `ferienprogramm.js` | 7,9 KB | Programm-Filter |
+| `formular.js` | 2,9 KB | Kontaktformular |
+
+Alles einfaches ES5-nahes JavaScript, kein Modulsystem, `defer`.
+**Kein einziges Inline-Skript** — darum kommt die CSP ohne
+`script-src 'unsafe-inline'` aus.
+
+### 3.4 Auslieferung
+
+Cloudflare Pages, Ausgabeverzeichnis `/public`.
+
+* `_headers`: CSP mit `default-src 'self'`, `script-src 'self'`,
+  `object-src 'none'`, `frame-src` nur `youtube-nocookie.com`;
+  dazu `nosniff`, `Referrer-Policy`, `X-Frame-Options`,
+  `Permissions-Policy`, HSTS zwei Jahre, COOP, CORP.
+  Cache: Schriften und Bilder ein Jahr `immutable`, CSS/JS eine Woche
+  mit `stale-while-revalidate`, HTML 5 Minuten.
+  `X-Robots-Tag: noindex` fuer `*.pages.dev`.
+* `_redirects`: 35 Regeln fuer die alten Live-Adressen.
+* `style-src` braucht noch `'unsafe-inline'` wegen `style`-Attributen
+  im HTML. Das ist der letzte Rest, der sich noch raeumen liesse.
+
+### 3.5 SEO
+
+Je Seite eigener Titel und eigene Beschreibung von live, genau eine H1,
+`lang="de"`, ein `<main>`, Canonical und `og:url` auf die echte Domain
+(auf allen 26 geprueften Seiten korrekt), `sitemap.xml`, `robots.txt`,
+404-Seite. JSON-LD: LocalBusiness, BreadcrumbList, Course, Service (2×),
+Event, FAQPage.
+
+### 3.6 Datenablage
+
+* `data/hrt-termine.json` — 152 B, **leer**, keine Termine eingetragen
+* `data/teaser.json` — 1,6 KB
+* `public/assets/shop/products.json` — die 18 Produkte
+* Ein `data/shop.json` nach Nils' Entwurf gibt es **noch nicht**
+
+### 3.7 Generatoren in `werkzeuge/`
+
+`hrt-bauen.py` (≈900 Zeilen, baut `/hrt/index.html` komplett),
+`hrt-marke-bauen.py`, `hrt-medien.py`, `marken-grund-bauen.py`,
+`szene-bauen.py`, `teaser-bauen.py`, `seite-bauen.py`,
+`navigation-aktualisieren.py`, `vorschau-bauen.py`.
+
+Wichtig fuer die naechste Runde: `/hrt/index.html` ist **erzeugt**.
+Haendische Aenderungen daran werden beim naechsten Lauf
+ueberschrieben — Aenderungen gehoeren in `hrt-bauen.py`.
+
+### 3.8 Messwerte, zuletzt gepruefte Runde
+
+| Pruefung | Ergebnis |
+|---|---|
+| html-validate, alle 28 Seiten | **0 Fehler** |
+| axe-core, 26 Seiten bei 390 und 1280 px | **keine Verstoesse** |
+| Lighthouse PC (`/hrt/`) | 100 / 100 / 100 / 100 — LCP 0,6 s, CLS 0,004, TBT 0 ms |
+| Lighthouse Handy (`/hrt/`) | 98 / 100 / 100 / 100 — LCP 2,0 s, CLS 0,007, TBT 50 ms |
+| Kontrast | Fliesstext 16,9:1, Knoepfe 4,65:1, Fuss 5,8:1 |
+| Tap-Flaechen bei 375 px | alle ≥ 44 × 44 px |
+| Horizontales Scrollen bei 375/768/1280 | keines |
+| Externe Aufrufe | **keine** — kein Google Fonts, kein Tracking, kein CDN |
+| Interne Links | kein kaputter auf 27 Seiten |
+| Bilder | alle lokal, alle mit Alt-Text |
+
+### 3.9 Auslieferungsstand
+
+* Zweig `claude/relaxed-euler-00lcsx`, Commit `719decf`, gepusht
+* PR #1 offen gegen `main` — **kein zweiter PR**, ein Push aktualisiert ihn
+* Artefakt `8rSwKTxhhpoNetRmXhrsYq`, Version 22, 248 Dateien
+* `_vorschau/` lokal gebaut, steht in `.gitignore`
+
+---
+
+## 4 · Was fehlt
+
+### 4.1 Nils muss liefern (OFFEN.md A-1 bis A-12)
+
+| | Punkt | Dringlichkeit |
+|---|---|---|
+| A-1 | German Market auf Bruttopreise umstellen | **dringend** |
+| A-2 | Datenschutzerklaerung enthaelt unausgefuellte Mustertext-Hinweise | **dringend** |
+| A-3 | Starterpakete in WooCommerce anlegen | |
+| A-4 | Produkt-Slugs beim Umzug unveraendert lassen | |
+| A-5 | Zwei Produktfotos fehlen | |
+| A-6 | W²-Freizeitlinie | |
+| A-7 | Schriften auf der Shop-Subdomain | |
+| A-8 | Shop-Vorlage lag nicht im Repo | |
+| A-9 | Echte Fotos fuer drei Ferienprogramm-Angebote | |
+| A-10 | Personenfotos | **erledigt** |
+| A-11 | PDF-Konzepte fehlen | |
+| A-12 | Link zum Kursportal SH | |
+
+### 4.2 Connor muss entscheiden (OFFEN.md B-1 bis B-9)
+
+| | Punkt | Stand |
+|---|---|---|
+| B-1 | Kontaktformular braucht ein Ziel | Zwischenloesung steht (mailto) |
+| B-2 | Cookie-Banner: ja oder nein | offen |
+| B-3 | Datenschutzerklaerung an Cloudflare anpassen | offen |
+| B-4 | Zwei AGB-Seiten — welche gilt | offen |
+| B-5 | `/kindertanz-yoga/` und `/ferienprogramm/` sind live 404 | offen |
+| B-6 | Live-`/shop/` zeigt nur 10 von 18 Produkten | offen |
+| B-7 | Google Search Console einrichten | offen |
+| B-8 | Sicherheit ausserhalb dieser Seite (WordPress, Shop) | offen |
+| B-9 | Drei Angaben fuer Google, die ich nicht erfinden darf | offen |
+
+### 4.3 HRT-Seite (OFFEN.md D-1 bis D-6)
+
+| | Punkt |
+|---|---|
+| D-1 | Keine Termine — `data/hrt-termine.json` ist leer, Abschnitt zeigt Leerzustand |
+| D-2 | Mailadresse `info@wachstum-h2.de` noch zu klaeren |
+| D-3 | Preise sind Startpreise aus Nils' Entwurf, nicht bestaetigt |
+| D-4 | Zitat im Referenzabschnitt ohne Quelle |
+| D-5 | Fotos stammen aus dem Entwurf, nicht aus eigener Produktion |
+| D-6 | Kein Portraet von Nils Hadenfeld — sichtbarer Platzhalter steht |
+
+Dazu: Logo liegt nur als WebP und MP4 vor, nicht als SVG.
+
+### 4.4 Noch nicht gebaut
+
+| Vorhaben | Stand |
+|---|---|
+| **Phase 2 · Shop-Uebersicht nach Nils' Entwurf** | `/shop/` steht als eigenes Schaufenster (45 KB, 18 Produkte, Filter). Nils' Entwurf mit `data/shop.json` ist **nicht** umgesetzt. |
+| **Phase 3 · WooCommerce-Child-Theme `wh2-shop-theme/`** | **nicht begonnen.** Hier auch nicht testbar — kein WordPress in dieser Umgebung. |
+| **Ferienprogramm ins Hausystem holen** | siehe 1.4 — 41 KB Inline-CSS, eigener Kopf, eigene Bilder, relative Pfade |
+| **`style-src 'unsafe-inline'` raeumen** | `style`-Attribute im HTML muessten in Klassen wandern |
+| **`hrt.css` entflechten** | 46 KB, groesser als die gemeinsame Grundlage; Wiederverwendbares gehoert nach `bausteine.css` |
+
+### 4.5 Nicht geprueft
+
+* Screenshot-Vergleich neben der Live-Seite wurde **nicht** Seite fuer
+  Seite gemacht.
+* Satz-fuer-Satz-Textabgleich gegen live liegt nur fuer die zwoelf neuen
+  Rechtsseiten vor (94–99,9 % Deckung). Fuer die aelteren Seiten gibt es
+  keinen.
+* Die PR-Vorschau auf `*.pages.dev` ist aus dieser Umgebung nicht
+  erreichbar (Netzregel). Gemessen wird gegen den lokalen Server.
+* `skalwerk.de` und `21st.dev` sind von hier aus nicht erreichbar.
+  Referenzen von dort muessen als Screenshot oder CSS geliefert werden.
