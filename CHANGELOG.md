@@ -1761,3 +1761,120 @@ das Mailprogramm.
   stehen deshalb noch nicht auf der Seite.
 * **E-14** Podcast-Studio steht nicht auf der Seite.
 * **E-15** Zwei Tage Podcast-Studio: 110 € oder 140 €?
+
+---
+
+## R15 P3 · Ferienprogramm ins Haussystem geholt
+
+Die Seite war ein Fremdkoerper: eigener Kopf, eigener Fussbereich,
+41 KB Stile im Quelltext, eigener Bilderordner, relative Pfade, eigene
+Farbwerte. Jetzt teilt sie alles mit dem Rest der Seite.
+
+| | vorher | nachher |
+|---|---|---|
+| Dateigroesse | 87 110 B | 42 845 B |
+| Stile im Quelltext | 41 266 Zeichen | 0 |
+| eigenes Stilblatt | – | `ferien.css`, 5,4 KB |
+| Kopf und Fuss | eigene | die des Hauses |
+| Bilder | `ferienprogramm/fotos/`, relative Pfade | `/assets/ferien/`, wurzelrelativ |
+
+### Eine Quelle fuer Angebote und Anmeldung
+
+`data/ferien.json` traegt Saisons, Angebote, Preise, Leitungen, Fragen
+und Antworten. `werkzeuge/ferien-bauen.py` erzeugt daraus **beides**:
+die Angebotsliste und die Auswahl im Anmeldeformular. Vorher standen
+die Preise an drei Stellen — im HTML, in einer Tabelle in
+`ferienprogramm.js` und in den Knopfbeschriftungen — und waren bereits
+auseinandergelaufen (das Skript kannte noch 34 €, die Seite zeigte
+schon etwas anderes, und es fuehrte sieben Angebote, die es gar nicht
+mehr gab).
+
+### Aufbau
+
+* Seitenkopf mit Brotkrumen und vier Zahlen
+* **Ferienzeiten** als Index-Liste. Die Ferientermine stehen, das
+  Programm darin nicht — das ist jetzt ein sauber gezeigter
+  Leerzustand und kein „wird in Kürze final bestätigt"
+* **Angebote** als Index-Liste je Zielgruppe, jeder Eintrag ein
+  `<details>` mit Text, Leitung, Zeiten und dem Knopf „Platz sichern",
+  der ins Formular springt und das Angebot vorwaehlt
+* **Was erwartet dein Kind** auf dunklem Grund mit dem einen echten Foto
+* Zitat von Nils Hadenfeld als `.stimme` mit Ringmotiv
+* Fragen und Antworten im Hausakkordeon
+* Anmeldung mit Honigtopf, Einwilligung und `autocomplete`
+
+### Fotos: fuenf Stockbilder raus
+
+Nachgesehen wurde jedes einzelne. Geloescht nach Masterprompt
+Abschnitt 6:
+
+| Datei | zeigt |
+|---|---|
+| `kind-thumbs-up` | Kinder in Superheldenkostuemen auf einer Wiese |
+| `selbstschutz-training` | Maedchen mit blauer Maske und rotem Umhang |
+| `kindertraining` | Stopp-Hand vor weissem Grund |
+| `b2b-team` (als „Kinder jubeln") | Kinder vor tuerkisem Grund |
+| `wh2-training-collage` | Collage, deren groesstes Bild eines davon ist |
+| `ferienprogramm-og-image.jpg` | og-Bild auf demselben Stockfoto |
+
+Geblieben ist `ringen-raufen`: ein Trainer im Wachstum²-defence-Shirt
+mit Kindern in der Halle. Das og-Bild der Seite ist jetzt das des
+Hauses.
+
+Das alte og-Bild war ausserdem unter
+`https://wachstum-hoch-zwei.de/ferienprogramm-og-image.jpg` verlinkt,
+lag aber unter `/ferienprogramm/` — die Adresse war tot.
+
+### Preise
+
+`data/ferien.json` haelt zu jedem Preis fest, woher er kommt. Die
+Faktenpruefung meldet jetzt **null Preise ohne Beleg** auf der ganzen
+Seite (vorher zwei).
+
+* **Kindertanz 34 € → 35 €** nach der Preisliste vom 11.12.2026
+  (OFFEN E-16)
+* Sechs Ferienpreise stehen in keiner Preisliste, bei dreien nennt sie
+  etwas deutlich anderes. Sie bleiben stehen, weil eine
+  Ferien-Einzelanmeldung etwas anderes ist als ein Gruppenauftrag, und
+  sind in OFFEN **E-17** einzeln aufgelistet
+* Die vier Klangschalen-Termine „24.04. · 22.05. · 09.10. · 20.11."
+  hatten kein Jahr und sind raus
+
+Die fuenf `KLAEREN`-Kommentare, die bisher im Quelltext der Seite
+standen, sind dorthin gewandert, wo sie hingehoeren: nach
+`data/ferien.json` und in `OFFEN.md`.
+
+### Skript neu geschrieben
+
+`public/js/ferienprogramm.js`: 170 → 68 Zeilen.
+
+* **Tracking-Geruest raus.** Es rief bei jedem Seitenaufruf
+  `console.log('[WH2 Tracking] page_view')` auf (Masterprompt
+  Abschnitt 10: keine Tracking-Skripte)
+* **Preistabelle raus.** Jede Option traegt ihren Preis als
+  `data-preis`, erzeugt aus `data/ferien.json`
+* **Einblenden beim Scrollen raus.** Das macht `js/bewegung.js` fuer
+  die ganze Seite
+* Geblieben: Filter nach Zielgruppe, Kinderfelder ein- und
+  ausblenden, Bestaetigungszeile
+
+Die Vorwahl im Formular ist aus `formular.js` verallgemeinert worden:
+ein Link mit `data-vorwahl` und `data-vorwahl-feld` waehlt einen
+Eintrag aus, `?raum=…` und `?angebot=…` tun dasselbe ueber die
+Adresse. `/raeume/` benutzt jetzt dieselbe Weiche.
+
+`.feldpaar`, `.feld-falle` und `.feld-einwilligung` sind von
+`raeume.css` nach `bausteine.css` gewandert. Ohne das war der
+Honigtopf auf der Ferienseite sichtbar.
+
+### Gemessen nach P3
+
+| Pruefung | Ergebnis |
+|---|---|
+| html-validate, 30 Seiten | 0 Fehler |
+| Interne Links, Anker, Sitemap | 0 Befunde |
+| axe-core bei 390 und 1280 px | keine Verstoesse |
+| Text-Waechter | unveraendert 7 Befunde (P5, P6) |
+| Faktenpruefung | **0 Preise ohne Beleg** (vorher 2), 95 bekannte Werte |
+| Lighthouse mobil | 100 / 100 / 100 / 100 — LCP 1,5 s, CLS 0, TBT 30 ms |
+| Filter, Aufklappen, Vorwahl, `?angebot=` | im Browser durchgespielt, keine Fehler |

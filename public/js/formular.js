@@ -12,15 +12,20 @@
   if (!formulare.length) return;
 
   /* ----------------------------------------------------------------
-     Vorwahl eines Listeneintrags (/raeume/)
-     Jede Zeile der Raumliste traegt data-raum mit dem Raumnamen. Ein
-     Klick springt ins Formular und waehlt den Raum gleich aus, damit
-     niemand ihn zweimal heraussuchen muss. Dasselbe geht ueber
-     ?raum=... in der Adresse, etwa aus einer Mail heraus.
+     Vorwahl eines Listeneintrags
+     Ein Link mit data-vorwahl="<Wert>" und data-vorwahl-feld="<id des
+     Auswahlfeldes>" springt ins Formular und waehlt den Eintrag gleich
+     aus — niemand soll ihn zweimal heraussuchen muessen. Benutzt von
+     /raeume/ (Raumliste) und /ferienprogramm/ (Angebotsliste).
+
+     Dasselbe geht ueber die Adresse: ?raum=Konferenzraum oder
+     ?angebot=Waldbaden, etwa aus einer Mail heraus.
      ---------------------------------------------------------------- */
-  function raumWaehlen(wert) {
-    if (!wert) return;
-    var feld = document.getElementById('raum-wahl');
+  var AUS_ADRESSE = { raum: 'raum-wahl', angebot: 'f-programm' };
+
+  function vorwaehlen(feldId, wert) {
+    if (!wert || !feldId) return;
+    var feld = document.getElementById(feldId);
     if (!feld) return;
     var treffer = null;
     Array.prototype.forEach.call(feld.options, function (o) {
@@ -31,12 +36,15 @@
     feld.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
-  var ausAdresse = new URLSearchParams(window.location.search).get('raum');
-  if (ausAdresse) raumWaehlen(ausAdresse);
+  var adresse = new URLSearchParams(window.location.search);
+  Object.keys(AUS_ADRESSE).forEach(function (schluessel) {
+    vorwaehlen(AUS_ADRESSE[schluessel], adresse.get(schluessel));
+  });
 
-  document.querySelectorAll('[data-raum]').forEach(function (link) {
+  document.querySelectorAll('[data-vorwahl]').forEach(function (link) {
     link.addEventListener('click', function () {
-      raumWaehlen(link.getAttribute('data-raum'));
+      vorwaehlen(link.getAttribute('data-vorwahl-feld'),
+                 link.getAttribute('data-vorwahl'));
     });
   });
 

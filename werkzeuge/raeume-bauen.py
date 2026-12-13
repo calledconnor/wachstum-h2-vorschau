@@ -41,6 +41,10 @@ def e(t):
     return html.escape(t, quote=False)
 
 
+def a(t):
+    return html.escape(t, quote=True)
+
+
 def bild(datei, alt, sizes, klasse='', lazy=True, prio=False):
     """<picture> mit AVIF und WebP. Die Seite liefert sonst nur WebP;
     fuer die neuen Raumfotos kommt AVIF dazu (Masterprompt 6)."""
@@ -91,7 +95,7 @@ def index_zeile(eintrag, ziel):
     einordnung = eintrag.get('einordnung')
     mitte = (f'<b class="raum-einordnung">{e(einordnung)}</b>' if einordnung else '')
     mitte += e(eintrag['nutzen'])
-    return (f'<li><a class="index-zeile" href="{ziel}" data-raum="{e(eintrag["name"])}">'
+    return (f'<li><a class="index-zeile" href="{ziel}" data-vorwahl="{a(eintrag["name"])}" data-vorwahl-feld="raum-wahl">'
             f'<span class="index-titel" id="{eintrag["id"]}">{e(eintrag["name"])}</span>'
             f'<span class="index-nutzen">{mitte}</span>'
             f'{rechts}{pfeil()}</a></li>')
@@ -154,7 +158,7 @@ def hauptraum(d):
         <ul class="raum-merkmale">{merkmale}</ul>
         <p class="raum-text">{e(h["text"])}</p>
         <div class="raum-preise">{preise}</div>
-        <p class="raum-knopf"><a class="btn btn-primary" href="#anfrage" data-raum="{e(h['name'])}">{e(h["knopf"])} <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+        <p class="raum-knopf"><a class="btn btn-primary" href="#anfrage" data-vorwahl="{a(h['name'])}" data-vorwahl-feld="raum-wahl">{e(h["knopf"])} <svg class="icon"><use href="#i-arrow"/></svg></a></p>
       </div>
       <figure>
         {bild(erstes["datei"], erstes["alt"], "(min-width: 760px) 38vw, 92vw", lazy=False)}

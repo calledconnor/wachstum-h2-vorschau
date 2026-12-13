@@ -580,6 +580,33 @@
   font-size:clamp(1rem,1.5vw,1.12rem); line-height:1.6; color:var(--ink-soft);
 }
 
+/* ---------- Formularteile, die mehrere Seiten brauchen ---------
+   Feldpaar, Honigtopf und Einwilligung. Standen zuerst in raeume.css;
+   seit /ferienprogramm/ dieselben Teile benutzt, gehoeren sie hierher. */
+.feldpaar{
+  display:grid; gap:var(--s3);
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  margin:0 0 var(--s3);
+}
+.raum-form .field-group{ margin:0 0 var(--s3); }
+.feldpaar .field-group{ margin:0; }
+
+/* Honigtopf: steht im Quelltext, sieht niemand, liest kein
+   Vorlesewerkzeug. display:none wuerde manche Robots abschrecken,
+   darum aus dem Bild geschoben. */
+.feld-falle{
+  position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;
+}
+
+.feld-einwilligung{
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px;
+  align-items:start; margin:var(--s3) 0 var(--s4);
+  font-size:.9rem; line-height:1.55; color:var(--ink-soft);
+}
+.feld-einwilligung input{ width:20px; height:20px; margin-top:2px; accent-color:var(--copper-dim); }
+.feld-einwilligung label{ cursor:pointer; }
+.feld-einwilligung a{ text-decoration:underline; text-underline-offset:3px; }
+
 /* ---------- Gemeinsames: ruhige Flaeche ------------------------ */
 .auf-soft{ background:var(--paper-soft); }
 

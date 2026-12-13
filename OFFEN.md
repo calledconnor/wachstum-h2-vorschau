@@ -99,13 +99,29 @@ werden (empfohlen) oder die Hauptdomain muss `Access-Control-Allow-Origin` fuer
 als Artefakt-Link. Bilder (Starterpakete, W²-Polo) sind daraus uebernommen.
 Falls es neuere Staende gibt, bitte ins Repo legen.
 
-### A-9 · Echte Fotos fuer drei Ferienprogramm-Angebote
-Fuer **Muay Thai fuer Kids**, **Selbstschutz fuer Frauen** und **Selbstschutz
-fuer Senioren** gab es nur KI-Banner mit eingebranntem Text. Die Karten zeigen
-jetzt das vorhandene Icon-Fallback, wie 5 der 13 Angebotskarten ohnehin.
+### A-9 · Echte Fotos fuer das Ferienprogramm
+Ursprungslage: fuer **Muay Thai fuer Kids**, **Selbstschutz fuer Frauen**
+und **Selbstschutz fuer Senioren** gab es nur KI-Banner mit eingebranntem
+Text.
 
-Zu tun: Je ein echtes Trainingsfoto liefern. Ablage unter
-`public/ferienprogramm/fotos/`, Seitenverhaeltnis 16:9.
+Stand nach Runde 15, P3: die Angebote stehen als Index-Liste ohne
+Einzelfotos — damit faellt der Bedarf an Angebotsbildern weg. Dafuer
+sind **fuenf Stockfotos geloescht** worden, die bis dahin auf der Seite
+standen (Kinder in Superheldenkostuemen auf der Wiese, Maedchen mit
+blauer Maske und rotem Umhang, Stopp-Hand vor weissem Grund, Kinder vor
+tuerkisem Grund, dazu die Collage und das og-Bild, die darauf beruhen).
+
+Uebrig ist genau ein echtes Foto: `ringen-raufen` — ein Trainer im
+Wachstum²-defence-Shirt mit Kindern in der Halle.
+
+Zu tun, wenn die Seite wieder mehr Bilder tragen soll: zwei oder drei
+echte Aufnahmen aus dem Ferienprogramm liefern. Ablage unter
+`public/assets/ferien/`.
+
+Nebenbei: `kiyo-kindertanz`, ein echtes Foto von Tina Witt, ist
+mitgeloescht, weil es auf keiner Seite mehr vorkommt. Es steht in der
+Git-Historie vor dem Commit „R15 P3" und laesst sich zurueckholen,
+falls Tina Witt auf `/ueber-uns/` soll.
 
 Dasselbe gilt fuer `/defence/`: dort traegt jetzt ein echtes Foto aus dem
 Training den Hero, aber weitere echte Aufnahmen aus Kinder-, Erwachsenen- und
@@ -512,3 +528,44 @@ parallel.
 — *Wenn der Wert dir wichtiger ist als der unveraenderte Kopfbereich,
 sag Bescheid; dann kommt ein AVIF dazu, ohne dass sich optisch etwas
 aendert.*
+
+### E-16 · Kindertanz: 34 € oder 35 €?
+Die Seite zeigte 34 € im Monat, aus Nils' Preisliste vom 19.08.2026.
+Die **Preisliste vom 11.12.2026** nennt fuer Kindertanz **35,00 €**.
+
+**Gewaehlt:** 35 €, nach derselben Regel wie E-11 — die neuere
+Preisliste gilt. — *Kurz bestaetigen, bitte.*
+
+### E-17 · Sechs Ferienpreise stehen in keiner Preisliste
+Sie stehen seit Langem so auf der Seite und sind damit nach
+Masterprompt 1.4 eine zulaessige Quelle. Belegt sind sie trotzdem
+nicht, und bei dreien nennt die Preisliste etwas deutlich anderes.
+
+| Angebot | auf der Seite | in der Preisliste 11.12.2026 |
+|---|---|---|
+| Mitschnacken durch Fremde | 9 € je Person | 90 € je Termin (Satz fuer KiTas und Schulen) |
+| Muay Thai (Ferientermin) | 10 € je Termin | Muay Thai Kids 35 € im Monat (laufender Kurs) |
+| Klangschalen | 15 € je Teilnehmer | „Klangschale & Yoga 131 €" fuer zehn Einheiten = 13,10 € je Einheit |
+| Selbstschutz fuer Senioren | 49 € | „Seniorentraining — noch in Planung", ohne Preis |
+| Elternworkshops | 25 € je Person | Elternabende 275 € in Praesenz, 200 € digital, bis 20 Personen |
+| Waldbaden | 49 € | kommt nicht vor |
+
+Belegt ist nur **Selbstschutz fuer Frauen und Maedchen, 49 € je
+Teilnehmerin** — Preisliste, „Frauen SV Einzeltermine".
+
+**Gewaehlt:** Die Preise der Seite bleiben stehen, weil eine
+Ferien-Einzelanmeldung etwas anderes ist als ein Gruppenauftrag oder
+ein Monatsbeitrag, und weil die Seite sie seit Langem so nennt. —
+*Vor dem Livegang bitte einmal durchgehen und bestaetigen. Beim
+Seniorentraining ist zusaetzlich die Frage, ob es ueberhaupt schon
+buchbar ist.*
+
+### E-18 · Totes Bild auf der 404-Seite, und zwei Stockfoto-Ordner
+`public/404.html` zeigt `/assets/fotos/selbstschutz-training.webp`.
+Der Ordner `public/assets/fotos/` enthaelt dieselben Stockfotos, die
+P3 aus dem Ferienordner entfernt hat (Kinder in Superheldenkostuemen,
+Maedchen mit blauer Maske, Stopp-Hand vor weissem Grund).
+
+**Gewaehlt:** In P3 nicht angefasst, weil die 404-Seite nicht zu
+diesem Paket gehoert und nicht in der Sitemap steht. Faellt in P6 oder
+P11 an. Dann bekommt sie ein echtes Foto oder gar keines.
