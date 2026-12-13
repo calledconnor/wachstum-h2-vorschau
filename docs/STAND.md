@@ -283,7 +283,7 @@ Stand: 13.12.2026 · Commit siehe Git-Verlauf
 |---|---|---|
 | P0 Aufraeumen | **erledigt** | Interne Notizen, Streifenbalken, doppelte Pfeile, gesperrte Versalien, Tippfehler, `data/kontakt.json`; zwei echte Fehler gefunden (fehlendes `#i-info`-Symbol, 23 tote Sprungmarken im Datenschutz) |
 | P1 Startseite | **erledigt** | Kopfbereich bleibt auf Anweisung unveraendert (Abweichung von P1.1, siehe CHANGELOG); Faktenleiste, „Im Fokus", Stimmen, vier Bereiche, Ueber-uns-Anriss, Schluss neu; Team von der Startseite genommen |
-| P2 `/raeume/` | offen | |
+| P2 `/raeume/` | **erledigt** | Aus Nils' Entwurf und der Preisliste; fuenf echte Fotos aus dem Base64 des Entwurfs geloest (AVIF + WebP); Formular mit Raumvorwahl, Honigtopf und Einwilligung; Lighthouse mobil 99 |
 | P3 Ferienprogramm | offen | |
 | P4 Shop | offen | |
 | P5 HRT nachschaerfen | offen | |
@@ -294,18 +294,18 @@ Stand: 13.12.2026 · Commit siehe Git-Verlauf
 | P10 Technische Schulden | offen | |
 | P11 Abschluss | offen | |
 
-Naechster Schritt: P2 — `/raeume/` aus `referenz/nils/vermietung.html`
-und der Preisliste vom 11.12.2026. Fuenf echte Fotos stecken als Base64
-im Entwurf und muessen per Skript nach `public/assets/raeume/`
-herausgeloest werden.
+Naechster Schritt: P3 — Ferienprogramm ins Haussystem holen. Die Seite
+bringt noch 41 KB Inline-CSS, einen eigenen Kopf, eigene Bilderordner
+und relative Pfade mit.
 
 `public/index.html` ist **erzeugt** und darf nicht mehr von Hand
 geaendert werden: `python3 werkzeuge/start-bauen.py`. Der Kopfbereich
 liegt unveraendert in `werkzeuge/start-hero.html` und wird nur
 eingesetzt. `/ueber-uns/` entsteht aus `werkzeuge/ueber-uns-bauen.py`
-und `data/team.json`.
+und `data/team.json`, `/raeume/` aus `werkzeuge/raeume-bauen.py` und
+`data/raeume.json`.
 
-Offene Entscheidungen: siehe `OFFEN.md` E-1 bis E-13.
+Offene Entscheidungen: siehe `OFFEN.md` E-1 bis E-15.
 
 ---
 

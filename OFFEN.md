@@ -427,26 +427,65 @@ Kursraum. Die Preisliste vom **11.12.2026** sagt fuer denselben Raum
 212 € pro Tag.
 
 **Gewaehlt:** die Preisliste, weil sie das neuere und ausdruecklich als
-Preisliste bezeichnete Dokument ist. Ein zu niedrig veroeffentlichter
+Preisliste bezeichnete Dokument ist. Auf `/raeume/` stehen deshalb
+39 € / 60 Min, 60 € / 120 Min, 85 € / 180 Min und 212 € pro Tag. Bei
+allen anderen Raeumen stimmen beide Dokumente ueberein, der grosse
+Kursraum ist der einzige Streitfall. Ein zu niedrig veroeffentlichter
 Preis ist der teurere Fehler. — *Bitte bestaetigen. Moeglich ist auch,
 dass 29 € der Satz fuer einen wiederkehrenden Kurs ist und 39 € der fuer
 Einzeltermine; dann schreibe ich beides hin.*
 
-### E-12 · Raeume, die nur in einem der beiden Dokumente stehen
-* Nur im Entwurf: **Baumhaus** (22,45 m²), **Lagerraum** (14 m²),
-  **Motorrad in der Garage** (35 €/Monat), **Motorrad im Carport**
-  (25 €/Monat).
-* Nur in der Preisliste: **Stellplatz Hof** (19 €/Tag, inkl. 3 kW
-  Strom), **Event-Areal OG komplett** (390 € / halber Tag), **Kueche OG
-  16 m²** (100 €/Tag, 50 € / halber Tag, 25 € als Zubuchung),
-  **Sonderveranstaltung** (100 €).
-* Namen, die sich unterscheiden: „Kleiner Kursraum" (Entwurf) =
-  „Seminarraum OG / 28 m²" (Preisliste)? „Coachingraum ca. 14 m²" =
-  „Podcast Studio OG 14 m²"? Die Preise stimmen jeweils ueberein.
+### E-12 · Raumnamen: Entwurf und Preisliste nennen dieselben Raeume anders
+Beim Bauen von `/raeume/` liess sich das weitgehend aufloesen, weil die
+Preise Satz fuer Satz uebereinstimmen. Das ist ein starker Beleg, aber
+keine Bestaetigung — **bitte einmal durchsehen.**
 
-**Gewaehlt:** auf der Seite stehen die Raeume des Entwurfs mit den
-Preisen der Preisliste; die nur in der Preisliste gelisteten Angebote
-kommen dazu. — *Bitte Namen und Zugehoerigkeit bestaetigen.*
+| Entwurf | Preisliste | Beleg |
+|---|---|---|
+| Grosser Kurs- und Bewegungsraum, 66 m², EG | Kursraum EG / 66 qm | Groesse und Geschoss gleich |
+| Kleiner Kursraum, OG | Seminarraum OG / 28 qm | 25 € / 60 Min, 80 € / halber Tag, 100 € / Tag — drei Saetze identisch |
+| Konferenzraum, OG | Konferenzraum OG / 19 qm | 45 € / 120 Min, 65 € / halber Tag, 120 € / Tag — drei Saetze identisch |
+| Coachingraum, OG, ca. 14 m² | Podcast Studio OG 14 qm | 50 € / halber Tag, 80 € / Tag und die Groesse stimmen ueberein |
+
+**Gewaehlt:** Auf der Seite stehen die Namen aus dem Entwurf, weil Nils
+sie fuer Kundinnen und Kunden geschrieben hat, und die Preise aus der
+Preisliste. Die Quadratmeterzahlen **28** und **19** stehen *nicht* auf
+der Seite: sie kommen nur aus der Preisliste, und die Zuordnung ist
+eine Schlussfolgerung, kein Beleg. Sobald du bestaetigst, kommen sie
+dazu. Die Groessen aus dem Entwurf selbst (66 m², ca. 14 m²,
+ca. 22,45 m²) stehen auf der Seite.
+
+Nur im Entwurf, darum auf der Seite: **Baumhaus** (22,45 m²),
+**Lagerraum** (14 m²), **Motorrad in der Garage** (35 €/Monat),
+**Motorrad im Carport** (25 €/Monat).
+
+Nur in der Preisliste, darum als eigener Abschnitt „Dazu buchbar"
+beziehungsweise bei den Stellplaetzen: **Kueche OG 16 m²**,
+**Event-Areal (OG komplett)**, **Sonderveranstaltung**,
+**Stellplatz Hof**.
+
+### E-14 · Podcast-Studio steht nicht auf der Seite
+Die Preisliste fuehrt ein **Podcast Studio OG 14 qm** mit 20 € / 60 Min,
+50 € / halber Tag, 80 € / Tag und 280 € Monatspauschale bei vier Tagen
+im Monat. Es ist sehr wahrscheinlich derselbe Raum wie der
+**Coachingraum** aus dem Entwurf (siehe E-12).
+
+**Gewaehlt:** Das Podcast-Studio steht vorerst **nicht** auf der Seite.
+Haette ich es als eigenen Eintrag aufgenommen, saehe es nach einem
+siebten Raum aus, den es vielleicht nicht gibt; haette ich es mit dem
+Coachingraum verschmolzen, haette ich eine Zuordnung behauptet, die ich
+nicht belegen kann. — *Sag mir, welches von beidem stimmt, dann kommen
+die Podcast-Saetze dazu.*
+
+### E-15 · Zwei Tage Podcast-Studio: 110 € oder 140 €?
+In der Preisliste steht in der Zeile „Podcast Studio OG · 2 Tage"
+**110,00 €**, und direkt darunter, ohne eigene Zeilenbeschriftung,
+**140,00 €**. Welcher der beiden gilt, geht aus dem Dokument nicht
+hervor.
+
+**Gewaehlt:** Der Zwei-Tage-Satz steht nirgends auf der Seite. Mit E-14
+faellt das derzeit nicht auf. — *Bitte klaeren, wenn das Podcast-Studio
+dazukommt.*
 
 ### E-13 · Startseite erreicht mobil 96 statt der geforderten 98
 Der Masterprompt verlangt in Abschnitt 8 fuer Startseite und HRT-Seite

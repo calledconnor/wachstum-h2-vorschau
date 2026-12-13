@@ -11,6 +11,35 @@
   var formulare = document.querySelectorAll('form[data-formular="mailto"]');
   if (!formulare.length) return;
 
+  /* ----------------------------------------------------------------
+     Vorwahl eines Listeneintrags (/raeume/)
+     Jede Zeile der Raumliste traegt data-raum mit dem Raumnamen. Ein
+     Klick springt ins Formular und waehlt den Raum gleich aus, damit
+     niemand ihn zweimal heraussuchen muss. Dasselbe geht ueber
+     ?raum=... in der Adresse, etwa aus einer Mail heraus.
+     ---------------------------------------------------------------- */
+  function raumWaehlen(wert) {
+    if (!wert) return;
+    var feld = document.getElementById('raum-wahl');
+    if (!feld) return;
+    var treffer = null;
+    Array.prototype.forEach.call(feld.options, function (o) {
+      if (o.value.toLowerCase() === wert.toLowerCase()) treffer = o;
+    });
+    if (!treffer) return;
+    feld.value = treffer.value;
+    feld.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  var ausAdresse = new URLSearchParams(window.location.search).get('raum');
+  if (ausAdresse) raumWaehlen(ausAdresse);
+
+  document.querySelectorAll('[data-raum]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      raumWaehlen(link.getAttribute('data-raum'));
+    });
+  });
+
   function beschriftung(feld) {
     if (feld.id) {
       var l = document.querySelector('label[for="' + feld.id + '"]');
@@ -30,9 +59,15 @@
       if (!form.checkValidity()) return; /* Browser zeigt seine eigene Meldung */
       e.preventDefault();
 
+      /* Honigtopf: ein Feld, das kein Mensch sieht. Ist es ausgefuellt,
+         war ein Robot am Werk — dann passiert einfach nichts. */
+      var falle = form.querySelector('.feld-falle input');
+      if (falle && falle.value) return;
+
       var zeilen = [];
       form.querySelectorAll('input, select, textarea').forEach(function (feld) {
         if (feld.type === 'hidden' || feld.type === 'submit' || !feld.name) return;
+        if (feld.closest('.feld-falle') || feld.name === 'einwilligung') return;
         var wert = feld.type === 'checkbox' ? (feld.checked ? 'ja' : 'nein') : feld.value.trim();
         if (!wert) return;
         zeilen.push(beschriftung(feld) + ': ' + wert);

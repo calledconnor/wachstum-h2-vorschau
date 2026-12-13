@@ -1635,3 +1635,129 @@ P1:
 
 Die Stilvorlagen selbst werden in P10 entflochten (45 KB ungenutzte
 Regeln laut Lighthouse). Als Eintrag in `OFFEN.md` E-13 vermerkt.
+
+---
+
+## R15 P2 · Neue Seite `/raeume/`
+
+Die Raumvermietung hatte bisher keine Seite. Es gab nur Nils' Entwurf
+als einzelne HTML-Datei mit eingebetteten Bildern. Daraus ist jetzt
+eine Seite im Haussystem geworden.
+
+### Woher die Inhalte kommen
+
+| Quelle | liefert |
+|---|---|
+| `referenz/nils/vermietung.html` | Raumnamen, Beschreibungen, Ablauf, Formularfelder, fuenf echte Fotos |
+| `referenz/nils/preisliste-2026-12-11.txt` | alle Preise |
+
+Bei Abweichung gilt die Preisliste. Der einzige Streitfall ist der
+grosse Kursraum: Entwurf 29 € pro Stunde, Preisliste 39 € je 60
+Minuten. Auf der Seite stehen 39 € (OFFEN E-11).
+
+Erfunden wurde nichts. Die Faktenpruefung `werkzeuge/fakten-pruefen.py`
+liest jeden Preis mit €-Zeichen von der Seite und sucht ihn in den
+Quellen — fuer `/raeume/` meldet sie null Treffer ohne Beleg.
+
+### Die fuenf Fotos
+
+Sie steckten als Base64 im Entwurf. `werkzeuge/raeume-fotos.py` loest
+sie heraus und schreibt sie als **AVIF und WebP** in zwei Breiten nach
+`public/assets/raeume/`. Alle fuenf sind nachgesehen und zeigen, was
+ihre Alt-Texte sagen; die Alt-Texte stammen aus dem Entwurf und sind
+unveraendert uebernommen.
+
+| Datei | zeigt |
+|---|---|
+| `kursraum-leer` | der 66-m²-Raum ohne Moeblierung |
+| `kursraum-bestuhlt` | bestuhlt mit Leinwand |
+| `kursraum-stuhlreihen` | Stuhlreihen fuer Vortraege |
+| `konferenzraum` | Konferenztisch im Obergeschoss |
+| `akademie-aussen` | das Haus mit Parkplaetzen und Carport |
+
+Kein JPG-Rueckfall: die Seite liefert ihre Bilder seit jeher als WebP,
+und WebP versteht jeder Browser seit 2020. Ein drittes Format haette
+Gewicht gekostet und keinen Leser gewonnen.
+
+Wo der Entwurf `[FOTO: …]` schreibt — Kleiner Kursraum, Coachingraum,
+Baumhaus, Lagerraum — steht die Zeile **ohne Bild**. Kein
+Platzhalterkasten (OFFEN A).
+
+### Aufbau
+
+* Seitenkopf mit Brotkrumen, zwei Einstiegen und vier belegten Zahlen
+* **Grosser Kurs- und Bewegungsraum** als Zweispalter 7/5, darunter die
+  Bildserie mit den beiden weiteren Aufnahmen
+* **Weitere Raeume** als Index-Liste, Preise rechts, Konferenzraumfoto
+  als Aufmacher 5/7
+* **Dazu buchbar** — Kueche, Event-Areal, Sonderveranstaltung; diese
+  drei stehen nur in der Preisliste, nicht im Entwurf
+* **Parken und Stellplaetze** mit dem Aussenfoto
+* **So einfach geht's** — drei Schritte, Haarlinie statt Nummernkreisen
+  (die Kreise im Entwurf stehen auf der Verbotsliste 1.3), Ringmotiv
+  dahinter
+* **Anfrage und Besichtigung** — Formular plus Kontaktspalte
+
+Jede Zeile der Raumlisten springt ins Formular und waehlt den Raum
+gleich aus. Dasselbe geht ueber `?raum=Konferenzraum` in der Adresse.
+
+### Formular
+
+Es ist das erste mit **Honigtopf**, **Datenschutz-Einwilligung** und
+`autocomplete`. Weder das Fallenfeld noch die Einwilligung landen in
+der Mail. Den Rest der Formulare ruestet P8 nach. Kein Hinweis
+„Vorschau – hier wird nichts verschickt": der Knopf oeffnet wirklich
+das Mailprogramm.
+
+### Was sonst noch angefasst wurde
+
+* `.hrt-hinweis-block` / `.hrt-querverweis` heissen jetzt
+  `.querverweis-block` / `.querverweis`, weil sie nicht mehr nur auf
+  HRT zeigen. Dabei ist der **Seitenstrich links** weggefallen —
+  Schmucklinien stehen auf der Verbotsliste (1.3). An seiner Stelle
+  eine Haarlinie oben.
+* `.seiten-kopf`, `.brotkrumen`, `.seiten-kicker` und `.seiten-lead`
+  sind von `ueber-uns.css` nach `bausteine.css` gewandert; sie gehoeren
+  allen neuen Seiten, nicht einer.
+* `.fakten dt` bekommt `hyphens:auto`. „Fussbodenheizung" lief sonst
+  ueber die Zellkante.
+* Menue und Fussbereich: „Ueber uns" zeigt nicht mehr auf den Anker
+  `/#ueberuns`, sondern auf `/ueber-uns/`; „Raeume mieten" kommt
+  dahinter. 87 Eintraege auf 29 Seiten
+  (`werkzeuge/navigation-raeume.py`).
+* Vierter Eintrag „Raeume mieten" im Abschnitt „Im Fokus" der
+  Startseite, ueber `data/teaser.json`.
+* Querverweise von `/nextlevel/` und `/hrt/` auf die Raeume.
+* `sitemap.xml`: 29 Eintraege.
+
+### Neue Dateien
+
+| Datei | Zweck |
+|---|---|
+| `data/raeume.json` | alle Raeume, Preise, Fotos, Ablauf — eine Quelle |
+| `werkzeuge/raeume-bauen.py` | erzeugt `/raeume/` |
+| `werkzeuge/raeume-fotos.py` | loest die Fotos aus dem Entwurf |
+| `werkzeuge/navigation-raeume.py` | traegt die neuen Seiten in Menue und Fuss ein |
+| `public/css/raeume.css` | nur Seitenspezifisches |
+| `public/assets/raeume/*` | 5 Fotos, je 2 Breiten, AVIF und WebP |
+
+### Gemessen nach P2
+
+| Pruefung | Ergebnis |
+|---|---|
+| html-validate, 30 Seiten | 0 Fehler |
+| Interne Links, Anker, Sitemap | 0 Befunde |
+| axe-core bei 390 und 1280 px | keine Verstoesse |
+| Text-Waechter | unveraendert 7 Befunde (P5, P6) |
+| Faktenpruefung | unveraendert 2 Ferienpreise (P3); `/raeume/` sauber |
+| Lighthouse mobil, `/raeume/` | 99 / 100 / 100 / 100 — LCP 1,7 s, CLS 0, TBT 50 ms |
+| Breite 390 und 1440 px | kein horizontales Scrollen, keine Konsolenfehler |
+
+### Offene Punkte dazu
+
+* **E-11** Grosser Kursraum: 29 € oder 39 €?
+* **E-12** Raumnamen in Entwurf und Preisliste — Zuordnung ueber die
+  Preise erschlossen, bitte bestaetigen. Die Groessen 28 m² und 19 m²
+  stehen deshalb noch nicht auf der Seite.
+* **E-14** Podcast-Studio steht nicht auf der Seite.
+* **E-15** Zwei Tage Podcast-Studio: 110 € oder 140 €?

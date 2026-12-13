@@ -833,6 +833,9 @@ def inhalt3():
       <a href="/gewaltpraevention/">Wh2-Gewaltprävention</a>,
       <a href="/teamberatung/">Systemische Teamberatung</a> und
       <a href="/kontakt/">Kontakt</a>.</p>
+    <p class="hrt-absatz">Die offenen Seminare finden in unseren eigenen Räumen in Büdelsdorf
+      statt. Diese <a href="/raeume/">Räume vermieten wir auch</a> – stundenweise, tageweise
+      oder als festen Standort.</p>
   </div>
 </section>
 

@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Die drei Karten auf der Startseite. sichtbar:false blendet eine Karte aus, ohne Code zu aendern. Siehe docs/HRT-PFLEGE.md.",
+  "_hinweis": "Die Eintraege im Abschnitt „Im Fokus“ der Startseite. Der erste (hrt) steht als Zweispalter, der Rest als Index-Liste. sichtbar:false blendet einen Eintrag aus, ohne Code zu aendern. Siehe docs/HRT-PFLEGE.md.",
   "karten": [
     {
       "id": "hrt",
@@ -36,6 +36,18 @@
       "ziel": "/shop/",
       "bild": "/assets/shop-fotos/starter-mittel.webp",
       "alt": "Mittleres Starterpaket von Wachstum²"
+    },
+    {
+      "id": "raeume",
+      "sichtbar": true,
+      "eyebrow": "Für Kursleiter und Gewerbe",
+      "titel": "Räume mieten",
+      "text": "Kursräume, Konferenzraum und Stellplätze in der Fehmarnstraße 16 – stundenweise, tageweise oder als fester Standort.",
+      "hinweis": "Kursraum ab 39 € je 60 Minuten",
+      "knopf": "Zu den Räumen",
+      "ziel": "/raeume/",
+      "bild": "/assets/raeume/kursraum-leer-800.webp",
+      "alt": "Heller, leerer großer Kursraum mit Holzboden und Fenstern ins Grüne"
     }
   ]
 }

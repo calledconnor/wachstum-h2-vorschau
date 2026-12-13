@@ -7,28 +7,6 @@
    rechts, Haarlinie dazwischen.
    ================================================================== */
 
-/* ---------- Seitenkopf ------------------------------------------ */
-.seiten-kopf{
-  padding:clamp(36px,5vh,72px) 0 clamp(28px,4vh,52px);
-  border-bottom:1px solid var(--line);
-}
-.brotkrumen{ font-size:.82rem; color:var(--ink-soft); margin-bottom:var(--s3); }
-.brotkrumen a{ text-decoration:underline; text-underline-offset:3px; }
-.brotkrumen a:hover{ color:var(--copper-dim); }
-.brotkrumen span[aria-hidden]{ margin:0 6px; color:var(--line); }
-.seiten-kicker{
-  margin:0 0 10px; font-size:.9rem; font-weight:600; color:var(--copper-dim);
-}
-.seiten-kopf h1{
-  margin:0; max-width:18ch;
-  font-size:clamp(2.1rem,5.4vw,3.6rem); line-height:1.05;
-  letter-spacing:-.035em; font-weight:800;
-}
-.seiten-lead{
-  margin:var(--s4) 0 0; max-width:52ch;
-  font-size:clamp(1rem,1.5vw,1.12rem); line-height:1.6; color:var(--ink-soft);
-}
-
 /* ---------- Fakten neben dem Haltungstext ----------------------- */
 .ueber-fakten{ grid-template-columns:minmax(0,1fr); }
 
