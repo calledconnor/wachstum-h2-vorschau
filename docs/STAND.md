@@ -242,10 +242,21 @@ Event, FAQPage.
 
 ### 3.7 Generatoren in `werkzeuge/`
 
-`hrt-bauen.py` (≈900 Zeilen, baut `/hrt/index.html` komplett),
-`hrt-marke-bauen.py`, `hrt-medien.py`, `marken-grund-bauen.py`,
-`szene-bauen.py`, `teaser-bauen.py`, `seite-bauen.py`,
-`navigation-aktualisieren.py`, `vorschau-bauen.py`.
+Seitenbauer: `hrt-bauen.py` (≈900 Zeilen, baut `/hrt/index.html`
+komplett), `start-bauen.py`, `ueber-uns-bauen.py`, `raeume-bauen.py`,
+`ferien-bauen.py`, `shop-bauen.py`, `teaser-bauen.py`,
+`seite-bauen.py`, `geruest.py`.
+
+Datenaufbereitung: `shop-daten-lesen.py` (Live-Shop + Nils' Entwurf →
+`data/shop.json`), `shop-fotos.py` und `raeume-fotos.py` (Bildstufen),
+`hrt-medien.py`, `kontakt-einsetzen.py`.
+
+Marke und Zubehoer: `hrt-marke-bauen.py`, `marken-grund-bauen.py`,
+`szene-bauen.py`, `navigation-aktualisieren.py`, `vorschau-bauen.py`.
+
+Pruefen und Messen: `pruefen.sh` (html-validate, Links, Text-Waechter,
+Faktenpruefung), `links-pruefen.py`, `text-waechter.py`,
+`fakten-pruefen.py`, `mess-server.py` (Lighthouse mit Kompression).
 
 Wichtig fuer die naechste Runde: `/hrt/index.html` ist **erzeugt**.
 Haendische Aenderungen daran werden beim naechsten Lauf
@@ -285,7 +296,7 @@ Stand: 13.12.2026 · Commit siehe Git-Verlauf
 | P1 Startseite | **erledigt** | Kopfbereich bleibt auf Anweisung unveraendert (Abweichung von P1.1, siehe CHANGELOG); Faktenleiste, „Im Fokus", Stimmen, vier Bereiche, Ueber-uns-Anriss, Schluss neu; Team von der Startseite genommen |
 | P2 `/raeume/` | **erledigt** | Aus Nils' Entwurf und der Preisliste; fuenf echte Fotos aus dem Base64 des Entwurfs geloest (AVIF + WebP); Formular mit Raumvorwahl, Honigtopf und Einwilligung; Lighthouse mobil 99 |
 | P3 Ferienprogramm | **erledigt** | 87 auf 43 KB, 41 KB Inline-CSS raus, Hauskopf und Hausfuss,  speist Liste und Formular, fuenf Stockfotos geloescht, Lighthouse mobil 100 |
-| P4 Shop | offen | |
+| P4 Shop | **erledigt** | Aus `data/shop.json`, zusammengefuehrt aus Live-Shop und Nils' Entwurf; acht angekuendigte Artikel ohne Kauf-Link; Waschtipps und Versand als Text statt Dialogfenster; Produktfotos 4:5 als AVIF + WebP; Lighthouse mobil 99 mit Kompression|
 | P5 HRT nachschaerfen | offen | |
 | P6 Hausstandard-Seiten | offen | |
 | P7 `/ueber-uns/` | **weitgehend erledigt** | Seite steht mit Team, Netzwerk, Stimmen, `AboutPage`+`Organization`-JSON-LD und Sitemap-Eintrag; offen ist nur der Abgleich mit der P7-Liste am Stueck |
@@ -294,9 +305,13 @@ Stand: 13.12.2026 · Commit siehe Git-Verlauf
 | P10 Technische Schulden | offen | |
 | P11 Abschluss | offen | |
 
-Naechster Schritt: P4 — Shop nach Nils' Entwurf
-(`referenz/nils/shop-entwurf.html`), mit `data/shop.json` und
-`werkzeuge/shop-bauen.py`.
+Naechster Schritt: P5 — HRT nachschaerfen. Nur
+`werkzeuge/hrt-bauen.py` und `public/css/hrt.css` anfassen: Film
+groesser, „Bereits geschult" in normaler Schreibweise, Modulraster als
+Tafel mit Haarlinien statt Icon-Kaesten, drei Schritte einzeilig ohne
+Kreise, Hinweiskaesten als `.stimme`, echtes Portraetfoto statt
+„Portraetfoto folgt", Link auf `/kontakt/?thema=hrt`, `hrt.css` unter
+30 KB.
 
 `public/index.html` ist **erzeugt** und darf nicht mehr von Hand
 geaendert werden: `python3 werkzeuge/start-bauen.py`. Der Kopfbereich
@@ -304,15 +319,22 @@ liegt unveraendert in `werkzeuge/start-hero.html` und wird nur
 eingesetzt. `/ueber-uns/` entsteht aus `werkzeuge/ueber-uns-bauen.py`
 und `data/team.json`, `/raeume/` aus `werkzeuge/raeume-bauen.py` und
 `data/raeume.json`, `/ferienprogramm/` aus `werkzeuge/ferien-bauen.py`
-und `data/ferien.json`.
+und `data/ferien.json`, `/shop/` aus `werkzeuge/shop-bauen.py` und
+`data/shop.json` (davor `werkzeuge/shop-daten-lesen.py`, bei neuen
+Fotos `werkzeuge/shop-fotos.py`).
 
-Offene Entscheidungen: siehe `OFFEN.md` E-1 bis E-18.
+Gemessen wird ab P4 gegen `werkzeuge/mess-server.py`, einen
+Server, der Textantworten packt wie Cloudflare Pages. `python3 -m
+http.server` sendet unkomprimiert und laesst jede Seite um drei bis
+vier Punkte zu schlecht aussehen (OFFEN E-21).
+
+Offene Entscheidungen: siehe `OFFEN.md` E-1 bis E-21.
 
 ---
 
 ## 4 · Was fehlt
 
-### 4.1 Nils muss liefern (OFFEN.md A-1 bis A-12)
+### 4.1 Nils muss liefern (OFFEN.md A-1 bis A-16)
 
 | | Punkt | Dringlichkeit |
 |---|---|---|
@@ -328,6 +350,10 @@ Offene Entscheidungen: siehe `OFFEN.md` E-1 bis E-18.
 | A-10 | Personenfotos | **erledigt** |
 | A-11 | PDF-Konzepte fehlen | |
 | A-12 | Link zum Kursportal SH | |
+| A-13 | Versandkosten: 5,90 € oder 6,90 €, Freigrenze ja oder nein | **dringend** |
+| A-14 | Acht Ausruestungsartikel in WooCommerce anlegen | |
+| A-15 | Starterpaket-Grafiken tragen den Preis im Bild | |
+| A-16 | Polo-Shirt: Foto oder Entwurfsansicht? | |
 
 ### 4.2 Connor muss entscheiden (OFFEN.md B-1 bis B-9)
 

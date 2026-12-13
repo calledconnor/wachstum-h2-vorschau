@@ -554,7 +554,10 @@ footer[aria-label="Seitenfuß"] .foot-social .icon{ width:19px; height:19px; }
 /* Brotkrumen */
 /* Das Sprite-Chevron zeigt nach unten; im Brotkrumenpfad trennt es zwei
    Stationen und muss deshalb nach rechts zeigen. */
-.breadcrumb .icon{ transform:rotate(-90deg); }
+/* Die Groesse stand bis Runde 15 als style-Attribut an jedem Chevron.
+   Sie gehoert hierher, damit der Quelltext ohne Inline-Stile auskommt
+   (CSP ohne 'unsafe-inline', P10). */
+.breadcrumb .icon{ transform:rotate(-90deg); width:.7em; height:.7em; }
 .breadcrumb a{ display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
 
 /* Sichtbarer Fokus auf allen bedienbaren Elementen */

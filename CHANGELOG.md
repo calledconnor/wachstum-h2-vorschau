@@ -1878,3 +1878,117 @@ Honigtopf auf der Ferienseite sichtbar.
 | Faktenpruefung | **0 Preise ohne Beleg** (vorher 2), 95 bekannte Werte |
 | Lighthouse mobil | 100 / 100 / 100 / 100 — LCP 1,5 s, CLS 0, TBT 30 ms |
 | Filter, Aufklappen, Vorwahl, `?angebot=` | im Browser durchgespielt, keine Fehler |
+
+---
+
+## R15 P4 · Shop nach Nils' Entwurf
+
+Die Seite zeigt jetzt alles, was es gibt: Bekleidung, Ausruestung,
+Selbstschutz, Freizeitlinie. Vorher fehlten acht Artikel, die in Nils'
+Entwurf stehen. Erzeugt wird sie aus Daten, nicht mehr von Hand.
+
+### Drei Werkzeuge statt Handarbeit
+
+| Werkzeug | Aufgabe |
+|---|---|
+| `werkzeuge/shop-fotos.py` | legt jedes Produktfoto als AVIF und WebP in mehreren Breiten ab |
+| `werkzeuge/shop-daten-lesen.py` | fuehrt Live-Shop und Nils' Entwurf zu `data/shop.json` zusammen |
+| `werkzeuge/shop-bauen.py` | baut daraus `public/shop/index.html` |
+
+### Was neu auf der Seite steht
+
+Acht Artikel aus Nils' Entwurf, die es im Live-Shop nicht gibt:
+Schienbeinschoner 27,95 €, Safety-Stock 17,90 €, Gummimesser 11,90 €,
+Security-Bundle 39,90 €, Kubotan 9,90 €, Taschenalarm 19,90 €,
+Tactical Pen 14,90 €, Ballistol Pfeffer-KO JET 12,90 €.
+
+Dazu die Tafel „Was brauche ich fuer meinen Schuelergrad?" aus dem
+Entwurf (Grundausstattung und Zusatz je Grad) und die Waschtipps, die
+vorher hinter einem Knopf in einem Dialogfenster lagen.
+
+### Kein Kauf-Link kann ins Leere fuehren
+
+Jeder Artikel in `data/shop.json` traegt seine Herkunft. `quelle: live`
+heisst: Name, Groesse und Preis stammen von der Live-Produktseite, die
+Seite ist erreichbar, der Knopf darf dorthin verlinken. `quelle:
+entwurf` heisst: steht nur in Nils' Entwurf, in WooCommerce gibt es das
+Produkt nicht.
+
+Die acht angekuendigten Artikel stehen darum als **Index-Zeilen ohne
+Link** in einem eigenen Block „Angekuendigt, noch nicht bestellbar",
+mit ihrem geplanten Preis und einem Knopf zum Kontaktformular. Nils'
+Entwurf verlinkt sie auf `/product/wh2-kubotan/` und sieben weitere
+Adressen — jede davon waere heute ein toter Link.
+
+### Abweichungen von Nils' Entwurf
+
+| Angabe | Entwurf | uebernommen | Grund |
+|---|---|---|---|
+| Faustschoner | 12,00 € | **11,99 €** | der Live-Shop schlaegt den Entwurf (E-4) |
+| Versand | 5,90 €, Deutschland | **6,90 €, Deutschland & Oesterreich** | Live-Angabe; der Kunde zahlt an der Kasse (A-13) |
+| „ab 59 € versandkostenfrei" | ja | **nicht uebernommen** | auf der Live-Seite nicht belegt (A-13) |
+| Sport Shorts, Produkt-Nr. | 1621 | 1570 | nur im Entwurf abweichend, der Slug ist derselbe |
+| Abschnittsnummern 01–05 | ja | nein | Verbotsliste 1.3 |
+| Probevideos der Onlineakademie | 3 Kacheln | **nicht uebernommen** | gehoert nach `/akademie/`, P8 |
+
+Die Nummer 1621 und die Preisabweichung stehen als
+`abweichung_entwurf` in `data/shop.json`, damit beides nachlesbar
+bleibt.
+
+### Gestaltung
+
+* Produktfotos im Verhaeltnis **4:5** statt quadratisch
+* Kicker in normaler Schreibweise, kein gesperrter Versalsatz
+* Kupferbalken links am Schuelergrad-Kasten → Haarlinie oben
+* `aria-label` auf `<span>` → Text fuer Vorlesewerkzeuge (`.vh`)
+* Die beiden `<dialog>`-Fenster sind weg. Versand und Waschtipps stehen
+  als Text auf der Seite, die Waschtipps in einem `<details>`
+* `shop.js` ist von 79 auf 63 Zeilen geschrumpft: die Dialogsteuerung
+  entfaellt, Filter, Schuelergrad-Hilfe und Bereichsleiste bleiben
+* Die Chevron-Groesse im Brotkrumenpfad steht jetzt in `styles.css`
+  statt als `style`-Attribut im Quelltext (Vorarbeit fuer P10)
+
+### Bilder
+
+Jedes Produktfoto liegt jetzt als AVIF und WebP vor, mit `srcset` und
+nachgemessenen `sizes`. Die Breiten sind nachgemessen, nicht geschaetzt:
+eine Produktkarte ist 161 px breit bei 390, 302 bei 1024, 264 bei 1440.
+Die Starterpakete sind dichte Werbegrafiken im Hochformat und bekommen
+eine eigene Staffel (360/560/720) mit staerkerer Kompression — sonst
+kosten die drei Karten allein 174 kB.
+
+### Gemessen mit Kompression
+
+`python3 -m http.server` sendet HTML und CSS unkomprimiert. Lighthouse
+sieht dann 61 kB HTML statt der 10 kB, die Cloudflare Pages ausliefert,
+und rechnet daraus eine zu schlechte Ladezeit. `werkzeuge/mess-server.py`
+packt Textantworten wie Cloudflare. Gemessen wurde auf beiden.
+
+| Seite | ohne Kompression | mit Kompression | LCP mit |
+|---|---|---|---|
+| /shop/ | 94 | **99** / 100 / 100 / 100 | 2,0 s |
+| / | 96 | **99** / 100 / 100 / 100 | 2,1 s |
+| /raeume/ | 99 | **100** / 100 / 100 / 100 | 1,1 s |
+| /ferienprogramm/ | 100 | **100** / 100 / 100 / 100 | 1,1 s |
+| /ueber-uns/ | 100 | **100** / 100 / 100 / 100 | 1,1 s |
+| /hrt/ | – | **100** / 100 / 100 / 100 | 1,2 s |
+
+Die Werte in den Abschnitten P1 bis P3 sind ohne Kompression gemessen
+und darum zu niedrig. CLS liegt ueberall bei 0, TBT bei 0 ms.
+
+### Gemessen nach P4
+
+| Pruefung | Ergebnis |
+|---|---|
+| html-validate, 30 Seiten | 0 Fehler |
+| Interne Links, Anker, Sitemap | 0 Befunde |
+| axe-core bei 390 und 1280 px, 5 Seiten | keine Verstoesse |
+| Text-Waechter | 7 Befunde (unveraendert, P5 und P6) |
+| Faktenpruefung | 0 Preise ohne Beleg, 95 bekannte Werte |
+| Waagerechtes Scrollen bei 375–1440 px | keins |
+| Filter, Schuelergrad, Waschtipps, Kauf-Links | im Browser durchgespielt, 14 von 14 bestanden |
+
+Der Text-Waechter hat zwei neue Ausnahmen bekommen, beide begruendet:
+„Produktfoto folgt" bei Becher und Schluesselband (A-5) und „Preis
+vorlaeufig" bei den Starterpaketen (A-3). Beides sind Leerzustaende fuer
+Angaben, die fehlen — genau das, was Abschnitt 1.4 verlangt.

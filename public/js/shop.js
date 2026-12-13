@@ -1,4 +1,7 @@
-/* Wh2-Shop – Schaufenster. Nur Filter, Schuelergrad-Hilfe und Info-Dialoge.
+/* Wh2-Shop – Schaufenster. Nur Filter, Schuelergrad-Hilfe und die
+   Markierung des aktiven Bereichs in der Bereichsleiste.
+   Versand und Waschtipps stehen seit Runde 15 als Text auf der Seite,
+   nicht mehr in <dialog>-Fenstern — dafuer braucht es kein Skript.
    Kein Warenkorb, keine Preisberechnung, keine Zahlungslogik: das macht WooCommerce. */
 (function () {
   'use strict';
@@ -41,22 +44,6 @@
     var reset = sec.querySelector('[data-filter-reset]');
     if (reset) reset.addEventListener('click', function () { state.filter = 'alle'; state.grad = null; apply(); });
   }
-
-  /* ---- Info-Dialoge -------------------------------------------------- */
-  document.querySelectorAll('[data-dialog]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var dlg = document.getElementById(btn.dataset.dialog);
-      if (!dlg) return;
-      if (typeof dlg.showModal === 'function') { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
-    });
-  });
-  document.querySelectorAll('dialog.shop-modal').forEach(function (dlg) {
-    var close = dlg.querySelector('[data-close]');
-    if (close) close.addEventListener('click', function () {
-      if (typeof dlg.close === 'function') { dlg.close(); } else { dlg.removeAttribute('open'); }
-    });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-  });
 
   /* ---- Aktiver Bereich in der Bereichsleiste ------------------------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.shop-catnav a'));

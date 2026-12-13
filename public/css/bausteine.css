@@ -616,3 +616,12 @@
 .auf-dunkel p{ color:rgba(245,245,244,.78); }
 .auf-dunkel .btn-outline{ border-color:rgba(245,245,244,.4); color:var(--paper); }
 .auf-dunkel .btn-outline:hover{ background:var(--paper); color:var(--ink); }
+
+/* ---------- Nur fuer Vorlesewerkzeuge --------------------------
+   Fuer Tabellenecken und andere Stellen, an denen eine Beschriftung
+   gebraucht wird, die niemand sehen soll. Nicht display:none: das
+   nimmt auch dem Vorlesewerkzeug den Text weg. */
+.vh{
+  position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+  overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;
+}

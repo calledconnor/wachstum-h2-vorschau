@@ -149,6 +149,50 @@ Buttons fuehren derzeit auf eine Mail-Anfrage.
 
 Zu tun: Beide PDFs liefern, Ablage unter `public/assets/dokumente/`.
 
+### A-13 · Versandkosten: Entwurf und Live-Seite widersprechen sich
+Nils' Shop-Entwurf nennt **5,90 € innerhalb Deutschlands** und **ab 59 €
+Bestellwert versandkostenfrei**. Die Live-Seite nennt **6,90 € pro
+Bestellung nach Deutschland und Oesterreich** und keine Freigrenze.
+
+Auf der Seite steht die Live-Angabe. Begruendung: Wer „versandkostenfrei
+ab 59 €" liest und an der Kasse 6,90 € zahlt, haelt das zu Recht fuer
+ein falsches Versprechen. Die vorsichtigere Angabe schadet niemandem.
+
+Zu tun: sagen, was stimmt. Wenn 5,90 € und die Freigrenze gelten, auch
+Oesterreich klaeren — der Entwurf nennt nur Deutschland. Danach
+`public/assets/shop/products.json`, Feld `versand`, aendern; die Seite
+zieht das automatisch nach.
+
+### A-14 · Acht Artikel gibt es nur im Entwurf
+Schienbeinschoner, Safety-Stock, Gummimesser, Security-Bundle, Kubotan,
+Taschenalarm, Tactical Pen und das Ballistol Pfeffer-KO JET stehen in
+Nils' Entwurf mit Preis und Produktnummer (2001 bis 2008), in
+WooCommerce aber nicht. Der Entwurf verlinkt sie trotzdem auf
+`/product/<slug>/` — acht tote Links.
+
+Auf der Seite stehen sie deshalb als Zeilen ohne Link unter
+„Angekuendigt, noch nicht bestellbar", mit dem geplanten Preis.
+
+Zu tun: Produkte in WooCommerce anlegen, Preise bestaetigen, Slugs
+melden. Dann in `data/shop.json` je Artikel `bestellbar` auf `true`
+setzen — der Kauf-Link entsteht von allein.
+
+### A-15 · Die Starterpaket-Grafiken tragen den Preis im Bild
+Die drei Bilder zeigen „29,00 €", „41,00 €" und „72,99 €" als
+aufgedruckte Stoerer. Daneben steht auf der Seite „Preis vorlaeufig"
+(A-3). Wenn sich ein Preis aendert, luegt das Bild.
+
+Zu tun: Preise bestaetigen (A-3) oder Grafiken ohne Preis liefern.
+
+### A-16 · Polo-Shirt: Foto oder Entwurfsansicht?
+`w2-polo-model.webp` zeigt das Polo an einem Model. Ob das ein Foto des
+fertigen Shirts oder eine Vorschau der Druckerei ist, geht aus dem
+Entwurf nicht hervor. Das Shirt ist laut A-6 noch nicht produziert,
+also ist es vermutlich eine Vorschau.
+
+Zu tun: sagen, was es ist. Wenn es eine Vorschau ist, gehoert ein
+Hinweis dazu oder das Bild raus.
+
 ### A-12 · Link zum Kursportal SH
 Auf `/aktuelle-kurse/` steht live „Das Programm 2026 beim Kursportal SH" mit
 einem Link. Die genaue Anbieterseite ist von aussen nicht erkennbar, deshalb
@@ -503,7 +547,7 @@ hervor.
 faellt das derzeit nicht auf. — *Bitte klaeren, wenn das Podcast-Studio
 dazukommt.*
 
-### E-13 · Startseite erreicht mobil 96 statt der geforderten 98
+### E-13 · Startseite erreicht mobil 96 statt der geforderten 98 — erledigt durch E-21
 Der Masterprompt verlangt in Abschnitt 8 fuer Startseite und HRT-Seite
 mindestens 98 Punkte bei Lighthouse mobil. Die Startseite steht bei 96
 (Barrierefreiheit, Best Practices und SEO jeweils 100, CLS 0,
@@ -524,10 +568,10 @@ Cloudflare-Vorschauadresse aus dieser Umgebung nicht erreichbar ist.
 Die fuenf Stilvorlagen stehen dort nacheinander in einer Reihe statt
 parallel.
 
-**Gewaehlt:** 96 bleibt stehen, der Kopfbereich bleibt unveraendert.
-— *Wenn der Wert dir wichtiger ist als der unveraenderte Kopfbereich,
-sag Bescheid; dann kommt ein AVIF dazu, ohne dass sich optisch etwas
-aendert.*
+**Nachtrag P4:** Es war ein Messfehler, kein Seitenfehler. Gegen einen
+Server, der wie Cloudflare komprimiert, steht die Startseite bei **99**
+mit LCP 2,1 s. Siehe E-21. Der Kopfbereich bleibt unveraendert, ein
+AVIF ist nicht noetig.
 
 ### E-16 · Kindertanz: 34 € oder 35 €?
 Die Seite zeigte 34 € im Monat, aus Nils' Preisliste vom 19.08.2026.
@@ -569,3 +613,38 @@ Maedchen mit blauer Maske, Stopp-Hand vor weissem Grund).
 **Gewaehlt:** In P3 nicht angefasst, weil die 404-Seite nicht zu
 diesem Paket gehoert und nicht in der Sitemap steht. Faellt in P6 oder
 P11 an. Dann bekommt sie ein echtes Foto oder gar keines.
+
+### E-19 · Online-Akademie zeigt vorlaeufig aufs Kontaktformular
+Der Masterprompt verlangt in P4 eine Zeile „Online-Akademie – im
+Aufbau", die auf `/akademie/` zeigt. Diese Seite entsteht erst in P8.
+
+**Gewaehlt:** Die Zeile steht, zeigt aber auf `/kontakt/?thema=akademie`.
+Ein Link auf eine Seite, die es noch nicht gibt, waere ein toter Link
+und haette die Linkpruefung gebrochen. In `werkzeuge/shop-bauen.py`
+steht das Ziel als eine Zeile (`AKADEMIE_ZIEL`); P8 tauscht sie.
+
+### E-20 · Drei Probevideos mit YouTube-Kennung — nicht uebernommen
+Nils' Entwurf hat in der Onlineakademie drei Kacheln „Probevideo 1–3"
+mit echten YouTube-Kennungen (`XnVw28rdXHw`, `a33THmoPdc0`,
+`FnBJN6lTLg8`). Aus dieser Umgebung ist YouTube nicht erreichbar, es
+laesst sich also nicht pruefen, ob die Videos noch da sind, oeffentlich
+sind und zu Wachstum² gehoeren.
+
+**Gewaehlt:** nicht uebernommen. Die Videos gehoeren nach `/akademie/`
+(P8), und bis dahin kann Nils bestaetigen, dass die drei Kennungen
+stimmen. Ein eingebettetes Video laedt ausserdem von YouTube — das
+beruehrt die Inhaltssicherheitsrichtlinie und die Datenschutzerklaerung
+und ist keine Entscheidung fuer ein Shop-Paket.
+
+### E-21 · Lighthouse wurde bisher ohne Kompression gemessen
+Die Messwerte in den Paketen P1 bis P3 stammen von `python3 -m
+http.server`. Der sendet HTML und CSS unkomprimiert: Lighthouse sieht
+61 kB HTML statt der rund 10 kB, die Cloudflare Pages ausliefert, und
+rechnet daraus eine zu lange Ladezeit.
+
+**Gewaehlt:** Ab P4 wird zusaetzlich gegen einen kleinen Server
+gemessen, der Textantworten packt (`werkzeuge/mess-server.py`).
+Mit Kompression steht die Startseite bei **99** statt 96 und erreicht
+LCP 2,1 s. Damit ist **E-13 gegenstandslos**: die geforderten 98 Punkte
+werden erreicht, sobald die Seite normal ausgeliefert wird. Der
+Kopfbereich bleibt unveraendert.
