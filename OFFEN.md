@@ -358,3 +358,92 @@ Seit Runde 14 steht an der Stelle ein sichtbarer Platzhalter im
 Hochformat mit der Zeile „Portraetfoto folgt" (`.hrt-portraet-fehlt`).
 Er faellt auf, verspricht nichts und verschwindet, sobald das Foto da
 ist.
+
+---
+
+## E. Entscheidungen und Fragen aus Runde 15
+
+Jede Frage ist einzeln beantwortbar. Wo ich ohne Antwort weiterarbeiten
+musste, steht die gewaehlte Variante dabei; im Quelltext ist sie mit
+`<!-- R15-ENTSCHEIDUNG: … -->` markiert.
+
+### E-1 · Mailadresse auf der Ferienseite
+Dort stand einmal `office@wachstum-h2.de`, ueberall sonst
+`info@wachstum-h2.de`. **Gewaehlt:** `info@`, wie in allen anderen
+Entwuerfen. — *Bitte bestaetigen, oder sagen, wofuer `office@` gedacht war.*
+
+### E-2 · Name „Power Kids"
+Der Seitentitel hiess „Ferienprogramm 2027 · Power Kids", auf der Seite
+wird der Name aber nirgends erklaert. In der Preisliste steht „Power
+Kids · Privatpersonen · ???" ohne Preis. **Gewaehlt:** Titel jetzt
+„Ferienprogramm · Wachstum² Buedelsdorf"; der Name bleibt als Angebot in
+der Liste stehen. — *Soll „Power Kids" weiter verwendet werden, und was
+bedeutet er?*
+
+### E-3 · Fotos fuer vier Raeume
+Im Raum-Entwurf steht bei kleinem Kursraum, Coachingraum, Baumhaus und
+Lager nur `[FOTO: …]`. **Gewaehlt:** diese Raeume stehen ohne Bild, kein
+Platzhalterkasten. — *Fotos nachreichen?*
+
+### E-4 · Preisabweichung Faustschoner
+Nils' Shop-Entwurf nennt 12,00 €, der Live-Shop 11,99 €.
+**Gewaehlt:** 11,99 € (Live-Shop hat Vorrang, Masterprompt P4.1).
+
+### E-5 · Rechtliche Pruefung der Selbstschutz-Artikel
+Kubotan, Tactical Pen und Tierabwehrspray: Altersfreigabe,
+Versandverbot und Pflichthinweise gehoeren vom Rechtsanwalt bzw. ueber
+German Market geprueft. **Gewaehlt:** auf der Seite steht nur „Nur
+Uebergabe im Training", wie im Entwurf — kein selbst formulierter
+Alters- oder Rechtshinweis.
+
+### E-6 · Echte YouTube-Kennungen fuer die Probevideos
+Der Shop-Entwurf zeigt drei „Probevideo"-Kacheln ohne Video-Kennung.
+**Gewaehlt:** der Abschnitt bleibt weg, solange keine echte Kennung
+vorliegt. — *Drei YouTube-Links schicken?*
+
+### E-7 · Ziel fuer alle Formulare
+`data/kontakt.json` hat jetzt das Feld `formular_ziel`. Ist es leer,
+bleibt die `mailto:`-Zwischenloesung. Traegt Connor dort einen
+oeffentlichen Endpunkt ein, verschicken alle Formulare per `fetch`
+dorthin. — *Siehe `docs/formulare.md`. Ich lege selbst keinen Schluessel an.*
+
+### E-8 · Welches Portraet von Nils Hadenfeld
+Fuer HRT und „Ueber uns" brauche ich ein Bild. Vorhanden sind
+`portrait-sw-sitzend`, `nils-hadenfeld` und `portrait-sw-kapuze`.
+— *Welches soll wo stehen?*
+
+### E-9 · Trainingszeiten fuers Probetraining
+Quelle ist der Trainingsplan auf `/aktuelle-kurse/`. — *Stimmen die
+Zeiten noch, und zu welchen davon darf man zum Probetraining kommen?*
+
+### E-10 · Ferientermine Ostern und Sommer 2027
+`data/ferien.json` haelt Saison und Angebote; die Termine sind leer.
+— *Termine, Preise und Leitung je Angebot?*
+
+### E-11 · Preis fuer den grossen Kursraum — Widerspruch
+Nils' Raum-Entwurf sagt **29 € pro Stunde** fuer den 66 m² grossen
+Kursraum. Die Preisliste vom **11.12.2026** sagt fuer denselben Raum
+**39 € je 60 Minuten**, dazu 60 € / 120 Min, 85 € / 180 Min und
+212 € pro Tag.
+
+**Gewaehlt:** die Preisliste, weil sie das neuere und ausdruecklich als
+Preisliste bezeichnete Dokument ist. Ein zu niedrig veroeffentlichter
+Preis ist der teurere Fehler. — *Bitte bestaetigen. Moeglich ist auch,
+dass 29 € der Satz fuer einen wiederkehrenden Kurs ist und 39 € der fuer
+Einzeltermine; dann schreibe ich beides hin.*
+
+### E-12 · Raeume, die nur in einem der beiden Dokumente stehen
+* Nur im Entwurf: **Baumhaus** (22,45 m²), **Lagerraum** (14 m²),
+  **Motorrad in der Garage** (35 €/Monat), **Motorrad im Carport**
+  (25 €/Monat).
+* Nur in der Preisliste: **Stellplatz Hof** (19 €/Tag, inkl. 3 kW
+  Strom), **Event-Areal OG komplett** (390 € / halber Tag), **Kueche OG
+  16 m²** (100 €/Tag, 50 € / halber Tag, 25 € als Zubuchung),
+  **Sonderveranstaltung** (100 €).
+* Namen, die sich unterscheiden: „Kleiner Kursraum" (Entwurf) =
+  „Seminarraum OG / 28 m²" (Preisliste)? „Coachingraum ca. 14 m²" =
+  „Podcast Studio OG 14 m²"? Die Preise stimmen jeweils ueberein.
+
+**Gewaehlt:** auf der Seite stehen die Raeume des Entwurfs mit den
+Preisen der Preisliste; die nur in der Preisliste gelisteten Angebote
+kommen dazu. — *Bitte Namen und Zugehoerigkeit bestaetigen.*

@@ -53,16 +53,6 @@
   font-size:clamp(.92rem,1.6vw,1.12rem);
   color:var(--copper-light); font-weight:600;
 }
-/* Das orange Schrägstreifen-Band der Live-Seite, als CSS statt als Bild */
-.hazard{
-  display:block; width:clamp(90px,14vw,190px); height:.62em; flex:none;
-  background:repeating-linear-gradient(115deg,
-    var(--copper) 0 10px, transparent 10px 20px);
-  /* zieht sich von links auf */
-  transform-origin:0 50%;
-  animation:hazardAuf .9s var(--ease) both .9s;
-}
-@keyframes hazardAuf{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 
 @media (prefers-reduced-motion:no-preference){
   .hero-home .photo-loop img{ animation:kenBurns 30s ease-in-out infinite alternate; }
@@ -273,7 +263,7 @@
   .hero-home .photo-loop{ will-change:transform; }
 }
 @media (prefers-reduced-motion:reduce){
-  .hero-home h1, .hero-home .claim .wort, .hazard{ animation:none !important; opacity:1 !important; transform:none !important; filter:none !important; }
+  .hero-home h1, .hero-home .claim .wort{ animation:none !important; opacity:1 !important; transform:none !important; filter:none !important; }
   .hero-scroll{ animation:none; }
   .marke:hover{ transform:none; }
 }
@@ -303,21 +293,6 @@
 .ueberuns-text p:first-child{ font-size:1.04rem; }
 .ueberuns-text strong{ color:var(--ink); }
 
-/* Das Band schliesst auf der Live-Seite jeden Personenabschnitt ab. Es ist das
-   einzige wiederkehrende Erkennungszeichen der Marke und wird hier uebernommen.
-   Die Aufziehbewegung startet erst, wenn der Block sichtbar wird. */
-.hazard-person{
-  width:clamp(140px,20vw,260px);
-  height:.5em;
-  margin-top:var(--s3);
-  animation:none;
-  transform:scaleX(0);
-  transition:transform .7s var(--ease) .15s;
-}
-.reveal.in .hazard-person{ transform:scaleX(1); }
-@media (prefers-reduced-motion:reduce){
-  .hazard-person{ transform:none; transition:none; }
-}
 
 /* ------------------------------------------------------------------
    Hero reagiert auf die Leistungsliste

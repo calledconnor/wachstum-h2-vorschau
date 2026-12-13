@@ -79,7 +79,7 @@
   display:inline-block; margin-right:7px; padding:2px 7px;
   /* weiss auf #E8631F sind 3,36:1, auf #A84413 sind es 6,0:1 (WCAG AA) */
   background:var(--copper-dim); color:#fff; border-radius:var(--radius);
-  font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  font-size:.72rem; font-weight:700; letter-spacing:.01em;
   vertical-align:middle;
 }
 

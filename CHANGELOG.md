@@ -1413,3 +1413,102 @@ Hinweis im Kopf der Seite zeigt jetzt auf das Standbild des Films.
 98/100/100/100 (LCP 2,0 s, CLS 0,007) · Dialog, Ankernavigation, Distanzzonen
 mit Maus und Tastatur · kein waagerechter Ueberlauf bei 375 und 768 px ·
 reduzierte Bewegung: Film steht, Standbild zeigt das fertige Logo.
+
+---
+
+# Runde 15 · Vom Nachbau zur eigenen Seite
+
+Masterprompt vom 13.12.2026. Pakete P0 bis P11, jedes fuer sich
+auslieferbar.
+
+## P0 · Aufgeraeumt, was oeffentlich nicht hingehoert
+
+### Interne Arbeitsnotizen entfernt
+
+| Seite | vorher | nachher |
+|---|---|---|
+| `/ferienprogramm/` | „Das Programm fuer die Osterferien steht noch nicht fest. Wird nach Ruecksprache mit Nils ergaenzt, sobald Termine, Preise und Trainer feststehen." | „Die Termine fuer die Osterferien 2027 stehen bald fest. Trag dich ein, dann sagen wir dir zuerst Bescheid." + Vormerk-Link |
+| `/ferienprogramm/` | dasselbe fuer die Sommerferien | dasselbe, mit „Sommerferien 2027" |
+| `/ferienprogramm/` | „… praktisch fuer Social Media, Google oder den Newsletter." | Satz gestrichen, es bleibt „Nach Ferienzeit sortiert, einzeln aufklappbar." |
+| `/ferienprogramm/` | 18 × „Termin folgt" / „Ort folgt" / „Dauer folgt" | Zeile faellt weg, statt „folgt" anzuzeigen |
+| `/ferienprogramm/` | Abschnitt „Videos" mit 3 × „Video folgt · zum YouTube-Kanal" und der Notiz „Ein Video fuer YouTube, Homepage und Social Media gleichzeitig nutzbar." | Abschnitt ganz entfernt, bis echte Video-Kennungen vorliegen (OFFEN E-6) |
+| `/ferienprogramm/` | „Ferientermin folgt (regulaere Termine: 24.04./22.05./09.10./20.11.)" | „Regulaere Termine: 24.04. · 22.05. · 09.10. · 20.11." |
+| `/shop/` | „Die Pakete sind in Vorbereitung; Preise und Inhalte bestaetigen wir, sobald sie im Shop angelegt sind." | „Die Starterpakete stellen wir dir persoenlich zusammen. Schreib uns deine Groessen." |
+| `/shop/` | 3 × Abzeichen „Preis vorlaeufig" | entfernt |
+| `/shop/` | 3 × „Noch nicht in WooCommerce angelegt. Groessen werden bei der Bestellung angegeben." | „Groessen gibst du bei der Anfrage an." |
+| `/shop/` | Tabellenzeile „Preis (vorlaeufig)" | „Preis" |
+| `/shop/` | 2 × Kasten „Produktfoto folgt / Noch kein Foto vorhanden" | Karte ohne Bild, kein Platzhalterkasten |
+
+### Gestaltung
+
+| Was | Wo | Aenderung |
+|---|---|---|
+| Orange gestreifter Warnbalken | Startseite: Hero und unter drei Personen | 4 Vorkommen entfernt, CSS-Regeln `.hazard` und `.hazard-person` geloescht |
+| Doppelte Pfeile | Startseite, beide Linklisten | 11 × das Text-„>" vor dem Pfeil-Icon entfernt |
+| Gesperrte Versalien | 14 CSS-Regeln in 5 Dateien | `text-transform:uppercase` und die Sperrung raus, Schriftgroesse je Regel angehoben, damit der Kleintext in normaler Schreibweise nicht gedrueckt wirkt |
+| Kontrast | `.schedule-tag` | Flaeche von `--copper` (weisse Schrift 3,08:1, faellt durch WCAG AA) auf `--copper-dim` (6,00:1) |
+
+Betroffene Regeln: `.plan-neu`, `.hrt-hero-fuss .hrt-klein`,
+`.legal-doc summary .cookie-art`, `.legal-doc details h4`,
+`.badge-vorlaeufig` (entfallen), `.shop-teaser .tag`,
+`.sub-menu-group .sub-menu-titel`, `.ferien-banner-tag`,
+`.audience-toggle-label`, `.info-card h3`, `.team-card .role`,
+`.footer-col h2`, `.schedule-tag`, `.contact-info-item h3`.
+
+### Zwei echte Fehler, die dabei auffielen
+
+1. **`#i-info` zeigte ins Leere.** Fuenf Seiten benutzten das
+   Info-Symbol, ohne es im Symbolvorrat zu definieren — das Icon war
+   unsichtbar. Definition auf `/aktuelle-kurse/`, `/coaching/`,
+   `/deeskalation-amt/`, `/selfness/` und `/sozialkompetenz/` ergaenzt.
+2. **23 tote Sprungmarken in der Datenschutzerklaerung.** Das
+   Inhaltsverzeichnis verweist auf `#m14`, `#m3`, `#mOverview` und so
+   weiter; auf der Live-Seite setzt ein Plugin diese Kennungen, hier
+   fehlten sie. Jede Marke wurde der Ueberschrift zugeordnet, deren Text
+   im Verzeichnis steht. Kein Wort des Rechtstextes geaendert.
+
+### Tippfehler korrigiert (Masterprompt 1.5)
+
+| vorher | nachher | Seite |
+|---|---|---|
+| Controllling | Controlling | `/` |
+| Klangschlalen-Meditationen | Klangschalen-Meditationen | `/` |
+| Lizensierter | Lizenzierter | `/` |
+| Insititut | Institut | `/nextlevel/` |
+| Differrenzierung | Differenzierung | `/nextlevel/` |
+| traininert | trainiert | `/nextlevel/` |
+| zum EInsatz | zum Einsatz | `/nextlevel/` |
+| Koerperprache | Koerpersprache | `/nextlevel/` |
+
+### Weitere Vereinheitlichungen
+
+* `office@wachstum-h2.de` → `info@wachstum-h2.de` (OFFEN E-1)
+* Fusslink „Ferienprogramm 2026" → „Ferienprogramm" auf 27 Seiten
+* Seitentitel der Ferienseite: „Ferienprogramm 2027 · Power Kids ·
+  Wachstum²" → „Ferienprogramm · Wachstum² Buedelsdorf" (OFFEN E-2)
+
+### Neue Dateien
+
+| Datei | Zweck |
+|---|---|
+| `data/kontakt.json` | zentrale Kontaktdaten, inklusive `formular_ziel` fuer P8 |
+| `werkzeuge/kontakt-einsetzen.py` | traegt sie in die nicht erzeugten Seiten ein, Rechtstexte ausgenommen |
+| `werkzeuge/text-waechter.py` | sucht Arbeitsnotizen, Platzhalter, gesperrte Versalien, doppelte Pfeile, lange Haekchenlisten |
+| `werkzeuge/text-waechter-ausnahmen.json` | begruendete Ausnahmen, aktuell nur Rechtstexte |
+| `werkzeuge/links-pruefen.py` | interne Links, Anker, Sitemap-Abgleich |
+| `werkzeuge/fakten-pruefen.py` | jeder Preis auf einer Angebotsseite muss in einer Quelle stehen |
+| `werkzeuge/htmlvalidate.json` | Konfiguration fuer html-validate, damit sie nicht im Scratchpad verlorengeht |
+| `werkzeuge/pruefen.sh` | Schnelllauf nach jedem Paket |
+| `referenz/nils/vermietung.html` | Nils' Raumvermietungs-Entwurf |
+| `referenz/nils/shop-entwurf.html` | Nils' Shop-Entwurf |
+| `referenz/nils/preisliste-2026-12-11.pdf` + `.txt` | Preisliste, Stand 11.12.2026 |
+
+### Gemessen nach P0
+
+| Pruefung | Ergebnis |
+|---|---|
+| html-validate, 28 Seiten | 0 Fehler |
+| Interne Links, Anker, Sitemap | 0 Befunde (vorher 30) |
+| axe-core, 26 Seiten bei 390 und 1280 px | keine Verstoesse |
+| Text-Waechter | 7 Befunde, alle eingeplant: 6 lange Haekchenlisten (P6), 1 „Portraetfoto folgt" auf `/hrt/` (P5) |
+| Faktenpruefung | 2 Ferienpreise ohne Quelldatei (werden in P3 mit `data/ferien.json` belegt) |

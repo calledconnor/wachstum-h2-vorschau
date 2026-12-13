@@ -1,0 +1,25 @@
+{
+  "_hinweis": "Zentrale Kontaktdaten. Generatoren und werkzeuge/kontakt-einsetzen.py lesen hier. Eine Aenderung reicht an einer Stelle.",
+  "firma": "Wachstum² – Akademie für Selbstbehauptung",
+  "firma_kurz": "Wachstum²",
+  "inhaber": "Nils Hadenfeld",
+  "strasse": "Fehmarnstraße 16",
+  "plz": "24782",
+  "ort": "Büdelsdorf",
+  "ort_zusatz": "Büdelsdorf bei Rendsburg",
+  "land": "DE",
+  "telefon_anzeige": "04331 / 13 400 64",
+  "telefon_link": "+4943311340064",
+  "mobil_anzeige": "0173 88 58 415",
+  "mobil_link": "+491738858415",
+  "mail": "info@wachstum-h2.de",
+  "shop_host": "https://shop.wachstum-hoch-zwei.de",
+  "domain": "https://wachstum-hoch-zwei.de",
+  "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=100090748542231",
+    "instagram": "https://www.instagram.com/wachstumhoch2/",
+    "youtube": "https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q"
+  },
+  "formular_ziel": "",
+  "_formular_ziel_hinweis": "Leer = mailto-Zwischenloesung. Traegt Connor hier einen oeffentlichen Endpunkt ein (z. B. Web3Forms-Access-Key-URL), verschicken alle Formulare per fetch dorthin. Siehe docs/formulare.md und OFFEN.md E-7."
+}

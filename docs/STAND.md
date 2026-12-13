@@ -275,6 +275,33 @@ ueberschrieben — Aenderungen gehoeren in `hrt-bauen.py`.
 
 ---
 
+## 5 · Runde 15 – Fortschritt
+
+Stand: 13.12.2026 · Commit siehe Git-Verlauf
+
+| Paket | Status | Notiz |
+|---|---|---|
+| P0 Aufraeumen | **erledigt** | Interne Notizen, Streifenbalken, doppelte Pfeile, gesperrte Versalien, Tippfehler, `data/kontakt.json`; zwei echte Fehler gefunden (fehlendes `#i-info`-Symbol, 23 tote Sprungmarken im Datenschutz) |
+| P1 Startseite | offen | |
+| P2 `/raeume/` | offen | |
+| P3 Ferienprogramm | offen | |
+| P4 Shop | offen | |
+| P5 HRT nachschaerfen | offen | |
+| P6 Hausstandard-Seiten | offen | |
+| P7 `/ueber-uns/` | offen | |
+| P8 `/akademie/` + `/probetraining/` | offen | |
+| P9 Navigation, Fuss, Sitemap | offen | |
+| P10 Technische Schulden | offen | |
+| P11 Abschluss | offen | |
+
+Naechster Schritt: P1 — Startseite neu komponieren. Datei
+`public/index.html` (nicht erzeugt, wird von Hand gesetzt),
+Teaser-Daten ueber `data/teaser.json` und `werkzeuge/teaser-bauen.py`.
+
+Offene Entscheidungen: siehe `OFFEN.md` E-1 bis E-12.
+
+---
+
 ## 4 · Was fehlt
 
 ### 4.1 Nils muss liefern (OFFEN.md A-1 bis A-12)

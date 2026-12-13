@@ -165,7 +165,7 @@
 }
 .hrt-hero-fuss .hrt-klein{
   flex:none; margin:0;
-  font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
+  font-size:.82rem; letter-spacing:0;
   color:var(--copper-light);
 }
 .hrt-geschult-liste{

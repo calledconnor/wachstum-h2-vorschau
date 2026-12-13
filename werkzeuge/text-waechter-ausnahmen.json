@@ -1,0 +1,18 @@
+{
+  "_hinweis": "Jede Ausnahme braucht eine Begruendung. Rechtstexte werden nach Regel 1.7 des Masterprompts nicht umgeschrieben - ihre Treffer stehen hier.",
+  "ausnahmen": [
+    {
+      "datei": "public/allgemeine_geschaeftsbedingungen/index.html",
+      "muster": {
+        "Ruecksprache": "Rechtstext, 1:1 von der Live-Seite: 'einvernehmlicher Ruecksprache mit dem Verkaeufer'. Regel 1.7 - nicht umschreiben."
+      }
+    },
+    {
+      "datei": "public/datenschutz/index.html",
+      "muster": {
+        "Ruecksprache": "Rechtstext, 1:1 von der Live-Seite: 'um etwaige Ruecksprache halten zu koennen'. Regel 1.7 - nicht umschreiben.",
+        "Platzhalter \"… folgt\"": "Rechtstext der Mustervorlage. Die unausgefuellten Stellen stehen als OFFEN A-2 bei Nils, werden aber nicht von uns formuliert."
+      }
+    }
+  ]
+}
