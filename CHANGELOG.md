@@ -1992,3 +1992,49 @@ Der Text-Waechter hat zwei neue Ausnahmen bekommen, beide begruendet:
 „Produktfoto folgt" bei Becher und Schluesselband (A-5) und „Preis
 vorlaeufig" bei den Starterpaketen (A-3). Beides sind Leerzustaende fuer
 Angaben, die fehlen — genau das, was Abschnitt 1.4 verlangt.
+
+## R16 A · Umbau auf Astro, ohne sichtbare Aenderung
+
+Die Seite wird nicht mehr als Sammlung handgeschriebener HTML-Dateien in
+`public/` ausgeliefert, sondern von **Astro** gebaut. Jede bisherige URL
+hat jetzt eine Datei unter `src/pages/`, die Seitenhuelle (Kopf,
+Navigation, mobiles Menue, Fuss, Meta-Angaben, Sprunglink) steht einmal
+in `src/layouts/Grundlayout.astro`. Der Inhalt zwischen `<main>` und
+`</main>` wurde Zeichen fuer Zeichen uebernommen.
+
+Warum: Bisher musste jede Aenderung an Kopf oder Fuss in 30 Dateien
+nachgezogen werden — genau daher stammen die beiden unten genannten
+Fehler. Ab jetzt gibt es jede dieser Stellen nur noch einmal. Fuer die
+Gestaltungspakete der Runde 16 braucht es ausserdem Komponenten, die zur
+Bauzeit SVG aus `src/data/*.json` erzeugen; dafuer ist Astro der Unterbau.
+
+**Zwei Abweichungen, beide Korrekturen alter Fehler:**
+
+| Seite | alt | neu | Grund |
+|---|---|---|---|
+| /zahlungsweisen/ | Seitenfuss ohne „Widerruf", „Versand & Lieferung", „Zahlungsweisen" | Fuss wie auf allen anderen Seiten | Der Fuss kam auf 30 Seiten einzeln; auf dieser einen fehlten drei Links. Linkzahl 65 → 68. |
+| /404.html | Knopf „Kostenloses Probetraining" ohne `data-track="cta_header_probetraining"` | mit Merkmal, wie auf allen anderen Seiten | gleicher Grund: Der Kopf kam bisher 30-mal einzeln |
+
+Sonst ist nichts anders. Nachgewiesen mit:
+
+| Pruefung | Ergebnis |
+|---|---|
+| `npm run build` | gruen, 30 Seiten |
+| HTML Zeichen fuer Zeichen (Leerraum, selbstschliessende Tags und Kommentare vereinheitlicht) | 27 von 30 Seiten deckungsgleich, 3 mit den beiden Korrekturen oben |
+| `werkzeuge/seo-erfassen.py --vergleich` | 1 Abweichung: die Linkzahl von /zahlungsweisen/ |
+| Sitemap (29 Adressen, `lastmod`, `changefreq`, `priority`) | deckungsgleich mit der bisherigen `sitemap.xml` |
+| html-validate, 30 Seiten | 0 Fehler |
+| Interne Links, Anker, Sitemap | 0 Befunde, 30 Seiten |
+| Text-Waechter | 7 Befunde, unveraendert gegenueber Runde 15 |
+| Faktenpruefung | 0 Preise ohne Beleg, 95 bekannte Werte |
+| Pixelvergleich 390 px und 1280 px, 30 Seiten | 60 von 60 unter 0,5 % abweichenden Pixeln; nur /zahlungsweisen/ weicht ueberhaupt ab (0,22 % und 0,33 %) — die drei nachgetragenen Links machen die Seite laenger |
+| Konsolenfehler beim Fotografieren aller 30 Seiten | keine |
+| Keine `<style>`- und keine `<script>`-Bloecke mit Code im HTML | bestaetigt, CSP bleibt wie sie ist |
+
+Noch nicht aufgeraeumt: Die alten Seiten binden `bausteine.css` und
+`bewegung.css` in unterschiedlicher Reihenfolge ein, auf `/kontakt/` und
+den Rechtsseiten fehlt `bausteine.css` ganz, auf `/hrt/` steht das
+Seitenskript zwischen den Grundskripten, und zwoelf Seiten tragen ihre
+Strukturdaten am Ende des Rumpfes. Das Grundlayout gibt diese Listen
+deshalb unveraendert je Seite aus, damit sich die Kaskade nicht
+verschiebt. Zusammengefasst wird das in Paket B.

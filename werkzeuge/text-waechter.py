@@ -26,7 +26,7 @@ import os
 import re
 import sys
 
-WURZEL = 'public'
+WURZEL = 'dist'  # seit Runde 16 Paket A liegt das Ergebnis des Builds in dist/
 AUSNAHMEN = 'werkzeuge/text-waechter-ausnahmen.json'
 
 # Woerter, die im sichtbaren Text nichts zu suchen haben.

@@ -21,7 +21,7 @@ DOMAIN = 'https://wachstum-hoch-zwei.de'
 
 
 def kontakt():
-    return json.load(open('data/kontakt.json', encoding='utf-8'))
+    return json.load(open('src/src/data/kontakt.json', encoding='utf-8'))
 
 
 def seite(pfad, titel, beschreibung, inhalt, css=(), js=(),

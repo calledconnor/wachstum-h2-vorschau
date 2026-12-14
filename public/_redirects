@@ -49,3 +49,9 @@
 /author/nils/             /                        301
 /author/marco/            /                        301
 /author/*                 /                        301
+
+# 6) Sitemap. Astro legt die Sitemap als /sitemap-index.xml ab und verweist von
+#    dort auf /sitemap-0.xml. robots.txt und die bei Google eingereichte Adresse
+#    nennen weiterhin /sitemap.xml, deshalb wird dieser Pfad unveraendert
+#    ausgeliefert (Status 200, keine Weiterleitung).
+/sitemap.xml              /sitemap-index.xml       200

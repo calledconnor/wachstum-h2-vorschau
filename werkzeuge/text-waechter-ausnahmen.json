@@ -2,20 +2,20 @@
   "_hinweis": "Jede Ausnahme braucht eine Begruendung. Rechtstexte werden nach Regel 1.7 des Masterprompts nicht umgeschrieben - ihre Treffer stehen hier.",
   "ausnahmen": [
     {
-      "datei": "public/allgemeine_geschaeftsbedingungen/index.html",
+      "datei": "dist/allgemeine_geschaeftsbedingungen/index.html",
       "muster": {
         "Ruecksprache": "Rechtstext, 1:1 von der Live-Seite: 'einvernehmlicher Ruecksprache mit dem Verkaeufer'. Regel 1.7 - nicht umschreiben."
       }
     },
     {
-      "datei": "public/datenschutz/index.html",
+      "datei": "dist/datenschutz/index.html",
       "muster": {
         "Ruecksprache": "Rechtstext, 1:1 von der Live-Seite: 'um etwaige Ruecksprache halten zu koennen'. Regel 1.7 - nicht umschreiben.",
         "Platzhalter \"… folgt\"": "Rechtstext der Mustervorlage. Die unausgefuellten Stellen stehen als OFFEN A-2 bei Nils, werden aber nicht von uns formuliert."
       }
     },
     {
-      "datei": "public/shop/index.html",
+      "datei": "dist/shop/index.html",
       "muster": {
         "Platzhalter \"… folgt\"": "Zwei Live-Produkte (Becher, Schluesselband) haben auf ihrer eigenen Produktseite kein Foto. Statt ein fremdes Bild zu nehmen, steht dort 'Produktfoto folgt'. Steht als OFFEN A-5 bei Nils.",
         "vorlaeufig": "Die drei Starterpakete gibt es in WooCommerce noch nicht. Die Preise stammen aus Nils' Entwurf und sind deshalb sichtbar als 'Preis vorlaeufig' gekennzeichnet, statt sie als gesichert auszugeben. Steht als OFFEN A-3 bei Nils."

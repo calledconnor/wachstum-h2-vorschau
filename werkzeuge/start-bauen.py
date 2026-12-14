@@ -161,7 +161,7 @@ def fakten():
 
 
 def fokus():
-    d = json.load(open('data/teaser.json', encoding='utf-8'))
+    d = json.load(open('src/src/data/teaser.json', encoding='utf-8'))
     karten = [k for k in d['karten'] if k.get('sichtbar', True)]
     gross = next((k for k in karten if k['id'] == 'hrt'), None)
     rest = [k for k in karten if k is not gross]
@@ -291,7 +291,7 @@ def schluss(k):
 
 
 def main():
-    k = json.load(open('data/kontakt.json', encoding='utf-8'))
+    k = json.load(open('src/src/data/kontakt.json', encoding='utf-8'))
     inhalt = (hero() + fakten() + fokus() + stimmen()
               + bereiche() + ueber_uns() + schluss(k))
 

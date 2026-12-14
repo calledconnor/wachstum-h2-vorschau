@@ -5,7 +5,7 @@ Faktenpruefung (Masterprompt Runde 15, Abschnitt 9.6).
 
 Jeder Preis, der auf einer Angebotsseite steht, muss in einer Quelle
 belegt sein. Quellen sind:
-  * data/*.json            - die gepflegten Daten des Projekts
+  * src/data/*.json            - die gepflegten Daten des Projekts
   * referenz/nils/*        - Nils' Entwuerfe und die Preisliste
   * public/shop/...json    - der Stand des Live-Shops
 
@@ -28,7 +28,7 @@ SEITEN = [
     'public/hrt/index.html',
     'public/ferienprogramm/index.html',
 ]
-QUELLEN = ['data/*.json', 'referenz/nils/*.txt', 'referenz/nils/*.html',
+QUELLEN = ['src/data/*.json', 'referenz/nils/*.txt', 'referenz/nils/*.html',
            'referenz/hrt/*.html', 'public/assets/shop/*.json']
 
 PREIS = re.compile(r'(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?)\s*€')

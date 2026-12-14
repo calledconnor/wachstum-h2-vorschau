@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Baut /raeume/ aus data/raeume.json.
+Baut /raeume/ aus src/data/raeume.json.
 
 Quellen der Inhalte (beide von Nils):
   * referenz/nils/vermietung.html        — Texte, Raumnamen, Fotos, Ablauf
@@ -373,7 +373,7 @@ def strukturdaten(d):
 
 
 def main():
-    d = json.load(open('data/raeume.json', encoding='utf-8'))
+    d = json.load(open('src/src/data/raeume.json', encoding='utf-8'))
     k = kontakt()
     inhalt = (kopf(d, k) + hauptraum(d) + weitere(d) + dazu(d)
               + stellplaetze(d) + ablauf(d) + formular(d, k))

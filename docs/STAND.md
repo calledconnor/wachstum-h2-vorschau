@@ -1,7 +1,6 @@
 # Stand der Vorschauseite
 
-Stand: 14.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · letzter Commit
-`1655510` · PR #1 offen · Arbeitsbaum sauber, alles gepusht.
+Stand: 14.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · Runde 16 im Gange · PR #1 offen.
 
 ---
 
@@ -60,6 +59,115 @@ Es sagt, was steht, wie es gestaltet ist, wie es technisch gebaut ist
 und was fehlt. Es ersetzt nicht OFFEN.md (dort stehen die Punkte, die
 Nils oder Connor liefern muessen) und nicht CHANGELOG.md (dort steht,
 was wann geaendert wurde).
+
+---
+
+## 0a · Runde 16, Paket A – Umbau auf Astro
+
+Die Seite wird nicht mehr aus handgeschriebenen HTML-Dateien in `public/`
+ausgeliefert, sondern von **Astro** gebaut. Am Aussehen aendert Paket A
+nichts; es verschiebt nur, wo die Dateien liegen und wer die Seitenhuelle
+zusammensetzt.
+
+### Was wo liegt
+
+| Pfad | Inhalt |
+|---|---|
+| `src/pages/**/index.astro` | je eine Datei pro bisheriger URL, Rumpf unveraendert aus dem alten `<main>` |
+| `src/layouts/Grundlayout.astro` | Kopfangaben, Sprunglink, Sprite, Kopfzeile, mobiles Menue, Seitenfuss, Skripte |
+| `src/components/Sprite.astro` | blendet je Seite nur die bisher dort genutzten SVG-Symbole ein |
+| `src/components/sprite-symbole.js` | alle 25 Symbole, aus den alten HTML-Dateien erzeugt |
+| `src/data/*.json` | die gepflegten Daten, aus `data/` hierher verschoben |
+| `src/data/sitemap-rang.js` | `lastmod`, `changefreq` und `priority` der bisherigen Sitemap |
+| `public/` | nur noch Schriften, Bilder, CSS, JS, `_headers`, `_redirects`, `robots.txt`, Favicons |
+| `dist/` | das Ergebnis des Builds, wird ausgeliefert (nicht im Git) |
+
+Die Python-Werkzeuge lesen die Daten jetzt aus `src/data/`. Die alten
+Seitengeneratoren (`start-bauen.py`, `raeume-bauen.py`, `hrt-bauen.py`,
+`shop-bauen.py`, `ferien-bauen.py`, `ueber-uns-bauen.py`,
+`teaser-bauen.py`, `geruest.py`, `kontakt-einsetzen.py`) schreiben noch in
+`public/**/index.html` und sind damit **ausser Betrieb**: Der Inhalt steht
+seit Paket A in `src/pages/`. Sie bleiben als Nachschlagewerk liegen,
+bis die betroffenen Seiten in den Paketen P1 bis P7 ohnehin neu gebaut
+werden; wer sie heute aufruft, legt nur eine verwaiste Datei in `public/`
+ab. `werkzeuge/astro-umstellen.py` ist das Skript, das den Umbau gemacht
+hat; es nimmt als Argument ein Verzeichnis mit den alten HTML-Dateien
+(zum Beispiel einen Auszug aus dem Tag `vor-runde-16`).
+
+### Einstellungen
+
+`astro.config.mjs`: `output: 'static'`, `trailingSlash: 'always'`,
+`build.format: 'directory'`, `compressHTML: true`,
+`build.inlineStylesheets: 'never'` (damit die CSP mit
+`style-src 'self' 'unsafe-inline'` nicht weiter aufgeweicht werden muss;
+im Build steht kein einziges `<style>`-Element), `build.assets: 'gebaut'`,
+`devToolbar.enabled: false`. Alle Skripte stehen als `is:inline` mit
+`src`-Verweis im HTML, also gilt weiter `script-src 'self'`.
+
+**Sitemap:** `@astrojs/sitemap` legt `sitemap-index.xml` und
+`sitemap-0.xml` an, nicht `sitemap.xml`. `robots.txt` und die bei Google
+eingereichte Adresse nennen aber `/sitemap.xml`. Deshalb liefert
+`public/_redirects` diesen Pfad mit Status 200 aus dem Index aus
+(Regel 6). Die 29 Eintraege stimmen in Adresse, `lastmod`, `changefreq`
+und `priority` mit der bisherigen Sitemap ueberein; `/404.html` bleibt
+wie bisher draussen.
+
+### Cloudflare Pages
+
+In den Projekteinstellungen muss stehen:
+
+* **Build-Befehl:** `npm run build`
+* **Ausgabeverzeichnis:** `dist`
+* **Node-Version:** 22 (oder neuer)
+
+Bisher lieferte Cloudflare `public/` ohne Build aus. Ohne diese Umstellung
+zeigt die Vorschau nur noch die Dateien aus `public/`, also keine Seiten.
+An den Cloudflare-Einstellungen wurde von hier aus nichts geaendert.
+
+### Nachweis, dass sich nichts veraendert hat
+
+| Pruefung | Ergebnis |
+|---|---|
+| `npm run build` | gruen, 30 Seiten |
+| HTML Zeichen fuer Zeichen (nach Vereinheitlichung von Leerraum, selbstschliessenden Tags und Kommentaren) | 27 von 30 Seiten deckungsgleich, 3 mit den unten genannten gewollten Abweichungen |
+| `werkzeuge/seo-erfassen.py --vergleich` (Titel, Beschreibung, Canonical, OG, h1, h2, JSON-LD-Typen, Link- und Bildzahl) | 1 Abweichung, die gewollte Korrektur im Seitenfuss |
+| `werkzeuge/pixel-vergleich.py` 390 px und 1280 px, 30 Seiten | 60 von 60 unter 0,5 % abweichenden Pixeln; nur `/zahlungsweisen/` weicht ueberhaupt ab (0,22 % bzw. 0,33 %), wegen der drei nachgetragenen Links im Fuss |
+| Konsolenfehler beim Fotografieren aller 30 Seiten | keine |
+
+### Gewollte Abweichungen
+
+1. **`/zahlungsweisen/`** hatte im Seitenfuss drei Links weniger als alle
+   anderen Seiten (`/widerruf/`, `/versand__lieferung/`,
+   `/zahlungsweisen/`). Der Fuss kommt jetzt aus dem Grundlayout und ist
+   ueberall gleich. Dadurch steigt die Linkzahl dieser Seite von 65 auf 68.
+2. **`/404.html`** fehlte am Knopf „Kostenloses Probetraining" das
+   Merkmal `data-track="cta_header_probetraining"`. Auch der Kopf kommt
+   jetzt aus dem Grundlayout, also ist es dort vorhanden.
+
+Beides sind Fehler der alten Dateien, keine Gestaltungsaenderungen.
+
+### Was Paket A bewusst nicht aufgeraeumt hat
+
+Die alten Seiten binden `bausteine.css` und `bewegung.css` **nicht
+einheitlich** ein: mal steht `bausteine.css` vor `bewegung.css`, mal
+dahinter, auf `/kontakt/` und den Rechtsseiten fehlt `bausteine.css` ganz,
+und das Seiten-CSS steht mal davor, mal dahinter. Ebenso steht auf
+`/hrt/` das Seitenskript zwischen den Grundskripten, und zwoelf Seiten
+tragen ihre Strukturdaten am Ende des Rumpfes statt im Kopf. Das
+Grundlayout bekommt deshalb die **vollstaendige Liste** der Stylesheets
+und Skripte je Seite und gibt sie in genau dieser Reihenfolge aus, damit
+sich die Kaskade nicht verschiebt. Aufgeraeumt wird das in Paket B, wenn
+die Stylesheets ohnehin zu `src/styles/global.css` zusammengefasst werden.
+
+### Eine Falle, die beim Vergleich aufgefallen ist
+
+`compressHTML: true` faltet auch das geschuetzte Leerzeichen (U+00A0) wie
+normalen Leerraum weg. Auf `/agb/` stehen rund fuenfzig davon als
+`<p><span>&nbsp;</span></p>` zwischen den Abschnitten; ohne sie war die
+Seite 619 px kuerzer. `werkzeuge/astro-umstellen.py` schreibt das Zeichen
+deshalb als Entitaet `&nbsp;`, dann bleibt es stehen. Wer kuenftig Text
+mit geschuetzten Leerzeichen einfuegt, schreibt sie ebenfalls als
+Entitaet.
 
 ---
 

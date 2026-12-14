@@ -1,0 +1,204 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+
+const strukturdaten = [
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Start\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Räume mieten\",\n      \"item\": \"https://wachstum-hoch-zwei.de/raeume/\"\n    }\n  ]\n}",
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\",\n  \"makesOffer\": [\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Großer Kurs- und Bewegungsraum\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#grosser-kursraum\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"39\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"60 Minuten\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Kleiner Kursraum\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#kleiner-kursraum\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"25\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"60 Minuten\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Konferenzraum\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#konferenzraum\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"45\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"120 Minuten\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Coachingraum\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#coachingraum\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"50\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"halber Tag\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Das „Baumhaus“ unterm Dach\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#baumhaus\",\n      \"availability\": \"https://schema.org/PreOrder\"\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Lagerraum\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#lagerraum\",\n      \"availability\": \"https://schema.org/PreOrder\"\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Küche im Obergeschoss\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#kueche\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"50\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"halber Tag\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Event-Areal – das ganze Obergeschoss\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#event-areal\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"390\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"halber Tag\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Sonderveranstaltung\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#sonderveranstaltung\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"100\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"pauschal\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Carport-Stellplatz\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#carport\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"70\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"pro Monat\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Stellplatz auf dem Hof\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#hof\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"19\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"pro Tag\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Motorrad in der Garage\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#motorrad-garage\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"35\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"pro Monat\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Motorrad im Carport\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#motorrad-carport\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"25\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"pro Monat\"\n      }\n    }\n  ]\n}",
+];
+
+---
+<Grundlayout
+  titel={"Kurs- und Gewerberäume mieten in Büdelsdorf bei Rendsburg | Wachstum²"}
+  beschreibung={"Kursräume, Konferenzraum, Coachingraum und Stellplätze in der Fehmarnstraße 16 in Büdelsdorf bei Rendsburg – stundenweise, tageweise oder als fester Standort."}
+  canonical={"https://wachstum-hoch-zwei.de/raeume/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/raeume/kursraum-leer-800.webp"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/raeume/kursraum-leer-800.webp"}
+  css={["/css/styles.css", "/css/raeume.css", "/css/bausteine.css", "/css/bewegung.css"]}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/bewegung.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}, {"src": "/js/formular.js", "defer": true}]}
+  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+>
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
+
+<main id="inhalt" tabindex="-1">
+
+<section class="seiten-kopf">
+  <div class="wrap">
+    <nav class="brotkrumen" aria-label="Sie sind hier">
+      <a href="/">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Räume mieten</span>
+    </nav>
+    <p class="seiten-kicker">Vermietung</p>
+    <h1>Räume mieten bei Wachstum²</h1>
+    <p class="seiten-lead">Kursräume und Gewerbeflächen in Büdelsdorf bei Rendsburg</p>
+    <p class="raeume-intro">Helle Räume mit Fußbodenheizung in der Fehmarnstraße 16 – für deinen
+      wöchentlichen Kurs, deinen Workshop oder als festen Standort für dein Business.
+      Parkplätze direkt am Gebäude.</p>
+    <p class="raeume-einstiege">
+      <a class="btn btn-primary" href="#kursraum">Raum für meinen Kurs</a>
+      <a class="btn btn-outline" href="#weitere">Fester Standort</a>
+    </p>
+    <dl class="fakten raeume-fakten">
+      <div><dt>66 m²</dt><dd>großer Kursraum im Erdgeschoss</dd></div>
+      <div><dt>6 Räume</dt><dd>vom Coachingraum bis zum Dachgeschoss</dd></div>
+      <div><dt>Fußbodenheizung</dt><dd>in den Kursräumen</dd></div>
+      <div><dt>Parkplätze</dt><dd>direkt am Gebäude</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="raeume-haupt" id="kursraum">
+  <div class="wrap">
+    <div class="kopf">
+      <p class="kicker">Für deinen Kurs</p>
+      <h2 id="grosser-kursraum">Großer Kurs- und Bewegungsraum</h2>
+      <p>Du möchtest jede Woche einen eigenen Yogakurs geben? Frag uns nach einem festen Zeitfenster im 66 m² großen Kursraum.</p>
+    </div>
+    <div class="split split--7-5 split--oben">
+      <div>
+        <ul class="raum-merkmale"><li>66 m²</li><li>Erdgeschoss</li><li>Fußbodenheizung</li></ul>
+        <p class="raum-text">Ideal für Yoga, Pilates, Meditation, Entspannung, Bewegungskurse sowie Workshops und Fortbildungen mit praktischen Übungen. Einzeltermine und wiederkehrende Zeiten nach Absprache – gerade vormittags ist noch Platz. Du gestaltest und organisierst deinen Kurs eigenständig.</p>
+        <div class="raum-preise"><p class="preis"><strong>39 €</strong><span class="einheit">60 Minuten</span></p><p class="preis"><strong>60 €</strong><span class="einheit">120 Minuten</span></p><p class="preis"><strong>85 €</strong><span class="einheit">180 Minuten</span></p><p class="preis"><strong>212 €</strong><span class="einheit">pro Tag, 8 bis 18 Uhr</span></p></div>
+        <p class="raum-knopf"><a class="btn btn-primary" href="#anfrage" data-vorwahl="Großer Kurs- und Bewegungsraum" data-vorwahl-feld="raum-wahl">Freie Kurszeit anfragen <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <figure>
+        <picture><source type="image/avif" srcset="/assets/raeume/kursraum-leer-480.avif 480w, /assets/raeume/kursraum-leer-800.avif 800w" sizes="(min-width: 760px) 38vw, 92vw"><img src="/assets/raeume/kursraum-leer-800.webp" srcset="/assets/raeume/kursraum-leer-480.webp 480w, /assets/raeume/kursraum-leer-800.webp 800w" sizes="(min-width: 760px) 38vw, 92vw" alt="Heller, leerer großer Kursraum mit Holzboden und Fenstern ins Grüne" width="1050" height="1400" decoding="async" fetchpriority="high"></picture>
+        <figcaption>Der Raum ohne Möblierung – 66 m² für Bewegung.</figcaption>
+      </figure>
+    </div>
+    <div class="serie serie--hoch raum-serie"><figure><picture><source type="image/avif" srcset="/assets/raeume/kursraum-bestuhlt-480.avif 480w, /assets/raeume/kursraum-bestuhlt-800.avif 800w" sizes="(min-width: 760px) 30vw, 90vw"><img src="/assets/raeume/kursraum-bestuhlt-800.webp" srcset="/assets/raeume/kursraum-bestuhlt-480.webp 480w, /assets/raeume/kursraum-bestuhlt-800.webp 800w" sizes="(min-width: 760px) 30vw, 90vw" alt="Großer Kursraum mit Bestuhlung und Leinwand" width="1050" height="1400" decoding="async" loading="lazy"></picture><figcaption>Bestuhlt mit Leinwand, für Workshops und Fortbildungen.</figcaption></figure><figure><picture><source type="image/avif" srcset="/assets/raeume/kursraum-stuhlreihen-480.avif 480w, /assets/raeume/kursraum-stuhlreihen-800.avif 800w" sizes="(min-width: 760px) 30vw, 90vw"><img src="/assets/raeume/kursraum-stuhlreihen-800.webp" srcset="/assets/raeume/kursraum-stuhlreihen-480.webp 480w, /assets/raeume/kursraum-stuhlreihen-800.webp 800w" sizes="(min-width: 760px) 30vw, 90vw" alt="Großer Kursraum mit Stuhlreihen für Vorträge und Seminare" width="1050" height="1400" decoding="async" loading="lazy"></picture><figcaption>Stuhlreihen für Vorträge und Seminare.</figcaption></figure></div>
+  </div>
+</section>
+<section class="raeume-weitere auf-soft" id="weitere">
+  <div class="wrap">
+    <div class="split split--5-7 raeume-aufmacher">
+      <figure>
+        <picture><source type="image/avif" srcset="/assets/raeume/konferenzraum-480.avif 480w, /assets/raeume/konferenzraum-800.avif 800w" sizes="(min-width: 760px) 38vw, 92vw"><img src="/assets/raeume/konferenzraum-800.webp" srcset="/assets/raeume/konferenzraum-480.webp 480w, /assets/raeume/konferenzraum-800.webp 800w" sizes="(min-width: 760px) 38vw, 92vw" alt="Konferenzraum mit langem Holztisch, Bildschirm, Leinwand und Holzwand" width="1050" height="1400" decoding="async" loading="lazy"></picture>
+        <figcaption>Der Konferenzraum im Obergeschoss.</figcaption>
+      </figure>
+      <div class="kopf kopf--breit">
+        <p class="kicker">Weitere Räume</p>
+        <h2>Für Seminare, Beratung und deinen festen Standort</h2>
+        <p>Alle Räume kannst du einzeln nach Termin buchen oder als festen Standort monatlich
+          mieten. Die Räume im Obergeschoss gibt es auch zusammen als Gewerbeeinheit mit Küche
+          und WC.</p>
+      </div>
+    </div>
+    <ul class="index raeume-liste"><li><a class="index-zeile" href="#anfrage" data-vorwahl="Kleiner Kursraum" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="kleiner-kursraum">Kleiner Kursraum</span><span class="index-nutzen"><b class="raum-einordnung">Obergeschoss · Echtholzparkett · Fußbodenheizung</b>Für Schulungen, Kleingruppen und Workshops – flexibel stunden-, halb- oder ganztags.</span><span class="index-rechts"><span class="preis preis--klein"><strong>25 €</strong><span class="einheit">60 Minuten</span></span><span class="preis preis--klein"><strong>80 €</strong><span class="einheit">halber Tag</span></span><span class="preis preis--klein"><strong>100 €</strong><span class="einheit">pro Tag</span></span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="index-zeile" href="#anfrage" data-vorwahl="Konferenzraum" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="konferenzraum">Konferenzraum</span><span class="index-nutzen"><b class="raum-einordnung">Obergeschoss · großer Konferenztisch aus Buche</b>Für Teamsitzungen, Besprechungen und Seminare in ruhiger, warmer Atmosphäre. Flipchart vorhanden.</span><span class="index-rechts"><span class="preis preis--klein"><strong>45 €</strong><span class="einheit">120 Minuten</span></span><span class="preis preis--klein"><strong>65 €</strong><span class="einheit">halber Tag</span></span><span class="preis preis--klein"><strong>120 €</strong><span class="einheit">pro Tag, zwei Tage 180 €</span></span><span class="raum-zusatz">Technik und Beamer vorhanden. Reinigung 20 € pro Tag.</span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="index-zeile" href="#anfrage" data-vorwahl="Coachingraum" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="coachingraum">Coachingraum</span><span class="index-nutzen"><b class="raum-einordnung">Obergeschoss · ca. 14 m²</b>Für Coaching, Beratung und Einzelgespräche – tageweise oder als fester Praxisraum an bestimmten Tagen im Monat.</span><span class="index-rechts"><span class="preis preis--klein"><strong>50 €</strong><span class="einheit">halber Tag</span></span><span class="preis preis--klein"><strong>80 €</strong><span class="einheit">pro Tag</span></span><span class="raum-zusatz">Monatsmiete auf Anfrage.</span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="index-zeile" href="#anfrage" data-vorwahl="Das „Baumhaus“ unterm Dach" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="baumhaus">Das „Baumhaus“ unterm Dach</span><span class="index-nutzen"><b class="raum-einordnung">Dachgeschoss · ca. 22,45 m² Hauptraum plus Stauraum</b>Heller Raum mit Dachschrägen und eigenem Treppenzugang – für dein Büro, Kreativarbeit oder Videoaufnahmen.</span><span class="index-rechts"><span class="raum-zusatz">Monatsmiete auf Anfrage.</span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="index-zeile" href="#anfrage" data-vorwahl="Lagerraum" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="lagerraum">Lagerraum</span><span class="index-nutzen"><b class="raum-einordnung">Erdgeschoss · ca. 14 m² · gefliester Boden</b>Trockener Raum für Material, Kursausstattung oder Ware.</span><span class="index-rechts"><span class="raum-zusatz">Monatsmiete auf Anfrage.</span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+  </div>
+</section>
+<section class="raeume-dazu" id="dazu">
+  <div class="wrap">
+    <div class="kopf">
+      <p class="kicker">Dazu buchbar</p>
+      <h2>Küche, ganzes Obergeschoss, Sonderveranstaltung</h2>
+    </div>
+    <ul class="index raeume-liste"><li><a class="index-zeile" href="#anfrage" data-vorwahl="Küche im Obergeschoss" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="kueche">Küche im Obergeschoss</span><span class="index-nutzen"><b class="raum-einordnung">16 m²</b>Einzeln buchbar oder als Zubuchung zu einem Raum.</span><span class="index-rechts"><span class="preis preis--klein"><strong>50 €</strong><span class="einheit">halber Tag</span></span><span class="preis preis--klein"><strong>100 €</strong><span class="einheit">pro Tag</span></span><span class="preis preis--klein"><strong>25 €</strong><span class="einheit">als Zubuchung</span></span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="index-zeile" href="#anfrage" data-vorwahl="Event-Areal – das ganze Obergeschoss" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="event-areal">Event-Areal – das ganze Obergeschoss</span><span class="index-nutzen"><b class="raum-einordnung">alle Räume plus Küche und WC</b>Für größere Veranstaltungen, nach Vereinbarung.</span><span class="index-rechts"><span class="preis preis--klein"><strong>390 €</strong><span class="einheit">halber Tag</span></span><span class="raum-zusatz">Zuzüglich 20 € Endreinigung je genutztem Raum.</span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="index-zeile" href="#anfrage" data-vorwahl="Sonderveranstaltung" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="sonderveranstaltung">Sonderveranstaltung</span><span class="index-nutzen"><b class="raum-einordnung">nach Absprache</b>Für alles, was nicht in die Raster oben passt – sprich uns an.</span><span class="index-rechts"><span class="preis preis--klein"><strong>100 €</strong><span class="einheit">pauschal</span></span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+  </div>
+</section>
+<section class="raeume-parken auf-soft" id="parken">
+  <div class="wrap">
+    <div class="split split--7-5 split--oben">
+      <figure>
+        <picture><source type="image/avif" srcset="/assets/raeume/akademie-aussen-480.avif 480w, /assets/raeume/akademie-aussen-800.avif 800w" sizes="(min-width: 760px) 54vw, 92vw"><img src="/assets/raeume/akademie-aussen-800.webp" srcset="/assets/raeume/akademie-aussen-480.webp 480w, /assets/raeume/akademie-aussen-800.webp 800w" sizes="(min-width: 760px) 54vw, 92vw" alt="Akademie Wachstum² von außen mit Parkplätzen und Carport" width="1024" height="768" decoding="async" loading="lazy"></picture>
+        <figcaption>Die Akademie in der Fehmarnstraße 16 – Parkplätze direkt am Haus, rechts das Carport.</figcaption>
+      </figure>
+      <div class="kopf kopf--breit">
+        <p class="kicker">Parken und Stellplätze</p>
+        <h2>Platz fürs Fahrzeug</h2>
+        <p>Parkplätze am Gebäude – Anzahl und Nutzung stimmen wir bei der Buchung ab.</p>
+      </div>
+    </div>
+    <ul class="index raeume-liste raeume-liste--knapp"><li><a class="index-zeile" href="#anfrage" data-vorwahl="Carport-Stellplatz" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="carport">Carport-Stellplatz</span><span class="index-nutzen">Überdacht, für Wohnmobil oder Wohnwagen – mindestens 6 Monate.</span><span class="index-rechts"><span class="preis preis--klein"><strong>70 €</strong><span class="einheit">pro Monat</span></span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="index-zeile" href="#anfrage" data-vorwahl="Stellplatz auf dem Hof" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="hof">Stellplatz auf dem Hof</span><span class="index-nutzen">Ohne Mindestlaufzeit, einschließlich 3 kW Strom.</span><span class="index-rechts"><span class="preis preis--klein"><strong>19 €</strong><span class="einheit">pro Tag</span></span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="index-zeile" href="#anfrage" data-vorwahl="Motorrad in der Garage" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="motorrad-garage">Motorrad in der Garage</span><span class="index-nutzen">Abgeschlossen und trocken.</span><span class="index-rechts"><span class="preis preis--klein"><strong>35 €</strong><span class="einheit">pro Monat</span></span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="index-zeile" href="#anfrage" data-vorwahl="Motorrad im Carport" data-vorwahl-feld="raum-wahl"><span class="index-titel" id="motorrad-carport">Motorrad im Carport</span><span class="index-nutzen">Überdacht im Außenbereich.</span><span class="index-rechts"><span class="preis preis--klein"><strong>25 €</strong><span class="einheit">pro Monat</span></span></span><svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+    <p class="raeume-hinweis">Stellplätze sind oft belegt – frag nach dem nächsten freien Platz, wir merken dich gern vor.</p>
+  </div>
+</section>
+<section class="raeume-ablauf mit-ringen" id="ablauf">
+  <div class="ringe" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="199"/></svg></div>
+  <div class="wrap">
+    <div class="kopf">
+      <p class="kicker">So einfach geht’s</p>
+      <h2>Drei Schritte bis zum eigenen Zeitfenster</h2>
+    </div>
+    <ol class="ablauf"><li><h3>Anfragen</h3><p>Sag uns kurz, was du vorhast und wann.</p></li><li><h3>Besichtigen</h3><p>Du schaust dir den Raum vor Ort an – wir prüfen freie Zeiten.</p></li><li><h3>Loslegen</h3><p>Termin oder Mietvertrag festmachen – und starten.</p></li></ol>
+  </div>
+</section>
+<section class="raeume-anfrage auf-soft" id="anfrage">
+  <div class="wrap">
+    <div class="split split--7-5 split--oben">
+      <div>
+        <div class="kopf kopf--breit">
+          <p class="kicker">Anfrage und Besichtigung</p>
+          <h2>Sag uns, was du vorhast</h2>
+          <p>Wir melden uns persönlich bei dir. Je mehr du schon weißt, desto schneller
+            können wir dir einen freien Platz nennen.</p>
+        </div>
+        <form id="raum-form" class="raum-form" data-formular="mailto"
+              data-ziel="info@wachstum-h2.de" data-betreff="Raumanfrage über die Webseite"
+              action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
+          <div class="feldpaar">
+            <p class="field-group"><label for="raum-name">Name</label>
+              <input class="field-input" type="text" id="raum-name" name="name" autocomplete="name" required></p>
+            <p class="field-group"><label for="raum-mail">E-Mail</label>
+              <input class="field-input" type="email" id="raum-mail" name="email" autocomplete="email" required></p>
+          </div>
+          <p class="field-group"><label for="raum-zweck">Wofür suchst du einen Raum?</label>
+            <select class="field-input" id="raum-zweck" name="zweck">
+              <option>Regelmäßiger Kurs</option>
+              <option>Einzelner Workshop oder Seminar</option>
+              <option>Fester Standort (Monatsmiete)</option>
+            </select></p>
+          <p class="field-group"><label for="raum-wahl">Welcher Raum?</label>
+            <select class="field-input" id="raum-wahl" name="raum">
+              <option>Noch unsicher – berate mich</option>
+              <option value="Großer Kurs- und Bewegungsraum">Großer Kurs- und Bewegungsraum</option><option value="Kleiner Kursraum">Kleiner Kursraum</option><option value="Konferenzraum">Konferenzraum</option><option value="Coachingraum">Coachingraum</option><option value="Das „Baumhaus“ unterm Dach">Das „Baumhaus“ unterm Dach</option><option value="Lagerraum">Lagerraum</option><option value="Küche im Obergeschoss">Küche im Obergeschoss</option><option value="Event-Areal – das ganze Obergeschoss">Event-Areal – das ganze Obergeschoss</option><option value="Sonderveranstaltung">Sonderveranstaltung</option><option value="Carport-Stellplatz">Carport-Stellplatz</option><option value="Stellplatz auf dem Hof">Stellplatz auf dem Hof</option><option value="Motorrad in der Garage">Motorrad in der Garage</option><option value="Motorrad im Carport">Motorrad im Carport</option>
+            </select></p>
+          <div class="feldpaar">
+            <p class="field-group"><label for="raum-termin">Wunschtermin</label>
+              <input class="field-input" type="date" id="raum-termin" name="termin"></p>
+            <p class="field-group"><label for="raum-zeit">Wunschzeit</label>
+              <input class="field-input" type="time" id="raum-zeit" name="zeit"></p>
+          </div>
+          <div class="feldpaar">
+            <p class="field-group"><label for="raum-dauer">Dauer</label>
+              <input class="field-input" type="text" id="raum-dauer" name="dauer" placeholder="z. B. 90 Minuten"></p>
+            <p class="field-group"><label for="raum-rhythmus">Rhythmus</label>
+              <input class="field-input" type="text" id="raum-rhythmus" name="rhythmus" placeholder="einmalig oder wöchentlich"></p>
+          </div>
+          <div class="feldpaar">
+            <p class="field-group"><label for="raum-gruppe">Gruppengröße</label>
+              <input class="field-input" type="text" id="raum-gruppe" name="gruppe" inputmode="numeric"></p>
+            <p class="field-group"><label for="raum-taetigkeit">Deine Tätigkeit</label>
+              <input class="field-input" type="text" id="raum-taetigkeit" name="taetigkeit" placeholder="z. B. Yogalehrerin"></p>
+          </div>
+          <p class="field-group"><label for="raum-besichtigung">Besichtigung gewünscht?</label>
+            <select class="field-input" id="raum-besichtigung" name="besichtigung">
+              <option>Ja, gern</option>
+              <option>Erst mal nur Infos</option>
+            </select></p>
+          <p class="feld-falle" aria-hidden="true">
+            <label for="raum-ort">Ort (bitte frei lassen)</label>
+            <input type="text" id="raum-ort" name="ort" tabindex="-1" autocomplete="off"></p>
+          <p class="field-group feld-einwilligung">
+            <input type="checkbox" id="raum-ok" name="einwilligung" required>
+            <label for="raum-ok">Ich bin damit einverstanden, dass meine Angaben für die
+              Beantwortung dieser Anfrage verarbeitet werden.
+              <a href="/datenschutz/">Datenschutzerklärung</a></label></p>
+          <button type="submit" class="btn btn-primary btn-block">Anfrage senden <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <p class="form-note">Der Knopf öffnet dein Mailprogramm mit der fertigen Nachricht an
+            info@wachstum-h2.de. Es wird kein Formulardienst eingeschaltet.</p>
+        </form>
+      </div>
+      <div class="raum-kontakt">
+        <h3>Direkt melden</h3>
+        <p class="raum-adresse">Wachstum² – Akademie für Selbstbehauptung<br>
+          Nils Hadenfeld<br>
+          Fehmarnstraße 16<br>
+          24782 Büdelsdorf bei Rendsburg</p>
+        <p><a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a><br>
+          <a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a><br>
+          <a href="tel:+491738858415">0173&nbsp;88&nbsp;58&nbsp;415</a> <span class="raum-mobil">mobil</span></p>
+      </div>
+    </div>
+  </div>
+</section></main>
+
+</Grundlayout>

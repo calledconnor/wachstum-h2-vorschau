@@ -7,7 +7,7 @@ fehler=0
 
 echo "== 1. html-validate =="
 if npx --yes html-validate --config werkzeuge/htmlvalidate.json \
-       --formatter=text 'public/**/*.html' 2>&1 | tee /tmp/hv.txt | tail -20; then
+       --formatter=text 'dist/**/*.html' 2>&1 | tee /tmp/hv.txt | tail -20; then
   echo "   0 Fehler"
 else
   fehler=1

@@ -63,7 +63,7 @@ def person(p):
 
 
 def main():
-    d = json.load(open('data/team.json', encoding='utf-8'))
+    d = json.load(open('src/src/data/team.json', encoding='utf-8'))
     k = kontakt()
 
     personen = '\n'.join(person(p) for p in d['personen'])

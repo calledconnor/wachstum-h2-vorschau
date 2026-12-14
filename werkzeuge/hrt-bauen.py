@@ -5,7 +5,7 @@ Baut public/hrt/index.html.
 Rahmen (Kopf, Navigation, Mobilmenue, Fussbereich, Sprite) kommt aus einer
 bestehenden Unterseite, damit die Seite sich nahtlos einfuegt. Der Inhalt
 stammt wortgleich aus Nils' Entwurf referenz/hrt/HRT-Landingpage.html.
-Die Termine kommen aus data/hrt-termine.json — ist die Liste leer, steht
+Die Termine kommen aus src/data/hrt-termine.json — ist die Liste leer, steht
 dort "Neue Termine folgen". Platzhalter wie [DATUM] erscheinen nie.
 """
 import math
@@ -158,7 +158,7 @@ def bild(name, alt, breiten, sizes, klasse='', lazy=True):
 
 
 def termine_block():
-    d = json.load(open('data/hrt-termine.json', encoding='utf-8'))
+    d = json.load(open('src/src/data/hrt-termine.json', encoding='utf-8'))
     t = d.get('termine', [])
     if not t:
         # Noch keine Termine im Datenstand: ein klarer Hinweis mit
@@ -182,7 +182,7 @@ def termine_block():
 
 
 def jsonld():
-    d = json.load(open('data/hrt-termine.json', encoding='utf-8'))
+    d = json.load(open('src/src/data/hrt-termine.json', encoding='utf-8'))
     bloecke = [
         {"@context": "https://schema.org", "@type": "Course",
          "name": "HRT-Videokurs", "description":

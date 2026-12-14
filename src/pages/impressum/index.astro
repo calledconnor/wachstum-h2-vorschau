@@ -1,0 +1,59 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+
+const strukturdaten = [
+  "{\n \"@context\": \"https://schema.org\",\n \"@type\": \"BreadcrumbList\",\n \"itemListElement\": [\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 1,\n   \"name\": \"Home\",\n   \"item\": \"https://wachstum-hoch-zwei.de/\"\n  },\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 2,\n   \"name\": \"Impressum\",\n   \"item\": \"https://wachstum-hoch-zwei.de/impressum/\"\n  }\n ]\n}",
+];
+
+---
+<Grundlayout
+  titel={"Impressum · Wachstum²"}
+  beschreibung={"Impressum von Wachstum² – Akademie für Selbstbehauptung, Nils Hadenfeld, Fehmarnstraße 16 in 24782 Büdelsdorf. Kontakt und Pflichtangaben."}
+  canonical={"https://wachstum-hoch-zwei.de/impressum/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  css={["/css/styles.css", "/css/bewegung.css", "/css/legal.css"]}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/bewegung.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-info", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+>
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
+
+<main id="inhalt" tabindex="-1">
+<header class="hero hero-legal">
+  <div class="wrap hero-inner">
+    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon" style="width:.7em;height:.7em"><use href="#i-chevron"/></svg> Impressum</div>
+    <span class="eyebrow">Rechtliches</span>
+    <h1>Impressum</h1>
+  </div>
+</header>
+  <section>
+    <div class="wrap">
+      <div class="legal-doc">
+<div>
+				<div>
+					<div>
+		<div>
+				<div>
+					<p>Impressum</p>				</div>
+				</div>
+					</div>
+				</div>
+		<div>
+					<div>
+		<div>
+				<div>
+									<h2>Angaben gemäß § 5 TMG</h2><p>Nils Hadenfeld<br />Wachstum² Akademie für Selbstbehauptung<br />Fehmarnstraße 16<br />24782 Büdelsdorf</p><h2>Kontakt</h2><p>Telefon: 04331 13 400 64<br />E-Mail: info@wachstum-h2.de</p><h2>Umsatzsteuer-ID</h2><p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />48 034 729 156</p><h2>Angaben zur Berufs­haftpflicht­versicherung</h2><p><strong>Name und Sitz des Versicherers:</strong><br />Generali Deutschland Versicherungs AG<br />Adenauerring 7 <br />81737 München</p><p><strong>Geltungsraum der Versicherung:</strong><br />Deutschland</p><h2>Redaktionell verantwortlich</h2><p>Nils Hadenfeld<br />Fehmarnstraße 16<br />24782 Büdelsdorf</p><h2>Verbraucher­streit­beilegung/Universal­schlichtungs­stelle</h2><p>Wir nehmen an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil. Zuständig ist die Universalschlichtungsstelle des Zentrums für Schlichtung e.V., Straßburger Straße 8, 77694 Kehl am Rhein (<a href="https://www.verbraucher-schlichter.de" target="_blank" rel="noopener noreferrer">https://www.verbraucher-schlichter.de</a>).</p>								</div>
+				</div>
+		<div>
+				<div>
+									<h3>Design &amp; Umsetzung</h3>
+<p class="design-credit"><a href="https://skalwerk.de" rel="noopener noreferrer"><img src="/assets/inhalt/logo-skalwerk.svg" alt="" width="64" height="64"><span>Skalwerk</span></a></p>								</div>
+				</div>
+					</div>
+				</div>
+				</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

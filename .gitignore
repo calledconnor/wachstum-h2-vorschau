@@ -9,3 +9,9 @@ _vorschau/
 # Python-Zwischenstaende der Generatoren.
 __pycache__/
 *.pyc
+node_modules/
+dist/
+.astro/
+
+# Bildschirmfotos der Sichtpruefung (Runde 16) bleiben lokal.
+pruefung/

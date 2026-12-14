@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut public/shop/index.html aus data/shop.json.
+"""Baut public/shop/index.html aus src/data/shop.json.
 
 Die Seite ist ein Schaufenster, kein Laden: Bestellung, Groessenwahl und
 Bezahlung laufen in WooCommerce. Darum gibt es hier keinen Warenkorb,
@@ -500,7 +500,7 @@ def kopf_und_liste(d):
 
 
 def main():
-    d = json.load(open('data/shop.json', encoding='utf-8'))
+    d = json.load(open('src/src/data/shop.json', encoding='utf-8'))
     teile = [hero(), ueberblick(d), catnav(), starter(d), bekleidung(d),
              ausruestung(d), freizeit(d), lieferung(d), schluss()]
     n = ersetze_main(ZIEL, '\n'.join(t for t in teile if t),

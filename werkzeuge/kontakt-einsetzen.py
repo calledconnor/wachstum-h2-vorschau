@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Kontaktdaten aus data/kontakt.json in die ausgelieferten Seiten setzen
+Kontaktdaten aus src/data/kontakt.json in die ausgelieferten Seiten setzen
 (Masterprompt Runde 15, P0.7).
 
 Hintergrund: Telefonnummer, Mailadresse und Anschrift standen an rund
 dreissig Stellen im HTML. Eine Aenderung war damit eine Suche quer durch
-das Projekt. Jetzt steht die Wahrheit in data/kontakt.json; dieses
+das Projekt. Jetzt steht die Wahrheit in src/data/kontakt.json; dieses
 Skript traegt sie dort ein, wo die Seite nicht ohnehin erzeugt wird.
 
 Es ersetzt nur Werte, die es eindeutig erkennt:
@@ -23,7 +23,7 @@ import json
 import pathlib
 import sys
 
-DATEN = 'data/kontakt.json'
+DATEN = 'src/src/data/kontakt.json'
 # Rechtstexte: Pflichtangaben, die nach Regel 1.7 nicht angefasst werden.
 AUSGENOMMEN = {
     'public/impressum/index.html',
@@ -32,7 +32,7 @@ AUSGENOMMEN = {
     'public/allgemeine_geschaeftsbedingungen/index.html',
 }
 # Schreibweisen, die frueher im Projekt vorkamen und auf den Stand aus
-# data/kontakt.json gezogen werden.
+# src/data/kontakt.json gezogen werden.
 ALTE_MAILS = ['office@wachstum-h2.de']
 
 

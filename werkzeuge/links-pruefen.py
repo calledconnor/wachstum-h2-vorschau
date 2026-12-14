@@ -3,7 +3,7 @@
 """
 Interne Linkpruefung (Masterprompt Runde 15, Abschnitt 9.2).
 
-Prueft fuer jede Seite in /public:
+Prueft fuer jede Seite im Build (dist/):
   * jeder wurzelrelative Link zeigt auf eine Datei, die es gibt
   * jeder Anker (#ziel) hat ein Ziel auf derselben Seite
   * kein href="#" als Platzhalter
@@ -18,7 +18,7 @@ import os
 import re
 import sys
 
-WURZEL = 'public'
+WURZEL = 'dist'  # seit Runde 16 Paket A liegt das Ergebnis des Builds in dist/
 
 
 def zieldatei(pfad):
@@ -66,12 +66,18 @@ def main():
         for m in re.finditer(r'[\'"(]([^\'"()\s]*\.pages\.dev[^\'"()\s]*)', roh):
             befunde.append((datei, f'Vorschau-Adresse im Quelltext: {m.group(1)}'))
 
-    # sitemap
-    sm = open(f'{WURZEL}/sitemap.xml', encoding='utf-8').read()
-    gelistet = set(re.findall(r'<loc>https://wachstum-hoch-zwei\.de(/[^<]*)</loc>', sm))
+    # sitemap – Astro legt sie als sitemap-index.xml plus sitemap-0.xml ab
+    sm = ''
+    for name in ('sitemap.xml', 'sitemap-index.xml', 'sitemap-0.xml'):
+        pfad = os.path.join(WURZEL, name)
+        if os.path.exists(pfad):
+            sm += open(pfad, encoding='utf-8').read()
+    gelistet = {eintrag for eintrag in
+                re.findall(r'<loc>https://wachstum-hoch-zwei\.de(/[^<]*)</loc>', sm)
+                if not eintrag.endswith('.xml')}  # der Index verweist auf sich selbst
     oeffentlich = set()
     for datei in seiten:
-        if datei.endswith('404.html'):
+        if datei.endswith('404.html') or datei.endswith('404/index.html'):
             continue
         rel = datei[len(WURZEL):]
         oeffentlich.add(rel[:-len('index.html')] if rel.endswith('index.html') else rel)

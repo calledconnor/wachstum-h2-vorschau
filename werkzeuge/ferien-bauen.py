@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Baut /ferienprogramm/ aus data/ferien.json.
+Baut /ferienprogramm/ aus src/data/ferien.json.
 
 Die Seite war bis Runde 15 ein Fremdkoerper: eigener Kopf, eigener
 Fussbereich, 41 KB Stile im Quelltext, eigener Bilderordner, relative
@@ -354,7 +354,7 @@ def strukturdaten(d):
 
 
 def main():
-    d = json.load(open('data/ferien.json', encoding='utf-8'))
+    d = json.load(open('src/src/data/ferien.json', encoding='utf-8'))
     k = kontakt()
     inhalt = (kopf(d) + saisons(d) + angebote(d) + erwartung(d)
               + stimme(d) + faq(d) + anmeldung(d, k))

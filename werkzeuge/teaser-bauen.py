@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Baut den Abschnitt mit den drei Angeboten auf der Startseite aus
-data/teaser.json. Karten mit "sichtbar": false fallen weg — damit
+src/data/teaser.json. Karten mit "sichtbar": false fallen weg — damit
 laesst sich die Ferienkarte ausserhalb der Saison ausblenden, ohne
 eine Zeile Code anzufassen.
 """
@@ -24,7 +24,7 @@ def bild(pfad, alt):
             f'sizes="(max-width: 820px) 100vw, 380px">')
 
 def main():
-    d = json.load(open('data/teaser.json', encoding='utf-8'))
+    d = json.load(open('src/src/data/teaser.json', encoding='utf-8'))
     karten = [k for k in d['karten'] if k.get('sichtbar', True)]
     if not karten:
         block = ''

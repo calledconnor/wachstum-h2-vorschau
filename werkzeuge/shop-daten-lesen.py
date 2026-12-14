@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shop-Datenquelle zusammenfuehren -> data/shop.json
+"""Shop-Datenquelle zusammenfuehren -> src/data/shop.json
 
 Zwei Quellen, klar getrennt:
 
@@ -17,7 +17,7 @@ Zwei Quellen, klar getrennt:
 Jeder Artikel traegt seine Herkunft mit. shop-bauen.py entscheidet
 daran, ob ein Kauf-Link gesetzt wird. So kann kein toter Link entstehen.
 
-Das Skript schreibt nur data/shop.json und veraendert sonst nichts.
+Das Skript schreibt nur src/data/shop.json und veraendert sonst nichts.
 Aufruf aus der Repo-Wurzel oder aus werkzeuge/ heraus.
 """
 import json, os, re, sys
@@ -26,7 +26,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
 LIVE = 'public/assets/shop/products.json'
 ENTWURF = 'referenz/nils/shop-entwurf.html'
-ZIEL = 'data/shop.json'
+ZIEL = 'src/src/data/shop.json'
 
 # Filtergruppen der Ausruestung, uebernommen aus Nils' Entwurf
 # (data-wh2-filter). Zuordnung ueber den Slug.
