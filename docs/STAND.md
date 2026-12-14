@@ -1,7 +1,59 @@
 # Stand der Vorschauseite
 
-Stand: 13.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · letzter Commit
-`719decf` · PR #1 offen · Arbeitsbaum sauber, alles gepusht.
+Stand: 14.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · letzter Commit
+`1655510` · PR #1 offen · Arbeitsbaum sauber, alles gepusht.
+
+---
+
+## 0 · Ausgangslage Runde 16
+
+### Was aus Runde 15 fertig ist
+
+| Paket | Stand |
+|---|---|
+| P0 Aufraeumen | erledigt (`e71f417`) |
+| P1 Startseite | erledigt (`f2167a0`) — Kopfbereich auf Connors Anweisung unveraendert |
+| P2 `/raeume/` | erledigt (`1301948`) |
+| P3 Ferienprogramm | erledigt (`3b3e43e`) |
+| P4 Shop | erledigt (`1655510`) |
+| P7 `/ueber-uns/` | weitgehend erledigt, Abgleich mit der Liste steht aus |
+| P5 HRT nachschaerfen | **offen** |
+| P6 Hausstandard-Seiten | **offen** |
+| P8 `/akademie/`, `/probetraining/`, Formularziel | **offen** |
+| P9 Navigation, Fuss, Sitemap, strukturierte Daten | **offen** |
+| P10 Technische Schulden (`style-src`, ungenutztes CSS) | **offen** |
+| P11 Abschluss | **offen** |
+
+Die offenen Pakete aus Runde 15 gehen in Runde 16 ein, soweit der
+Masterprompt Runde 16 nichts anderes regelt:
+
+* **P5 HRT** wird von Runde 16 P4 abgeloest und dabei deutlich weiter
+  gefuehrt (Kompass, Distanz-Szene, Vergleichstabelle).
+* **P6 Hausstandard-Seiten** wird von Runde 16 P7 abgeloest.
+* **P8** bleibt offen: `/akademie/` und `/probetraining/` gibt es noch
+  nicht. Darum zeigen alle Probetraining-Knoepfe nach Regel B4 auf
+  `/kontakt/?thema=probetraining`. Das Formularziel steht weiter in
+  `data/kontakt.json`; fehlt es, bleibt die mailto-Weiche.
+* **P9** faellt weitgehend in Runde 16 B und C (Kopfzeile, Raster,
+  Komponenten); Sitemap und strukturierte Daten uebernimmt Astro.
+* **P10** wird vom Astro-Umbau erledigt: Astro buendelt die Stile, und
+  `build.inlineStylesheets: 'never'` haelt `style-src` sauber.
+
+### Wo gearbeitet wird
+
+PR #1 (`claude/relaxed-euler-00lcsx` gegen `main`) ist offen. Nach
+Regel 2 des Masterprompts Runde 16 wird darum **auf diesem Zweig
+weitergearbeitet**, kein zweiter Pull Request.
+
+* Tag `vor-runde-16` zeigt auf `1655510`, den Stand vor dem Umbau.
+* Zweig `runde-16-astro` liegt **nur lokal** als Sicherung auf demselben
+  Commit und wird nicht gepusht.
+
+### Dieses Dokument
+
+Der Masterprompt spricht von `STAND.md`. Die Datei liegt im Repo unter
+`docs/STAND.md` und bleibt dort, damit die Verweise aus CHANGELOG.md
+und OFFEN.md weiter stimmen.
 
 Dieses Dokument ist die Bestandsaufnahme vor der naechsten Umbaurunde.
 Es sagt, was steht, wie es gestaltet ist, wie es technisch gebaut ist
