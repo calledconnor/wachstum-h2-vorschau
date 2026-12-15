@@ -230,9 +230,8 @@
   /* ---------- Ankernavigation ---------- */
   .hrt-anker{
     position:sticky; top:var(--kopfhoehe,76px); z-index:40;
-    background:rgba(245,245,244,.94);
+    background:var(--paper);
     border-bottom:1px solid var(--line);
-    backdrop-filter:blur(6px);
   }
   .hrt-anker ul{
     display:flex; gap:clamp(4px,1.4vw,18px);
@@ -552,9 +551,11 @@
     display:flex; flex-direction:column; gap:11px;
     padding:calc(var(--s3) + 38px) var(--s3) var(--s3);
     background:#fff; border:1px solid var(--line); border-radius:3px;
-    transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+    /* Runde 16 B3: unter 200 ms, nur Farbe und Linie. Der Schatten ist
+       raus - Schatten unter Karten stehen auf der Verbotsliste (3.7). */
+    transition:border-color .18s var(--bew-kurve), transform .18s var(--bew-kurve);
   }
-  .hrt-wege article:hover{ box-shadow:0 16px 38px rgba(20,20,20,.11); border-color:rgba(20,20,20,.22); }
+  .hrt-wege article:hover{ border-color:var(--ink); transform:translateY(-2px); }
   @media (prefers-reduced-motion:no-preference){
     .hrt-wege article:hover{ transform:translateY(-4px); }
   }
@@ -693,8 +694,7 @@
   .hrt-kompass p{ margin-top:var(--s2); line-height:1.65; color:var(--ink-soft); }
   .hrt-kompass-karte{
     padding:var(--s3); background:#fff;
-    border:1px solid var(--line); border-radius:4px;
-    box-shadow:0 10px 30px rgba(20,20,20,.06);
+    border:1px solid var(--line); border-radius:var(--radius);
   }
   .hrt-kompass-kopf{
     display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
@@ -823,9 +823,9 @@
     display:flex; flex-direction:column;
     padding:var(--s3); background:#fff;
     border:1px solid var(--line); border-radius:4px;
-    transition:box-shadow .35s var(--ease);
+    transition:border-color .18s var(--bew-kurve);
   }
-  .hrt-vertiefung:hover{ box-shadow:0 12px 28px rgba(20,20,20,.07); }
+  .hrt-vertiefung:hover{ border-color:var(--ink); }
   /* Auf breiten Bildschirmen stehen die sechs Karten in zwei Reihen zu
      dritt. Mit subgrid liegen Nummer, Titel, Liste und Ergebniszeile in
      allen Karten einer Reihe auf derselben Hoehe; ohne das klaffte in

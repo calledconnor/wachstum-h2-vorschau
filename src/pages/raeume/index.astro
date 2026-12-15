@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Start\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Räume mieten\",\n      \"item\": \"https://wachstum-hoch-zwei.de/raeume/\"\n    }\n  ]\n}",
@@ -24,7 +25,7 @@ const strukturdaten = [
 <section class="seiten-kopf">
   <div class="wrap">
     <nav class="brotkrumen" aria-label="Sie sind hier">
-      <a href="/">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Räume mieten</span>
+      <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Räume mieten</span>
     </nav>
     <p class="seiten-kicker">Vermietung</p>
     <h1>Räume mieten bei Wachstum²</h1>

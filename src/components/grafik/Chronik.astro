@@ -1,0 +1,63 @@
+---
+/**
+ * Chronik — die Zeitlinie der Akademie.
+ *
+ * Masterprompt Runde 16, C1. Ersetzt das Vier-Kasten-Raster auf der
+ * Startseite und auf /ueber-uns/ (seit 2001 / über 20 Jahre / 2023 /
+ * Schleswig-Holstein). Vier gleich grosse Kaesten mit grosser Zahl oben
+ * sind Verbot 3.1 — und sie haben die vier Angaben nebeneinander
+ * gestellt, obwohl drei davon eine Reihenfolge haben.
+ *
+ * Jetzt: eine waagerechte Zeitlinie ueber die ganze Containerbreite, am
+ * Handy senkrecht. Jahreszahl gross, darunter ein Satz. Punkte sind
+ * kleine Ringe; der Ring von 2023, dem Gruendungsjahr, ist kupfern.
+ *
+ * Die Linie zeichnet sich beim Scrollen (stroke-dashoffset). Dafuer
+ * reicht CSS mit animation-timeline: view(); wo der Browser das nicht
+ * kann, steht die Linie einfach fertig da. Bei reduzierter Bewegung
+ * ebenso. Es gibt keinen Zustand, in dem die Linie fehlt.
+ *
+ * Die Punkte stehen in src/data/fakten.json unter "chronik". Es wird
+ * nichts dazuerfunden: ein Punkt braucht ein belegtes Jahr.
+ */
+export interface Punkt {
+  /** Jahreszahl oder „heute“. */
+  jahr: string;
+  /** Ein Satz dazu. */
+  satz: string;
+  /** Woher die Angabe stammt. Nur fuer uns, steht nicht auf der Seite. */
+  quelle?: string;
+  /** Hebt den Ring hervor — das Gruendungsjahr. */
+  betont?: boolean;
+}
+
+interface Props {
+  punkte: Punkt[];
+  /** Beschriftung fuer Vorlesegeraete. */
+  beschriftung?: string;
+  klasse?: string;
+}
+
+const { punkte, beschriftung = 'Zeitlinie der Akademie', klasse = '' } = Astro.props;
+
+/* Die Linie laeuft vom ersten bis zum letzten Ring, nicht von Rand zu
+   Rand: sonst zeigt sie auf nichts. Bei n Punkten sitzt der erste Ring
+   bei 1/(2n) der Breite, der letzte bei 1 - 1/(2n). Wie weit die Linie
+   eingerueckt ist, steht als data-punkte im CSS. */
+const anzahl = Math.min(Math.max(punkte.length, 2), 6);
+---
+
+<div class={['chronik', klasse].filter(Boolean).join(' ')} data-punkte={String(anzahl)}>
+  <ol class="chronik-punkte" aria-label={beschriftung}>
+    {punkte.map((p, i) => (
+      <li class:list={['chronik-punkt', p.betont && 'chronik-punkt--betont']}
+          data-n={String(i)}>
+        <svg class="chronik-ring" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <circle cx="8" cy="8" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <p class="chronik-jahr">{p.jahr}</p>
+        <p class="chronik-satz">{p.satz}</p>
+      </li>
+    ))}
+  </ol>
+</div>

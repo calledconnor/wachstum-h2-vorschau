@@ -2082,3 +2082,37 @@ Geprueft:
 | Abstaende an allen 34 Stellen mit `.abstand-*` | gleich geblieben |
 | Text-Waechter | 7 Befunde, unveraendert |
 | Faktenpruefung | 0 Preise ohne Beleg |
+
+## R16 C · Eigene Bausteine statt Kacheln
+
+Sieben Bausteine, die in den naechsten Paketen die Muster ersetzen, an
+denen man eine Vorlage erkennt. Auf den Seiten ist davon noch nichts zu
+sehen — die kommen in P1 bis P7 dran.
+
+| Baustein | Ersetzt |
+|---|---|
+| `Glyphe` | die Zeichen ✓ ✗ → » • im Text; fuenf Zeichen, mehr gibt es nicht |
+| `Chronik` | das Vier-Kasten-Raster „seit 2001 / ueber 20 Jahre / 2023 / Schleswig-Holstein" |
+| `Kennzeile` | die Vier-Kasten-Raster auf Raeume, Ferienprogramm, Shop |
+| `Index` | Kartenraster mit drei und mehr gleichen Karten |
+| `Bereiche` | die 2x2-Karten „Wofuer Wachstum² steht" |
+| `Preisleiste` | die lange Preisliste |
+| `Abschnittsnavigation` | die am Handy abgeschnittene Leiste |
+
+Schon jetzt sichtbar geaendert:
+
+| Seite | alt | neu | Grund |
+|---|---|---|---|
+| alle | Kopfzeile als Milchglas | deckend | Unschaerfe verboten (3.7), spart Rechenzeit beim Scrollen |
+| /hrt/ | Ankerleiste als Milchglas, drei Karten mit Schlagschatten | deckend, Rahmen statt Schatten | 3.7 |
+| /raeume/, /ferienprogramm/, /ueber-uns/ | Zeichen › im Brotkrumenpfad | gezeichneter Pfeil | 3.3 |
+
+`src/data/fakten.json` ist neu: die eine Quelle fuer Zahlen, die auf
+mehr als einer Seite vorkommen, mit der verworfenen Fassung jedes
+strittigen Werts. Die neun Fragen dazu stehen in `OFFEN.md` als F-1 bis
+F-9.
+
+Die Waechter koennen mehr: `fakten-pruefen.py` findet zwei Angaben zum
+selben Fakt, `text-waechter.py` die dreizehn Verbote aus Abschnitt 3 des
+Masterprompts. In den Stilen finden sie nichts mehr; im Markup stehen
+noch 35 Befunde, das ist die Arbeitsliste fuer P1 bis P7.

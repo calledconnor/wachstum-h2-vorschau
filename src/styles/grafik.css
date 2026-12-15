@@ -1,0 +1,409 @@
+/* Die eigenen Bausteine aus Paket C.
+   Runde 16, Abschnitt 6. Alles hier ersetzt ein Muster, das auf der
+   Verbotsliste steht: Kachelraster, Plaketten, Symbole in Rahmen,
+   Haken und Pfeile als Schriftzeichen. */
+@layer komponenten {
+
+  /* ==================================================================
+     Glyphe — die fuenf erlaubten Zeichen
+     ================================================================== */
+  .glyphe{
+    width:1em; height:1em; flex:none;
+    /* Sitzt auf der Grundlinie des Textes, nicht darunter. */
+    vertical-align:-0.125em;
+  }
+  .glyphe--oben{ transform:rotate(-90deg); }
+  .glyphe--unten{ transform:rotate(90deg); }
+  .glyphe--links{ transform:rotate(180deg); }
+
+  /* Im Brotkrumenpfad trennt der Pfeil zwei Stationen; er ist dort
+     kleiner als die Schrift und blasser. Bis Runde 15 stand an dieser
+     Stelle das Zeichen › im Text (Verbot 3.3). */
+  .brot-pfeil{ width:.72em; height:.72em; color:var(--ink-soft); opacity:.7; }
+
+  /* ==================================================================
+     Index — Zeilen statt Karten (C3)
+     ================================================================== */
+  .index{
+    list-style:none; margin:0; padding:0;
+    /* Container-Abfrage: die Zeile richtet sich nach ihrem Feld, nicht
+       nach dem Bildschirm. In einer halben Spalte bleibt sie schmal. */
+    container-type:inline-size; container-name:index;
+  }
+  .index-zeile{ border-block-start:1px solid var(--line); }
+  .index-zeile:last-child{ border-block-end:1px solid var(--line); }
+
+  .index-feld{
+    display:grid; gap:4px var(--s3);
+    padding-block:var(--s3);
+    color:inherit; text-decoration:none;
+    /* Handy: Titel, Satz, Angabe untereinander, Pfeil oben rechts. */
+    grid-template-columns:minmax(0, 1fr) auto;
+    grid-template-areas:
+      'titel angabe'
+      'satz  satz';
+    align-items:start;
+  }
+  .index-titel{ grid-area:titel; min-width:0; }
+  .index-satz{ grid-area:satz; margin:0; color:var(--ink-soft); }
+  .index-angabe{
+    grid-area:angabe;
+    display:flex; align-items:baseline; gap:10px; justify-content:flex-end;
+    white-space:nowrap;
+  }
+
+  .index-dach{
+    display:block; font-size:.78rem; font-weight:600; color:var(--ink-soft);
+    margin-block-end:2px;
+  }
+  .index-name{
+    margin:0; font-size:var(--h3); line-height:1.25; font-weight:700;
+    text-wrap:balance;
+  }
+  p.index-name{ font-size:1.0625rem; }
+  .index-wert{ font-variant-numeric:tabular-nums; color:var(--ink-soft); font-size:.95rem; }
+  .index-pfeil{
+    color:var(--ink-soft);
+    transition:transform .18s var(--bew-kurve), color .18s var(--bew-kurve);
+  }
+
+  /* Ab 640 px Feldbreite drei Spalten. Die rechte ist mindestens 18
+     Zeichen breit — daran lag die Ueberlappung von Beschreibung und
+     Preis auf der Startseite (Befund 2.1). */
+  @container index (min-width:640px){
+    .index-feld{
+      grid-template-columns:minmax(0, 4fr) minmax(0, 6fr) minmax(18ch, 2fr);
+      grid-template-areas:'titel satz angabe';
+      align-items:baseline;
+      padding-block:var(--s3);
+    }
+  }
+  /* Rueckfall fuer Browser ohne Container-Abfragen. */
+  @supports not (container-type: inline-size){
+    @media (min-width:720px){
+      .index-feld{
+        grid-template-columns:minmax(0, 4fr) minmax(0, 6fr) minmax(18ch, 2fr);
+        grid-template-areas:'titel satz angabe';
+        align-items:baseline;
+      }
+    }
+  }
+
+  a.index-feld:hover .index-pfeil,
+  a.index-feld:focus-visible .index-pfeil{ transform:translateX(4px); color:var(--copper-dim); }
+  .index-zeile:has(a.index-feld:hover),
+  .index-zeile:has(a.index-feld:focus-visible){ border-block-start-color:var(--copper); }
+  .index-zeile:last-child:has(a.index-feld:hover),
+  .index-zeile:last-child:has(a.index-feld:focus-visible){ border-block-end-color:var(--copper); }
+  a.index-feld:hover .index-name{ color:var(--copper-dim); }
+
+  /* Auf dunklem Grund. */
+  .on-dark .index-zeile{ border-color:var(--line-dark); }
+  .on-dark .index-satz, .on-dark .index-wert, .on-dark .index-dach{ color:rgba(245,245,244,.78); }
+
+  /* ==================================================================
+     Kennzeile — eine Zeile Kennzahlen (C2)
+     ================================================================== */
+  .kennzeile-feld{ container-type:inline-size; container-name:kennzeile; }
+  .kennzeile{
+    margin:0; padding:0;
+    display:grid; gap:var(--s2) 0;
+  }
+  .kennzeile-paar{
+    padding-block:var(--s2);
+    border-block-start:1px solid var(--line);
+  }
+  .kennzeile dt{
+    font-size:var(--h3); font-weight:700; line-height:1.2;
+    font-variant-numeric:tabular-nums; color:var(--ink);
+  }
+  .kennzeile dd{ margin:2px 0 0; color:var(--ink-soft); font-size:.95rem; line-height:1.45; }
+
+  /* Ab 640 px eine Zeile, getrennt durch senkrechte Haarlinien. Kein
+     Rahmen aussen — das waere wieder ein Kasten. */
+  @container kennzeile (min-width:640px){
+    .kennzeile{
+      grid-auto-flow:column; grid-auto-columns:1fr;
+      gap:0;
+    }
+    .kennzeile-paar{
+      padding:0 var(--s3);
+      border-block-start:0; border-inline-start:1px solid var(--line);
+    }
+    .kennzeile-paar:first-child{ padding-inline-start:0; border-inline-start:0; }
+    .kennzeile-paar:last-child{ padding-inline-end:0; }
+  }
+  @supports not (container-type: inline-size){
+    @media (min-width:720px){
+      .kennzeile{ grid-auto-flow:column; grid-auto-columns:1fr; gap:0; }
+      .kennzeile-paar{ padding:0 var(--s3); border-block-start:0; border-inline-start:1px solid var(--line); }
+      .kennzeile-paar:first-child{ padding-inline-start:0; border-inline-start:0; }
+    }
+  }
+
+  /* Nach einer Knopfreihe mindestens 48 px Luft (B1). Auf /raeume/ und
+     /ferienprogramm/ klebte das Raster direkt unter den Knoepfen. */
+  .kennzeile-feld{ margin-block-start:var(--s5); }
+
+  .on-dark .kennzeile-paar{ border-color:var(--line-dark); }
+  .on-dark .kennzeile dt{ color:var(--paper); }
+  .on-dark .kennzeile dd{ color:rgba(245,245,244,.78); }
+
+  /* ==================================================================
+     Preisleiste — Preise nebeneinander (C5)
+     ================================================================== */
+  .preisleiste-block{ container-type:inline-size; container-name:preisleiste; }
+  .preisleiste{
+    margin:0; padding:0;
+    display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0;
+  }
+  .preisleiste-paar{
+    padding:var(--s2) var(--s3);
+    border-block-start:1px solid var(--line);
+  }
+  .preisleiste-paar:nth-child(odd){ padding-inline-start:0; }
+  .preisleiste dt{
+    font-size:clamp(1.4rem, 1.1rem + 1.1vw, 1.9rem); font-weight:700; line-height:1.1;
+    font-variant-numeric:tabular-nums; letter-spacing:-.02em;
+  }
+  .preisleiste dd{ margin:4px 0 0; font-size:.88rem; color:var(--ink-soft); }
+  .preisleiste-fussnote{
+    margin:var(--s2) 0 0; font-size:.875rem; color:var(--ink-soft);
+  }
+
+  @container preisleiste (min-width:560px){
+    .preisleiste{ grid-auto-flow:column; grid-auto-columns:1fr; grid-template-columns:none; }
+    .preisleiste-paar{
+      padding:0 var(--s3);
+      border-block-start:0; border-inline-start:1px solid var(--line);
+    }
+    .preisleiste-paar:first-child{ padding-inline-start:0; border-inline-start:0; }
+  }
+  @supports not (container-type: inline-size){
+    @media (min-width:640px){
+      .preisleiste{ grid-auto-flow:column; grid-auto-columns:1fr; grid-template-columns:none; }
+      .preisleiste-paar{ padding:0 var(--s3); border-block-start:0; border-inline-start:1px solid var(--line); }
+      .preisleiste-paar:first-child{ padding-inline-start:0; border-inline-start:0; }
+    }
+  }
+
+  /* ==================================================================
+     Chronik — die Zeitlinie (C1)
+     ================================================================== */
+  .chronik{
+    position:relative;
+    margin-block-start:var(--s6);
+    container-type:inline-size; container-name:chronik;
+  }
+  /* Die Linie besteht aus Teilstuecken: jeder Punkt zieht eine Linie
+     zum naechsten. So endet sie genau am letzten Ring und nicht
+     irgendwo darunter — und beim Scrollen waechst sie Abschnitt fuer
+     Abschnitt. Senkrecht ist die Voreinstellung, so sieht es am Handy
+     aus. */
+  .chronik-punkt:not(:last-child)::before{
+    content:''; position:absolute;
+    background:var(--ink); opacity:.3;
+    inset-block:12px calc(-1 * (var(--s4) + 12px));
+    inset-inline-start:7.5px;
+    width:1px;
+    transform-origin:top center;
+  }
+
+  .chronik-punkte{
+    list-style:none; margin:0; padding:0;
+    display:grid; gap:var(--s4);
+  }
+  .chronik-punkt{
+    position:relative;
+    padding-inline-start:var(--s4);
+  }
+  .chronik-ring{
+    position:absolute; inset-block-start:4px; inset-inline-start:0;
+    width:16px; height:16px; color:var(--ink);
+  }
+  .chronik-punkt--betont .chronik-ring{ color:var(--copper); }
+  .chronik-jahr{
+    margin:0; font-size:clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem); font-weight:700;
+    line-height:1.05; letter-spacing:-.02em; font-variant-numeric:tabular-nums;
+  }
+  .chronik-satz{
+    margin:6px 0 0; font-size:.9375rem; line-height:1.5; color:var(--ink-soft);
+    max-width:34ch;
+  }
+
+  /* Ab 640 px Feldbreite liegt die Linie waagerecht. */
+  @container chronik (min-width:640px){
+    .chronik-punkt:not(:last-child)::before{
+      inset-block:calc(-1 * var(--s4) + 7px) auto;
+      inset-inline:8px calc(-1 * (var(--s3) + 8px));
+      width:auto; height:1px;
+      transform-origin:left center;
+    }
+    .chronik-punkte{
+      grid-auto-flow:column; grid-auto-columns:1fr;
+      gap:0 var(--s3);
+      padding-block-start:var(--s4);
+    }
+    .chronik-punkt{ padding-inline-start:0; }
+    .chronik-ring{
+      inset-block-start:calc(-1 * var(--s4) - 1px);
+      inset-inline-start:0;
+    }
+    .chronik-satz{ max-width:28ch; }
+    html.bewegt .chronik-punkt::before{ animation-name:chronikLinieQuer; }
+  }
+  @supports not (container-type: inline-size){
+    @media (min-width:720px){
+      .chronik-punkt:not(:last-child)::before{
+        inset-block:calc(-1 * var(--s4) + 7px) auto;
+        inset-inline:8px calc(-1 * (var(--s3) + 8px));
+        width:auto; height:1px; transform-origin:left center;
+      }
+      .chronik-punkte{ grid-auto-flow:column; grid-auto-columns:1fr; gap:0 var(--s3); padding-block-start:var(--s4); }
+      .chronik-punkt{ padding-inline-start:0; }
+      .chronik-ring{ inset-block-start:calc(-1 * var(--s4) - 1px); inset-inline-start:0; }
+    }
+  }
+
+  /* Die Linie zeichnet sich beim Scrollen, die Ringe kommen danach.
+     Nur wenn der Browser scroll-gebundene Zeitleisten kann und
+     Bewegung erlaubt ist. Sonst steht alles fertig da. */
+  @supports (animation-timeline: view()){
+    @media (prefers-reduced-motion: no-preference){
+      /* Einzelne Eigenschaften, keine Kurzschreibweise: der Minifizierer
+         faltet "animation" samt Zeitleiste zu einer Zeile zusammen, die
+         der Browser nicht mehr versteht - die Bewegung faellt dann
+         stillschweigend aus. */
+      html.bewegt .chronik-punkt::before{
+        animation-name:chronikLinieHoch;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range:entry 10% cover 40%;
+      }
+      html.bewegt .chronik-ring{
+        opacity:0;
+        animation-name:chronikRing;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range:entry 10% cover 45%;
+      }
+      html.bewegt .chronik-punkt[data-n="1"] .chronik-ring{ animation-range:entry 14% cover 50%; }
+      html.bewegt .chronik-punkt[data-n="2"] .chronik-ring{ animation-range:entry 18% cover 55%; }
+      html.bewegt .chronik-punkt[data-n="3"] .chronik-ring{ animation-range:entry 22% cover 60%; }
+      html.bewegt .chronik-punkt[data-n="4"] .chronik-ring{ animation-range:entry 26% cover 65%; }
+    }
+  }
+  @keyframes chronikLinieHoch{ from{ transform:scaleY(0); } to{ transform:scaleY(1); } }
+  @keyframes chronikLinieQuer{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+  @keyframes chronikRing{ from{ opacity:0; } 60%{ opacity:1; } to{ opacity:1; } }
+
+  /* ==================================================================
+     Bereiche — die Marken als Zeilen (C4)
+     ================================================================== */
+  .bereiche{
+    list-style:none; margin:0; padding:0;
+    container-type:inline-size; container-name:bereiche;
+  }
+  .bereiche-zeile{ border-block-start:1px solid var(--line); }
+  .bereiche-zeile:last-child{ border-block-end:1px solid var(--line); }
+  .bereiche-feld{
+    display:grid; gap:var(--s2) var(--s3);
+    padding-block:var(--s3);
+    color:inherit; text-decoration:none;
+    align-items:center;
+  }
+  .bereiche-logo img{
+    display:block; height:56px; width:auto; max-width:100%;
+    /* Die Logodateien haben einen weissen Kasten als Hintergrund.
+       Multiplizieren laesst ihn auf dem hellen Papier verschwinden,
+       ohne die Farben des Logos anzutasten. */
+    mix-blend-mode:multiply;
+    /* Kein Graufilter und keine halbe Deckkraft: die Karte „coaching“
+       sah dadurch deaktiviert aus (Befund 2.1). */
+    filter:none; opacity:1;
+  }
+  .bereiche-name{
+    display:block; font-size:var(--h3); font-weight:700; line-height:1.25;
+  }
+  .bereiche-satz{ display:block; margin-block-start:4px; color:var(--ink-soft); }
+  .bereiche-mehr{
+    display:flex; align-items:center; gap:10px;
+    font-size:.95rem; font-weight:600; color:var(--ink-soft);
+  }
+  .bereiche-pfeil{ transition:transform .18s var(--bew-kurve), color .18s var(--bew-kurve); }
+  a.bereiche-feld:hover .bereiche-pfeil,
+  a.bereiche-feld:focus-visible .bereiche-pfeil{ transform:translateX(4px); color:var(--copper-dim); }
+  a.bereiche-feld:hover .bereiche-name{ color:var(--copper-dim); }
+  .bereiche-zeile:has(a:hover), .bereiche-zeile:has(a:focus-visible){ border-block-start-color:var(--copper); }
+
+  @container bereiche (min-width:720px){
+    .bereiche-feld{
+      grid-template-columns:4fr 6fr 2fr;
+      align-items:center;
+    }
+    .bereiche-mehr{ justify-content:flex-end; white-space:nowrap; }
+  }
+  @supports not (container-type: inline-size){
+    @media (min-width:860px){
+      .bereiche-feld{ grid-template-columns:4fr 6fr 2fr; }
+      .bereiche-mehr{ justify-content:flex-end; white-space:nowrap; }
+    }
+  }
+
+  .on-dark .bereiche-zeile{ border-color:var(--line-dark); }
+  .on-dark .bereiche-satz, .on-dark .bereiche-mehr{ color:rgba(245,245,244,.78); }
+
+  /* ==================================================================
+     Abschnittsnavigation — die mitlaufende Leiste (C6)
+     ================================================================== */
+  .abschnitte{ top:var(--kopfhoehe); }
+  .abschnitte-band{
+    list-style:none; display:flex; gap:var(--s1); margin:0; padding:0;
+    overflow-x:auto;
+    scroll-snap-type:x proximity;
+    scrollbar-width:none;
+    /* Der Verlauf rechts zeigt, dass es weitergeht. Er sitzt auf der
+       Maske, nicht als Farbflaeche darueber — so funktioniert er auf
+       jedem Hintergrund. Sobald das Ende erreicht ist, laeuft er
+       heraus (animation-timeline: scroll). */
+    mask-image:linear-gradient(to right, #000 calc(100% - 48px), transparent 100%);
+  }
+  .abschnitte-band::-webkit-scrollbar{ display:none; }
+  .abschnitte-band > li{ scroll-snap-align:start; }
+  .abschnitte-band a{
+    display:flex; align-items:center; min-height:44px; padding:0 14px;
+    border:0; border-block-end:2px solid transparent; border-radius:0;
+    font-size:.9rem; font-weight:600; white-space:nowrap; color:var(--ink-soft);
+    transition:color .18s var(--bew-kurve), border-color .18s var(--bew-kurve);
+  }
+  .abschnitte-band a:hover{ color:var(--ink); }
+  .abschnitte-band a[aria-current="true"]{
+    color:var(--ink); border-block-end-color:var(--copper); background:none;
+  }
+
+  /* Am Ende des Bandes verschwindet der Verlauf. */
+  @supports (animation-timeline: scroll(self inline)){
+    .abschnitte-band{
+      animation-name:bandRand;
+      animation-duration:1ms;
+      animation-timing-function:linear;
+      animation-fill-mode:both;
+      animation-timeline:scroll(self inline);
+      animation-range:cover 85% cover 100%;
+    }
+  }
+  @keyframes bandRand{
+    to{ mask-image:linear-gradient(to right, #000 100%, transparent 100%); }
+  }
+
+  /* Ankerspruenge muessen an zwei Leisten vorbei: Kopfzeile und
+     Abschnittsleiste. Das Polster gehoert an das Dokument, nicht an
+     jedes Ziel - sonst addiert es sich zum Polster aus komponenten.css
+     und der Sprung landet 240 px zu hoch. */
+  html:has(.abschnitte){ scroll-padding-top:calc(var(--kopfhoehe) + 76px); }
+
+}

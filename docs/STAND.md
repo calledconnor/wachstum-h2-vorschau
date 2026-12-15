@@ -299,8 +299,10 @@ Die Layoutpruefung hat zwei echte Fehler gefunden, beide behoben:
 | /shop/ scrollt bei 375 und 390 px waagerecht (94–100 px) | Die Vergleichstabelle hat `min-width: 520px`. Ihr Rahmen scrollt zwar (`overflow-x: auto`), der Browser rechnet die Tabellenbreite trotzdem in die Scrollflaeche der ganzen Seite ein. | `contain: paint` am Rahmen |
 | /shop/ steht 4 px ueber | Der wischbare Streifen der Starterpakete zog sich mit `margin-right: -24px` an den Fensterrand, der Seitenrand ist seit B1 aber 20 px. | `margin-right: calc(var(--rand) * -1)` |
 
-Dabei fiel auf, dass `html-validate` 87 Fehler meldete: Inline-Stile aus
-Runde 15. Ein `style`-Attribut gewinnt gegen jede Regel, auch gegen die
+Dabei fiel auf, dass `html-validate` 87 Inline-Stile aus Runde 15
+anmahnt, sobald man die Regel `no-inline-style` einschaltet — in
+`werkzeuge/htmlvalidate.json` war sie seit Runde 15 abgeschaltet, und
+deshalb standen die Laeufe der Pakete A und B auf „0 Fehler". Ein `style`-Attribut gewinnt gegen jede Regel, auch gegen die
 neuen Schichten — damit war nie zu sehen, woher ein Abstand kommt. Alle
 95 sind weg:
 
@@ -311,9 +313,84 @@ neuen Schichten — damit war nie zu sehen, woher ein Abstand kommt. Alle
 | Lage der fuenf Schmetterlinge (`--x`, `--y`, `--dauer` …) | 15 | `data-falter="1"` bis `"5"`, Werte in `komponenten.css` |
 | Umfang der fuenf HRT-Ringe (`--umfang`) | 5 | `data-ring="0"` bis `"4"`, Werte in `seiten/hrt.css` |
 
-Gegengeprueft: an allen 34 Stellen mit `.abstand-*` steht derselbe
-Abstand in Pixeln wie vorher, `html-validate` meldet ueber alle 30
+Die Regel ist jetzt eingeschaltet. Gegengeprueft: an allen 34 Stellen
+mit `.abstand-*` steht derselbe Abstand in Pixeln wie vorher,
+`html-validate` meldet mit der strengeren Einstellung ueber alle 30
 Seiten 0 Fehler, im Build kommt kein `style`-Attribut mehr vor.
+
+## 0c · Runde 16, Paket C – eigene Bausteine statt Kacheln
+
+Sieben Bausteine in `src/components/grafik/`. Jeder ersetzt ein Muster,
+an dem man eine Vorlage erkennt. Alle erzeugen ihr SVG beim Bauen, alle
+funktionieren ohne JavaScript, keiner laedt etwas nach.
+
+| Baustein | Ersetzt | Wo er hinkommt |
+|---|---|---|
+| `Glyphe` | die Zeichen ✓ ✗ → » • im Text | ueberall, wo ein Haken oder Pfeil gebraucht wird; mehr als fuenf Zeichen gibt es nicht |
+| `Chronik` | das Vier-Kasten-Raster „seit 2001 / ueber 20 Jahre / 2023 / Schleswig-Holstein" | Startseite, Ueber uns |
+| `Kennzeile` | die Vier-Kasten-Raster auf Raeume, Ferienprogramm, Shop | dieselben Seiten |
+| `Index` | Kartenraster mit drei und mehr gleichen Karten | Startseite, Raeume, HRT, Ferienprogramm, Shop, Ueber uns |
+| `Bereiche` | die 2x2-Karten „Wofuer Wachstum² steht" | Startseite |
+| `Preisleiste` | die lange Preisliste | Raeume, HRT |
+| `Abschnittsnavigation` | die am Handy abgeschnittene Leiste | HRT, Shop |
+
+**Die Zeitlinie zeichnet sich beim Scrollen**, aber nicht mit
+`stroke-dashoffset`, wie im Masterprompt vorgeschlagen. Eine SVG-Linie
+muss ueber die volle Breite gestreckt werden, und dann rechnet der
+Browser das Strichmuster in Bildschirmpixeln statt in den Einheiten der
+Zeichnung: aus der Linie wird eine Reihe von Strichen. Jetzt zieht jeder
+Punkt einen Haarstrich zum naechsten und dieser waechst per
+`transform: scaleX()` — erlaubt nach B3, und die Linie endet genau am
+letzten Ring statt irgendwo darunter.
+
+**Container-Abfragen gelten nur fuer Kinder.** Ein Element kann sich
+nicht nach seiner eigenen Breite richten. `Kennzeile` und `Preisleiste`
+haben deshalb eine Huelle, die die Abfrage traegt.
+
+**Kurzschreibweise bei Animationen vermeiden.** `animation: name linear
+both` zusammen mit `animation-timeline` faltet der Minifizierer zu einer
+Zeile, die der Browser nicht mehr versteht — die Bewegung faellt dann
+stillschweigend aus. Alle scroll-gebundenen Animationen stehen deshalb
+als Einzeleigenschaften.
+
+### `src/data/fakten.json` – eine Quelle fuer strittige Zahlen
+
+Masterprompt 2.8. Zahlen, die auf mehr als einer Seite vorkommen, stehen
+jetzt an einer Stelle: die Punkte der Zeitlinie, die drei Kennzeilen und
+zwoelf Einzelwerte. Zu jedem strittigen Wert steht dort, wie die
+verworfene Fassung lautet (`widerspruch`) und welche Frage in `OFFEN.md`
+dazugehoert.
+
+`werkzeuge/fakten-pruefen.py` sucht diese verworfenen Fassungen auf den
+gebauten Seiten. Was Nils selbst geschrieben hat und noch bei ihm liegt,
+steht unter `_geduldet` und faellt nur als Hinweis auf; jede neue Stelle
+ist ein Fehler. Heute: 5 geduldet, 3 offen — und diese drei sind die
+Vier-Kasten-Raster, die P1 und P2 ohnehin ersetzen.
+
+### Der Text-Waechter kennt jetzt die Verbote aus Abschnitt 3
+
+Dazugekommen: Zeichen als Grafik, dekorative Nummerierung 01/02/03,
+Zaehlanimationen, Bildplatzhalter, Kachelraster (`<dl>` mit drei und
+mehr `<dt>`), Plaketten, fremde Schriften (Inter, Poppins, Montserrat,
+Roboto, Open Sans), Unschaerfe, Schatten am Text, Verlauf im Text,
+Schatten unter Flaechen, Schlagschatten, Parallax und weiches Scrollen.
+Haekchenlisten sind ab vier Punkten zu lang, bisher ab sechs.
+
+Ein Schatten mit drei Laengen ist ein Schatten; `0 0 0 4px` ist ein
+Rahmen und bleibt erlaubt. Menues, die ueber der Seite schweben, duerfen
+sich absetzen — gemeint ist der Schatten unter einer Karte.
+
+**In den Stilen ist seitdem nichts mehr zu finden.** Entfernt: das
+Milchglas unter Kopfzeile und HRT-Ankerleiste (deckend statt
+`backdrop-filter`, das spart auf dem Handy bei jedem Scrollschritt
+Rechenzeit), drei Schatten unter HRT-Karten, das Zeichen › im
+Brotkrumenpfad von drei Seiten.
+
+**Im Markup stehen noch 35 Befunde.** Das ist die Arbeitsliste fuer P1
+bis P7: lange Haekchenlisten (aktuelle-kurse, nextlevel, defence), die
+Nummern 01–06 und die Plakette „Empfohlen zum Einstieg" auf HRT, die
+Haken ✓ in der Shop-Vergleichstabelle, zwei Bildplatzhalter, sechs
+Kachelraster.
 
 ### Neue Pruefwerkzeuge
 

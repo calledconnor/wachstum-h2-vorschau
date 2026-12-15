@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"AboutPage\",\n  \"name\": \"Über uns – Wachstum²\",\n  \"url\": \"https://wachstum-hoch-zwei.de/ueber-uns/\",\n  \"mainEntity\": {\n    \"@type\": \"Organization\",\n    \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\",\n    \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n    \"url\": \"https://wachstum-hoch-zwei.de/\",\n    \"email\": \"info@wachstum-h2.de\",\n    \"telephone\": \"+4943311340064\",\n    \"foundingDate\": \"2023\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"streetAddress\": \"Fehmarnstraße 16\",\n      \"postalCode\": \"24782\",\n      \"addressLocality\": \"Büdelsdorf\",\n      \"addressCountry\": \"DE\"\n    },\n    \"founder\": {\n      \"@type\": \"Person\",\n      \"name\": \"Nils Hadenfeld\"\n    },\n    \"member\": [\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Nils Hadenfeld\",\n        \"jobTitle\": \"Inhaber & Fachbereichsleitung Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Henrik Bornhöft\",\n        \"jobTitle\": \"Fachbereichsleitung Wh2-next level\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Barbara Nissen\",\n        \"jobTitle\": \"Controlling & Wh2-selfness\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Kim Schulz\",\n        \"jobTitle\": \"Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Michèle Morell\",\n        \"jobTitle\": \"wh2-defence\"\n      }\n    ]\n  }\n}",
@@ -23,7 +24,7 @@ const strukturdaten = [
   <header class="seiten-kopf">
     <div class="wrap">
       <nav class="brotkrumen" aria-label="Sie sind hier">
-        <a href="/">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Über uns</span>
+        <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Über uns</span>
       </nav>
       <p class="seiten-kicker">Über uns</p>
       <h1>Die Akademie für Selbstbehauptung</h1>

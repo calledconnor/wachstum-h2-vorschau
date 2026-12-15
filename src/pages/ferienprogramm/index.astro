@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Start\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Ferienprogramm\",\n      \"item\": \"https://wachstum-hoch-zwei.de/ferienprogramm/\"\n    }\n  ]\n}",
@@ -26,7 +27,7 @@ const strukturdaten = [
 <section class="seiten-kopf">
   <div class="wrap">
     <nav class="brotkrumen" aria-label="Sie sind hier">
-      <a href="/">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Ferienprogramm</span>
+      <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Ferienprogramm</span>
     </nav>
     <p class="seiten-kicker">Ferien in Büdelsdorf</p>
     <h1>Ferienprogramm</h1>
