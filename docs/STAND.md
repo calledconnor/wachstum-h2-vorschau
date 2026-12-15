@@ -401,6 +401,66 @@ Kachelraster.
 
 ---
 
+## 0d · Runde 16, P1 und P2 – Startseite und Ueber uns
+
+Die ersten beiden Seiten, die die Bausteine aus Paket C wirklich
+benutzen. Das Startbild selbst ist unberuehrt geblieben.
+
+### Startseite
+
+| Vorher | Jetzt |
+|---|---|
+| vier umrandete Kaesten „2023 / seit 2001 / ueber 20 Jahre / 5 Bereiche" | `Chronik`: drei Punkte auf einer Linie, 2023 in Kupfer hervorgehoben |
+| drei Verweiszeilen in der alten Index-Fassung, bei denen sich Beschreibung und Preis ueberlappten (Befund 2.1) | `Index` mit fester rechter Spalte, Preis aus `fakten.json` |
+| vier gleich grosse Markenkarten mit Rahmen, eine wirkte abgeschaltet | `Bereiche`: Zeilen mit Haarlinie, Logo links, Text und Verweis rechts |
+| Baum-Illustration in einem grauen Kasten, Schmetterlinge in Dauerschleife aus dem Bild heraus | Baum frei auf dem Seitengrund, die fuenf Falter steigen scroll-gebunden genau einmal 24 px auf |
+
+Der graue Kasten war ein `<rect>` mit Verlaufsfuellung im SVG; er ist
+samt Verlaufsdefinition weg. Der Dunst dahinter ist von 75 % auf 34 %
+zurueckgenommen, damit er ohne Kasten nicht als grauer Fleck wirkt.
+
+Die Zeigerverschiebung der drei Ebenen (`--px`, `--py`) ist entfallen:
+Zeigereffekte stehen auf der Verbotsliste (3.13). Das Skript dazu gab es
+seit Runde 15 ohnehin nicht mehr, nur noch die Regeln.
+
+### Ueber uns
+
+| Vorher | Jetzt |
+|---|---|
+| 2x2-Kastenraster rechts neben dem Haltungstext, darin die Widersprueche „ueber 20 Jahre" und „5 Bereiche" | `Chronik` ueber die volle Breite, darunter der Text in einer Lesespalte von 65 Zeichen |
+| Qualifikationen als Punktlisten bei jeder Person | bis sechs Eintraege ein Satz (Nils, Barbara), darueber eine aufklappbare Liste (Henrik, 10) |
+| Kim Schulz und Michele Morell als Akten mit leerer Bildspalte | kompakte `Index`-Zeilen unter „Ausserdem im Trainerteam" |
+| Netzwerk als dreispaltige Liste mit acht Eintraegen | ein Satz |
+| drei Stimmen zweispaltig, die laengste gestaucht | drei Stimmen untereinander, die laengste gross |
+
+### Ein Fehler, der dabei auffiel
+
+Die neue `Index`-Fassung und die alte aus Runde 15 benutzen denselben
+Klassennamen `index-zeile` – in der alten traegt ihn das `<a>`, in der
+neuen das `<li>`. Die alte Regel legt damit auch das `<li>` als
+dreispaltiges Raster an, und das ganze neue Feld landete in der ersten
+Spalte. Ergebnis war genau die Ueberlappung von Beschreibung und Preis,
+die Befund 2.1 beschreibt. In `grafik.css` setzt jetzt eine Regel das
+`<li>` zurueck. Sie faellt weg, sobald in P7 die letzten alten
+Index-Listen umgebaut sind.
+
+Die rechte Spalte ist dabei von `minmax(18ch, 2fr)` auf
+`minmax(22ch, 3fr)` gewachsen und darf umbrechen; „Kursraum ab 39 € je
+60 Minuten" passte sonst nicht hinein.
+
+### Gemessen nach P1/P2
+
+| Pruefung | Ergebnis |
+|---|---|
+| `npm run build` | gruen, 30 Seiten |
+| html-validate | 0 Fehler |
+| `layout-pruefen.cjs` (29 Seiten x 6 Breiten) | 0 Befunde |
+| `bewegung-pruefen.cjs` | 0 Befunde |
+| `fakten-pruefen.py` | keine neuen Widersprueche, 5 geduldet (Fliesstext, Antwort auf F-1 steht aus) |
+| `text-waechter.py` | 33 Befunde, keiner mehr auf `/` oder `/ueber-uns/` – alle auf Seiten, die P4 bis P7 noch anfassen |
+
+---
+
 ## 1 · Seitenbestand
 
 28 HTML-Dateien in `/public`, 250 Dateien insgesamt, 12 MB, davon 171

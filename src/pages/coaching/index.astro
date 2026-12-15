@@ -49,10 +49,6 @@ const strukturdaten = [
     <desc id="szene-text">Ein Baum in einem Topf, dessen Krone die Form eines Kopfes hat.
       Aus der Krone steigen Schmetterlinge auf und fliegen nach rechts oben davon.</desc>
     <defs>
-      <radialGradient id="szene-grund" cx="42%" cy="34%" r="78%">
-        <stop offset="0" stop-color="var(--szene-hell)"/>
-        <stop offset="1" stop-color="var(--szene-dunkel)"/>
-      </radialGradient>
       <linearGradient id="szene-topf" x1="0" y1="0" x2="1" y2="0.3">
         <stop offset="0"   stop-color="var(--szene-topf-hell)"/>
         <stop offset=".45" stop-color="var(--szene-topf-mitte)"/>
@@ -72,13 +68,12 @@ const strukturdaten = [
            der CPU, bei jedem Bildaufbau. Derselbe weiche Eindruck entsteht
            mit einem Verlauf, der nichts kostet. -->
       <radialGradient id="szene-dunstlauf" cx="50%" cy="50%" r="50%">
-        <stop offset="0"   stop-color="var(--szene-dunst)" stop-opacity=".75"/>
-        <stop offset=".62" stop-color="var(--szene-dunst)" stop-opacity=".35"/>
+        <stop offset="0"   stop-color="var(--szene-dunst)" stop-opacity=".34"/>
+        <stop offset=".62" stop-color="var(--szene-dunst)" stop-opacity=".15"/>
         <stop offset="1"   stop-color="var(--szene-dunst)" stop-opacity="0"/>
       </radialGradient>
     </defs>
 
-    <rect x="150" y="70" width="390" height="480" fill="url(#szene-grund)"/>
 
     <!-- Ebene 1: weit hinten, bewegt sich am wenigsten -->
     <g class="ebene ebene--fern" data-tiefe="0.25">

@@ -1,5 +1,9 @@
 ---
 import Grundlayout from '../layouts/Grundlayout.astro';
+import Chronik from '../components/grafik/Chronik.astro';
+import Index from '../components/grafik/Index.astro';
+import Bereiche from '../components/grafik/Bereiche.astro';
+import fakten from '../data/fakten.json';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
@@ -65,14 +69,9 @@ const strukturdaten = [
   </div>
 </header>
 
-  <section class="start-fakten">
+  <section class="start-chronik">
     <div class="wrap">
-      <dl class="fakten">
-        <div><dt>seit 2001</dt><dd>Nils Hadenfeld als Trainer tätig</dd></div>
-        <div><dt>über 20 Jahre</dt><dd>Erfahrung in Gewaltprävention, Kampfkunst und psychosozialer Arbeit</dd></div>
-        <div><dt>2023</dt><dd>gegründet als Akademie für Selbstbehauptung</dd></div>
-        <div><dt>Schleswig-Holstein</dt><dd>Präsenzangebote im ganzen Land, auch darüber hinaus</dd></div>
-      </dl>
+      <Chronik punkte={fakten.chronik} beschriftung="Von 2001 bis heute" />
     </div>
   </section>
 
@@ -94,11 +93,26 @@ const strukturdaten = [
           <img src="/assets/hrt/raum-bestuhlt.webp" alt="Schulungsraum mit Stuhlreihen in der Wachstum²-Akademie" width="1050" height="787" loading="lazy" decoding="async" srcset="/assets/hrt/raum-bestuhlt-480.webp 480w, /assets/hrt/raum-bestuhlt-800.webp 800w, /assets/hrt/raum-bestuhlt.webp 1050w" sizes="(max-width: 840px) 100vw, 38vw">
         </figure>
       </div>
-      <ul class="index start-fokus-liste">
-      <li><a class="index-zeile" href="/ferienprogramm/"><span class="index-titel">Ferienprogramm</span><span class="index-nutzen">Kampfkunst, Selbstbehauptung und Bewegung in kleinen Gruppen bei erfahrenen Trainern. Acht Angebote für Kinder, Jugendliche und Erwachsene.</span><span class="index-rechts">Termine je Ferienzeit</span><svg class="index-pfeil" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a class="index-zeile" href="/shop/"><span class="index-titel">Wh2-Shop</span><span class="index-nutzen">Trainingskleidung und Ausrüstung im Defence-Design. Mitglieder bekommen ihre Bestellung kostenfrei im Training übergeben.</span><span class="index-rechts">Starterpakete ab 29 €</span><svg class="index-pfeil" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a class="index-zeile" href="/raeume/"><span class="index-titel">Räume mieten</span><span class="index-nutzen">Kursräume, Konferenzraum und Stellplätze in der Fehmarnstraße 16 – stundenweise, tageweise oder als fester Standort.</span><span class="index-rechts">Kursraum ab 39 € je 60 Minuten</span><svg class="index-pfeil" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      </ul>
+      <Index klasse="start-fokus-liste" ueberschriften beschriftung="Weitere Angebote" zeilen={[
+        {
+          titel: 'Ferienprogramm',
+          satz: 'Kampfkunst, Selbstbehauptung und Bewegung in kleinen Gruppen bei erfahrenen Trainern. Acht Angebote für Kinder, Jugendliche und Erwachsene.',
+          angabe: 'Termine je Ferienzeit',
+          url: '/ferienprogramm/',
+        },
+        {
+          titel: 'Wh2-Shop',
+          satz: 'Trainingskleidung und Ausrüstung im Defence-Design. Mitglieder bekommen ihre Bestellung kostenfrei im Training übergeben.',
+          angabe: 'Starterpakete ab 29 €',
+          url: '/shop/',
+        },
+        {
+          titel: 'Räume mieten',
+          satz: 'Kursräume, Konferenzraum und Stellplätze in der Fehmarnstraße 16 – stundenweise, tageweise oder als fester Standort.',
+          angabe: `Kursraum ${fakten.werte.kursraum_einstieg.anzeige}`,
+          url: '/raeume/',
+        },
+      ]} />
     </div>
   </section>
 
@@ -118,32 +132,40 @@ const strukturdaten = [
         <span class="kicker">Unsere vier Bereiche</span>
         <h2>Wofür Wachstum² steht</h2>
       </div>
-      <div class="start-marken">
-        <article class="start-marke reveal">
-          <img class="start-marke-logo" src="/assets/bilder/marke-defence.webp" alt="Wh2-defence" width="726" height="332" loading="lazy" decoding="async" srcset="/assets/bilder/marke-defence.webp 726w" sizes="(max-width: 760px) 70vw, 300px">
-          <p>Realistischer Selbstschutz: neben den körperlichen Fähigkeiten schulen wir taktische Möglichkeiten, um eine Gefahrensituation einschätzen zu können. Ziel ist, die körperliche Auseinandersetzung gar nicht erst entstehen zu lassen. Als Kampfkunstsystem schulen wir Wing Chun.</p>
-          <p class="start-marke-link"><a href="/defence/">Mehr über Wh2-defence
-            <svg class="index-pfeil" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </article>
-        <article class="start-marke reveal">
-          <img class="start-marke-logo" src="/assets/bilder/marke-selfness.webp" alt="Wh2-selfness" width="726" height="332" loading="lazy" decoding="async" srcset="/assets/bilder/marke-selfness.webp 726w" sizes="(max-width: 760px) 70vw, 300px">
-          <p>Unterstützung im Alltag und auf dem Weg zur Selbstverantwortung: Körper und Geist die richtigen Bausteine für die Gesunderhaltung liefern. Für Kinder kreativer Kindertanz und Kinderyoga, für Erwachsene Yoga-Kurse sowie Kurse und Events rund um Achtsamkeit und Entspannung.</p>
-          <p class="start-marke-link"><a href="/selfness/">Mehr über Wh2-selfness
-            <svg class="index-pfeil" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </article>
-        <article class="start-marke reveal">
-          <img class="start-marke-logo" src="/assets/bilder/marke-nextlevel.webp" alt="Wh2-next level" width="726" height="332" loading="lazy" decoding="async" srcset="/assets/bilder/marke-nextlevel.webp 726w" sizes="(max-width: 760px) 70vw, 300px">
-          <p>Gewaltprävention an Schulen, Kitas und anderen Einrichtungen sowie unser Fortbildungsangebot für pädagogische Fachkräfte, Behörden und Unternehmen – Konfliktmanagement, Deeskalation und Stressmanagement.</p>
-          <p class="start-marke-link"><a href="/nextlevel/">Mehr über Wh2-next level
-            <svg class="index-pfeil" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </article>
-        <article class="start-marke reveal">
-          <img class="start-marke-logo" src="/assets/bilder/marke-coaching.webp" alt="Wh2-coaching" width="726" height="332" loading="lazy" decoding="async" srcset="/assets/bilder/marke-coaching.webp 726w" sizes="(max-width: 760px) 70vw, 300px">
-          <p>Systemische Beratung für Teams in Unternehmen und pädagogischen Einrichtungen oder für Familien: Probleme aus einem anderen Blickwinkel betrachten und neue lösungsorientierte Ideen entwickeln.</p>
-          <p class="start-marke-link"><a href="/coaching/">Mehr über Wh2-coaching
-            <svg class="index-pfeil" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </article>
-      </div>
+      <Bereiche klasse="start-marken" beschriftung="Die vier Bereiche von Wachstum²" bereiche={[
+        {
+          name: 'Wh2-defence',
+          satz: 'Realistischer Selbstschutz: neben den körperlichen Fähigkeiten schulen wir taktische Möglichkeiten, um eine Gefahrensituation einschätzen zu können. Ziel ist, die körperliche Auseinandersetzung gar nicht erst entstehen zu lassen. Als Kampfkunstsystem schulen wir Wing Chun.',
+          url: '/defence/',
+          logo: '/assets/bilder/marke-defence.webp',
+          logoAlt: 'Wh2-defence',
+          breite: 726, hoehe: 332,
+        },
+        {
+          name: 'Wh2-selfness',
+          satz: 'Unterstützung im Alltag und auf dem Weg zur Selbstverantwortung: Körper und Geist die richtigen Bausteine für die Gesunderhaltung liefern. Für Kinder kreativer Kindertanz und Kinderyoga, für Erwachsene Yoga-Kurse sowie Kurse und Events rund um Achtsamkeit und Entspannung.',
+          url: '/selfness/',
+          logo: '/assets/bilder/marke-selfness.webp',
+          logoAlt: 'Wh2-selfness',
+          breite: 726, hoehe: 332,
+        },
+        {
+          name: 'Wh2-next level',
+          satz: 'Gewaltprävention an Schulen, Kitas und anderen Einrichtungen sowie unser Fortbildungsangebot für pädagogische Fachkräfte, Behörden und Unternehmen – Konfliktmanagement, Deeskalation und Stressmanagement.',
+          url: '/nextlevel/',
+          logo: '/assets/bilder/marke-nextlevel.webp',
+          logoAlt: 'Wh2-next level',
+          breite: 726, hoehe: 332,
+        },
+        {
+          name: 'Wh2-coaching',
+          satz: 'Systemische Beratung für Teams in Unternehmen und pädagogischen Einrichtungen oder für Familien: Probleme aus einem anderen Blickwinkel betrachten und neue lösungsorientierte Ideen entwickeln.',
+          url: '/coaching/',
+          logo: '/assets/bilder/marke-coaching.webp',
+          logoAlt: 'Wh2-coaching',
+          breite: 726, hoehe: 332,
+        },
+      ]} />
     </div>
   </section>
 
@@ -177,10 +199,6 @@ const strukturdaten = [
             <desc id="szene-text">Ein Baum in einem Topf, dessen Krone die Form eines Kopfes hat.
               Aus der Krone steigen Schmetterlinge auf und fliegen nach rechts oben davon.</desc>
             <defs>
-              <radialGradient id="szene-grund" cx="42%" cy="34%" r="78%">
-                <stop offset="0" stop-color="var(--szene-hell)"/>
-                <stop offset="1" stop-color="var(--szene-dunkel)"/>
-              </radialGradient>
               <linearGradient id="szene-topf" x1="0" y1="0" x2="1" y2="0.3">
                 <stop offset="0"   stop-color="var(--szene-topf-hell)"/>
                 <stop offset=".45" stop-color="var(--szene-topf-mitte)"/>
@@ -200,13 +218,12 @@ const strukturdaten = [
                    der CPU, bei jedem Bildaufbau. Derselbe weiche Eindruck entsteht
                    mit einem Verlauf, der nichts kostet. -->
               <radialGradient id="szene-dunstlauf" cx="50%" cy="50%" r="50%">
-                <stop offset="0"   stop-color="var(--szene-dunst)" stop-opacity=".75"/>
-                <stop offset=".62" stop-color="var(--szene-dunst)" stop-opacity=".35"/>
+                <stop offset="0"   stop-color="var(--szene-dunst)" stop-opacity=".34"/>
+                <stop offset=".62" stop-color="var(--szene-dunst)" stop-opacity=".15"/>
                 <stop offset="1"   stop-color="var(--szene-dunst)" stop-opacity="0"/>
               </radialGradient>
             </defs>
 
-            <rect x="150" y="70" width="390" height="480" fill="url(#szene-grund)"/>
 
             <!-- Ebene 1: weit hinten, bewegt sich am wenigsten -->
             <g class="ebene ebene--fern" data-tiefe="0.25">

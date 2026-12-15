@@ -829,8 +829,6 @@
      und Scrollen, dadurch entsteht Tiefe. Keine Bibliothek.
      ================================================================== */
   .szene-wachstum{
-    --szene-hell:        #FAFAF9;
-    --szene-dunkel:      #E4E2DE;
     --szene-dunst:       #D9D5CE;
     --szene-kopf:        #E9E5DE;
     --szene-kante:       #B9B3A8;
@@ -848,7 +846,6 @@
     --szene-topf-glanz:  #E8A77C;
     --szene-erde:        #3A332B;
     --szene-schatten:    #0A0A0A;
-    --px:0px; --py:0px; --scroll:0px;
     position:relative;
     isolation:isolate;
   }
@@ -857,77 +854,47 @@
   .szene-wachstum{ overflow:visible; }
   .ueberuns-bild, .angebot-bild, .bilderband figure:has(.szene-wachstum){ overflow:visible; }
 
-  /* Ebenen: je naeher, desto staerker die Verschiebung */
-  .ebene{ transition:transform .5s cubic-bezier(.22,1,.36,1); }
-  .ebene--fern { --f:.22; }
-  .ebene--mitte{ --f:.55; }
-  .ebene--nah  { --f:1;   }
-  .ebene{
-    transform:translate(calc(var(--px) * var(--f)),
-                        calc(var(--py) * var(--f) + var(--scroll) * var(--f) * .25));
-  }
+  /* Die drei Ebenen trugen bis Runde 15 eine Verschiebung nach Zeiger und
+     Scrollposition. Zeigereffekte stehen auf der Verbotsliste (Runde 16,
+     3.13), das Skript dazu ist weg. Die Gruppen bleiben, weil sie die
+     Zeichnung gliedern. */
 
-  /* Die Krone wiegt sich, als stuende der Baum im Luftzug */
-  .krone{
-    transform-box:fill-box; transform-origin:50% 100%;
-    animation:szeneWiegen 11s ease-in-out infinite alternate;
-  }
-  @keyframes szeneWiegen{
-    from{ transform:rotate(-.7deg); }
-    to  { transform:rotate(.7deg); }
-  }
-
-  /* --- Schmetterlinge --- */
-  /* Die Lage jedes Schmetterlings. Stand bis Runde 15 als style-Attribut
-     am <g>; die fuenf Falter sind auf allen drei Seiten dieselben. */
-  .falter[data-falter="1"]{ --x:300px; --y:150px; --s:1.05; --dreh:-18deg; --dauer:5.2s;  --verzug:0.0s; --weite:14px;  --hoehe:-10px; }
-  .falter[data-falter="2"]{ --x:372px; --y:128px; --s:0.88; --dreh:12deg;  --dauer:6.1s;  --verzug:0.7s; --weite:10px;  --hoehe:-8px; }
-  .falter[data-falter="3"]{ --x:430px; --y:196px; --s:1.2;  --dreh:-8deg;  --dauer:13.0s; --verzug:0.0s; --weite:360px; --hoehe:-300px; }
-  .falter[data-falter="4"]{ --x:452px; --y:150px; --s:0.92; --dreh:-22deg; --dauer:16.0s; --verzug:2.6s; --weite:330px; --hoehe:-270px; }
-  .falter[data-falter="5"]{ --x:408px; --y:112px; --s:0.76; --dreh:-14deg; --dauer:18.5s; --verzug:5.2s; --weite:300px; --hoehe:-250px; }
+  /* --- Schmetterlinge ---
+     Die Lage jedes Schmetterlings. Stand bis Runde 15 als style-Attribut
+     am <g>; die fuenf Falter sind auf allen drei Seiten dieselben. Sie
+     flogen in Dauerschleife aus dem Bild. Jetzt steigen sie genau einmal
+     auf, an die Scrollposition gebunden, 24 px weit. */
+  .falter[data-falter="1"]{ --x:300px; --y:150px; --s:1.05; --dreh:-18deg; --ab:15%; --bis:48%; }
+  .falter[data-falter="2"]{ --x:372px; --y:128px; --s:0.88; --dreh:12deg;  --ab:22%; --bis:55%; }
+  .falter[data-falter="3"]{ --x:430px; --y:196px; --s:1.2;  --dreh:-8deg;  --ab:18%; --bis:52%; }
+  .falter[data-falter="4"]{ --x:452px; --y:150px; --s:0.92; --dreh:-22deg; --ab:26%; --bis:60%; }
+  .falter[data-falter="5"]{ --x:408px; --y:112px; --s:0.76; --dreh:-14deg; --ab:30%; --bis:64%; }
   .falter{
     transform:translate(var(--x), var(--y)) rotate(var(--dreh)) scale(var(--s));
-    animation:szeneFlug var(--dauer) var(--verzug) ease-in-out infinite alternate;
   }
-  /* Die drei in der Krone flattern auf der Stelle. Die sechs anderen steigen
-     auf, ziehen aus dem Bild und beginnen von vorn — ohne sichtbaren Sprung,
-     weil sie am Anfang und am Ende durchsichtig sind. */
-  .falter-gruppe--fliegend .falter{
-    animation:szeneDavon var(--dauer) var(--verzug) linear infinite;
+  /* Scroll-gebunden, deshalb als Einzeleigenschaften: der Minifizierer
+     faltet die Kurzform mit animation-timeline falsch zusammen. Ohne
+     view()-Zeitleiste und ohne Klasse .bewegt sitzen die Falter still an
+     ihrem Platz — die Zeichnung ist vollstaendig. */
+  @supports (animation-timeline:view()){
+    html.bewegt .falter-flug{
+      animation-name:falterAuf;
+      animation-duration:1ms;
+      animation-timing-function:linear;
+      animation-fill-mode:both;
+      animation-timeline:view();
+      animation-range-start:entry var(--ab);
+      animation-range-end:cover var(--bis);
+    }
   }
-  @keyframes szeneDavon{
-    0%  { transform:translate(var(--x), var(--y))
-                   rotate(var(--dreh)) scale(var(--s)); opacity:0; }
-    10% { opacity:1; }
-    72% { opacity:1; }
-    100%{ transform:translate(calc(var(--x) + var(--weite)), calc(var(--y) + var(--hoehe)))
-                   rotate(calc(var(--dreh) - 20deg)) scale(calc(var(--s) * .82)); opacity:0; }
-  }
-  @keyframes szeneFlug{
-    from{ transform:translate(var(--x), var(--y))
-                    rotate(var(--dreh)) scale(var(--s)); }
-    to  { transform:translate(calc(var(--x) + var(--weite)), calc(var(--y) + var(--hoehe)))
-                    rotate(calc(var(--dreh) - 14deg)) scale(var(--s)); }
+  @keyframes falterAuf{
+    from{ transform:translateY(0); }
+    to  { transform:translateY(-24px); }
   }
   .fluegel{ fill:var(--szene-blatt); transform-box:fill-box; }
-  .fluegel--l{ transform-origin:100% 50%; animation:szeneSchlag .42s ease-in-out infinite alternate; }
-  .fluegel--r{ transform-origin:0% 50%;   animation:szeneSchlag .42s ease-in-out infinite alternate; }
   .falter--mittel .fluegel{ fill:var(--szene-blatt-hell); }
   .falter--fern   .fluegel{ fill:var(--szene-blatt-hell); opacity:.62; }
-  .falter--fern   .fluegel--l,
-  .falter--fern   .fluegel--r{ animation-duration:.56s; }
-  .falter--mittel .fluegel--l,
-  .falter--mittel .fluegel--r{ animation-duration:.48s; }
-  @keyframes szeneSchlag{
-    from{ transform:scaleX(1); }
-    to  { transform:scaleX(.28); }
-  }
   .falter-leib{ stroke:var(--szene-stamm); stroke-width:2.4; stroke-linecap:round; }
-
-  @media (prefers-reduced-motion:reduce){
-    .krone, .falter, .fluegel--l, .fluegel--r{ animation:none; }
-    .ebene{ transition:none; transform:none; }
-  }
 
   /* ---------- Querverweis auf eine verwandte Seite ---------------
      Hiess .hrt-hinweis-block / .hrt-querverweis, als es den Verweis nur

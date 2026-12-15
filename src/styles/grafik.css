@@ -23,6 +23,11 @@
 
   /* ==================================================================
      Index — Zeilen statt Karten (C3)
+
+     Die Regeln sprechen li.index-zeile an, nicht .index-zeile: in der
+     alten Fassung aus Runde 15 traegt das <a> diese Klasse. Solange
+     noch nicht jede Seite umgebaut ist, stehen beide Fassungen
+     nebeneinander, ohne sich doppelte Haarlinien zu geben.
      ================================================================== */
   .index{
     list-style:none; margin:0; padding:0;
@@ -30,8 +35,24 @@
        nach dem Bildschirm. In einer halben Spalte bleibt sie schmal. */
     container-type:inline-size; container-name:index;
   }
-  .index-zeile{ border-block-start:1px solid var(--line); }
-  .index-zeile:last-child{ border-block-end:1px solid var(--line); }
+  /* Die Runde-15-Fassung legt .index-zeile selbst als dreispaltiges
+     Raster an — dort traegt das <a> die Klasse. Hier ist es das <li>.
+     Ohne diese Ruecksetzung sitzt das ganze Feld in der ersten Spalte
+     jenes Rasters, und Beschreibung und Preis ueberlappen sich (genau
+     der Befund 2.1, den wir beheben wollen). Faellt mit den letzten
+     alten Index-Listen weg (P7). */
+  .index:has(li.index-zeile){ border-block-start:0; }
+  .index > li.index-zeile{
+    display:block; padding:0; margin-inline:0; background:none;
+    border-block-end:0;
+    border-block-start:1px solid var(--line);
+  }
+  .index > li.index-zeile:last-child{ border-block-end:1px solid var(--line); }
+  /* Der Pfeil steht hier in einem Flexfeld, nicht in einer Rasterspalte. */
+  .index-feld .index-pfeil{
+    grid-column:auto; justify-self:auto; align-self:auto;
+    width:1em; height:1em; flex:none;
+  }
 
   .index-feld{
     display:grid; gap:4px var(--s3);
@@ -49,7 +70,6 @@
   .index-angabe{
     grid-area:angabe;
     display:flex; align-items:baseline; gap:10px; justify-content:flex-end;
-    white-space:nowrap;
   }
 
   .index-dach{
@@ -61,7 +81,10 @@
     text-wrap:balance;
   }
   p.index-name{ font-size:1.0625rem; }
-  .index-wert{ font-variant-numeric:tabular-nums; color:var(--ink-soft); font-size:.95rem; }
+  .index-wert{
+    font-variant-numeric:tabular-nums; color:var(--ink-soft); font-size:.95rem;
+    text-align:end; text-wrap:balance;
+  }
   .index-pfeil{
     color:var(--ink-soft);
     transition:transform .18s var(--bew-kurve), color .18s var(--bew-kurve);
@@ -72,7 +95,7 @@
      Preis auf der Startseite (Befund 2.1). */
   @container index (min-width:640px){
     .index-feld{
-      grid-template-columns:minmax(0, 4fr) minmax(0, 6fr) minmax(18ch, 2fr);
+      grid-template-columns:minmax(0, 4fr) minmax(0, 5fr) minmax(22ch, 3fr);
       grid-template-areas:'titel satz angabe';
       align-items:baseline;
       padding-block:var(--s3);
@@ -82,7 +105,7 @@
   @supports not (container-type: inline-size){
     @media (min-width:720px){
       .index-feld{
-        grid-template-columns:minmax(0, 4fr) minmax(0, 6fr) minmax(18ch, 2fr);
+        grid-template-columns:minmax(0, 4fr) minmax(0, 5fr) minmax(22ch, 3fr);
         grid-template-areas:'titel satz angabe';
         align-items:baseline;
       }
@@ -91,14 +114,14 @@
 
   a.index-feld:hover .index-pfeil,
   a.index-feld:focus-visible .index-pfeil{ transform:translateX(4px); color:var(--copper-dim); }
-  .index-zeile:has(a.index-feld:hover),
-  .index-zeile:has(a.index-feld:focus-visible){ border-block-start-color:var(--copper); }
+  li.index-zeile:has(a.index-feld:hover),
+  li.index-zeile:has(a.index-feld:focus-visible){ border-block-start-color:var(--copper); }
   .index-zeile:last-child:has(a.index-feld:hover),
   .index-zeile:last-child:has(a.index-feld:focus-visible){ border-block-end-color:var(--copper); }
   a.index-feld:hover .index-name{ color:var(--copper-dim); }
 
   /* Auf dunklem Grund. */
-  .on-dark .index-zeile{ border-color:var(--line-dark); }
+  .on-dark li.index-zeile{ border-color:var(--line-dark); }
   .on-dark .index-satz, .on-dark .index-wert, .on-dark .index-dach{ color:rgba(245,245,244,.78); }
 
   /* ==================================================================

@@ -9,8 +9,14 @@
      rechts, Haarlinie dazwischen.
      ================================================================== */
 
-  /* ---------- Fakten neben dem Haltungstext ----------------------- */
-  .ueber-fakten{ grid-template-columns:minmax(0,1fr); }
+  /* ---------- Zeitlinie und Haltungstext --------------------------
+     Bis Runde 15 stand rechts neben dem Text ein 2x2-Raster aus vier
+     umrandeten Kaesten („2023", „seit 2001", „über 20 Jahre",
+     „5 Bereiche"). Zwei davon widersprachen anderen Seiten. Jetzt
+     dieselben Jahre als Chronik ueber die volle Breite, darunter der
+     Text in einer Lesespalte.                                          */
+  .ueber-chronik{ margin-bottom:var(--s6); }
+  .ueber-prose{ max-width:65ch; }
 
   /* ---------- Team als Akte --------------------------------------- */
   .person-akte{
@@ -34,6 +40,9 @@
   .person-rolle{ margin:4px 0 var(--s3); font-size:.92rem; color:var(--copper-dim); font-weight:600; }
   .person-akte-text p{ max-width:62ch; line-height:1.65; margin:0 0 var(--s3); }
   .person-akte .spaltenliste{ margin-top:var(--s2); }
+  /* Bis sechs Eintraege stehen die Qualifikationen als Satz, darueber
+     als aufklappbare Liste (Masterprompt Runde 16, P2). */
+  .person-quali-satz{ color:var(--ink-soft); }
   .person-quali summary{
     cursor:pointer; padding:10px 0; font-size:.92rem; font-weight:600;
     border-top:1px solid var(--line-2);
@@ -45,6 +54,20 @@
     .person-foto{ max-width:220px; }
   }
 
+  /* ---------- Weitere im Team -------------------------------------
+     Kim Schulz und Michele Morell haben kein Foto. Eine Akte mit leerer
+     Bildspalte sieht aus wie ein Fehler, deshalb stehen beide als
+     kompakte Index-Zeilen (Masterprompt Runde 16, P2). Sobald Fotos da
+     sind, werden daraus wieder Akten — Frage F-7 in OFFEN.md.          */
+  .person-weitere{
+    margin-top:var(--s5); padding-top:var(--s5);
+    border-top:1px solid var(--line);
+  }
+  .person-weitere h3{
+    margin:0 0 var(--s3);
+    font-size:clamp(1.05rem,1.9vw,1.3rem); font-weight:600;
+  }
+
   /* ---------- Netzwerk -------------------------------------------- */
   .ueber-netzwerk{
     margin-top:var(--s6); padding-top:var(--s5);
@@ -54,6 +77,7 @@
     margin:0 0 var(--s3); max-width:46ch;
     font-size:clamp(1.05rem,1.9vw,1.3rem); font-weight:600; line-height:1.4;
   }
+  .ueber-netzwerk-satz{ max-width:62ch; line-height:1.65; color:var(--ink-soft); }
 
   /* ---------- Stimmen --------------------------------------------- */
   .ueber-stimmen{ position:relative; }
@@ -65,10 +89,14 @@
     border-top:1px solid var(--line-dark);
     font-size:.88rem; color:rgba(245,245,244,.7);
   }
+  /* Drei Zitate untereinander, das laengste gross (Runde 16, P2). Die
+     zweispaltige Fassung von Runde 15 liess das lange Zitat schrumpfen
+     und das kurze wirken wie ein Lueckenfueller. */
+  .ueber-stimmen-reihe .stimme--gross blockquote{
+    font-size:clamp(1.3rem,2.8vw,2rem); line-height:1.3; max-width:24ch;
+  }
   @media (min-width:1000px){
-    .ueber-stimmen-reihe{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .ueber-stimmen-reihe .stimme + .stimme{ padding-top:0; border-top:0; }
-    .ueber-stimmen-reihe .stimme:first-child{ grid-column:1 / -1; }
+    .ueber-stimmen-reihe .stimme--gross blockquote{ max-width:28ch; }
   }
 
   /* ---------- Schluss --------------------------------------------- */

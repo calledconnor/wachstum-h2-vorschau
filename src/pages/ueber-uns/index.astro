@@ -1,6 +1,9 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
+import Chronik from '../../components/grafik/Chronik.astro';
+import Index from '../../components/grafik/Index.astro';
+import fakten from '../../data/fakten.json';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"AboutPage\",\n  \"name\": \"Über uns – Wachstum²\",\n  \"url\": \"https://wachstum-hoch-zwei.de/ueber-uns/\",\n  \"mainEntity\": {\n    \"@type\": \"Organization\",\n    \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\",\n    \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n    \"url\": \"https://wachstum-hoch-zwei.de/\",\n    \"email\": \"info@wachstum-h2.de\",\n    \"telephone\": \"+4943311340064\",\n    \"foundingDate\": \"2023\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"streetAddress\": \"Fehmarnstraße 16\",\n      \"postalCode\": \"24782\",\n      \"addressLocality\": \"Büdelsdorf\",\n      \"addressCountry\": \"DE\"\n    },\n    \"founder\": {\n      \"@type\": \"Person\",\n      \"name\": \"Nils Hadenfeld\"\n    },\n    \"member\": [\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Nils Hadenfeld\",\n        \"jobTitle\": \"Inhaber & Fachbereichsleitung Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Henrik Bornhöft\",\n        \"jobTitle\": \"Fachbereichsleitung Wh2-next level\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Barbara Nissen\",\n        \"jobTitle\": \"Controlling & Wh2-selfness\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Kim Schulz\",\n        \"jobTitle\": \"Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Michèle Morell\",\n        \"jobTitle\": \"wh2-defence\"\n      }\n    ]\n  }\n}",
@@ -36,8 +39,8 @@ const strukturdaten = [
 
   <section class="ueber-haltung">
     <div class="wrap">
-      <div class="split split--7-5 split--oben">
-        <div class="prose">
+      <Chronik punkte={fakten.chronik} beschriftung="Von 2001 bis heute" klasse="ueber-chronik" />
+      <div class="prose ueber-prose">
           <p>So haben wir es uns zum Ziel gesetzt, Kinder und Jugendliche, Eltern,
             pädagogische Fachkräfte und Unternehmer*innen in ihrer Resilienz,
             Selbstbehauptung und Handlungskompetenz zu stärken.</p>
@@ -54,13 +57,6 @@ const strukturdaten = [
             Dozent*innen, Trainer*innen und Berater*innen vertreten und bieten unsere
             Präsenzangebote in ganz Schleswig-Holstein und auch über die Landesgrenze
             hinaus an.</p>
-        </div>
-        <dl class="fakten ueber-fakten">
-          <div><dt>2023</dt><dd>gegründet in Büdelsdorf</dd></div>
-          <div><dt>seit 2001</dt><dd>Nils Hadenfeld als Trainer tätig</dd></div>
-          <div><dt>über 20 Jahre</dt><dd>Gewaltprävention, Kampfkunst, psychosoziale Arbeit</dd></div>
-          <div><dt>5 Bereiche</dt><dd>Gewaltprävention, coaching, selfness, defence, next level</dd></div>
-        </dl>
       </div>
     </div>
   </section>
@@ -78,14 +74,9 @@ const strukturdaten = [
         <p class="person-rolle">Inhaber &amp; Fachbereichsleitung Wh2-defence</p>
         <p>…ist selbstständiger Trainer und Ausbilder mit 25 Jahren Berufserfahrung. Seit 2001 ist er als Trainer tätig und arbeitet in den Bereichen Selbstbehauptung, Körpersprache und Persönlichkeitsentwicklung.</p>
         <p>Er verfolgt einen generationsübergreifenden Ansatz: praxisnah, verantwortungsbewusst und auf nachhaltige Entwicklung ausgerichtet.</p>
-        <ul class="spaltenliste">
-          <li>Kampfkunst-Ausbilder</li>
-          <li>Gewaltpräventionslehrer</li>
-          <li>Dozent für Selbstbehauptung &amp; Resilienz</li>
-          <li>Sport- und Fitnesskaufmann</li>
-          <li>Lizenzierter Fitnesstrainer des DSSV</li>
-          <li>Fachpädagoge für Konfliktkommunikation</li>
-        </ul>
+        <p class="person-quali-satz">Kampfkunst-Ausbilder, Gewaltpräventionslehrer, Dozent für
+          Selbstbehauptung und Resilienz, Sport- und Fitnesskaufmann, lizenzierter
+          Fitnesstrainer des DSSV, Fachpädagoge für Konfliktkommunikation.</p>
       </div>
     </article>
     <article class="person-akte">
@@ -119,47 +110,30 @@ const strukturdaten = [
         <p class="person-rolle">Controlling &amp; Wh2-selfness</p>
         <p>…ist Mutter von zwei Söhnen und war bereits in diversen Branchen, darunter Marketing, Qualitätsmanagement, Verwaltung und kulturelle Kinder- und Jugendbildung tätig.</p>
         <p>Vor über 20 Jahren führte sie der Weg zum Yoga. Sofort war ihr klar, dass dies von nun an ihr Leben begleiten würde. Seit 2009 ist sie zertifizierte Yogalehrerin und bietet neben Yoga-Kursen als zertifizierte Klangtherapeutin auch Klangschalen-Meditationen, -Reisen und -Massagen an.</p>
-        <ul class="spaltenliste">
-          <li>Bürokauffrau</li>
-          <li>Qualitätsmanagementbeauftragte</li>
-          <li>Yoga-Lehrerin</li>
-          <li>Klangtherapeutin</li>
-        </ul>
+        <p class="person-quali-satz">Bürokauffrau, Qualitätsmanagementbeauftragte,
+          Yoga-Lehrerin, Klangtherapeutin.</p>
       </div>
     </article>
-    <article class="person-akte">
-      <div class="person-akte-text">
-        <h3>Kim Schulz</h3>
-        <p class="person-rolle">Wh2-defence</p>
-
-        <ul class="spaltenliste">
-          <li>Wh2-Defence Trainer für Kinder und Jugendliche</li>
-          <li>Auszubildender zum Sport- und Fitnesskaufmann</li>
-        </ul>
-      </div>
-    </article>
-    <article class="person-akte">
-      <div class="person-akte-text">
-        <h3>Michèle Morell</h3>
-        <p class="person-rolle">wh2-defence</p>
-
-        <ul class="spaltenliste">
-          <li>Kursleitung für Muay Thai für Kinder, Jugendliche &amp; Frauen</li>
-        </ul>
-      </div>
-    </article>
+    <div class="person-weitere">
+      <h3>Außerdem im Trainerteam</h3>
+      <Index beschriftung="Weitere Trainerinnen und Trainer" zeilen={[
+        {
+          titel: 'Kim Schulz',
+          dach: 'Wh2-defence',
+          satz: 'Wh2-Defence Trainer für Kinder und Jugendliche, Auszubildender zum Sport- und Fitnesskaufmann.',
+        },
+        {
+          titel: 'Michèle Morell',
+          dach: 'wh2-defence',
+          satz: 'Kursleitung für Muay Thai für Kinder, Jugendliche und Frauen.',
+        },
+      ]} />
+    </div>
       <div class="ueber-netzwerk">
         <h3>Unser multiprofessionelles Netzwerk umfasst Trainer*innen und Dozent*innen aus den Bereichen</h3>
-        <ul class="spaltenliste spaltenliste--3">
-          <li>Traumapädagogik</li>
-          <li>Ergotherapie</li>
-          <li>Fitnesstraining</li>
-          <li>Ernährungsberatung</li>
-          <li>Systemik</li>
-          <li>Neue Autorität</li>
-          <li>verschiedene Kampfkünste</li>
-          <li>u.v.m.</li>
-        </ul>
+        <p class="ueber-netzwerk-satz">Traumapädagogik, Ergotherapie, Fitnesstraining,
+          Ernährungsberatung, Systemik, Neue Autorität, verschiedene Kampfkünste
+          und mehr.</p>
       </div>
     </div>
   </section>
@@ -175,7 +149,7 @@ const strukturdaten = [
         <blockquote>„Dank der Kooperation zwischen WH2 und dem IBAF wird das wichtige Thema der systemischen Gewaltprävention durch die vielfältigen Kompetenzen, die das Team von WH2 mitbringt, Fachkräften der EGH mit Begeisterung und Praxisnähe zugänglich gemacht."</blockquote>
         <figcaption><b>Maike Förster &amp; Dr. Lena Steidtmann</b>IBAF (Institut für berufliche Aus- und Fortbildung) – Fachbereich Sonderpädagogik</figcaption>
       </figure>
-      <figure class="stimme">
+      <figure class="stimme stimme--gross">
         <blockquote>„Durch die ausdrucksstarke und praxisbezogene Gestaltung der Gewaltschutz-Fortbildung konnten alle Teilnehmer*innen – Nutzer*innen sowie Mitarbeiter*innen – neue Handlungsoptionen für Krisenkommunikation erlernen. Sie konnten sich mit interessanten Sichtweisen auf gewaltvolles Handeln aus der Systemik auseinandersetzen und Erfahrungen aus ihrem Lebens- und Arbeitsalltag zur Diskussion und Betrachtung einbringen. Vielen Dank und gerne wieder."</blockquote>
         <figcaption><b>Julia Hillerkuß &amp; Tim Reininghaus</b>Koordination Gewaltschutz, Brücke Flensburg gGmbH</figcaption>
       </figure>

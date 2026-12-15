@@ -171,9 +171,10 @@
      Qualifikationsliste misst 1215 px, der Fliesstext 841, die Szene 414.
 
 
-  /* ---------- Faktenleiste ---------------------------------------- */
-  .start-fakten{ padding-block:0; }
-  .start-fakten .fakten dt{ font-size:clamp(1.25rem,2.4vw,1.85rem); }
+  /* ---------- Zeitlinie -------------------------------------------
+     Stand bis Runde 15 als Reihe umrandeter Kaesten mit grossen Zahlen.
+     Jetzt die Chronik-Komponente, die dieselben Jahre als Linie zeigt.  */
+  .start-chronik{ padding-block:0; }
 
   /* ---------- Im Fokus -------------------------------------------- */
   .start-fokus-gross{ margin-bottom:var(--s6); }
@@ -198,33 +199,11 @@
   }
 
   /* ---------- Vier Bereiche ---------------------------------------
-     Die Markenlogos sind dunkel auf weissem, deckendem Grund. Sie
-     stehen deshalb auf hellen Flaechen, getrennt durch Haarlinien —
-     kein Kartenrahmen, kein Hintergrundfoto.                          */
-  .start-marken{
-    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:1px; background:var(--line); border:1px solid var(--line);
-  }
-  .start-marke{
-    background:#fff;
-    display:grid; grid-template-rows:auto 1fr auto; gap:var(--s3);
-    padding:clamp(22px,2.8vw,36px);
-  }
-  .start-marke-logo{
-    width:clamp(150px,18vw,220px); height:auto; display:block;
-    margin:0 0 var(--s1);
-  }
-  .start-marke p{ margin:0; line-height:1.6; color:var(--ink-soft); }
-  .start-marke-link{ margin:0; }
-  .start-marke-link a{
-    display:inline-flex; align-items:center; gap:8px;
-    font-weight:600; color:var(--copper-dim);
-  }
-  .start-marke-link a:hover{ color:var(--ink); }
-  .start-marke-link .index-pfeil{ position:static; }
-  @media (max-width:760px){
-    .start-marken{ grid-template-columns:minmax(0,1fr); }
-  }
+     Die vier Bereiche stehen jetzt in der Bereiche-Komponente: Zeilen
+     mit Haarlinie, Logo links, Text rechts. Die Kartenregeln von
+     Runde 15 (.start-marke mit Rahmen und weisser Flaeche) sind weg,
+     gleich grosse umrandete Kaesten stehen auf der Verbotsliste (3.1). */
+  .start-marken{ margin-top:var(--s5); }
 
   /* ---------- Ueber uns kurz --------------------------------------- */
   .start-ueberuns-link{ margin:var(--s5) 0 0; }
