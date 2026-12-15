@@ -53,6 +53,13 @@
     position:absolute; inset:0; width:100%; height:100%;
     fill:none; overflow:visible;
   }
+  /* Umfang jedes Rings, fuer das Zeichnen per stroke-dashoffset.
+     Stand bis Runde 15 als style-Attribut am <circle>. */
+  .hrt-ring[data-ring="0"]{ --i:0; --umfang:741.4; }
+  .hrt-ring[data-ring="1"]{ --i:1; --umfang:942.5; }
+  .hrt-ring[data-ring="2"]{ --i:2; --umfang:1168.7; }
+  .hrt-ring[data-ring="3"]{ --i:3; --umfang:1432.6; }
+  .hrt-ring[data-ring="4"]{ --i:4; --umfang:1721.6; }
   .hrt-ring{
     stroke:var(--copper);
     stroke-width:1;

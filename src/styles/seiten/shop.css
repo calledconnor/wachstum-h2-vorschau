@@ -91,7 +91,11 @@
   /* Der waagerecht scrollbare Tabellenrahmen ist ein <section>, damit er mit
      der Tastatur erreichbar ist. Die Grundregel fuer section setzt Innenabstand,
      den dieser Rahmen nicht haben darf. */
-  .shop-compare .scroll{ overflow-x:auto; padding:0; }
+  /* contain:paint haelt die breite Tabelle wirklich im Rahmen. Ohne das
+     rechnet der Browser ihre Breite in die Scrollflaeche der ganzen
+     Seite ein, obwohl der Rahmen schon scrollt - daher das waagerechte
+     Scrollen auf /shop/ bei 375 und 390 px. */
+  .shop-compare .scroll{ overflow-x:auto; padding:0; contain:paint; }
   .shop-compare table{ width:100%; min-width:520px; border-collapse:collapse; }
   .shop-compare th, .shop-compare td{ padding:12px var(--s3); border-bottom:1px solid var(--line-2);
     text-align:center; font-size:.92rem; }
@@ -182,14 +186,17 @@
       -webkit-overflow-scrolling:touch;
       scrollbar-width:none;
       padding-bottom:var(--s2);
-      margin-right:calc(var(--s3) * -1);
+      /* Der Streifen laeuft bis an den Fensterrand. Der negative Rand
+         muss genau dem Seitenrand entsprechen, sonst steht die Seite
+         vier Pixel ueber - das war bei 375 px der Fall. */
+      margin-right:calc(var(--rand) * -1);
     }
     .shop-starter::-webkit-scrollbar{ display:none; }
     .shop-starter > li{
       flex:0 0 78%;
       scroll-snap-align:start;
     }
-    .shop-starter > li:last-child{ margin-right:var(--s3); }
+    .shop-starter > li:last-child{ margin-right:var(--rand); }
     /* Hinweis, dass sich hier wischen laesst */
     .shop-swipe-hint{ display:flex; }
   }

@@ -25,7 +25,7 @@ const strukturdaten = [
     <img src="/assets/bilder/akademie-halle.webp" alt="" width="1024" height="683" decoding="async" fetchpriority="high" srcset="/assets/bilder/akademie-halle-480.webp 480w, /assets/bilder/akademie-halle-800.webp 800w, /assets/bilder/akademie-halle.webp 1024w" sizes="100vw">
   </div>
   <div class="wrap hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon" style="width:.7em;height:.7em"><use href="#i-chevron"/></svg> Kontakt</div>
+    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> Kontakt</div>
     <span class="eyebrow">Wir sind für dich da</span>
     <h1>Kontakt</h1>
     <p class="slogan">Ob Probetraining, Beratungsanfrage oder Fortbildungskonzept: schreib uns kurz, wir melden uns.</p>
@@ -66,7 +66,7 @@ const strukturdaten = [
 
       <div class="reveal">
         <form id="kontakt-form" data-formular="mailto" data-erfolg="#kontakt-form-success" data-ziel="info@wachstum-h2.de" data-betreff="Nachricht über die Webseite" action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
-          <div class="field-row" style="margin-bottom:var(--s3);">
+          <div class="field-row abstand-unten-3">
             <div class="field-group">
               <label for="name">Name</label>
               <input class="field-input" type="text" id="name" name="name" required>
@@ -76,7 +76,7 @@ const strukturdaten = [
               <input class="field-input" type="email" id="email" name="email" required>
             </div>
           </div>
-          <div class="field-group" style="margin-bottom:var(--s3);">
+          <div class="field-group abstand-unten-3">
             <label for="betreff">Worum geht es?</label>
             <select class="field-input" id="betreff" name="betreff">
               <option>Kostenloses Probetraining</option>
@@ -86,18 +86,18 @@ const strukturdaten = [
               <option>Sonstiges</option>
             </select>
           </div>
-          <div class="field-group" style="margin-bottom:var(--s3);">
+          <div class="field-group abstand-unten-3">
             <label for="nachricht">Nachricht</label>
             <textarea class="field-input" id="nachricht" name="nachricht" required></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-block" data-track="cta_kontakt_absenden">Nachricht senden <svg class="icon"><use href="#i-arrow"/></svg></button>
           <p class="form-note" id="kontakt-form-note">Der Knopf öffnet dein Mailprogramm mit der fertigen Nachricht an info@wachstum-h2.de. Es wird kein Formulardienst eingeschaltet.</p>
         </form>
-        <div class="shop-note reveal" id="kontakt-form-success" style="display:none; margin-top:var(--s3);">
+        <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-success">
           <svg class="icon"><use href="#i-check"/></svg>
           <span>Fast geschafft: Dein Mailprogramm ist geöffnet und die Nachricht steht fertig darin. Schick sie ab, dann melden wir uns in der Regel innerhalb von 1–2 Werktagen.</span>
         </div>
-        <div class="shop-note reveal" id="kontakt-form-error" style="display:none; margin-top:var(--s3);">
+        <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-error">
           <svg class="icon"><use href="#i-close"/></svg>
           <span>Da ist etwas schiefgelaufen. Schreib uns stattdessen direkt an <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a>.</span>
         </div>

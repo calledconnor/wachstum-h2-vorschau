@@ -272,8 +272,48 @@ Das Formular waehlt daraus den Betreff vor; es gibt noch keine Seite
 
 „Zurueck nach oben" ist 40 x 40 px, sitzt 16 px vom Rand, erscheint erst
 nach zwei Bildschirmhoehen und verschwindet wieder, sobald der
-Seitenfuss im Bild ist. Auf breiten Bildschirmen steht er neben der
-Inhaltsspalte. Damit liegt er nie ueber Text oder Links.
+Seitenfuss im Bild ist.
+
+Er schwebt aber nur dort, wo neben der Inhaltsspalte Platz fuer ihn ist.
+40 px Knopf plus 16 px Abstand brauchen 56 px freien Rand; den gibt es
+ab 1120 px Fensterbreite, weil `--rand` dort 5vw = 56 px erreicht.
+Darunter — also auf Handy und Tablet — gaebe es keinen freien Rand: ein
+schwebender Knopf liegt da zwangslaeufig irgendwann ueber dem Text, und
+genau das war Befund 2.1 („liegt ueber Text und Links"). Dort gibt es
+ihn deshalb nicht. Stattdessen steht im Seitenfuss der Textlink „Nach
+oben" (`.foot-oben`, Ziel `#oben` am Seitenkopf). Der liegt ueber gar
+nichts und ist mit dem Daumen zu treffen.
+
+Das ist die eine bewusste Abweichung vom Masterprompt: dort steht „16 px
+Abstand am Handy" **und** „verdeckt nie Text". Beides gleichzeitig geht
+bei 390 px nicht, weil ein fest stehender Knopf keinen eigenen Streifen
+im Fenster bekommen kann. „Verdeckt nie Text" hat Vorrang, weil es der
+gemeldete Fehler war. Steht in `OFFEN.md`.
+
+### Nacharbeit: keine Inline-Stile mehr
+
+Die Layoutpruefung hat zwei echte Fehler gefunden, beide behoben:
+
+| Befund | Ursache | Behoben durch |
+|---|---|---|
+| /shop/ scrollt bei 375 und 390 px waagerecht (94–100 px) | Die Vergleichstabelle hat `min-width: 520px`. Ihr Rahmen scrollt zwar (`overflow-x: auto`), der Browser rechnet die Tabellenbreite trotzdem in die Scrollflaeche der ganzen Seite ein. | `contain: paint` am Rahmen |
+| /shop/ steht 4 px ueber | Der wischbare Streifen der Starterpakete zog sich mit `margin-right: -24px` an den Fensterrand, der Seitenrand ist seit B1 aber 20 px. | `margin-right: calc(var(--rand) * -1)` |
+
+Dabei fiel auf, dass `html-validate` 87 Fehler meldete: Inline-Stile aus
+Runde 15. Ein `style`-Attribut gewinnt gegen jede Regel, auch gegen die
+neuen Schichten — damit war nie zu sehen, woher ein Abstand kommt. Alle
+95 sind weg:
+
+| Was | Anzahl | Jetzt |
+|---|---|---|
+| `width:.7em;height:.7em` an den Chevrons im Brotkrumenpfad | 24 | stand schon seit Runde 15 wortgleich in `komponenten.css`, Attribut ersatzlos entfernt |
+| Abstaende `margin-top: var(--sN)` und Verwandte | 64 | Hilfsklassen `.abstand-3/4/5/6`, `.sec-grau`, `.zwei-spalten`, `.verborgen` usw. in der Schicht `hilfen` |
+| Lage der fuenf Schmetterlinge (`--x`, `--y`, `--dauer` …) | 15 | `data-falter="1"` bis `"5"`, Werte in `komponenten.css` |
+| Umfang der fuenf HRT-Ringe (`--umfang`) | 5 | `data-ring="0"` bis `"4"`, Werte in `seiten/hrt.css` |
+
+Gegengeprueft: an allen 34 Stellen mit `.abstand-*` steht derselbe
+Abstand in Pixeln wie vorher, `html-validate` meldet ueber alle 30
+Seiten 0 Fehler, im Build kommt kein `style`-Attribut mehr vor.
 
 ### Neue Pruefwerkzeuge
 

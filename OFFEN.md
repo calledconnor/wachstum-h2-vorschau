@@ -1,6 +1,6 @@
 # Offene Punkte
 
-Sortiert nach Zustaendigkeit. Stand: 2026-11-30.
+Sortiert nach Zustaendigkeit. Stand: 2026-12-15.
 
 ---
 
@@ -648,3 +648,86 @@ Mit Kompression steht die Startseite bei **99** statt 96 und erreicht
 LCP 2,1 s. Damit ist **E-13 gegenstandslos**: die geforderten 98 Punkte
 werden erreicht, sobald die Seite normal ausgeliefert wird. Der
 Kopfbereich bleibt unveraendert.
+
+---
+
+## F. Fragen und Entscheidungen aus Runde 16
+
+Die Fragen F-1 bis F-9 stehen so im Masterprompt Runde 16, Abschnitt 10.
+Keine davon ist geraten worden. Bis eine Antwort da ist, gilt die Angabe
+der Live-Seite; gibt es dort keine, steht die vorsichtigere Formulierung.
+
+### F-1 · Ueber 20 oder ueber 25 Jahre Erfahrung, und seit wann genau?
+Im Umlauf sind vier Angaben: „ueber 20 Jahre" (Startseite, Kasten),
+„seit 2001" (Startseite, Kasten), „25 Jahre" und „seit ueber 25 Jahren"
+(Nils' Entwuerfe). 2001 bis 2026 sind 25 Jahre, „ueber 20" ist also
+nicht falsch, aber zu wenig.
+
+**Vorlaeufig:** „seit 2001" als Jahreszahl, daneben keine Jahreszahl in
+Worten. Die Zeitlinie in Paket C zeigt 2001 als Punkt; damit rechnet der
+Leser selbst.
+
+### F-2 · Vier oder fuenf Bereiche?
+„Wofuer Wachstum² steht" zeigt vier (defence, selfness, coaching,
+next Level). An anderer Stelle ist von fuenf Bereichen die Rede.
+Gehoeren Kindertanz & Kinderyoga als fuenfter dazu, oder zaehlt das zu
+selfness?
+
+### F-3 · Kursraum 39 € je 60 Minuten oder 29 € pro Stunde?
+Die Live-Seite nennt 39 € je 60 Minuten, die Preisliste vom 11.12.2026
+nennt an einer Stelle 29 € pro Stunde.
+**Vorlaeufig:** 39 € je 60 Minuten (Live-Seite).
+
+### F-4 · Versand 6,90 € oder 5,90 €, und gilt „frei ab 59 €"?
+Der Shop nennt 6,90 €, Nils' Entwurf 5,90 € mit „versandkostenfrei ab
+59 €".
+**Vorlaeufig:** 6,90 €, ohne Freigrenze (Live-Shop).
+
+### F-5 · Hadenfeld oder Hadenfeldt?
+Beide Schreibweisen kommen vor. Im Impressum und auf der Live-Seite
+steht **Hadenfeld**, ohne t. So steht es ueberall auf der Vorschau.
+Bitte einmal bestaetigen — ein falsch geschriebener Nachname ist das
+Erste, was auffaellt.
+
+### F-6 · Anordnung der Raeume im Haus
+Fuer das Gebaeudemodell (P3) braucht es, welcher Raum auf welcher Etage
+liegt und ungefaehr wo. Eine Handskizze oder ein Foto des Flucht- und
+Rettungsplans im Hausflur reicht vollkommen.
+**Vorlaeufig:** eine plausible Anordnung, im Datensatz als
+`"lage_geprueft": false` gekennzeichnet.
+
+### F-7 · Fehlende Fotos
+Von Kim Schulz und Michèle Morell gibt es kein Portraet, von Nils keines
+fuer die HRT-Seite, und von Becher und Schluesselband keine
+Produktfotos. Leere Platzhalter („Portraetfoto folgt") sind in Runde 16
+verboten; die Betroffenen stehen deshalb als Textzeilen ohne Bildflaeche.
+Sobald Fotos da sind, werden daraus Zeilen mit Bild.
+
+### F-8 · Stimmt „Die meisten Teams fangen mit dem Videokurs an"?
+Der Satz stand als Empfehlungsbanner auf der HRT-Seite. Banner sind
+verboten, und ob er stimmt, weiss nur Nils.
+**Vorlaeufig:** Der Satz ist weg. Wenn er stimmt, kommt er als normaler
+Satz in den Fliesstext.
+
+### F-9 · Weitere Ferientermine 2027, und welches Angebot laeuft wann?
+Belegt sind Osterferien 30.03.–09.04.2027 und Sommerferien
+03.07.–14.08.2027. Herbst- und Weihnachtsferien fehlen. Ausserdem steht
+nirgends, welches der acht Angebote in welchen Ferien laeuft.
+**Vorlaeufig:** Das Jahresband (P5) zeigt nur die beiden belegten
+Zeitraeume.
+
+### F-10 · „Zurueck nach oben" gibt es auf dem Handy nicht mehr — Abweichung
+Der Masterprompt verlangt in B4 beides: „16 px Abstand am Handy" **und**
+„verdeckt nie Text". Bei 390 px geht nur eines von beiden. Ein fest
+stehender Knopf kann sich im Fenster keinen eigenen Streifen
+freihalten — wo er auch sitzt, irgendwann liegt er ueber einer Zeile.
+Die Layoutpruefung hat ihn auf neun von 29 Seiten ueber Text gefunden.
+
+**Gewaehlt:** „verdeckt nie Text" hat Vorrang, weil es der gemeldete
+Fehler aus 2.1 war. Der schwebende Knopf erscheint erst ab 1120 px
+Fensterbreite, wo der Seitenrand 56 px breit ist und ihn neben der
+Inhaltsspalte traegt. Auf Handy und Tablet steht stattdessen im
+Seitenfuss der Textlink „Nach oben".
+
+Wenn Nils oder Connor den schwebenden Knopf auch am Handy will, ist das
+eine Zeile CSS — dann liegt er aber wieder ueber Text.

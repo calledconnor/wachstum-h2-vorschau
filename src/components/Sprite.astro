@@ -14,4 +14,4 @@ const markup = ids
   .map((id) => `  <symbol id="${id}"${SYMBOLE[id].attr}>${SYMBOLE[id].inhalt}</symbol>`)
   .join('\n');
 ---
-<svg style="display:none" aria-hidden="true" set:html={'\n' + markup + '\n'} />
+<svg class="verborgen" aria-hidden="true" set:html={'\n' + markup + '\n'} />

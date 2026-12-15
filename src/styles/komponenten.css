@@ -395,6 +395,11 @@
   footer[aria-label="Seitenfuß"] .foot-social{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line-dark); border-radius:var(--radius); color:rgba(245,245,244,.82); transition:border-color .2s ease, color .2s ease; }
   footer[aria-label="Seitenfuß"] .foot-social:hover{ border-color:var(--copper-light); color:var(--copper-light); }
   .foot-social-row{ display:flex; gap:var(--s2); }
+  /* Der Weg nach oben fuer Handy und Tablet, wo der schwebende Knopf
+     ueber dem Text laege. Ab 1120 px uebernimmt wieder .nach-oben. */
+  footer[aria-label="Seitenfuß"] .foot-oben{ display:inline-flex; align-items:center; min-height:44px; color:rgba(245,245,244,.82); }
+  footer[aria-label="Seitenfuß"] .foot-oben:hover{ color:var(--copper-light); }
+  @media (min-width:1120px){ footer[aria-label="Seitenfuß"] .foot-oben{ display:none; } }
 
   /* ============================================================
      SHOP — Produktraster (Optik, keine Kauf-Funktion in Stufe 1)
@@ -871,6 +876,13 @@
   }
 
   /* --- Schmetterlinge --- */
+  /* Die Lage jedes Schmetterlings. Stand bis Runde 15 als style-Attribut
+     am <g>; die fuenf Falter sind auf allen drei Seiten dieselben. */
+  .falter[data-falter="1"]{ --x:300px; --y:150px; --s:1.05; --dreh:-18deg; --dauer:5.2s;  --verzug:0.0s; --weite:14px;  --hoehe:-10px; }
+  .falter[data-falter="2"]{ --x:372px; --y:128px; --s:0.88; --dreh:12deg;  --dauer:6.1s;  --verzug:0.7s; --weite:10px;  --hoehe:-8px; }
+  .falter[data-falter="3"]{ --x:430px; --y:196px; --s:1.2;  --dreh:-8deg;  --dauer:13.0s; --verzug:0.0s; --weite:360px; --hoehe:-300px; }
+  .falter[data-falter="4"]{ --x:452px; --y:150px; --s:0.92; --dreh:-22deg; --dauer:16.0s; --verzug:2.6s; --weite:330px; --hoehe:-270px; }
+  .falter[data-falter="5"]{ --x:408px; --y:112px; --s:0.76; --dreh:-14deg; --dauer:18.5s; --verzug:5.2s; --weite:300px; --hoehe:-250px; }
   .falter{
     transform:translate(var(--x), var(--y)) rotate(var(--dreh)) scale(var(--s));
     animation:szeneFlug var(--dauer) var(--verzug) ease-in-out infinite alternate;
@@ -1397,21 +1409,30 @@
 
   /* ---------- Zurück nach oben ----------------------------------------
      Runde 16 B4. 40 x 40 px, 16 px Abstand, kein Schatten - eine
-     Haarlinie reicht. Auf breiten Bildschirmen steht der Knopf neben
-     der Inhaltsspalte, nicht darauf. Er erscheint erst nach zwei
-     Bildschirmhoehen und verschwindet, sobald der Seitenfuss kommt;
-     darum liegt er nie ueber Text oder Links. */
+     Haarlinie reicht. Er erscheint erst nach zwei Bildschirmhoehen und
+     verschwindet, sobald der Seitenfuss kommt.
+
+     Der Knopf schwebt nur dort, wo neben der Inhaltsspalte Platz fuer
+     ihn ist: 40 px Knopf plus 16 px Abstand brauchen 56 px freien Rand,
+     den gibt es ab 1120 px Fensterbreite (--rand ist dort 5vw = 56 px).
+     Darunter, also auf Handy und Tablet, wuerde er zwangslaeufig ueber
+     dem Text liegen - genau der Befund 2.1. Dort gibt es ihn deshalb
+     nicht; stattdessen steht im Seitenfuss der Textlink "Nach oben"
+     (.foot-oben), und der liegt ueber gar nichts. */
   .nach-oben{
     position:fixed; z-index:50;
     inset-block-end:16px;
     inset-inline-end:max(16px, calc((100vw - var(--max)) / 2 - 56px));
-    width:40px; height:40px; display:grid; place-items:center; cursor:pointer;
+    width:40px; height:40px; display:none; place-items:center; cursor:pointer;
     background:var(--ink); color:var(--paper);
     border:1px solid var(--ink); border-radius:var(--radius);
     opacity:0; transform:translateY(var(--bew-weg)); pointer-events:none;
     transition:opacity var(--bew-dauer) var(--bew-kurve),
                transform var(--bew-dauer) var(--bew-kurve),
                background .18s var(--bew-kurve);
+  }
+  @media (min-width:1120px){
+    .nach-oben{ display:grid; }
   }
   .nach-oben.sichtbar{ opacity:1; transform:none; pointer-events:auto; }
   .nach-oben:hover{ background:var(--copper-dim); }

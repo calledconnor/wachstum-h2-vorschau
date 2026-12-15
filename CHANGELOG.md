@@ -2067,6 +2067,8 @@ den Rechtsseiten gar nicht. Es war nie sicher, welche Regel gewinnt.
 | alle | Karten heben sich beim Zeigen mit Schlagschatten | Rahmen faerbt sich, 2 px Versatz, 180 ms | Schatten unter Karten verboten (3.7) |
 | alle | `scroll-behavior: smooth` | entfernt | kuenstlich weiches Scrollen verboten (3.13) |
 | /kontakt/, Infokarten | Ueberschriften ohne eigene Groesse (CSS zielte auf `h3`, im Markup steht `h2`) | Regel gilt fuer beide | fiel erst mit der Typo-Leiter auf |
+| /shop/ | scrollt bei 375 und 390 px waagerecht | Tabellenrahmen bekommt `contain: paint`, Wischstreifen den richtigen negativen Rand | Befund der Layoutpruefung |
+| alle | 95 `style`-Attribute im Markup | Hilfsklassen und `data`-Attribute, Werte im Stylesheet | ein Inline-Stil gewinnt gegen jede Regel; `html-validate` meldete 87 Fehler |
 
 Geprueft:
 
@@ -2076,5 +2078,7 @@ Geprueft:
 | html-validate, 30 Seiten | 0 Fehler |
 | Interne Links, Anker, Sitemap | 0 Befunde |
 | `werkzeuge/bewegung-pruefen.cjs` (Ankersprung auf jede Kennung, schnelles Scrollen hin und zurueck, reduzierte Bewegung, ohne JavaScript) | 29 Seiten, 0 Befunde |
+| `werkzeuge/layout-pruefen.cjs` (29 Seiten x 6 Breiten) | 0 Befunde |
+| Abstaende an allen 34 Stellen mit `.abstand-*` | gleich geblieben |
 | Text-Waechter | 7 Befunde, unveraendert |
 | Faktenpruefung | 0 Preise ohne Beleg |

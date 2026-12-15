@@ -25,7 +25,7 @@ const strukturdaten = [
     <img src="/assets/bilder/systemische-arbeit-figuren.webp" alt="" width="850" height="478" decoding="async" fetchpriority="high">
   </div>
 <div class="wrap hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon" style="width:.7em;height:.7em"><use href="#i-chevron"/></svg> Wh2-coaching</div>
+    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> Wh2-coaching</div>
     <span class="eyebrow">Für Privatpersonen</span>
     <h1>Systemisch-lösungsorientierte Beratung</h1>
     <p class="slogan">Wir bieten systemische Beratungen im 1:1-Setting oder für Paare und Familien an, mit Schwerpunkt auf Konfliktberatung.</p>
@@ -40,7 +40,7 @@ const strukturdaten = [
           <p>Wir bieten systemische Beratungen im 1:1 Setting oder für Paare und Familien an. Unsere Schwerpunkte liegen dabei in der Konfliktberatung und zum Umgang mit herausforderndem Verhalten des Kindes.</p>
           <p>Nach dem Prinzip, dass jedes Verhalten seinen (guten) Grund hat, schauen wir uns Verhaltensweisen, Konflikte und Situationen aus verschiedenen Blickwinkeln an um so eine nachhaltige Lösung zu finden.</p>
           <p class="preis"><strong>70,– €</strong> <span class="einheit">je Sitzung, in der Regel 45 Minuten</span></p>
-          <p style="margin-top:var(--s3)">Für eine Terminanfrage schreiben Sie uns eine Mail an <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a></p>
+          <p class="abstand-3">Für eine Terminanfrage schreiben Sie uns eine Mail an <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a></p>
           <p><a class="btn btn-primary" href="mailto:info@wachstum-h2.de?subject=Terminanfrage%20systemische%20Beratung">Schreibe uns <svg class="icon"><use href="#i-arrow"/></svg></a></p>
         </div>
         <div class="angebot-bild bild-auf"><div class="szene-wachstum" data-szene>
@@ -212,8 +212,7 @@ const strukturdaten = [
 
     <!-- Schmetterlinge -->
     <g class="falter-gruppe falter-gruppe--sitzend">
-      <g class="falter falter--nah" style="--x:300px; --y:150px; --s:1.05;
-        --dreh:-18deg; --dauer:5.2s; --verzug:0.0s; --weite:14px; --hoehe:-10px;">
+      <g class="falter falter--nah" data-falter="1">
         <g class="falter-flug">
           <g class="falter-koerper">
             <path class="fluegel fluegel--l" d="M0 0 C-13 -16 -26 -15 -28 -4 C-30 7 -18 14 0 6 Z"/>
@@ -221,8 +220,7 @@ const strukturdaten = [
             <path class="falter-leib" d="M0 -5 L0 8"/>
           </g>
         </g>
-      </g><g class="falter falter--nah" style="--x:372px; --y:128px; --s:0.88;
-        --dreh:12deg; --dauer:6.1s; --verzug:0.7s; --weite:10px; --hoehe:-8px;">
+      </g><g class="falter falter--nah" data-falter="2">
         <g class="falter-flug">
           <g class="falter-koerper">
             <path class="fluegel fluegel--l" d="M0 0 C-13 -16 -26 -15 -28 -4 C-30 7 -18 14 0 6 Z"/>
@@ -233,8 +231,7 @@ const strukturdaten = [
       </g>
     </g>
     <g class="falter-gruppe falter-gruppe--fliegend">
-      <g class="falter falter--nah" style="--x:430px; --y:196px; --s:1.2;
-        --dreh:-8deg; --dauer:13.0s; --verzug:0.0s; --weite:360px; --hoehe:-300px;">
+      <g class="falter falter--nah" data-falter="3">
         <g class="falter-flug">
           <g class="falter-koerper">
             <path class="fluegel fluegel--l" d="M0 0 C-13 -16 -26 -15 -28 -4 C-30 7 -18 14 0 6 Z"/>
@@ -242,8 +239,7 @@ const strukturdaten = [
             <path class="falter-leib" d="M0 -5 L0 8"/>
           </g>
         </g>
-      </g><g class="falter falter--mittel" style="--x:452px; --y:150px; --s:0.92;
-        --dreh:-22deg; --dauer:16.0s; --verzug:2.6s; --weite:330px; --hoehe:-270px;">
+      </g><g class="falter falter--mittel" data-falter="4">
         <g class="falter-flug">
           <g class="falter-koerper">
             <path class="fluegel fluegel--l" d="M0 0 C-13 -16 -26 -15 -28 -4 C-30 7 -18 14 0 6 Z"/>
@@ -251,8 +247,7 @@ const strukturdaten = [
             <path class="falter-leib" d="M0 -5 L0 8"/>
           </g>
         </g>
-      </g><g class="falter falter--fern" style="--x:408px; --y:112px; --s:0.76;
-        --dreh:-14deg; --dauer:18.5s; --verzug:5.2s; --weite:300px; --hoehe:-250px;">
+      </g><g class="falter falter--fern" data-falter="5">
         <g class="falter-flug">
           <g class="falter-koerper">
             <path class="fluegel fluegel--l" d="M0 0 C-13 -16 -26 -15 -28 -4 C-30 7 -18 14 0 6 Z"/>
@@ -274,7 +269,7 @@ const strukturdaten = [
           <p><strong>Mit unseren systemischen Teamberatungen suchen wir gemeinsam nach lösungsorientierten Ideen.</strong></p>
           <p>Ob in pädagogischen Einrichtungen oder in Unternehmen. Wir bieten unsere systemische Teamberatung als präventive Maßnahme zur Entlastung der Mitarbeitenden oder zur akuten Konfliktberatung an.</p>
           <p class="hinweis"><svg class="icon"><use href="#i-info"/></svg> Sprechen Sie uns an!</p>
-          <p style="margin-top:var(--s3)"><a class="btn btn-outline" href="mailto:info@wachstum-h2.de?subject=Anfrage%20systemische%20Teamberatung">Schreiben Sie uns für eine Beratung <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+          <p class="abstand-3"><a class="btn btn-outline" href="mailto:info@wachstum-h2.de?subject=Anfrage%20systemische%20Teamberatung">Schreiben Sie uns für eine Beratung <svg class="icon"><use href="#i-arrow"/></svg></a></p>
         </div>
         <div class="angebot-bild bild-auf"><img src="/assets/bilder/systemische-arbeit-figuren.webp" alt="Aufstellungsfiguren auf einem Tisch für systemische Arbeit" width="850" height="478" loading="lazy" decoding="async"></div>
       </article>
@@ -284,18 +279,18 @@ const strukturdaten = [
           <h2>Werde Wachstum² Coach</h2>
           <p>Du möchtest Kindern, Jugendlichen oder auch Erwachsenen helfen ihr volles Potenzial auszuschöpfen? Dann werde Wachstum² Ausbilder oder Coach!</p>
           <p>Ob im Bereich der Kampfkunst, Selfness oder als Dozent in den Bereichen Kommunikation, Deeskalation oder Gewaltprävention. Wir bilden dich als zertifizierten WH2-Coach fort. Für ein unverbindliches Beratungsgespräch schreibe uns eine kurze Mail.</p>
-          <p style="margin-top:var(--s3)"><a class="btn btn-outline" href="mailto:info@wachstum-h2.de?subject=Ausbildung%20zum%20Wachstum2-Coach">Schreibe uns <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+          <p class="abstand-3"><a class="btn btn-outline" href="mailto:info@wachstum-h2.de?subject=Ausbildung%20zum%20Wachstum2-Coach">Schreibe uns <svg class="icon"><use href="#i-arrow"/></svg></a></p>
         </div>
         <div class="angebot-bild bild-auf"><img src="/assets/bilder/fortbildung-gruppe.webp" alt="Teilnehmende einer Fortbildung" width="1500" height="1000" loading="lazy" decoding="async" srcset="/assets/bilder/fortbildung-gruppe-480.webp 480w, /assets/bilder/fortbildung-gruppe-800.webp 800w, /assets/bilder/fortbildung-gruppe-1200.webp 1200w, /assets/bilder/fortbildung-gruppe.webp 1500w" sizes="100vw"></div>
       </article>
 
-      <div class="hinweis reveal" style="margin-top:var(--s5); align-items:flex-start">
+      <div class="hinweis reveal abstand-5 oben-ausrichten">
         <svg class="icon"><use href="#i-info"/></svg>
         <span><strong>Wichtiger Hinweis zu unserem Beratungsangebot:</strong> Unser systemisches Beratungsangebot versteht sich als lösungsorientierte Begleitung bei Alltags- und Beziehungskonflikten, der Bewältigung von Stress sowie zur persönlichen Weiterentwicklung. Bitte beachten Sie, dass diese Beratung keine Psychotherapie oder medizinische Behandlung darstellt und eine solche auch nicht ersetzen kann. Es werden keine Diagnosen gestellt oder psychische Erkrankungen therapiert. Sollten Sie sich in einer akuten psychischen Krise befinden oder eine medizinische Heilbehandlung benötigen, wenden Sie sich bitte an entsprechende Fachärzte, Therapeuten oder medizinische Einrichtungen.</span>
       </div>
     </div>
   </section>
-  <section style="padding:0 0 clamp(28px,3.4vw,44px)">
+  <section class="sec-nur-unten">
     <div class="wrap">
       <div class="bilderband bilderband--breit reveal bild-auf">
         <figure><img src="/assets/bilder/elternfortbildung.webp" alt="Elternfortbildung bei Wachstum²" width="480" height="320" loading="lazy" decoding="async"></figure>
