@@ -35,8 +35,8 @@ const { werte, beschriftung = 'Die Akademie in Zahlen', klasse = '' } = Astro.pr
 {/* Die Huelle traegt die Container-Abfrage: ein Element kann sich
     nicht nach seiner eigenen Breite richten, nur seine Kinder koennen
     das. */}
-<div class={['kennzeile-feld', klasse].filter(Boolean).join(' ')}>
-  <dl class="kennzeile" aria-label={beschriftung}>
+<div class={['kennzeile-feld', klasse].filter(Boolean).join(' ')} role="group" aria-label={beschriftung}>
+  <dl class="kennzeile">
     {werte.map((w) => (
       <div class="kennzeile-paar">
         <dt>{w.wert}</dt>

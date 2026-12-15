@@ -34,8 +34,8 @@ interface Props {
 const { preise, fussnote, beschriftung = 'Preise', klasse = '' } = Astro.props;
 ---
 
-<div class={['preisleiste-block', klasse].filter(Boolean).join(' ')}>
-  <dl class="preisleiste" aria-label={beschriftung}>
+<div class={['preisleiste-block', klasse].filter(Boolean).join(' ')} role="group" aria-label={beschriftung}>
+  <dl class="preisleiste">
     {preise.map((p) => (
       <div class="preisleiste-paar">
         <dt>{p.wert}</dt>

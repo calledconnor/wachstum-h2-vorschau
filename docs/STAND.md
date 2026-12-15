@@ -461,6 +461,70 @@ Die rechte Spalte ist dabei von `minmax(18ch, 2fr)` auf
 
 ---
 
+## 0e · Runde 16, P4 – die HRT-Seite
+
+Die Seite mit den meisten Vorlagen-Mustern. Vier neue Bausteine sind
+dafuer entstanden, alle in `src/components/grafik/`.
+
+### Neue Bausteine
+
+| Baustein | Was er zeigt |
+|---|---|
+| `Eskalation` | die drei Saetze „Ein Gespraech wird lauter / Jemand kommt zu nah / Und keiner weiss, wer eingreift" als Szene: die Saetze treten nacheinander ein, eine gesichtslose Strichfigur rueckt naeher, die Linie dazwischen wird kurz und kupfern |
+| `HrtKompass` | die sechs Module als Ring aus sechs Boegen, in der Mitte die Vitruv-Figur als Linie; beim Scrollen fuellt sich der Bogen des Moduls, das gerade gelesen wird |
+| `Distanzringe` | die fuenf Selbstschutz-Distanzen; das Gegenueber kommt von aussen herein, durchquert die Ringe und geht wieder hinaus – der Grundsatz des Moduls als Bewegung |
+| `Zeitbalken` | der Ablauf eines Vertiefungsmoduls: oben ein Balken, dessen Abschnitte so breit sind, wie sie dauern (15/40/90/20/15), darunter dieselben Abschnitte als Liste |
+
+### Was ersetzt wurde
+
+| Vorher | Jetzt |
+|---|---|
+| sechs Modulkarten mit Symbol im Kasten, Nummer 01–06 und blassem Hintergrundsymbol | `HrtKompass` |
+| „Arbeitsschutz" und „Sicherheit" als Kaesten mit farbigem Strich oben | zweispaltiger Text, h3 mit Haarlinie darueber |
+| „Fuer wen ist HRT?" als Raster mit fuenf Feldern und einer Luecke | fuenf `Index`-Zeilen |
+| „Verstehen / Ausprobieren / Uebertragen" mit Nummernkreisen | ein Satz mit drei fetten Woertern |
+| drei Preiskarten mit Haekchenlisten und dem Banner „Empfohlen zum Einstieg" | eine Vergleichstabelle mit den Zeilen Fuer wen, Ort, Umfang, Gruppengroesse, Preis, naechster Schritt |
+| „Weg 1/2/3" als Pille mit Ziffer | Dachzeile „Weg 1 · Fuer Ihr Team · online" |
+| Eckdaten als Kastenraster (6 / 1 / 590 €, 225 € / 125 € / 12) | `Kennzeile` |
+| sechs Videos als Kartenraster mit Symbolen | `Index` mit Dauer rechts, Nummer als Dachzeile „Modul 1" |
+| Preiskasten im Tagesseminar | `Preisleiste` im Kasten, Pausen in der Zeitleiste jetzt als Luecke statt als hohler Punkt |
+| sechs Vertiefungskarten mit Nummer und Punktlisten | sechs `<details>` |
+| „So laufen die drei Stunden" als Liste mit Minutenangaben | `Zeitbalken` |
+| Dozentenblock mit grauer Flaeche „Portraetfoto folgt" | Text ueber die volle Breite (Frage F-7 bleibt offen) |
+| Ankerleiste, am Handy abgeschnitten | `Abschnittsnavigation` aus Paket C |
+| Kreis-Hintergrund im Kopf bei 7 bis 25 Prozent Deckkraft | durchgehend 1 px in Kupfer bei 25 Prozent, wie der Masterprompt es verlangt |
+
+Der Dialog „Vertiefungsmodul" ist weggefallen: seine Knoepfe sassen in
+den Modulkarten, und der Abschnitt Vertiefungsmodule sagt dasselbe
+ausfuehrlicher. Die Dauerdrehung der Teilstriche im Kopfbereich ist
+ebenfalls weg – Bewegung ohne Zweck.
+
+### Zwei Fehler, die dabei auffielen
+
+**`.on-dark` gab es nicht.** Die Bausteine aus Paket C brachten Regeln
+fuer dunkle Flaechen unter dem Namen `.on-dark` mit. Das Projekt heisst
+die Klasse `auf-dunkel`, die HRT-Seite `hrt-dunkel`. Achtzehn Regeln
+liefen damit ins Leere, und auf dem Petrol waren die Haarlinien
+unsichtbar. Beide Namen stehen jetzt in den Selektoren.
+
+**Die Abschnittsnavigation hatte kein `z-index`.** Ein dunkler
+Abschnitt macht einen eigenen Stapelzusammenhang auf und schrieb seinen
+Text mitten durch die klebende Leiste.
+
+### Gemessen nach P4
+
+| Pruefung | Ergebnis |
+|---|---|
+| `npm run build` | gruen, 30 Seiten |
+| html-validate | 0 Fehler |
+| `layout-pruefen.cjs` | 0 Befunde |
+| `bewegung-pruefen.cjs` | 0 Befunde |
+| `links-pruefen.py` | 0 Befunde |
+| `fakten-pruefen.py` | keine neuen Widersprueche, 4 geduldet |
+| `text-waechter.py` | 26 Befunde, keiner mehr auf `/hrt/` |
+
+---
+
 ## 1 · Seitenbestand
 
 28 HTML-Dateien in `/public`, 250 Dateien insgesamt, 12 MB, davon 171

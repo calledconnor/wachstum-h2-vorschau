@@ -1,0 +1,58 @@
+---
+/**
+ * Eskalation — drei Saetze, eine Figur, die naeher rueckt.
+ *
+ * Masterprompt Runde 16, P4: „Die drei Saetze werden Szene Eskalation:
+ * drei grosse Zeilen, die nacheinander auftauchen, eine schematische
+ * gesichtslose Strichfigur rueckt in drei Schritten naeher, die Linie
+ * verkuerzt sich und faerbt sich von --ink zu --copper."
+ *
+ * Die Bewegung zeigt den Abstand — den einzigen Inhalt, um den es in
+ * diesem Abschnitt geht. Sie haengt am Scrollen, nicht an einer Uhr:
+ * wer zurueckscrollt, sieht die Figur zurueckweichen.
+ *
+ * Ohne scroll-gebundene Zeitleisten, ohne JavaScript und bei
+ * reduzierter Bewegung steht die Szene im Endzustand da: alle drei
+ * Saetze lesbar, die Figur nah, die Linie kurz und kupfern. Es geht
+ * nichts verloren.
+ *
+ * Die Figur ist bewusst nur eine Kontur ohne Gesicht: ein Gegenueber,
+ * keine Person. Deshalb auch kein Foto.
+ */
+interface Props {
+  /** Die drei Saetze, von weit weg nach nah. */
+  saetze: string[];
+  /** Der Satz danach, gross. */
+  pointe?: string;
+  klasse?: string;
+}
+
+const { saetze, pointe, klasse = '' } = Astro.props;
+---
+
+<div class={['eskalation', klasse].filter(Boolean).join(' ')}>
+  <ol class="eskalation-saetze">
+    {saetze.map((satz, i) => (
+      <li class="eskalation-satz" data-schritt={String(i + 1)}>{satz}</li>
+    ))}
+  </ol>
+
+  <div class="eskalation-bild" aria-hidden="true">
+    <svg viewBox="0 0 320 120" focusable="false" class="eskalation-svg">
+      <!-- Sie, links, unbewegt. -->
+      <g class="eskalation-ich">
+        <circle cx="24" cy="30" r="11" />
+        <path d="M24 41 V78 M24 50 L8 64 M24 50 L40 64 M24 78 L12 108 M24 78 L36 108" />
+      </g>
+      <!-- Der Abstand zwischen beiden. Er wird kuerzer. -->
+      <line class="eskalation-linie" x1="44" y1="69" x2="272" y2="69" />
+      <!-- Das Gegenueber, rechts. Es rueckt in drei Schritten naeher. -->
+      <g class="eskalation-gegenueber">
+        <circle cx="292" cy="30" r="11" />
+        <path d="M292 41 V78 M292 50 L276 64 M292 50 L308 64 M292 78 L280 108 M292 78 L304 108" />
+      </g>
+    </svg>
+  </div>
+
+  {pointe && <p class="eskalation-pointe">{pointe}</p>}
+</div>

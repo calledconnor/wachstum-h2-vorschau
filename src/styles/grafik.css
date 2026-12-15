@@ -121,8 +121,8 @@
   a.index-feld:hover .index-name{ color:var(--copper-dim); }
 
   /* Auf dunklem Grund. */
-  .on-dark li.index-zeile{ border-color:var(--line-dark); }
-  .on-dark .index-satz, .on-dark .index-wert, .on-dark .index-dach{ color:rgba(245,245,244,.78); }
+  .auf-dunkel li.index-zeile, .hrt-dunkel li.index-zeile{ border-color:var(--line-dark); }
+  .auf-dunkel .index-satz, .hrt-dunkel .index-satz, .auf-dunkel .index-wert, .hrt-dunkel .index-wert, .auf-dunkel .index-dach, .hrt-dunkel .index-dach{ color:rgba(245,245,244,.78); }
 
   /* ==================================================================
      Kennzeile — eine Zeile Kennzahlen (C2)
@@ -168,9 +168,9 @@
      /ferienprogramm/ klebte das Raster direkt unter den Knoepfen. */
   .kennzeile-feld{ margin-block-start:var(--s5); }
 
-  .on-dark .kennzeile-paar{ border-color:var(--line-dark); }
-  .on-dark .kennzeile dt{ color:var(--paper); }
-  .on-dark .kennzeile dd{ color:rgba(245,245,244,.78); }
+  .auf-dunkel .kennzeile-paar, .hrt-dunkel .kennzeile-paar{ border-color:var(--line-dark); }
+  .auf-dunkel .kennzeile dt, .hrt-dunkel .kennzeile dt{ color:var(--paper); }
+  .auf-dunkel .kennzeile dd, .hrt-dunkel .kennzeile dd{ color:rgba(245,245,244,.78); }
 
   /* ==================================================================
      Preisleiste — Preise nebeneinander (C5)
@@ -193,6 +193,12 @@
   .preisleiste-fussnote{
     margin:var(--s2) 0 0; font-size:.875rem; color:var(--ink-soft);
   }
+  .auf-dunkel .preisleiste-paar, .hrt-dunkel .preisleiste-paar,
+  .hrt-preisbox .preisleiste-paar{ border-color:var(--line-dark); }
+  .auf-dunkel .preisleiste dd, .hrt-dunkel .preisleiste dd,
+  .hrt-preisbox .preisleiste dd,
+  .auf-dunkel .preisleiste-fussnote, .hrt-dunkel .preisleiste-fussnote,
+  .hrt-preisbox .preisleiste-fussnote{ color:rgba(245,245,244,.78); }
 
   @container preisleiste (min-width:560px){
     .preisleiste{ grid-auto-flow:column; grid-auto-columns:1fr; grid-template-columns:none; }
@@ -377,13 +383,21 @@
     }
   }
 
-  .on-dark .bereiche-zeile{ border-color:var(--line-dark); }
-  .on-dark .bereiche-satz, .on-dark .bereiche-mehr{ color:rgba(245,245,244,.78); }
+  .auf-dunkel .bereiche-zeile, .hrt-dunkel .bereiche-zeile{ border-color:var(--line-dark); }
+  .auf-dunkel .bereiche-satz, .hrt-dunkel .bereiche-satz, .auf-dunkel .bereiche-mehr, .hrt-dunkel .bereiche-mehr{ color:rgba(245,245,244,.78); }
 
   /* ==================================================================
      Abschnittsnavigation — die mitlaufende Leiste (C6)
      ================================================================== */
-  .abschnitte{ top:var(--kopfhoehe); }
+  /* Sie klebt unter der Kopfzeile und muss ueber allem liegen, was
+     unter ihr durchlaeuft — auch ueber dunklen Abschnitten, die einen
+     eigenen Stapelzusammenhang aufmachen. Ohne z-index schrieb sich
+     der Text der Seite mitten durch die Leiste. */
+  .abschnitte{
+    position:sticky; top:var(--kopfhoehe); z-index:40;
+    background:var(--paper);
+    border-block-end:1px solid var(--line);
+  }
   .abschnitte-band{
     list-style:none; display:flex; gap:var(--s1); margin:0; padding:0;
     overflow-x:auto;
@@ -429,4 +443,352 @@
      und der Sprung landet 240 px zu hoch. */
   html:has(.abschnitte){ scroll-padding-top:calc(var(--kopfhoehe) + 76px); }
 
+
+  /* ==================================================================
+     Zeitbalken — ein Ablauf nach Dauer (P4)
+
+     Oben der Balken: jeder Abschnitt so breit, wie er lang dauert,
+     Pausen als Luecke. Darunter dieselben Abschnitte als Liste, denn
+     in einen 42 Pixel breiten Streifen passt kein Satz.
+     ================================================================== */
+  .zeitbalken-balken{
+    display:flex; gap:3px; margin-block-start:var(--s4);
+  }
+  .zeitbalken-strich{
+    flex-basis:0; min-width:2px; height:8px;
+    background:var(--copper);
+  }
+  .zeitbalken-strich[data-einheiten="1"]{ flex-grow:1; }
+  .zeitbalken-strich[data-einheiten="2"]{ flex-grow:2; }
+  .zeitbalken-strich[data-einheiten="3"]{ flex-grow:3; }
+  .zeitbalken-strich[data-einheiten="4"]{ flex-grow:4; }
+  .zeitbalken-strich[data-einheiten="5"]{ flex-grow:5; }
+  .zeitbalken-strich[data-einheiten="6"]{ flex-grow:6; }
+  .zeitbalken-strich[data-einheiten="7"]{ flex-grow:7; }
+  .zeitbalken-strich[data-einheiten="8"]{ flex-grow:8; }
+  .zeitbalken-strich[data-einheiten="9"]{ flex-grow:9; }
+  .zeitbalken-strich[data-einheiten="10"]{ flex-grow:10; }
+  .zeitbalken-strich[data-einheiten="11"]{ flex-grow:11; }
+  .zeitbalken-strich[data-einheiten="12"]{ flex-grow:12; }
+  .zeitbalken-strich[data-einheiten="13"]{ flex-grow:13; }
+  .zeitbalken-strich[data-einheiten="14"]{ flex-grow:14; }
+  .zeitbalken-strich[data-einheiten="15"]{ flex-grow:15; }
+  .zeitbalken-strich[data-einheiten="16"]{ flex-grow:16; }
+  .zeitbalken-strich[data-einheiten="17"]{ flex-grow:17; }
+  .zeitbalken-strich[data-einheiten="18"]{ flex-grow:18; }
+  .zeitbalken-strich[data-einheiten="19"]{ flex-grow:19; }
+  .zeitbalken-strich[data-einheiten="20"]{ flex-grow:20; }
+  .zeitbalken-strich[data-einheiten="21"]{ flex-grow:21; }
+  .zeitbalken-strich[data-einheiten="22"]{ flex-grow:22; }
+  .zeitbalken-strich[data-einheiten="23"]{ flex-grow:23; }
+  .zeitbalken-strich[data-einheiten="24"]{ flex-grow:24; }
+  .zeitbalken-strich--pause{ background:none; }
+  .zeitbalken{
+    list-style:none; margin:var(--s3) 0 0; padding:0;
+  }
+  .zeitbalken-teil{
+    display:grid; grid-template-columns:5.5rem minmax(0,1fr);
+    gap:0 var(--s2); align-items:baseline;
+    padding-block:10px; border-block-start:1px solid var(--line);
+  }
+  .zeitbalken-teil:first-child{ border-block-start:0; }
+  .zeitbalken-teil--pause{ color:var(--ink-soft); }
+  .zeitbalken-dauer{
+    font-size:.86rem; font-weight:700; font-variant-numeric:tabular-nums;
+    color:var(--ink);
+  }
+  .zeitbalken-titel{ font-size:.92rem; line-height:1.5; color:var(--ink-soft); }
+  .zeitbalken-summe{
+    margin:var(--s2) 0 0; font-size:.82rem; color:var(--ink-soft);
+  }
+  .auf-dunkel .zeitbalken-dauer, .hrt-dunkel .zeitbalken-dauer{ color:var(--paper); }
+  .auf-dunkel .zeitbalken-titel, .hrt-dunkel .zeitbalken-titel,
+  .auf-dunkel .zeitbalken-summe, .hrt-dunkel .zeitbalken-summe{ color:rgba(245,245,244,.78); }
+  .auf-dunkel .zeitbalken-teil, .hrt-dunkel .zeitbalken-teil{ border-color:var(--line-dark); }
+
+  /* ==================================================================
+     Eskalation — die drei Saetze als Szene (P4)
+
+     Die Figur rueckt naeher, die Linie dazwischen wird kuerzer und
+     faerbt sich. Alles scroll-gebunden und nur, wenn der Browser das
+     kann und Bewegung erlaubt ist. Der Ausgangszustand im CSS ist
+     immer der fertige: Saetze sichtbar, Figur nah.
+     ================================================================== */
+  .eskalation{ margin-block-start:var(--s6); }
+  .eskalation-saetze{
+    list-style:none; margin:0; padding:0;
+    display:grid; gap:var(--s2);
+  }
+  .eskalation-satz{
+    margin:0;
+    font-size:clamp(1.5rem, 1.1rem + 2.2vw, 2.75rem);
+    line-height:1.15; letter-spacing:-.02em; font-weight:700;
+    text-wrap:balance;
+  }
+  .eskalation-satz[data-schritt="2"]{ padding-inline-start:var(--s4); }
+  .eskalation-satz[data-schritt="3"]{ padding-inline-start:var(--s6); color:var(--copper-dim); }
+  .eskalation-bild{ margin-block-start:var(--s5); max-width:520px; }
+  .eskalation-svg{ display:block; width:100%; height:auto; }
+  .eskalation-ich, .eskalation-gegenueber{
+    fill:none; stroke:var(--ink); stroke-width:2;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+  .eskalation-linie{
+    stroke:var(--copper); stroke-width:2; stroke-linecap:round;
+  }
+  /* Endzustand: das Gegenueber steht nah, die Linie ist kurz. */
+  .eskalation-gegenueber{ transform:translateX(-150px); }
+  .eskalation-linie{ transform:scaleX(.34); transform-origin:left center; }
+  .eskalation-pointe{
+    margin:var(--s5) 0 0; max-width:34ch;
+    font-size:clamp(1.25rem, 1rem + 1.2vw, 1.9rem);
+    line-height:1.3; font-weight:600;
+  }
+  .auf-dunkel .eskalation-ich, .hrt-dunkel .eskalation-ich, .auf-dunkel .eskalation-gegenueber, .hrt-dunkel .eskalation-gegenueber{ stroke:var(--paper); }
+  .auf-dunkel .eskalation-satz[data-schritt="3"], .hrt-dunkel .eskalation-satz[data-schritt="3"]{ color:var(--copper-light); }
+
+  @supports (animation-timeline: view()){
+    @media (prefers-reduced-motion: no-preference){
+      html.bewegt .eskalation-satz{
+        opacity:0;
+        animation-name:eskalationSatz;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+      }
+      html.bewegt .eskalation-satz[data-schritt="1"]{
+        animation-range-start:entry 15%; animation-range-end:entry 45%;
+      }
+      html.bewegt .eskalation-satz[data-schritt="2"]{
+        animation-range-start:entry 35%; animation-range-end:entry 70%;
+      }
+      html.bewegt .eskalation-satz[data-schritt="3"]{
+        animation-range-start:entry 60%; animation-range-end:cover 15%;
+      }
+      html.bewegt .eskalation-gegenueber{
+        animation-name:eskalationNaeher;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range-start:entry 20%;
+        animation-range-end:cover 25%;
+      }
+      html.bewegt .eskalation-linie{
+        animation-name:eskalationLinie;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range-start:entry 20%;
+        animation-range-end:cover 25%;
+      }
+    }
+  }
+  /* Drei Schritte, keine gleitende Fahrt: steps() macht aus der
+     Bewegung ein Naeherruecken in Etappen. */
+  @keyframes eskalationSatz{
+    from{ opacity:0; transform:translateY(8px); }
+    to  { opacity:1; transform:none; }
+  }
+  @keyframes eskalationNaeher{
+    from{ transform:translateX(0); }
+    to  { transform:translateX(-150px); }
+  }
+  @keyframes eskalationLinie{
+    from{ transform:scaleX(1); stroke:var(--ink); }
+    to  { transform:scaleX(.34); stroke:var(--copper); }
+  }
+
+  /* ==================================================================
+     HRT-Kompass — die sechs Module als Ring (P4)
+
+     Links der Ring, der beim Scrollen stehen bleibt, rechts die sechs
+     Module. Welches Segment sich faerbt, haengt daran, welches Modul
+     gerade im Bild ist: jeder Listeneintrag gibt eine Zeitleiste
+     (view-timeline-name) weiter, der zugehoerige Bogen hoert darauf.
+     timeline-scope macht die Namen im ganzen Kompass bekannt.
+
+     Ohne diese Technik — und bei reduzierter Bewegung — sind alle
+     Segmente gefuellt. Es fehlt dann nichts, nur die Zuordnung.
+     ================================================================== */
+  .kompass{ display:grid; gap:var(--s5); margin-block-start:var(--s5); }
+  .kompass-svg{ display:block; width:100%; height:auto; }
+  .kompass-spur{
+    fill:none; stroke:currentColor; stroke-width:20; opacity:.12;
+    stroke-linecap:butt;
+  }
+  .kompass-bogen{
+    fill:none; stroke:var(--copper); stroke-width:20; stroke-linecap:butt;
+  }
+  .kompass-figur{
+    fill:none; stroke:currentColor; stroke-width:1.25; opacity:.55;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+  .kompass-liste{ list-style:none; margin:0; padding:0; }
+  .kompass-modul{
+    padding-block:var(--s5);
+    border-block-start:1px solid var(--line);
+  }
+  .kompass-modul:last-child{ border-block-end:1px solid var(--line); }
+  .kompass-titel{
+    margin:0; font-size:var(--h3); line-height:1.2; font-weight:700;
+    letter-spacing:-.02em;
+  }
+  .kompass-unter{
+    margin:2px 0 0; font-size:.82rem; font-weight:600; color:var(--copper-dim);
+  }
+  .kompass-satz{ margin:var(--s2) 0 0; max-width:48ch; line-height:1.6; }
+  .auf-dunkel .kompass-modul, .hrt-dunkel .kompass-modul{ border-color:var(--line-dark); }
+  .auf-dunkel .kompass-unter, .hrt-dunkel .kompass-unter{ color:var(--copper-light); }
+
+  /* Handy: der Ring steht oben und bleibt beim Scrollen stehen, 200 px
+     breit, unter der Kopfzeile. */
+  .kompass-bild{
+    position:sticky; top:calc(var(--kopfhoehe) + var(--s2));
+    width:200px; max-width:60%; margin-inline:auto;
+    z-index:1;
+  }
+  @media (min-width:900px){
+    .kompass{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s6); align-items:start; }
+    .kompass-bild{
+      width:100%; max-width:360px; margin-inline:0;
+      top:calc(var(--kopfhoehe) + var(--s5));
+    }
+  }
+
+  @supports (animation-timeline: view()) and (timeline-scope: --a){
+    @media (prefers-reduced-motion: no-preference){
+      html.bewegt .kompass{ timeline-scope:--kompass-0, --kompass-1, --kompass-2, --kompass-3, --kompass-4, --kompass-5; }
+      html.bewegt .kompass-bogen{
+        stroke-dasharray:1000;
+        stroke-dashoffset:1000;
+        animation-name:kompassFuellen;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-range-start:entry 60%;
+        animation-range-end:contain 40%;
+      }
+      html.bewegt .kompass-modul[data-modul="0"]{ view-timeline-name:--kompass-0; }
+      html.bewegt .kompass-bogen[data-modul="0"]{ animation-timeline:--kompass-0; }
+      html.bewegt .kompass-modul[data-modul="1"]{ view-timeline-name:--kompass-1; }
+      html.bewegt .kompass-bogen[data-modul="1"]{ animation-timeline:--kompass-1; }
+      html.bewegt .kompass-modul[data-modul="2"]{ view-timeline-name:--kompass-2; }
+      html.bewegt .kompass-bogen[data-modul="2"]{ animation-timeline:--kompass-2; }
+      html.bewegt .kompass-modul[data-modul="3"]{ view-timeline-name:--kompass-3; }
+      html.bewegt .kompass-bogen[data-modul="3"]{ animation-timeline:--kompass-3; }
+      html.bewegt .kompass-modul[data-modul="4"]{ view-timeline-name:--kompass-4; }
+      html.bewegt .kompass-bogen[data-modul="4"]{ animation-timeline:--kompass-4; }
+      html.bewegt .kompass-modul[data-modul="5"]{ view-timeline-name:--kompass-5; }
+      html.bewegt .kompass-bogen[data-modul="5"]{ animation-timeline:--kompass-5; }
+    }
+  }
+  /* pathLength setzt die Pfadlaenge auf einen bekannten Wert, damit
+     dasharray und dashoffset in derselben Einheit rechnen. */
+  @keyframes kompassFuellen{
+    from{ stroke-dashoffset:1000; }
+    to  { stroke-dashoffset:0; }
+  }
+
+  /* ==================================================================
+     Distanzringe — die fuenf Selbstschutz-Distanzen (P4)
+
+     Dasselbe Muster wie beim Kompass: die Liste rechts gibt
+     Zeitleisten weiter, die Grafik links hoert darauf. Dazu laeuft das
+     Gegenueber ueber die ganze Szene hinweg herein und wieder hinaus.
+     ================================================================== */
+  .distanzen{ display:grid; gap:var(--s5); margin-block-start:var(--s5); }
+  .distanzen-svg{ display:block; width:100%; height:auto; }
+  .distanzen-ring{
+    fill:none; stroke:currentColor; stroke-width:1; opacity:.28;
+  }
+  .distanzen-ich, .distanzen-anderer{
+    fill:none; stroke:currentColor; stroke-width:2;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+  .distanzen-anderer{ stroke:var(--copper); transform:translateX(150px); }
+  .distanzen-liste{ list-style:none; margin:0; padding:0; counter-reset:distanz; }
+  .distanzen-eintrag{
+    padding-block:var(--s4);
+    border-block-start:1px solid var(--line);
+  }
+  .distanzen-eintrag:last-child{ border-block-end:1px solid var(--line); }
+  .distanzen-titel{
+    margin:0; font-size:var(--h3); line-height:1.2; font-weight:700;
+    letter-spacing:-.02em;
+  }
+  /* Die Nummer steht in der Grundschrift vor dem Titel, nicht in einem
+     Kreis (Verbot 3.5). Sie ist bedeutsam: die Distanzen folgen
+     aufeinander. */
+  .distanzen-titel::before{
+    counter-increment:distanz; content:counter(distanz) ' · ';
+    color:var(--copper-dim); font-variant-numeric:tabular-nums;
+  }
+  .distanzen-satz{ margin:var(--s2) 0 0; max-width:48ch; line-height:1.6; }
+  .distanzen-grundsatz{
+    margin:var(--s5) 0 0; max-width:52ch;
+    font-size:clamp(1.05rem, .95rem + .6vw, 1.3rem); line-height:1.5;
+    padding-block-start:var(--s3); border-block-start:1px solid var(--line);
+  }
+  .auf-dunkel .distanzen-eintrag, .hrt-dunkel .distanzen-eintrag,
+  .auf-dunkel .distanzen-grundsatz, .hrt-dunkel .distanzen-grundsatz{ border-color:var(--line-dark); }
+  .auf-dunkel .distanzen-titel::before, .hrt-dunkel .distanzen-titel::before{ color:var(--copper-light); }
+  .auf-dunkel .distanzen-anderer, .hrt-dunkel .distanzen-anderer{ stroke:var(--copper-light); }
+
+  .distanzen-bild{
+    position:sticky; top:calc(var(--kopfhoehe) + var(--s2));
+    width:220px; max-width:64%; margin-inline:auto; z-index:1;
+  }
+  @media (min-width:900px){
+    .distanzen{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s6); align-items:start; }
+    .distanzen-bild{
+      width:100%; max-width:380px; margin-inline:0;
+      top:calc(var(--kopfhoehe) + var(--s5));
+    }
+  }
+
+  @supports (animation-timeline: view()) and (timeline-scope: --a){
+    @media (prefers-reduced-motion: no-preference){
+      html.bewegt .distanzen{ timeline-scope:--distanz-0, --distanz-1, --distanz-2, --distanz-3, --distanz-4; }
+      html.bewegt .distanzen-ring{
+        animation-name:distanzRing;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-range-start:entry 70%;
+        animation-range-end:contain 30%;
+      }
+      html.bewegt .distanzen-eintrag[data-distanz="0"]{ view-timeline-name:--distanz-0; }
+      html.bewegt .distanzen-ring[data-distanz="0"]{ animation-timeline:--distanz-0; }
+      html.bewegt .distanzen-eintrag[data-distanz="1"]{ view-timeline-name:--distanz-1; }
+      html.bewegt .distanzen-ring[data-distanz="1"]{ animation-timeline:--distanz-1; }
+      html.bewegt .distanzen-eintrag[data-distanz="2"]{ view-timeline-name:--distanz-2; }
+      html.bewegt .distanzen-ring[data-distanz="2"]{ animation-timeline:--distanz-2; }
+      html.bewegt .distanzen-eintrag[data-distanz="3"]{ view-timeline-name:--distanz-3; }
+      html.bewegt .distanzen-ring[data-distanz="3"]{ animation-timeline:--distanz-3; }
+      html.bewegt .distanzen-eintrag[data-distanz="4"]{ view-timeline-name:--distanz-4; }
+      html.bewegt .distanzen-ring[data-distanz="4"]{ animation-timeline:--distanz-4; }
+      /* Der Weg herein und wieder hinaus haengt an der ganzen Szene. */
+      html.bewegt .distanzen-anderer{
+        animation-name:distanzWeg;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range-start:entry 0%;
+        animation-range-end:exit 100%;
+      }
+    }
+  }
+  @keyframes distanzRing{
+    from{ opacity:.28; stroke-width:1; }
+    to  { opacity:1; stroke-width:2; }
+  }
+  @keyframes distanzWeg{
+    0%  { transform:translateX(200px); }
+    50% { transform:translateX(14px); }
+    100%{ transform:translateX(200px); }
+  }
 }
