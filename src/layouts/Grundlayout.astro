@@ -2,6 +2,7 @@
 /* Grundlayout.astro – Kopf, Navigation, mobiles Menü, Seitenfuß und Meta-Angaben.
    Baut die bisherige Seitenhülle eins zu eins nach (Runde 16, Paket A). */
 import Sprite from '../components/Sprite.astro';
+import '../styles/global.css';
 
 interface Props {
   titel: string;
@@ -13,11 +14,6 @@ interface Props {
   robots?: string;
   preloadVorn?: string;
   preloadHinten?: string;
-  /** Vollstaendige Liste der Stylesheets nach /css/fonts.css, in Reihenfolge.
-   *  Die bisherigen Seiten binden styles, bausteine, bewegung und das
-   *  Seiten-CSS in unterschiedlicher Reihenfolge ein; Paket A behaelt sie
-   *  genau so bei, damit sich die Kaskade nicht verschiebt. */
-  css?: string[];
   /** Vollstaendige Liste der Skripte am Seitenende, in Reihenfolge.
    *  Auch hier weichen die bisherigen Seiten voneinander ab (auf /hrt/ steht
    *  das Seitenskript zwischen den Grundskripten), deshalb kommt die ganze
@@ -36,7 +32,6 @@ const {
   robots,
   preloadVorn,
   preloadHinten,
-  css = [],
   js = [],
   sprite = [],
 } = Astro.props;
@@ -76,7 +71,6 @@ const {
 {preloadVorn && <Fragment set:html={preloadVorn} />}
 <link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-{css.map((datei) => <link rel="stylesheet" href={datei} />)}
 {preloadHinten && <Fragment set:html={preloadHinten} />}
 <slot name="kopf" />
 </head>
@@ -125,7 +119,7 @@ const {
     <div class="header-cta">
       <a href="https://shop.wachstum-hoch-zwei.de/cart/" class="btn btn-ghost btn-sm header-cart" aria-label="Warenkorb im Shop öffnen" title="Warenkorb"><svg class="icon"><use href="#i-cart"/></svg></a>
       <a href="/kontakt/" class="btn btn-outline btn-sm">Kontakt</a>
-      <a href="/kontakt/" class="btn btn-primary btn-sm" data-track="cta_header_probetraining">Kostenloses Probetraining</a>
+      <a href="/kontakt/?thema=probetraining" class="btn btn-primary btn-sm" data-track="cta_header_probetraining" aria-label="Kostenloses Probetraining vereinbaren"><span class="cta-lang">Kostenloses </span>Probetraining</a>
     </div>
     <button type="button" class="nav-toggle" aria-label="Menü öffnen"><svg class="icon"><use href="#i-menu"/></svg></button>
   </div>
@@ -164,7 +158,7 @@ const {
       <li><a href="/aktuelle-kurse/">Aktuelle Seminare</a></li>
       <li><a href="/kontakt/">Kontakt</a></li>
     </ul>
-    <a href="/kontakt/" class="btn btn-primary btn-block">Kostenloses Probetraining</a>
+    <a href="/kontakt/?thema=probetraining" class="btn btn-primary btn-block">Kostenloses Probetraining</a>
   </div>
 </div>
 
@@ -234,6 +228,9 @@ const {
 {js.map((eintrag) => eintrag.defer
   ? <script is:inline src={eintrag.src} defer></script>
   : <script is:inline src={eintrag.src}></script>)}
+<script>
+  import '../scripts/bewegung.ts';
+</script>
 <slot name="fuss" />
 </body>
 </html>

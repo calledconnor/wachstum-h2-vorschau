@@ -130,7 +130,7 @@ def main():
             for name, stelle in befunde:
                 print(f'  [{name}] {stelle}')
 
-    for datei in sorted(glob.glob(f'{WURZEL}/css/*.css')):
+    for datei in sorted(glob.glob(f'{WURZEL}/css/*.css') + glob.glob(f'{WURZEL}/gebaut/*.css')):
         befunde = pruefe_css(datei)
         if befunde:
             gesamt += len(befunde)

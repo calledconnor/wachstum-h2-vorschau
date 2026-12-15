@@ -21,16 +21,24 @@
      Dasselbe geht ueber die Adresse: ?raum=Konferenzraum oder
      ?angebot=Waldbaden, etwa aus einer Mail heraus.
      ---------------------------------------------------------------- */
-  var AUS_ADRESSE = { raum: 'raum-wahl', angebot: 'f-programm' };
+  var AUS_ADRESSE = { raum: 'raum-wahl', angebot: 'f-programm', thema: 'betreff' };
 
   function vorwaehlen(feldId, wert) {
     if (!wert || !feldId) return;
     var feld = document.getElementById(feldId);
     if (!feld) return;
-    var treffer = null;
+    /* Runde 16 B4: /kontakt/?thema=probetraining soll den Punkt
+       "Kostenloses Probetraining" treffen, ohne dass die Adresse den
+       ganzen Satz nennen muss. Deshalb erst genau, dann als Teilwort. */
+    function schluss(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+    var gesucht = schluss(wert);
+    var treffer = null, grob = null;
     Array.prototype.forEach.call(feld.options, function (o) {
-      if (o.value.toLowerCase() === wert.toLowerCase()) treffer = o;
+      var kandidat = schluss(o.value);
+      if (kandidat === gesucht) treffer = o;
+      else if (!grob && gesucht && kandidat.indexOf(gesucht) !== -1) grob = o;
     });
+    if (!treffer) treffer = grob;
     if (!treffer) return;
     feld.value = treffer.value;
     feld.dispatchEvent(new Event('change', { bubbles: true }));

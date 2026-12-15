@@ -66,6 +66,11 @@ https://:project.pages.dev/*
 /css/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+# Alles unter /gebaut/ traegt einen Hash im Dateinamen: aendert sich der
+# Inhalt, aendert sich der Name. Deshalb darf es ein Jahr liegen bleiben.
+/gebaut/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /js/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 

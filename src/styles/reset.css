@@ -1,0 +1,11 @@
+/* Grundeinstellungen des Browsers. Aus public/css/styles.css.
+   Runde 16 B3: scroll-behavior:smooth ist raus. Kuenstlich weiches
+   Scrollen steht auf der Verbotsliste (Abschnitt 3.13) und war mit
+   schuld daran, dass ein Ankersprung auf /hrt/#modell eine Sekunde
+   lang leere Seite zeigte. */
+@layer reset {
+  *,*::before,*::after{box-sizing:border-box;}
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+}

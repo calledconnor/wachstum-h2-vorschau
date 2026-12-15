@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { sitemapEintraege } from './src/data/sitemap-rang.js';
+import trennungen from './src/integrationen/trennungen.js';
 
 /**
  * Wachstum² – Vorschauseite.
@@ -26,6 +27,9 @@ export default defineConfig({
   },
   devToolbar: { enabled: false },
   integrations: [
+    // Setzt nach dem Bauen die weichen Trennstriche der bekannten
+    // langen Woerter (Runde 16, Paket B2).
+    trennungen(),
     sitemap({
       // Die 404-Seite gehoert nicht in die Sitemap.
       filter: (seite) => !seite.endsWith('/404.html') && !seite.endsWith('/404/'),

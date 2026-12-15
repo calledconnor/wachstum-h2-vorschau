@@ -1,6 +1,6 @@
 # Stand der Vorschauseite
 
-Stand: 14.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · Runde 16 im Gange · PR #1 offen.
+Stand: 15.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · Runde 16 im Gange · PR #1 offen.
 
 ---
 
@@ -168,6 +168,119 @@ Seite 619 px kuerzer. `werkzeuge/astro-umstellen.py` schreibt das Zeichen
 deshalb als Entitaet `&nbsp;`, dann bleibt es stehen. Wer kuenftig Text
 mit geschuetzten Leerzeichen einfuegt, schreibt sie ebenfalls als
 Entitaet.
+
+---
+
+## 0b · Runde 16, Paket B – Raster, Typografie, Bewegung, Kopfzeile
+
+### Alle Stile in einer Datei
+
+Die zehn Stylesheets aus `public/css/` liegen jetzt unter `src/styles/`
+und werden von `global.css` in einer festen Reihenfolge eingebunden:
+
+```
+@layer reset, tokens, basis, komponenten, seiten, hilfen;
+```
+
+Damit entscheidet die **Schicht**, nicht die Reihenfolge der
+`<link>`-Zeilen. Vorher band jede Seite ihre Stylesheets anders ein —
+mal `bausteine.css` vor `bewegung.css`, mal dahinter, auf `/kontakt/`
+und den Rechtsseiten gar nicht. Es war nie sicher, welche Regel gewinnt.
+
+| Schicht | Inhalt |
+|---|---|
+| `reset` | `src/styles/reset.css` |
+| `tokens` | `src/styles/tokens.css` — Farben, Abstaende, Schrift, Bewegung |
+| `basis` | `src/styles/basis.css` — Elemente ohne Klasse, Typo-Leiter, `.wrap` |
+| `komponenten` | `komponenten.css` (frueher styles + bausteine + bewegung), `raster.css` |
+| `seiten` | `seiten/home.css`, `ueber-uns`, `raeume`, `hrt`, `ferien`, `shop`, `legal` |
+| `hilfen` | `hilfen.css` — gilt ueberall und gewinnt immer |
+
+Die Ausgabe ist eine Datei unter `/gebaut/` mit Hash im Namen;
+`public/_headers` gibt ihr ein Jahr Cache. `public/css/` enthaelt nur
+noch `fonts.css`, weil die Schrift-Vorladungen darauf zeigen.
+`werkzeuge/css-zusammenfassen.py` ist die Umzugshilfe und lief einmal;
+gepflegt wird ab jetzt `src/styles/`.
+
+### B1 · Raster
+
+* Inhaltsbreite `--max: 1200px`, Seitenrand `--rand: clamp(20px, 5vw, 64px)`
+  — eine Kante auf allen Seiten. Behebt den eingerueckten Shop-Kopf.
+* `.raster` mit 12, 6 oder 4 Spalten. Gemessen wird die Breite des
+  **Feldes** (`.feld`, `container-type: inline-size`), nicht die des
+  Bildschirms. Damit steht eine Komponente in einer schmalen Spalte
+  nicht mehr dreispaltig da wie die HRT-Module bei 500 px.
+* `.raster-erbt` reicht die Spalten per `subgrid` an die naechste Ebene
+  weiter — dafuer sind die Zeilen in Paket C gebaut.
+* Nach einer Knopfreihe folgen mindestens 48 px.
+
+### B2 · Typografie
+
+Manrope bleibt. Neu ist eine Leiter in `tokens.css`: `--h1`, `--h2`,
+`--h3`, `--text` (1.0625rem statt 15,5 px), `--zeile-text` 1.6,
+`--zeile-eng` 1.1. Sie liegt in der Schicht `basis` und ist eine
+Vorgabe — Komponenten und Seiten ueberschreiben sie weiterhin, das
+Startbild der Startseite bleibt deshalb unberuehrt.
+
+Dazu: `hyphens: auto` fuer Fliesstext und ab `h3`, `text-wrap: balance`
+fuer h1 und h2, `text-wrap: pretty` fuer Absaetze, Tabellenziffern fuer
+Preise, Zeiten und Kennzahlen.
+
+Lange Woerter bekommen beim Bauen feste Trennstellen. Die Liste steht in
+`src/data/trennungen.json`, die Integration in
+`src/integrationen/trennungen.js` setzt sie nach dem Bauen ein — nur in
+Text zwischen den Tags, nie in Attributen, `<title>`, `<script>` oder
+`<style>`. „Schleswig-Holstein" bekommt ein `<wbr>` statt eines weichen
+Trennstrichs, damit beim Umbruch kein zweiter Bindestrich erscheint.
+
+### B3 · Bewegung
+
+Eine Datei steuert alles: `src/scripts/bewegung.ts`.
+
+* Der Ausgangszustand im CSS ist **sichtbar**. Erst das Skript markiert
+  Elemente, die beim Laden unterhalb des Fensters stehen, mit
+  `data-aus`. Ohne JavaScript, bei reduzierter Bewegung, bei
+  `saveData`, nach einem Ankersprung und beim Ausdrucken steht alles
+  sofort da.
+* 320 ms, hoechstens 12 px Weg, Kurve `cubic-bezier(.2,.7,.2,1)`,
+  Staffel ueber hoechstens vier Elemente zu je 60 ms. Start bei 10 % im
+  Bild. Nur `opacity` und `transform`.
+* Ein Ankersprung beendet jede Einblendung oberhalb und im Ziel sofort.
+* Im Hintergrund-Tab wird nicht beobachtet.
+* `@view-transition { navigation: auto; }`, ohne Router.
+
+Entfallen sind: `scroll-behavior: smooth` (Verbot 3.13), die
+Zaehlanimation der Kennzahlen auf `/defence/` (die Zahlen stehen jetzt
+einfach da — vorher fehlten sie ohne JavaScript ganz), das Aufziehen der
+Bilder mit Saettigungswechsel, der Schlagschatten beim Zeigen auf
+Karten (Verbot 3.7) und die Wort-fuer-Wort-Animation der Unterzeile im
+Startbild. Die Unterzeile erscheint jetzt als ganze Zeile in 400 ms.
+Zeigen und Fokussieren dauern hoechstens 180 ms und bewegen sich
+hoechstens 2 px.
+
+### B4 · Kopfzeile und „Zurueck nach oben"
+
+Der Knopf „Kostenloses Probetraining" bricht nie um (`white-space: nowrap`).
+Wird es eng, ruecken erst die Navigationspunkte zusammen (ab 1440 px),
+dann faellt „Kontakt" weg und der Knopf heisst nur noch „Probetraining"
+(ab 1360 px; vorgelesen wird weiter „Kostenloses Probetraining
+vereinbaren"), ab 1100 px uebernimmt das Menue.
+
+Alle Probetraining-Links zeigen auf `/kontakt/?thema=probetraining`.
+Das Formular waehlt daraus den Betreff vor; es gibt noch keine Seite
+`/probetraining/`. Sobald es sie gibt, wird hier umgestellt.
+
+„Zurueck nach oben" ist 40 x 40 px, sitzt 16 px vom Rand, erscheint erst
+nach zwei Bildschirmhoehen und verschwindet wieder, sobald der
+Seitenfuss im Bild ist. Auf breiten Bildschirmen steht er neben der
+Inhaltsspalte. Damit liegt er nie ueber Text oder Links.
+
+### Neue Pruefwerkzeuge
+
+| Werkzeug | Was es prueft |
+|---|---|
+| `werkzeuge/bewegung-pruefen.cjs` | Ankersprung auf jede Kennung, schnelles Scrollen hin und zurueck, reduzierte Bewegung, Seite ohne JavaScript |
+| `werkzeuge/layout-pruefen.cjs` | waagerechtes Scrollen, abgeschnittene Woerter, Probetraining-Knopf einzeilig, Text unter „Zurueck nach oben" |
 
 ---
 

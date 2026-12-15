@@ -103,7 +103,10 @@
     dlg.addEventListener('close', function () { lupeFlaeche.innerHTML = ''; });
   }
 
-  /* ---------- 3. Zurück nach oben ---------- */
+  /* ---------- 3. Zurück nach oben ----------------------------------
+     Runde 16 B4: erscheint erst nach zwei Bildschirmhoehen und
+     verschwindet wieder, sobald der Seitenfuss im Bild ist. So liegt er
+     nie ueber den Links im Fuss - genau das war am Handy der Fall. */
   if (document.body.scrollHeight > window.innerHeight * 3) {
     var hoch = document.createElement('button');
     hoch.type = 'button';
@@ -112,15 +115,27 @@
     hoch.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>';
     document.body.appendChild(hoch);
     hoch.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0);
       var ziel = document.querySelector('header a, .skip-link');
       if (ziel) ziel.focus({ preventScroll: true });
     });
+
+    var fussDa = false;
+    var fuss = document.querySelector('footer');
+    if (fuss && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        fussDa = es[0].isIntersecting;
+        pruefe();
+      }, { rootMargin: '0px 0px -8% 0px' }).observe(fuss);
+    }
+
     var an = false;
-    window.addEventListener('scroll', function () {
-      var soll = window.scrollY > window.innerHeight * 1.5;
+    function pruefe() {
+      var soll = window.scrollY > window.innerHeight * 2 && !fussDa;
       if (soll !== an) { an = soll; hoch.classList.toggle('sichtbar', soll); }
-    }, { passive: true });
+    }
+    window.addEventListener('scroll', pruefe, { passive: true });
+    pruefe();
   }
 
   /* ---------- 4. Kontaktdaten kopieren ---------- */

@@ -1,0 +1,32 @@
+/* Alle Stile der Seite, in einer festen Reihenfolge.
+   Runde 16, Paket B. Frueher lagen sie in public/css/ und wurden je
+   Seite unterschiedlich eingebunden - mal bausteine.css vor
+   bewegung.css, mal dahinter, auf /kontakt/ und den Rechtsseiten gar
+   nicht. Dadurch war nie sicher, was gewinnt. Jetzt entscheidet die
+   Schicht, nicht die Reihenfolge der <link>-Zeilen. */
+@layer reset, tokens, basis, komponenten, seiten, hilfen;
+
+@import './reset.css';
+@import './tokens.css';
+@import './basis.css';
+@import './komponenten.css';
+@import './raster.css';
+@import './seiten/home.css';
+@import './seiten/ueber-uns.css';
+@import './seiten/raeume.css';
+@import './seiten/hrt.css';
+@import './seiten/ferien.css';
+@import './seiten/shop.css';
+@import './seiten/legal.css';
+@import './hilfen.css';
+
+/* Seitenwechsel. Runde 16 B3: der Browser blendet zwischen zwei Seiten
+   kurz ueber, ohne dass ein Router dazwischensteht. Browser ohne diese
+   Faehigkeit wechseln wie bisher hart - das ist kein Verlust. */
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*){ animation:none !important; }
+}

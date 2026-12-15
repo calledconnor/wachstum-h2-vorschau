@@ -13,8 +13,7 @@ const strukturdaten = [
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   preloadVorn={"<link rel=\"preload\" as=\"image\" href=\"/assets/bilder/hero-startseite-800.webp\"\n      imagesrcset=\"/assets/bilder/hero-startseite-480.webp 480w, /assets/bilder/hero-startseite-800.webp 800w, /assets/bilder/hero-startseite-1200.webp 1200w, /assets/bilder/hero-startseite.webp 1536w\"\n      imagesizes=\"100vw\" fetchpriority=\"high\">"}
-  css={["/css/styles.css", "/css/bausteine.css", "/css/bewegung.css", "/css/home.css"]}
-  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/bewegung.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
   sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart", "i-chevrons"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
@@ -28,7 +27,7 @@ const strukturdaten = [
   </div>
   <div class="wrap hero-inner">
     <h1>Wachstum²</h1>
-    <p class="claim"><span class="wort" style="--i:0">die</span> <span class="wort" style="--i:1">Akademie</span> <span class="wort" style="--i:2">für</span> <span class="wort" style="--i:3">Selbstbehauptung</span></p>
+    <p class="claim">die Akademie für Selbstbehauptung</p>
   </div>
   <div class="hero-kunden" id="leistungen">
     <div class="wrap">
@@ -407,8 +406,10 @@ const strukturdaten = [
           Jugendliche und Erwachsene.</p>
       </div>
       <p class="start-schluss-knoepfe">
-        <!-- R15-ENTSCHEIDUNG: Ziel bleibt /kontakt/, bis /probetraining/ in P8 steht. -->
-        <a class="btn btn-primary" href="/kontakt/">Probetraining vereinbaren</a>
+        <!-- R16 B4: Ziel ist /kontakt/?thema=probetraining, solange es
+             keine eigene Seite /probetraining/ gibt. Der Parameter waehlt
+             im Formular gleich den richtigen Betreff. -->
+        <a class="btn btn-primary" href="/kontakt/?thema=probetraining">Probetraining vereinbaren</a>
         <span class="start-schluss-tel">oder anrufen: <a href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a></span>
       </p>
     </div>

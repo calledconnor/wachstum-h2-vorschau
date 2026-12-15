@@ -13,8 +13,7 @@ const strukturdaten = [
   canonical={"https://wachstum-hoch-zwei.de/defence/"}
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
-  css={["/css/styles.css", "/css/bewegung.css", "/css/bausteine.css"]}
-  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/bewegung.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
   sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
@@ -123,9 +122,9 @@ const strukturdaten = [
   <section style="padding-top:0">
     <div class="wrap">
       <div class="zahlen reveal" aria-label="Wachstum² defence in Zahlen" role="group">
-        <div class="zahl"><b data-zaehl="8">8</b><span>Trainingsorte rund um Büdelsdorf</span></div>
-        <div class="zahl"><b data-zaehl="26">26</b><span>Trainingszeiten pro Woche</span></div>
-        <div class="zahl"><b data-zaehl="4" data-suffix=" ×">4 ×</b><span>kostenlos zum Probetraining</span></div>
+        <div class="zahl"><b>8</b><span>Trainingsorte rund um Büdelsdorf</span></div>
+        <div class="zahl"><b>26</b><span>Trainingszeiten pro Woche</span></div>
+        <div class="zahl"><b>4 ×</b><span>kostenlos zum Probetraining</span></div>
       </div>
     </div>
   </section>
@@ -201,7 +200,7 @@ const strukturdaten = [
     <div class="wrap">
       <h2>Erstes Training kostenlos testen</h2>
       <p>Kommt gerne 4 × zum kostenlosen Probetraining vorbei und überzeugt euch selbst.</p>
-      <a href="/kontakt/" class="btn btn-primary" data-track="cta_defence_probetraining">Kostenloses Probetraining <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a href="/kontakt/?thema=probetraining" class="btn btn-primary" data-track="cta_defence_probetraining">Kostenloses Probetraining <svg class="icon"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
 </main>

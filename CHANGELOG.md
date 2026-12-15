@@ -2038,3 +2038,43 @@ Seitenskript zwischen den Grundskripten, und zwoelf Seiten tragen ihre
 Strukturdaten am Ende des Rumpfes. Das Grundlayout gibt diese Listen
 deshalb unveraendert je Seite aus, damit sich die Kaskade nicht
 verschiebt. Zusammengefasst wird das in Paket B.
+
+## R16 B · Raster, Typografie, Bewegung, Kopfzeile
+
+Das Fundament, auf dem die Gestaltungspakete aufbauen. Die Seiten zeigen
+denselben Inhalt wie vorher; anders sind Abstaende, Schriftgroessen,
+Worttrennung, Kopfzeile und das Verhalten beim Scrollen.
+
+**Alle Stile in einer Datei.** Die zehn Stylesheets aus `public/css/`
+liegen jetzt unter `src/styles/` und werden von `global.css` in sechs
+Schichten eingebunden: `reset, tokens, basis, komponenten, seiten,
+hilfen`. Vorher band jede Seite ihre Stylesheets anders ein — mal
+`bausteine.css` vor `bewegung.css`, mal dahinter, auf `/kontakt/` und
+den Rechtsseiten gar nicht. Es war nie sicher, welche Regel gewinnt.
+
+| Seite | alt | neu | Grund |
+|---|---|---|---|
+| alle | Fliesstext 15,5 px, Zeilenhoehe 1,7 | 1.0625rem (17 px), Zeilenhoehe 1,6 | Typo-Leiter aus Masterprompt B2 |
+| alle | Seitenrand 32 px, unter 640 px 24 px | `clamp(20px, 5vw, 64px)` | eine Kante auf allen Seiten; behebt den eingerueckten Shop-Kopf |
+| alle | lange Woerter brechen mitten im Wort | feste Trennstellen plus `hyphens:auto` | „Fussbodenhei/zung", „Schleswig-Hol/stein" |
+| alle | Knopf „Kostenloses Probetraining" bricht bei 1280 px um | nie umbrechend, ab 1360 px nur „Probetraining" | Befund 2.1 |
+| alle | Probetraining-Links auf `/kontakt/` | `/kontakt/?thema=probetraining` | der Betreff ist im Formular vorgewaehlt |
+| alle | „Zurueck nach oben" 48 px, ab 1,5 Bildschirmhoehen, liegt ueber dem Fuss | 40 px, ab 2 Bildschirmhoehen, verschwindet am Fuss | Befund 2.1, Handy |
+| alle | Einblendungen starten unsichtbar (`opacity:0` im CSS) | sichtbar; nur was unter dem Fenster steht, blendet ein | ohne JavaScript war die halbe Seite leer |
+| alle | Einblendung 620 ms, 18 px, Staffel bis 10 Elemente | 320 ms, 12 px, hoechstens 4 x 60 ms | Befund 2.7 „zu spaet und zu langsam" |
+| Startseite | Unterzeile Wort fuer Wort, jedes Wort anders hell | ganze Zeile in 400 ms | Befund 2.1 |
+| /defence/ | Kennzahlen zaehlen von 0 hoch | stehen sofort da | Zaehlanimation verboten (3.8); ohne JavaScript fehlten die Zahlen ganz |
+| alle | Karten heben sich beim Zeigen mit Schlagschatten | Rahmen faerbt sich, 2 px Versatz, 180 ms | Schatten unter Karten verboten (3.7) |
+| alle | `scroll-behavior: smooth` | entfernt | kuenstlich weiches Scrollen verboten (3.13) |
+| /kontakt/, Infokarten | Ueberschriften ohne eigene Groesse (CSS zielte auf `h3`, im Markup steht `h2`) | Regel gilt fuer beide | fiel erst mit der Typo-Leiter auf |
+
+Geprueft:
+
+| Pruefung | Ergebnis |
+|---|---|
+| `npm run build` | gruen, 30 Seiten |
+| html-validate, 30 Seiten | 0 Fehler |
+| Interne Links, Anker, Sitemap | 0 Befunde |
+| `werkzeuge/bewegung-pruefen.cjs` (Ankersprung auf jede Kennung, schnelles Scrollen hin und zurueck, reduzierte Bewegung, ohne JavaScript) | 29 Seiten, 0 Befunde |
+| Text-Waechter | 7 Befunde, unveraendert |
+| Faktenpruefung | 0 Preise ohne Beleg |

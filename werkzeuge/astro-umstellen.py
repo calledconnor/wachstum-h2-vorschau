@@ -22,11 +22,8 @@ from pathlib import Path
 QUELLE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('public')
 ZIEL = Path('src/pages')
 
-# fonts.css steht auf jeder Seite an erster Stelle und bleibt im Grundlayout.
-# Alle uebrigen Stylesheets werden in genau der Reihenfolge weitergereicht, in
-# der sie bisher im Kopf standen - die Seiten binden bausteine.css und
-# bewegung.css naemlich nicht einheitlich ein.
-SCHRIFT_CSS = '/css/fonts.css'
+# Seit Paket B kommen alle Stile aus src/styles/global.css; die alten
+# <link>-Zeilen der Seiten werden nicht mehr uebernommen.
 SCHRIFT_PRELOAD = '/fonts/manrope-latin-'
 
 
@@ -72,7 +69,6 @@ def seite_bauen(pfad: Path) -> tuple[Path, str]:
     vorn = [p for p in preloads if SCHRIFT_PRELOAD not in p and kopf.index(p) < erste_schrift]
     hinten = [p for p in preloads if SCHRIFT_PRELOAD not in p and kopf.index(p) > erste_schrift]
 
-    css = [c for c in re.findall(r'<link rel="stylesheet" href="([^"]+)"', kopf) if c != SCHRIFT_CSS]
     skripte = [
         {'src': m.group(1), 'defer': bool(m.group(2).strip())}
         for m in re.finditer(r'<script src="([^"]+)"([^>]*)></script>', s)
@@ -126,8 +122,6 @@ def seite_bauen(pfad: Path) -> tuple[Path, str]:
         attrs.append('  preloadVorn={%s}' % js_literal('\n'.join(vorn)))
     if hinten:
         attrs.append('  preloadHinten={%s}' % js_literal('\n'.join(hinten)))
-    if css:
-        attrs.append('  css={%s}' % js_literal(css))
     if skripte:
         attrs.append('  js={%s}' % js_literal(skripte))
     if sprite:

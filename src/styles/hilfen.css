@@ -1,0 +1,35 @@
+/* Hilfen. Runde 16, Paket B.
+   Diese Schicht liegt ganz hinten und gewinnt deshalb immer. Hier steht
+   nur, was ueberall gelten soll - keine Gestaltung einzelner Seiten. */
+@layer hilfen {
+  /* --- Abstand nach einer Knopfreihe ---------------------------------
+     Auf /raeume/ und /ferienprogramm/ klebte der naechste Block direkt
+     unter den Knoepfen. Mindestens 48 px, mehr geht ueber
+     --knopf-abstand an der Stelle selbst. Das Startbild der Startseite
+     ist ausgenommen, es bleibt unveraendert. */
+  :is(p, div, ul):has(> .btn):not(.hero *, .mobile-menu *, .header-cta){
+    margin-block-end:max(var(--s5), var(--knopf-abstand, 0px));
+  }
+
+  /* --- Nur fuer Hilfsmittel sichtbar --------------------------------- */
+  .nur-vorlesen{
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+    overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;
+  }
+
+  /* --- Fokus --------------------------------------------------------
+     Zwei Pixel in Kupfer, drei Pixel Abstand. Ueberall gleich, damit man
+     mit der Tastatur jederzeit sieht, wo man ist. */
+  :focus-visible{
+    outline:2px solid var(--copper-dim);
+    outline-offset:3px;
+  }
+  .on-dark :focus-visible, .marken :focus-visible{ outline-color:var(--copper-light); }
+
+  /* --- Drucken -------------------------------------------------------
+     Beim Ausdruck ist alles da, nichts haengt in einer Einblendung. */
+  @media print{
+    .einblenden, .reveal, .staffel > *{ opacity:1 !important; transform:none !important; }
+    .site-header, .mobile-menu, .nach-oben, .fortschritt{ display:none !important; }
+  }
+}
