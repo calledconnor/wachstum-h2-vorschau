@@ -95,6 +95,9 @@
     /* Unter 1360 px heisst der Knopf nur noch "Probetraining".
        Vorgelesen wird weiter der volle Satz (aria-label am Knopf). */
     .cta-lang{ display:none; }
+    /* Darueber steht "Kostenloses" als eigenes Flex-Kind im Knopf. Den
+       Abstand macht allein die Luecke des Knopfes; ein Leerzeichen im
+       <span> kam frueher dazu und riss die Woerter auseinander. */
   }
   @media (max-width:1100px){
     .site-nav{ display:none; }
@@ -1435,7 +1438,7 @@
     position:fixed; z-index:50;
     inset-block-end:16px;
     inset-inline-end:max(16px, calc((100vw - var(--max)) / 2 - 56px));
-    width:40px; height:40px; display:none; place-items:center; cursor:pointer;
+    width:44px; height:44px; display:none; place-items:center; cursor:pointer;
     background:var(--ink); color:var(--paper);
     border:1px solid var(--ink); border-radius:var(--radius);
     opacity:0; transform:translateY(var(--bew-weg)); pointer-events:none;
