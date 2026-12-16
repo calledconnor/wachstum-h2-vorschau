@@ -6,7 +6,7 @@ import Index from '../../components/grafik/Index.astro';
 import fakten from '../../data/fakten.json';
 
 const strukturdaten = [
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"AboutPage\",\n  \"name\": \"Über uns – Wachstum²\",\n  \"url\": \"https://wachstum-hoch-zwei.de/ueber-uns/\",\n  \"mainEntity\": {\n    \"@type\": \"Organization\",\n    \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\",\n    \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n    \"url\": \"https://wachstum-hoch-zwei.de/\",\n    \"email\": \"info@wachstum-h2.de\",\n    \"telephone\": \"+4943311340064\",\n    \"foundingDate\": \"2023\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"streetAddress\": \"Fehmarnstraße 16\",\n      \"postalCode\": \"24782\",\n      \"addressLocality\": \"Büdelsdorf\",\n      \"addressCountry\": \"DE\"\n    },\n    \"founder\": {\n      \"@type\": \"Person\",\n      \"name\": \"Nils Hadenfeld\"\n    },\n    \"member\": [\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Nils Hadenfeld\",\n        \"jobTitle\": \"Inhaber & Fachbereichsleitung Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Henrik Bornhöft\",\n        \"jobTitle\": \"Fachbereichsleitung Wh2-next level\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Barbara Nissen\",\n        \"jobTitle\": \"Controlling & Wh2-selfness\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Kim Schulz\",\n        \"jobTitle\": \"Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Michèle Morell\",\n        \"jobTitle\": \"wh2-defence\"\n      }\n    ]\n  }\n}",
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"AboutPage\",\n  \"name\": \"Über uns – Wachstum²\",\n  \"url\": \"https://wachstum-hoch-zwei.de/ueber-uns/\",\n  \"mainEntity\": {\n    \"@type\": \"Organization\",\n    \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\",\n    \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n    \"url\": \"https://wachstum-hoch-zwei.de/\",\n    \"email\": \"info@wachstum-h2.de\",\n    \"telephone\": \"+4943311340064\",\n    \"foundingDate\": \"2023\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"streetAddress\": \"Fehmarnstraße 16\",\n      \"postalCode\": \"24782\",\n      \"addressLocality\": \"Büdelsdorf\",\n      \"addressCountry\": \"DE\"\n    },\n    \"founder\": {\n      \"@type\": \"Person\",\n      \"name\": \"Nils Hadenfeld\"\n    },\n    \"member\": [\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Nils Hadenfeld\",\n        \"jobTitle\": \"Inhaber & Fachbereichsleitung Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Henrik Bornhöft\",\n        \"jobTitle\": \"Fachbereichsleitung Wh2-next level\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Barbara Nissen\",\n        \"jobTitle\": \"Controlling & Wh2-selfness\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Kim Schulz\",\n        \"jobTitle\": \"Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Michèle Morell\",\n        \"jobTitle\": \"Wh2-defence\"\n      }\n    ]\n  }\n}",
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Start\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Über uns\",\n      \"item\": \"https://wachstum-hoch-zwei.de/ueber-uns/\"\n    }\n  ]\n}",
 ];
 
@@ -124,7 +124,7 @@ const strukturdaten = [
         },
         {
           titel: 'Michèle Morell',
-          dach: 'wh2-defence',
+          dach: 'Wh2-defence',
           satz: 'Kursleitung für Muay Thai für Kinder, Jugendliche und Frauen.',
         },
       ]} />
@@ -158,7 +158,7 @@ const strukturdaten = [
         <figcaption><b>Amt Mittelholstein</b></figcaption>
       </figure>
       </div>
-      <p class="ueber-geschult">Bereits geschult: Ordnungsamt Rendsburg · Jobcenter Flensburg</p>
+      <p class="ueber-geschult"><span class="geschult-wort">Bereits geschult</span><span class="geschult-namen">Ordnungsamt Rendsburg · Jobcenter Flensburg</span></p>
     </div>
   </section>
 

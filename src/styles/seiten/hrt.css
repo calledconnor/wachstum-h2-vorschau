@@ -460,6 +460,10 @@
   .hrt-zitat footer{
     margin-top:var(--s3); color:rgba(245,245,244,.72); font-size:.92rem;
   }
+  /* Name und Funktion stehen untereinander; der Name traegt mehr
+     Gewicht, weil ein Zitat ohne Person nichts belegt. */
+  .hrt-zitat footer b{ display:block; color:var(--paper); font-weight:600; }
+  .hrt-zitat footer span{ display:block; margin-top:2px; }
   .hrt-zitat footer::before{
     content:''; display:block; width:40px; height:2px; margin:0 auto var(--s2);
     background:var(--copper);

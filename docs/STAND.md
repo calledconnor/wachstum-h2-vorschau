@@ -1,6 +1,6 @@
 # Stand der Vorschauseite
 
-Stand: 15.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · Runde 16 im Gange · PR #1 offen.
+Stand: 16.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · Runde 16 abgeschlossen · PR #1 offen.
 
 ---
 
@@ -795,6 +795,218 @@ des Teamberatungsfotos).
 
 ---
 
+## 0i · Runde 16, Abschnitt 8 – die Pruefung vor der Abgabe
+
+Stand 16.12.2026, gemessen gegen `dist/` und `werkzeuge/mess-server.py`
+auf Port 8097. Der Messserver packt Textantworten so, wie Cloudflare
+Pages es tut; ohne ihn faellt Lighthouse um rund zehn Punkte zu
+niedrig aus.
+
+### 8.1 Bildschirmfotos
+
+`node werkzeuge/bilder-runde16.cjs` legt jede der 29 Seiten bei 375,
+390, 768, 1024, 1280 und 1440 px unter `pruefung/runde16/<seite>/<breite>/`
+ab — 213 Bilder. Seiten ueber 12 000 px Hoehe werden geschnitten
+(`seite-1.jpg`, `seite-2.jpg`), weil Chromium kein groesseres Bild
+erzeugen kann. Vor jeder Aufnahme laeuft die Seite einmal durch, damit
+die nachgeladenen Fotos da sind und keine leeren Rahmen stehen bleiben.
+`pruefung/` steht in `.gitignore`.
+
+### 8.2 Bewegung
+
+| Test | Ergebnis |
+| --- | --- |
+| Ankersprung auf jede Kennung, 29 Seiten | nichts halb durchsichtig |
+| schnelles Scrollen hin und zurueck | nichts bleibt stehen |
+| reduzierte Bewegung | Inhalt steht, keine Szene wird geladen |
+| ohne JavaScript | Inhalt vollstaendig, Zeichnungen sichtbar |
+| Szenen vorwaerts und rueckwaerts, 390 und 1440 px | 80 Bilder in `pruefung/runde16-szenen/`, keine Konsolenfehler |
+
+Die Bildfolge zeigt fuer das Gebaeudemodell: zusammen, auseinander,
+Raum fuer Raum hervorgehoben, wieder zusammen — und rueckwaerts
+dasselbe in umgekehrter Reihenfolge.
+
+### 8.3 Layout
+
+`node werkzeuge/layout-pruefen.cjs` prueft 29 Seiten bei sechs Breiten:
+waagerechtes Scrollen, abgeschnittene Woerter, Text unter dem Knopf
+„Nach oben“, Knoepfe ueber zwei Zeilen. **0 Befunde.** Der Knopf
+„Kostenloses Probetraining“ ist bei 1280 und 1440 px 44 px hoch, also
+einzeilig.
+
+### 8.4 Leistung
+
+Lighthouse mobil (`node werkzeuge/lighthouse-runde16.cjs`):
+
+| Seite | Leistung | Barrierefreiheit | Praxis | SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Startseite | **100** | 100 | 100 | 100 | 1,73 s | 0,000 | 0 ms |
+| Raeume | **97** | 100 | 100 | 100 | 1,05 s | 0,000 | 201 ms |
+| HRT | **100** | 100 | 100 | 100 | 1,20 s | 0,007 | 0 ms |
+
+Die 97 auf `/raeume/` kommen von der Three.js-Szene; sie laedt nach dem
+ersten Bild und kostet 201 ms Blockierzeit.
+
+JavaScript-Haushalt (`node werkzeuge/js-budget.cjs`):
+
+| | gemessen | Grenze |
+| --- | --- | --- |
+| groesste Seite ohne Szene (`/ferienprogramm/`) | **9 KB** | 150 KB |
+| Szene auf `/raeume/` (three, gsap, ScrollTrigger, haus) | **228 KB** | 400 KB |
+
+Alle uebrigen Seiten laden 6 bis 8 KB JavaScript.
+
+Antwortzeiten (`node werkzeuge/bedienung-pruefen.cjs`), gemessen ueber
+die Event-Timing-API:
+
+| Handlung | Antwort |
+| --- | --- |
+| Menue oeffnen (390 px) | 32 ms |
+| Raum in der Liste waehlen | 32 ms |
+| Modul aufklappen | 16 ms |
+| Ferienangebot aufklappen | 24 ms |
+| Ferienfilter umschalten | 16 ms |
+| Video starten | 24 ms |
+
+Alle unter der Grenze von 200 ms.
+
+### 8.5 Barrierefreiheit
+
+`node werkzeuge/axe-pruefen.cjs` laesst axe-core auf jeder Seite bei
+390 und 1280 px laufen, mit den Regelsaetzen wcag2a, wcag2aa, wcag21a,
+wcag21aa und best-practice: **58 Laeufe, keine Verstoesse.** Der
+Kontrast steckt darin (Regel `color-contrast`, Mindestwert 4,5:1).
+
+Klickflaechen: **alle mindestens 44 x 44 px.** Gemessen wird nicht der
+Kasten des Elements, sondern die Flaeche, die der Finger wirklich
+trifft. Viele Knoepfe vergroessern sie mit einem `::after`, ein
+Ankreuzfeld wird ueber sein `<label>` getroffen — der erste, naive
+Pruefer meldete deshalb 87 angebliche Fehler, von denen genau einer
+echt war: der Knopf „Nach oben“ war 40 x 40 px und ist jetzt 44 x 44.
+
+Tastatur: jede der sechs Bedienhandlungen laesst sich anspringen, der
+Fokus ist sichtbar, und Enter oder Leertaste loesen dasselbe aus wie
+der Klick.
+
+### 8.6 Netzwerk
+
+`node werkzeuge/netz-pruefen.cjs` protokolliert jede Anfrage jeder
+Seite, einmal durchgescrollt: **keine fremden Server, keine
+Konsolenfehler.** Kein Google Fonts, kein CDN, keine Zaehlpixel. Das
+YouTube-Video auf `/gewaltpraevention/` laedt erst nach dem Klick, und
+dann ueber youtube-nocookie.com.
+
+### 8.7 Waechter
+
+| Pruefung | Ergebnis |
+| --- | --- |
+| html-validate, 30 Seiten | **0 Fehler** |
+| `text-waechter.py` (13 Verbote aus Abschnitt 3) | **0 Befunde** |
+| `links-pruefen.py` | 30 Seiten, 0 Befunde |
+| `fakten-pruefen.py` | 95 Werte belegt, 4 geduldete Widersprueche — die Fragen F-1 bis F-5 in `OFFEN.md` |
+
+### Alles auf einmal pruefen
+
+```
+nohup python3 werkzeuge/mess-server.py dist 8097 &
+npm run build
+npx html-validate --config werkzeuge/htmlvalidate.json "dist/**/*.html"
+python3 werkzeuge/text-waechter.py
+python3 werkzeuge/links-pruefen.py
+python3 werkzeuge/fakten-pruefen.py
+node werkzeuge/layout-pruefen.cjs 8097
+node werkzeuge/bewegung-pruefen.cjs 8097
+node werkzeuge/netz-pruefen.cjs 8097
+node werkzeuge/axe-pruefen.cjs 8097
+node werkzeuge/bedienung-pruefen.cjs 8097
+node werkzeuge/js-budget.cjs 8097
+node werkzeuge/lighthouse-runde16.cjs 8097
+node werkzeuge/bilder-runde16.cjs 8097
+node werkzeuge/szene-bildfolge.cjs 8097
+```
+
+axe-core und Lighthouse gehoeren nicht zum Projekt. Sie liegen in einem
+eigenen Ordner ausserhalb und werden mit
+`npm install lighthouse axe-core` dort installiert; die Pfade stehen in
+den beiden Skripten und lassen sich ueber `AXE_PFAD` und `LH_PFAD`
+setzen. Die Seite selbst hat dadurch keine neue Abhaengigkeit.
+
+---
+
+## 0j · Runde 16, Abschnitt 8.8 – die unabhaengige Pruefung und die Nacharbeit
+
+Ein Unter-Agent, der die Seite **nur ueber Bildschirmfotos** kannte, hat
+sie in drei Rollen durchgesehen: Nils Hadenfeld selbst, eine Mutter auf
+der Suche nach einem Ferienangebot, eine Teamleiterin im Jobcenter.
+Auftrag: die zehn groessten Huerden vor einer Anfrage, nach Wirkung
+sortiert, kein Lob.
+
+### Was daraufhin geaendert wurde
+
+| Befund | Aenderung |
+|---|---|
+| Das HRT-Zitat war eine gekuerzte Fassung ohne Person. Eine Behoerde kauft nicht auf ein anonymes Lob hin. | Wortgetreuer Auszug mit Zuschreibung: Carola Herzberg, Hauptamtliche Gleichstellungsbeauftragte, Amt Mittelholstein (`src/pages/hrt/index.astro`, `src/styles/seiten/hrt.css`). |
+| Der Hinweis unter den drei Formularen las sich wie eine Entwicklernotiz („Es wird kein Formulardienst eingeschaltet"). | Besuchertext: was der Knopf tut, und zwei Wege, falls nichts aufgeht — Mailadresse und Telefonnummer als Links (`raeume`, `ferienprogramm`, `kontakt`). |
+| `wh2-defence` stand klein geschrieben als Rolle im Team. | `Wh2-defence`, wie die Marke sonst geschrieben wird (`src/data/team.json`, `src/pages/ueber-uns/index.astro`). |
+| „Bereits geschult: Ordnungsamt Rendsburg · Jobcenter Flensburg" — der staerkste Beleg fuer eine Behoerde stand klein und blass unter dem Zitat. | Zweigeteilt: die Dachzeile bleibt leise (.78rem, 60 %), die beiden Namen tragen (1,05rem, 600, volle Helligkeit). Kein Kasten, nur Typografie. Klassen `.geschult-wort` / `.geschult-namen` in `komponenten.css`, auf Start- und Ueber-uns-Seite. |
+
+### Was bewusst stehen blieb
+
+* `WH2-Coach`, `Wh² Akademie`, `Wh² Defence System` und die `WH²`-Namen
+  der Shop-Artikel sind **Produktnamen von Nils**, keine Schreibfehler.
+* Die beiden `WH2` im Startbild bleiben — das Startbild ist nach Ansage
+  eingefroren.
+* Sechs der neun `WH2` stehen im **IBAF-Zitat** und sind daher nicht
+  anzutasten.
+
+### Was als Frage an Nils ging
+
+In `OFFEN.md` als **F-13 bis F-19**: fehlende Altersangaben im
+Ferienprogramm · Dauer, Umfang und Preis fuer „Deeskalation im Amt" ·
+die uneinheitliche Markenschreibweise (479× `Wh2`, 57× `Wachstum²`,
+9× `WH2`, 4× `WH²`, 2× `Wh²`) · „Aktuelle Seminare" ohne Datum ·
+„zzgl. USt., falls anfallend" · Telefonnummer in der Handy-Kopfzeile ·
+Ferienprogramm fehlt im Startbild.
+
+### Ein Fehler, der bei der Schlusspruefung auffiel
+
+Die drei neuen Formularhinweise enthielten die Telefonnummer mit
+gewoehnlichen Leerzeichen. `html-validate` meldete zwoelf Verstoesse
+gegen `tel-non-breaking`: eine Rufnummer darf nicht umbrechen. Jetzt
+steht dort `04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64`, wie ueberall sonst
+im Projekt auch.
+
+### Gemessen zum Abschluss von Runde 16
+
+| Pruefung | Ergebnis |
+|---|---|
+| `npm run build` | gruen, 30 Seiten |
+| `html-validate dist/**/*.html` | **0 Fehler** |
+| `werkzeuge/text-waechter.py` | **0 Befunde** |
+| `werkzeuge/links-pruefen.py` | 30 Seiten, 0 Befunde |
+| `werkzeuge/fakten-pruefen.py` | 95 Werte belegt, 4 geduldete Widersprueche (`trainer_seit`, Antwort steht aus) |
+| `werkzeuge/layout-pruefen.cjs` | 29 Seiten x 6 Breiten, **0 Befunde** |
+| `werkzeuge/bewegung-pruefen.cjs` | 29 Seiten, **0 Befunde** |
+| `werkzeuge/netz-pruefen.cjs` | keine fremden Server, keine Konsolenfehler |
+| `werkzeuge/axe-pruefen.cjs` | 58 Laeufe, **keine Verstoesse**; Klickflaechen alle >= 44 x 44 px |
+| `werkzeuge/bedienung-pruefen.cjs` | 6 Handlungen, 16–48 ms (Grenze 200 ms), alle mit Maus **und** Tastatur, Fokus sichtbar |
+| `werkzeuge/js-budget.cjs` | groesste Seite ohne Szene `/ferienprogramm/` 9 KB (Grenze 150), Szene `/raeume/` 228 KB (Grenze 400) |
+| Lighthouse mobil | `/` 100/100/100/100, LCP 1,81 s, CLS 0,000, TBT 0 ms · `/raeume/` **98**/100/100/100, LCP 1,06 s, CLS 0,000, TBT 172 ms · `/hrt/` 100/100/100/100, LCP 1,20 s, CLS 0,007, TBT 0 ms |
+
+Zwei Dinge dazu, damit die Zahlen spaeter nicht falsch gelesen werden:
+
+* **Der lokale Server muss laufen.** Faellt er aus, meldet Lighthouse
+  stillschweigend 0 Punkte und `NaN s` statt eines Fehlers. Vor jedem
+  Lauf pruefen:
+  `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8097/`
+* **`www.youtube-nocookie.com` ist aus dieser Umgebung gesperrt.** Beim
+  Bedienungstest „Video starten" schlaegt deshalb der Abruf des
+  eingebetteten Videos fehl. Auf der ausgelieferten Seite ist das kein
+  Problem — es ist eine Regel dieser Entwicklungsumgebung, keine der
+  Seite.
+
+---
+
 ## 1 · Seitenbestand
 
 28 HTML-Dateien in `/public`, 250 Dateien insgesamt, 12 MB, davon 171
@@ -953,6 +1165,17 @@ selbst gezeichnete SVG.
 
 ## 3 · Technischer Stand
 
+> **Veraltet seit Runde 16.** Dieser Abschnitt beschreibt den Stand aus
+> Runde 15: reines HTML in `public/`, Seiten aus Python-Skripten
+> erzeugt. Seit Paket A liegt alles in Astro unter `src/pages/`, der
+> Build schreibt nach `dist/`, und die CSS-Dateien sind die unter 0a
+> und 0b genannten. Insbesondere gilt **nicht** mehr, dass
+> `/hrt/index.html` erzeugt wird und Aenderungen in `hrt-bauen.py`
+> gehoeren — die HRT-Seite ist `src/pages/hrt/index.astro`. Die
+> Messwerte unter 3.8 sind durch 0i ersetzt. Der Abschnitt bleibt
+> stehen, weil die Beschreibung der Datenquellen und der
+> Python-Werkzeuge weiter stimmt.
+
 ### 3.1 Architektur
 
 Reines HTML, CSS und JavaScript. **Kein Framework, kein Bauschritt,
@@ -1048,14 +1271,19 @@ ueberschrieben — Aenderungen gehoeren in `hrt-bauen.py`.
 
 ### 3.8 Messwerte, zuletzt gepruefte Runde
 
-| Pruefung | Ergebnis |
+**Veraltet seit Runde 16.** Die gueltigen Zahlen stehen in **0j**, am
+Ende unter „Gemessen zum Abschluss von Runde 16". Die Tabelle hier
+stammt aus Runde 15 (28 Seiten, `/hrt/` noch als erzeugte Datei) und
+bleibt nur als Vergleich stehen.
+
+| Pruefung (Runde 15) | Ergebnis |
 |---|---|
 | html-validate, alle 28 Seiten | **0 Fehler** |
 | axe-core, 26 Seiten bei 390 und 1280 px | **keine Verstoesse** |
 | Lighthouse PC (`/hrt/`) | 100 / 100 / 100 / 100 — LCP 0,6 s, CLS 0,004, TBT 0 ms |
 | Lighthouse Handy (`/hrt/`) | 98 / 100 / 100 / 100 — LCP 2,0 s, CLS 0,007, TBT 50 ms |
 | Kontrast | Fliesstext 16,9:1, Knoepfe 4,65:1, Fuss 5,8:1 |
-| Tap-Flaechen bei 375 px | alle ≥ 44 × 44 px |
+| Tap-Flaechen bei 375 px | alle >= 44 x 44 px |
 | Horizontales Scrollen bei 375/768/1280 | keines |
 | Externe Aufrufe | **keine** — kein Google Fonts, kein Tracking, kein CDN |
 | Interne Links | kein kaputter auf 27 Seiten |
@@ -1063,10 +1291,13 @@ ueberschrieben — Aenderungen gehoeren in `hrt-bauen.py`.
 
 ### 3.9 Auslieferungsstand
 
-* Zweig `claude/relaxed-euler-00lcsx`, Commit `719decf`, gepusht
+* Zweig `claude/relaxed-euler-00lcsx`, Stand Runde 16 abgeschlossen, gepusht
 * PR #1 offen gegen `main` — **kein zweiter PR**, ein Push aktualisiert ihn
-* Artefakt `8rSwKTxhhpoNetRmXhrsYq`, Version 22, 248 Dateien
-* `_vorschau/` lokal gebaut, steht in `.gitignore`
+* 30 Seiten, gebaut nach `dist/` (steht in `.gitignore`)
+* Cloudflare Pages: Build-Befehl `npm run build`, Ausgabeverzeichnis
+  `dist`, Node 22. Die Einstellungen bei Cloudflare sind nicht angefasst
+  worden — die Anleitung dazu steht in **0a**, Abschnitt
+  „Cloudflare Pages".
 
 ---
 

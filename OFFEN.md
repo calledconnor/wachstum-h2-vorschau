@@ -752,3 +752,80 @@ Aufstellung. Das passt inhaltlich, nur hiess der Alternativtext
 **Erledigt in P7:** Der Alternativtext beschreibt jetzt, was zu sehen
 ist. Falls das Foto gar nicht von Wachstum² stammt, bitte Bescheid
 sagen — dann fliegt es raus.
+
+### F-13 · Für welches Alter sind „Mitschnacken“ und Muay Thai?
+Im Ferienprogramm steht bei KiYo „Kinder von 4 bis 8 Jahren“, bei
+„Mitschnacken durch Fremde“ und „Muay Thai“ nur „Kinder und
+Jugendliche“. Eine Mutter mit einem neunjährigen Kind kann damit nicht
+entscheiden, ob das Angebot passt — und KiYo faellt fuer sie aus.
+**Vorlaeufig:** Es steht da, was in `ferien.json` belegt ist. Sobald die
+Altersspannen da sind, stehen sie wie bei KiYo in der Zielgruppenzeile.
+
+### F-14 · Deeskalation im Amt: Dauer, Umfang, Preis
+`/deeskalation-amt/` beschreibt die Lage in Aemtern und endet mit
+„Konzept anfragen“. Es steht nirgends, wie viele Stunden oder Tage eine
+Inhouse-Fortbildung dauert, fuer wie viele Personen sie gedacht ist und
+was sie kostet. Eine Teamleiterin, die zwoelf Leute schulen lassen soll,
+kann ohne Zahl nichts in Auftrag geben.
+**Vorlaeufig:** Die Seite bleibt, wie Nils sie geschrieben hat. Fuer eine
+Zahl brauche ich eine belegte Angabe — die Preisliste vom 11.12.2026
+fuehrt kein Inhouse-Tagessatz fuer Aemter. Dasselbe gilt fuer
+`/sozialkompetenz/` und `/teamberatung/`.
+
+### F-15 · Wie schreibt sich die Marke?
+Im sichtbaren Text stehen sieben Schreibweisen nebeneinander: `Wh2`
+(479 Mal), `Wachstum²` (57), `WH2` (9), `WH²` (4), `Wh²` (2),
+`Wachstum hoch zwei` (1) und `wh2` (1).
+
+Davon sind unantastbar: die sechs `WH2` im IBAF-Zitat und das
+`Wachstum hoch zwei` im Zitat des Amtes Mittelholstein — wortgetreue
+Zitate. Die vier `WH²` im Shop stehen an Artikelnamen („WH²-Pass“,
+„WH²-Hose“, „WH²-Sport Shorts“), also an Ware, die so im Shop heisst.
+Zwei `WH2` stehen im Startbild, das unveraendert bleibt.
+
+**Erledigt:** Das eine kleingeschriebene `wh2-defence` bei Michèle
+Morell heisst jetzt `Wh2-defence` wie bei allen anderen.
+**Offen:** Ob `WH2-Coach` (Coaching-Seite), `Wh² Akademie`
+(Defence-Seite) und `Wh² Defence System` (HRT-Seite) so bleiben sollen
+oder `Wh2` heissen. Das sind Produktnamen, die ich nicht von mir aus
+umbenenne.
+
+### F-16 · „Aktuelle Seminare“ ohne ein einziges Datum
+Auf `/aktuelle-kurse/` steht bei der Fachkraft-Weiterbildung „Neuer
+Termin in Planung“, bei Koerpereinklang „2027 – neue Termine in
+Planung“, und das Programm heisst „Fort- und Weiterbildungsprogramm
+2026“. Im Dezember 2026 sieht eine Terminseite ohne Termine so aus, als
+arbeite der Anbieter gerade nicht.
+**Vorlaeufig:** Der Leerzustand „Termine folgen“ ist in Abschnitt 1.4
+ausdruecklich erlaubt und bleibt. Sobald es Termine fuer 2027 gibt,
+gehoeren sie in `hrt-termine.json` beziehungsweise auf die Seite.
+
+### F-17 · „zzgl. USt., falls anfallend“
+Auf `/hrt/` stehen die einzigen belastbaren Preise des Auftritts, aber
+mit dem Zusatz „zzgl. USt., falls anfallend“. Fuer eine Behoerde, die
+eine Bestellung schreiben muss, ist das unbrauchbar: sie braucht eine
+Bruttosumme.
+**Frage an Nils:** Faellt Umsatzsteuer an oder nicht
+(Kleinunternehmerregelung)? Dann kann da eine klare Angabe stehen.
+Ausserdem fehlen Anfahrt beziehungsweise Reisekosten und eine
+Mindestteilnehmerzahl.
+
+### F-18 · Keine Telefonnummer in der Kopfzeile am Handy
+Am Handy stehen oben nur Logo und Menueknopf. Die Nummer
+04331 / 13 400 64 findet man erst im Seitenfuss. Wer mit einem Kind auf
+dem Arm etwas wissen will, ruft an, statt ein Formular auszufuellen.
+**Erledigt, soweit es ohne Umbau geht:** Unter jedem Formular steht die
+Nummer jetzt als Wahlknopf.
+**Offen:** Ob in die Kopfzeile am Handy ein Hoerer-Knopf neben den
+Menueknopf soll. Das aendert die Kopfzeile aus Paket B und ist deshalb
+eine Entscheidung, keine Reparatur.
+
+### F-19 · Ferienprogramm fehlt im Startbild
+In der Spalte „Privatkunden“ des Startbilds stehen defence, selfness,
+coaching, Shop und Aktuelle Seminare — das Ferienprogramm nicht. Es
+taucht erst weit unten auf der Startseite auf. Eine Mutter, die am
+Handy fuer ihr Kind sucht, scrollt vorher durch das Angebot fuer
+Einrichtungen.
+**Nicht geaendert:** Das Startbild bleibt nach ausdruecklicher Ansage
+unveraendert; nur die Fehler aus Abschnitt 2.1 wurden dort repariert.
+Ein sechster Link in der rechten Spalte waere eine Zeile Arbeit.

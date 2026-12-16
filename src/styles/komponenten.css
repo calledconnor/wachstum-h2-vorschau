@@ -12,6 +12,25 @@
     transition:transform .3s var(--ease), background .2s ease, border-color .2s ease, color .2s ease;
   }
   .btn:focus-visible{ outline:2px solid var(--copper-light); outline-offset:3px; }
+  /* Der Knopf ist ein Flex-Behaelter mit eigener Luecke. Stuende
+     "Kostenloses" als eigenes Kind darin, trennte diese Luecke die
+     beiden Woerter doppelt so weit wie ein Leerzeichen. Die ganze
+     Beschriftung ist deshalb ein einziges Kind. */
+  .cta-text{ display:inline; }
+
+  /* ---------- "Bereits geschult" ----------------------------------
+     Die zwei Namen sind der staerkste Beleg fuer eine Behoerde, die
+     einkaufen soll. Sie standen klein und blass unter dem Zitat; jetzt
+     bleibt nur die Dachzeile leise. */
+  .geschult-wort{
+    display:block; font-size:.78rem; letter-spacing:.02em;
+    color:rgba(245,245,244,.6);
+  }
+  .geschult-namen{
+    display:block; margin-top:6px;
+    font-size:1.05rem; font-weight:600; color:var(--paper);
+    text-wrap:balance;
+  }
   .btn .icon{ transition:transform .25s var(--ease); }
   .btn:hover .icon{ transform:translate(3px,-3px); }
   /* Hintergrund ist copper-dim statt copper: weisser Text auf #E8631F erreicht
@@ -95,9 +114,7 @@
     /* Unter 1360 px heisst der Knopf nur noch "Probetraining".
        Vorgelesen wird weiter der volle Satz (aria-label am Knopf). */
     .cta-lang{ display:none; }
-    /* Darueber steht "Kostenloses" als eigenes Flex-Kind im Knopf. Den
-       Abstand macht allein die Luecke des Knopfes; ein Leerzeichen im
-       <span> kam frueher dazu und riss die Woerter auseinander. */
+    /* Darueber heisst er wieder "Kostenloses Probetraining". */
   }
   @media (max-width:1100px){
     .site-nav{ display:none; }
