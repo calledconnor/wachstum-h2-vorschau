@@ -694,7 +694,9 @@ Fuer das Gebaeudemodell (P3) braucht es, welcher Raum auf welcher Etage
 liegt und ungefaehr wo. Eine Handskizze oder ein Foto des Flucht- und
 Rettungsplans im Hausflur reicht vollkommen.
 **Vorlaeufig:** eine plausible Anordnung, im Datensatz als
-`"lage_geprueft": false` gekennzeichnet.
+`"lage_geprueft": false` gekennzeichnet. Zeichnung und Modell sagen das
+auch selbst: unter dem Bild steht, dass die Flaechen massstaeblich
+sind, die Anordnung aber geschaetzt ist.
 
 ### F-7 · Fehlende Fotos
 Von Kim Schulz und Michèle Morell gibt es kein Portraet, von Nils keines

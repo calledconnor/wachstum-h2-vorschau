@@ -170,6 +170,8 @@ def pruefe_verbote_html(datei, quelle, text, frei):
             klassen, leib = m.group(1), m.group(2)
             if 'kennzeile' in klassen:
                 continue  # der erlaubte Ersatz aus C2
+            if 'preisleiste' in klassen:
+                continue  # der erlaubte Ersatz aus C5: Haarlinien, keine Kaesten
             paare = re.findall(r'<dt\b[^>]*>(.*?)</dt>', leib, re.S | re.I)
             if len(paare) < 3:
                 continue

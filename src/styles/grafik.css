@@ -8,6 +8,11 @@
      Glyphe — die fuenf erlaubten Zeichen
      ================================================================== */
   .glyphe{
+    /* basis.css stellt jedes svg auf display:block. Im Fliesstext —
+       etwa zwischen zwei Stationen im Brotkrumenpfad — braechen dann
+       Zeilen um den Pfeil herum um. In Flex- und Rasterfeldern wirkt
+       inline-block ohnehin wie ein Block. */
+    display:inline-block;
     width:1em; height:1em; flex:none;
     /* Sitzt auf der Grundlinie des Textes, nicht darunter. */
     vertical-align:-0.125em;
@@ -790,5 +795,122 @@
     0%  { transform:translateX(200px); }
     50% { transform:translateX(14px); }
     100%{ transform:translateX(200px); }
+  }
+
+  /* ==================================================================
+     HausSchnitt — das Gebaeude als isometrische Zeichnung (P3)
+
+     Matt wie ein Architekturmodell: Papierweiss fuer die Deckflaechen,
+     zwei Grauwerte fuer die Seiten, Haarlinien in Tinte bei 20 Prozent.
+     Keine Verlaeufe, kein Glanz, ein gedachtes Licht von links oben.
+     ================================================================== */
+  .hausschnitt{ margin:0; }
+  .hausschnitt-svg{
+    display:block; width:100%; height:auto;
+    stroke-linejoin:round;
+  }
+  .hausschnitt-boden-deck{ fill:#DCD7CD; }
+  .hausschnitt-boden-vorn{ fill:#C9C3B7; }
+  .hausschnitt-boden-links{ fill:#B5AEA1; }
+  .hausschnitt-etage path{ stroke:rgba(20,20,20,.3); stroke-width:.9; }
+  .hausschnitt-raum-deck{ fill:var(--paper); }
+  .hausschnitt-raum-vorn{ fill:#E7E3DC; }
+  .hausschnitt-raum-links{ fill:#D4CFC6; }
+  .hausschnitt-raum--aktiv .hausschnitt-raum-deck{ fill:var(--copper); }
+  .hausschnitt-raum--aktiv .hausschnitt-raum-vorn{ fill:#8F3A10; }
+  .hausschnitt-raum--aktiv .hausschnitt-raum-links{ fill:#6E2C0C; }
+  .hausschnitt-schild{
+    fill:var(--ink-soft); font-size:13px; font-weight:700;
+    font-variant-numeric:tabular-nums; stroke:none;
+    text-anchor:end; dominant-baseline:middle;
+  }
+  .hausschnitt-text{
+    margin:var(--s2) 0 0; font-size:.8rem; line-height:1.5; color:var(--ink-soft);
+    max-width:40ch;
+  }
+  .auf-dunkel .hausschnitt-text, .hrt-dunkel .hausschnitt-text{ color:rgba(245,245,244,.7); }
+
+  /* ==================================================================
+     Haus — Modell und Raumliste nebeneinander (P3)
+
+     Dasselbe Muster wie Kompass und Distanzringe: links die Buehne,
+     die beim Scrollen stehen bleibt, rechts die Liste. Die Buehne
+     enthaelt immer die isometrische Zeichnung; die Echtzeitszene legt
+     sich als Leinwand darueber, sobald sie geladen ist.
+     ================================================================== */
+  .haus{ display:grid; gap:var(--s5); margin-block-start:var(--s5); }
+  .haus-buehne{
+    position:sticky; top:calc(var(--kopfhoehe) + var(--s2));
+    width:100%; max-width:420px; margin-inline:auto;
+    aspect-ratio:4 / 5;
+    z-index:1;
+  }
+  /* Beide liegen uebereinander, damit beim Wechsel nichts springt. */
+  .haus-schnitt, .haus-leinwand{
+    position:absolute; inset:0; width:100%; height:100%;
+  }
+  .haus-schnitt .hausschnitt-svg{ width:100%; height:100%; }
+  .haus-schnitt .hausschnitt-text{
+    position:absolute; inset-block-end:-2.6em; inset-inline-start:0;
+  }
+  .haus-leinwand{ display:block; }
+  /* Sobald die Szene laeuft, tritt die Zeichnung zurueck. Sie bleibt
+     im Dokument: beim Drucken und fuer Vorlesegeraete ist sie der
+     Inhalt. */
+  [data-haus-bereit] .haus-schnitt .hausschnitt-svg{ visibility:hidden; }
+
+  .haus-liste{ list-style:none; margin:0; padding:0; }
+  .haus-eintrag{ border-block-start:1px solid var(--line); }
+  .haus-eintrag:last-child{ border-block-end:1px solid var(--line); }
+  .haus-feld{
+    display:grid; gap:2px var(--s3);
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:
+      'etage  zahlen'
+      'name   zahlen';
+    align-items:baseline;
+    padding-block:var(--s3);
+    color:inherit; text-decoration:none;
+  }
+  .haus-etage{
+    grid-area:etage; font-size:.78rem; font-weight:600; color:var(--ink-soft);
+  }
+  .haus-name{
+    grid-area:name; font-size:var(--h3); line-height:1.25; font-weight:700;
+    letter-spacing:-.02em;
+  }
+  .haus-zahlen{
+    grid-area:zahlen; display:flex; flex-direction:column; align-items:flex-end;
+    gap:2px; text-align:end;
+  }
+  .haus-flaeche{
+    font-variant-numeric:tabular-nums; font-weight:700; font-size:1.05rem;
+  }
+  .haus-ab{ font-size:.85rem; color:var(--ink-soft); white-space:nowrap; }
+  .haus-eintrag[data-aktiv] .haus-name,
+  .haus-feld:hover .haus-name{ color:var(--copper-dim); }
+  .haus-eintrag[data-aktiv]{ border-block-start-color:var(--copper); }
+  .haus-eintrag[data-aktiv] + .haus-eintrag{ border-block-start-color:var(--copper); }
+
+  @media (min-width:900px){
+    .haus{
+      grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s6);
+      align-items:start; padding-block-end:clamp(140px,24vh,300px);
+    }
+    /* Mehr Luft je Zeile: die Liste gibt dem Modell die Strecke, auf
+       der die Etagen auffahren und jeder Raum einmal drankommt. */
+    .haus-feld{ padding-block:var(--s5); }
+    .haus-buehne{
+      max-width:none; margin-inline:0;
+      top:calc(var(--kopfhoehe) + var(--s5));
+    }
+  }
+  /* Am Handy klebt nichts: das Modell steht als Bild ueber der Liste,
+     ein Tipp in der Liste hebt den Raum hervor. Masterprompt P3. */
+  @media (max-width:899px){
+    /* position:relative, nicht static: die Leinwand liegt absolut im
+       Rahmen der Buehne. Ohne das rutscht sie am Handy auf die volle
+       Fensterbreite. */
+    .haus-buehne{ position:relative; top:auto; max-width:min(100%, 360px); }
   }
 }

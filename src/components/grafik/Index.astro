@@ -30,10 +30,16 @@ export interface Zeile {
   dach?: string;
   /** Fuer data-track an Links, wie im Rest des Projekts. */
   track?: string;
+  /** Sprungmarke auf der Zeile, falls woanders auf sie verwiesen wird. */
+  id?: string;
+  /** Waehlt beim Klick diesen Wert im Formularfeld `vorwahlFeld` vor. */
+  vorwahl?: string;
 }
 
 interface Props {
   zeilen: Zeile[];
+  /** id des Formularfelds, das `vorwahl` einer Zeile fuellt. */
+  vorwahlFeld?: string;
   /** Beschriftung der Liste fuer Vorlesegeraete. */
   beschriftung?: string;
   /** true = Titel als h3. Nur wenn die Zeilen wirklich Abschnitte sind. */
@@ -42,15 +48,21 @@ interface Props {
   klasse?: string;
 }
 
-const { zeilen, beschriftung, ueberschriften = false, klasse = '' } = Astro.props;
+const { zeilen, beschriftung, ueberschriften = false, vorwahlFeld, klasse = '' } = Astro.props;
 const Titel = ueberschriften ? 'h3' : 'p';
 ---
 
 <ul class={['index', klasse].filter(Boolean).join(' ')} aria-label={beschriftung}>
   {zeilen.map((z) => (
-    <li class="index-zeile">
+    <li class="index-zeile" id={z.id}>
       {z.url ? (
-        <a href={z.url} class="index-feld" data-track={z.track}>
+        <a
+          href={z.url}
+          class="index-feld"
+          data-track={z.track}
+          data-vorwahl={z.vorwahl}
+          data-vorwahl-feld={z.vorwahl && vorwahlFeld}
+        >
           <div class="index-titel">
             {z.dach && <span class="index-dach">{z.dach}</span>}
             <Titel class="index-name">{z.titel}</Titel>

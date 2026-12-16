@@ -1,0 +1,157 @@
+---
+/**
+ * HausSchnitt — das Haus als isometrischer Schnitt, zur Bauzeit gezeichnet.
+ *
+ * Masterprompt Runde 16, P3. Diese Zeichnung hat drei Aufgaben auf
+ * einmal, und deshalb gibt es sie ueberhaupt:
+ *
+ *   1. Sie ist das Standbild, das an der Stelle der 3D-Szene steht,
+ *      bevor diese geladen ist. Gleiche Groesse, kein Sprung.
+ *   2. Sie ist die Rueckfallebene, wenn der Browser kein WebGL2 kann,
+ *      wenig Speicher hat, Daten sparen soll oder der Besucher
+ *      reduzierte Bewegung eingestellt hat.
+ *   3. Sie ist das, was im Ausdruck steht.
+ *
+ * Sie entsteht beim Bauen aus denselben Zahlen wie das 3D-Modell
+ * (src/data/raeume.json, Felder etage, flaeche_m2, lage). Nichts wird
+ * nachgeladen, nichts gerechnet im Browser.
+ *
+ * Die Anordnung im Grundriss ist geschaetzt (lage_geprueft: false,
+ * Frage F-6 in OFFEN.md). Die Zeichnung zeigt deshalb
+ * Groessenverhaeltnisse und Etagen, nicht einen vermessenen Plan. Das
+ * steht auch als Text unter der Zeichnung.
+ */
+export interface Raum {
+  id: string;
+  name: string;
+  etage?: string;
+  flaeche_m2?: number;
+  lage?: { x: number; y: number; b: number; t: number };
+}
+
+interface Props {
+  raeume: Raum[];
+  /** Welcher Raum hervorgehoben ist, falls einer. */
+  aktiv?: string;
+  /** Eindeutige Kennung, falls die Zeichnung zweimal auf einer Seite steht. */
+  kennung?: string;
+  /** false blendet den Hinweis unter der Zeichnung aus. */
+  hinweis?: boolean;
+  klasse?: string;
+}
+
+const { raeume, aktiv, kennung = 'hausschnitt', hinweis = true, klasse = '' } = Astro.props;
+
+const ETAGEN = ['DG', 'OG', 'EG'] as const;
+
+/* --- Isometrie -------------------------------------------------------
+   Dieselbe Ansicht wie in der Echtzeitszene: eine Isometrie, in der
+   die beiden Grundrissachsen symmetrisch nach links und rechts unten
+   laufen und die Hoehe senkrecht steht. Dadurch sieht das Standbild
+   aus wie das Modell, das sich spaeter darueberlegt.
+
+   ABSTAND ist nicht frei gewaehlt: Eine Platte ist im Bild 100 hoch
+   (beide Grundrissachsen zusammen). Erst wenn die Etagen weiter
+   auseinanderstehen, gibt die obere die Raeume darunter ganz frei. */
+const SX = 0.866;   // waagerechter Anteil je Grundrisseinheit
+const SY = 0.5;     // senkrechter Anteil je Grundrisseinheit
+const ABSTAND = 112;
+
+const punkt = (x: number, y: number, hoch: number) => {
+  const px = (x - y) * SX;
+  const py = (x + y) * SY - hoch;
+  return [px, py] as const;
+};
+
+/** Ein Raum als Platte: Deckflaeche plus zwei Seiten, 10 Einheiten dick. */
+function platte(l: { x: number; y: number; b: number; t: number }, hoch: number) {
+  const D = 9;
+  const a = punkt(l.x, l.y, hoch);
+  const b = punkt(l.x + l.b, l.y, hoch);
+  const c = punkt(l.x + l.b, l.y + l.t, hoch);
+  const d = punkt(l.x, l.y + l.t, hoch);
+  const au = punkt(l.x, l.y, hoch - D);
+  const du = punkt(l.x, l.y + l.t, hoch - D);
+  const cu = punkt(l.x + l.b, l.y + l.t, hoch - D);
+  const p = (q: readonly [number, number]) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+  return {
+    deck: `M${p(a)} L${p(b)} L${p(c)} L${p(d)} Z`,
+    vorn: `M${p(d)} L${p(c)} L${p(cu)} L${p(du)} Z`,
+    links: `M${p(a)} L${p(d)} L${p(du)} L${p(au)} Z`,
+    mitte: punkt(l.x + l.b / 2, l.y + l.t / 2, hoch),
+  };
+}
+
+const etagen = ETAGEN.map((et, i) => {
+  const hoch = (ETAGEN.length - 1 - i) * ABSTAND;
+  const drin = raeume.filter((r) => r.etage === et && r.lage);
+  return {
+    kuerzel: et,
+    hoch,
+    /* Die Grundplatte der Etage: das ganze Geschoss. */
+    boden: platte({ x: -4, y: -4, b: 108, t: 108 }, hoch - 3),
+    schild: punkt(-14, 118, hoch),
+    raeume: drin.map((r) => ({ ...r, form: platte(r.lage!, hoch) })),
+  };
+});
+
+/* Zeichenflaeche aus allen Punkten bestimmen, mit Rand. */
+const alleX: number[] = [];
+const alleY: number[] = [];
+for (const e of etagen) {
+  for (const [x, y] of [punkt(-8, -8, e.hoch), punkt(112, 112, e.hoch - 12)]) {
+    alleX.push(x); alleY.push(y);
+  }
+}
+const minX = Math.min(...alleX) - 14;
+const maxX = Math.max(...alleX) + 14;
+const minY = Math.min(...alleY) - 16;
+const maxY = Math.max(...alleY) + 16;
+const viewBox = `${minX.toFixed(1)} ${minY.toFixed(1)} ${(maxX - minX).toFixed(1)} ${(maxY - minY).toFixed(1)}`;
+---
+
+<figure class={['hausschnitt', klasse].filter(Boolean).join(' ')}>
+  <svg
+    viewBox={viewBox}
+    class="hausschnitt-svg"
+    role="img"
+    aria-labelledby={`${kennung}-titel ${kennung}-text`}
+    focusable="false"
+  >
+    <title id={`${kennung}-titel`}>Das Haus in der Fehmarnstraße 16, auseinandergezogen</title>
+    <desc id={`${kennung}-text`}>
+      Drei Etagen übereinander. Im Erdgeschoss der große Kurs- und
+      Bewegungsraum mit 66 Quadratmetern und der Lagerraum. Im
+      Obergeschoss der kleine Kursraum, der Konferenzraum, die Küche und
+      der Coachingraum. Im Dachgeschoss das Baumhaus. Die Flächen sind
+      maßstäblich, die Anordnung im Grundriss ist geschätzt.
+    </desc>
+
+    {etagen.map((e) => (
+      <g class="hausschnitt-etage" data-etage={e.kuerzel}>
+        <path class="hausschnitt-boden-links" d={e.boden.links} />
+        <path class="hausschnitt-boden-vorn" d={e.boden.vorn} />
+        <path class="hausschnitt-boden-deck" d={e.boden.deck} />
+        {e.raeume.map((r) => (
+          <g
+            class:list={['hausschnitt-raum', aktiv === r.id && 'hausschnitt-raum--aktiv']}
+            data-raum={r.id}
+          >
+            <path class="hausschnitt-raum-links" d={r.form.links} />
+            <path class="hausschnitt-raum-vorn" d={r.form.vorn} />
+            <path class="hausschnitt-raum-deck" d={r.form.deck} />
+          </g>
+        ))}
+        <text class="hausschnitt-schild" x={e.schild[0].toFixed(1)} y={e.schild[1].toFixed(1)}>
+          {e.kuerzel}
+        </text>
+      </g>
+    ))}
+  </svg>
+  {hinweis && (
+    <figcaption class="hausschnitt-text">
+      Die Flächen sind maßstäblich zueinander. Wo genau im Haus ein Raum
+      liegt, ist in dieser Zeichnung geschätzt.
+    </figcaption>
+  )}
+</figure>

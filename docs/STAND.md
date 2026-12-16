@@ -525,6 +525,115 @@ Text mitten durch die klebende Leiste.
 
 ---
 
+## 0f · Runde 16, P3 – Raeume mit Gebaeudemodell
+
+Die alte Seite beantwortete die Frage nicht, die jeder Mieter zuerst
+stellt: **wo im Haus liegt dieser Raum?** Sie stand nirgends. Das ist
+jetzt der starke Moment der Seite.
+
+### Das Haus
+
+Drei Bausteine arbeiten zusammen, alle aus denselben Zahlen in
+`src/data/raeume.json` (Felder `etage`, `flaeche_m2`, `lage`):
+
+| Baustein | Was er tut |
+|---|---|
+| `HausSchnitt.astro` | zeichnet das Haus beim Bauen als isometrisches SVG: drei Geschossplatten uebereinander, die Raeume als Koerper darauf, Etagenschild links. Nichts wird im Browser gerechnet. |
+| `Haus.astro` | die Huelle: links die Buehne mit der Zeichnung, rechts die Raumliste. Ein kurzes Stueck Code prueft WebGL2, Speicher, Datensparmodus und reduzierte Bewegung und laedt die Szene erst nach dem ersten Bildaufbau nach. |
+| `src/scripts/haus.ts` | die Echtzeitszene: Three.js, alle Koerper sind Quader aus denselben Zahlen, ein Licht, flache Schattierung, Kanten als Haarlinie. |
+
+Die Szene haengt an einer einzigen Zeitleiste von 0 bis 1, genau wie im
+Masterprompt beschrieben: 0,00–0,25 Drehung um 15 Grad · 0,25–0,55 die
+Etagen fahren auseinander · 0,55–0,85 jeder Raum leuchtet einmal in
+Kupfer, und sein Eintrag in der Liste leuchtet mit · 0,85–1,00 das Haus
+setzt sich zusammen. Rueckwaerts laeuft es genauso.
+
+**Die Zeichnung ist nicht die Notloesung, sondern der Normalfall.** Sie
+steht im HTML, bevor irgendetwas geladen ist, und sie bleibt stehen,
+wenn JavaScript aus ist, WebGL2 fehlt, das Geraet wenig Speicher hat,
+der Datensparmodus an ist oder jemand reduzierte Bewegung eingestellt
+hat. Geprueft: in allen diesen Faellen wird nicht ein Byte Three.js
+geladen.
+
+Am Handy klebt nichts. Dort steht das Haus offen als Bild ueber der
+Liste, und der erste Tipp auf einen Eintrag hebt den Raum 400 ms lang
+hervor, bevor die Seite zum Eintrag springt.
+
+### Was ersetzt wurde
+
+| Vorher | Jetzt |
+|---|---|
+| Vier-Kasten-Raster im Kopf (66 m² / 6 Raeume / Fussbodenheizung / Parkplaetze), ohne Abstand unter den Knoepfen | `Kennzeile` mit 48 px Abstand |
+| rechte Kopfhaelfte auf Desktop leer | das Haus als Standbild, der grosse Kursraum darin hervorgehoben |
+| drei Merkmale als umrandete Plaketten | ein Satz: „66 m² im Erdgeschoss, mit Fussbodenheizung." |
+| Preise des grossen Raums als Liste untereinander | `Preisleiste` |
+| drei gleich hohe Fotos untereinander | Bildreihe: auf Desktop eines gross und zwei klein, am Handy wischbar mit `scroll-snap`, Bildhoehe hoechstens 60 % des Bildschirms |
+| Raumliste in der alten Fassung aus Runde 15 | `Index` mit der Etage als Dachzeile und allen Preisen in der rechten Spalte |
+| „Drei Schritte" als Felder mit Nummern | eine Zeile „Anfragen — Besichtigen — Loslegen", darunter je ein Satz an einer Haarlinie |
+
+Das Anfrageformular ist unveraendert geblieben, einschliesslich der
+Vorwahl: ein Klick auf eine Raumzeile waehlt den Raum im Formular vor.
+Dafuer kennt `Index` jetzt `vorwahl` und `vorwahlFeld`.
+
+### Vier Dinge, die beim Bauen schiefgingen
+
+**Die Leinwand lief am Handy aus ihrem Rahmen.** Die Buehne stand dort
+auf `position:static`, also hat sich die absolut gesetzte Leinwand am
+Fenster ausgerichtet statt an der Buehne – 390 statt 350 px breit, das
+Bild verzerrt. Jetzt `position:relative`.
+
+**Die Etagen verdeckten einander.** In dieser Ansicht schiebt sich eine
+Platte beim Steigen um das 1,1-Fache ihrer Hoehe nach rechts oben. War
+der Abstand kleiner als die Grundflaeche breit ist, lag jeder Raum im
+Schatten der Platte darueber – man sah nur den vordersten. Der Abstand
+ist jetzt so gross, dass die obere Platte im Bild ganz von der unteren
+heruntergerutscht ist, und das Haus waechst nach oben und unten
+zugleich, damit es dabei in der Mitte stehen bleibt.
+
+**Fokus in der Liste hob nichts hervor.** Ein Fokuswechsel scrollt, und
+jeder Scrollschritt gab die Hervorhebung sofort an die Zeitleiste
+zurueck. Solange jemand mit Maus oder Tastatur in der Liste ist, fuehrt
+jetzt die Liste.
+
+**Jedes Glyphenzeichen stand auf einer eigenen Zeile.** `basis.css`
+stellt jedes `svg` auf `display:block`; im Brotkrumenpfad brach die
+Zeile deshalb vor und nach dem Pfeil um – „Start", Pfeil und „Raeume
+mieten" untereinander, auf allen Seiten mit Brotkrumen. `.glyphe` ist
+jetzt `inline-block`.
+
+### Groesse der Szene
+
+| Datei | roh | gepackt |
+|---|---|---|
+| three.module | 742 KB | 184 KB |
+| gsap | 70 KB | 27 KB |
+| ScrollTrigger | 43 KB | 17 KB |
+| haus.js | 5 KB | 2 KB |
+| **Szene zusammen** | **860 KB** | **230 KB** |
+
+Die Grenze aus dem Masterprompt sind 400 KB gepackt. Vor dem ersten
+Scrollen laedt davon nichts: die Seite selbst kommt mit 2,4 KB
+eigenem JavaScript aus.
+
+### Gemessen nach P3
+
+| Pruefung | Ergebnis |
+|---|---|
+| `npm run build` | gruen, 30 Seiten |
+| html-validate | 0 Fehler |
+| `layout-pruefen.cjs` (29 Seiten x 6 Breiten) | 0 Befunde |
+| `bewegung-pruefen.cjs` | 0 Befunde |
+| `links-pruefen.py` | 0 Befunde |
+| `fakten-pruefen.py` | keine neuen Widersprueche, 4 geduldet |
+| `text-waechter.py` | 25 Befunde, keiner mehr auf `/raeume/` |
+| Szene bei 1280 und 390 px | laedt, laeuft, keine Konsolenfehler |
+| reduzierte Bewegung, JavaScript aus | Zeichnung steht, Szene wird nicht geladen |
+
+Der Text-Waechter kennt jetzt auch `Preisleiste` als erlaubten Ersatz;
+vier Preise nebeneinander sind kein Kastenraster, sondern Haarlinien.
+
+---
+
 ## 1 · Seitenbestand
 
 28 HTML-Dateien in `/public`, 250 Dateien insgesamt, 12 MB, davon 171
