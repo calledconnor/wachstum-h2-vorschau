@@ -671,6 +671,42 @@ Weiter ersetzt auf der Seite:
 | Angebote als Karten | aufklappbare Liste im `Index`-Stil mit Filter |
 | „Was erwartet dein Kind?“ als Aufzaehlung | drei grosse Saetze neben dem Foto |
 
+### P6 · Shop: Ringe statt Haken, Zeilen statt Platzhalter
+
+| vorher | jetzt |
+| --- | --- |
+| Kopftext bei rund 285 px eingerueckt | 104 px, gleich wie `/raeume/` und `/ferienprogramm/` |
+| Vier umrandete Kaesten | `Kennzeile` |
+| Vergleichstabelle mit ✓ und – | gefuellter Ring = enthalten, leerer Ring = nicht enthalten, beides mit unsichtbarem Text |
+| Drei Paketkarten unter der Tabelle | ein Knopf „Paket anfragen“ |
+| Zwei Karten „Produktfoto folgt“ | `Index`-Liste „Weitere Artikel“ mit Preis |
+| „Angekuendigt“ im gestrichelten Kasten | Haarlinie und Ueberschrift, darunter eine zweispaltige Liste |
+| Versandkosten im Fliesstext | zweispaltige Liste, alle Zahlen aus `fakten.json` |
+
+Der Hinweis „nur persoenlich im Training, kein Versand“ steht jetzt an
+den beiden Artikeln, die das betrifft, statt nur im Fliesstext.
+
+Die Einrueckung des Kopftextes kam aus `komponenten.css`: `.hero-sub
+.hero-inner` hatte `max-width:760px`, womit der mittig stehende
+`.wrap`-Kasten selbst schmaler wurde. Jetzt begrenzt die Regel nur noch
+die Kinder, der Kasten behaelt `var(--max)`.
+
+### Gemessen nach P5 und P6
+
+| Pruefung | Ergebnis |
+| --- | --- |
+| `npm run build` | gruen, 30 Seiten |
+| html-validate ueber alle Seiten | 0 Fehler |
+| `layout-pruefen.cjs` (29 Seiten x 6 Breiten) | 0 Befunde |
+| `bewegung-pruefen.cjs` | 0 Befunde |
+| `links-pruefen.py` | 30 Seiten, 0 Befunde |
+| `fakten-pruefen.py` | 95 Werte belegt, 4 geduldete Widersprueche (Fragen in `OFFEN.md`) |
+| `text-waechter.py` | 8 Befunde, alle auf `/aktuelle-kurse/`, `/defence/`, `/nextlevel/` – das ist P7 |
+| `Produktfoto folgt` / `Portraetfoto folgt` im Build | 0 Treffer |
+
+Der Text-Waechter meldete die neuen Definitionslisten zuerst als
+Kastenraster. Die Regel greift jetzt nur noch, wenn in der Liste
+tatsaechlich `<div>`-Kaesten stehen.
 
 ---
 

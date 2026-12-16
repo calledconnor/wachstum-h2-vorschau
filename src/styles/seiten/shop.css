@@ -10,9 +10,9 @@
      stehen in bausteine.css und werden hier nur noch eingepasst.
      ------------------------------------------------------------------ */
 
+  .shop-kennzeile{ margin:0 0 var(--s4); }
   .shop-lead{ max-width:62ch; margin:0 0 var(--s4); color:var(--ink-soft); font-size:1.05rem; }
   .shop-ueberblick{ padding-bottom:0; }
-  .shop-fakten{ margin:0 0 var(--s4); }
 
   /* Textlink statt Knopf: ein Sprung innerhalb der Seite ist kein Vorgang. */
   .shop-sprung{ margin:0 0 var(--s4); font-size:.92rem; }
@@ -59,8 +59,6 @@
   .shop-card .thumb{ display:block; aspect-ratio:4/5; background:var(--paper-soft); }
   .shop-card .thumb picture{ display:block; height:100%; }
   .shop-card .thumb img{ width:100%; height:100%; object-fit:contain; display:block; }
-  .shop-card .thumb--leer{ display:grid; place-items:center; padding:var(--s3);
-    text-align:center; font-size:.8rem; color:var(--ink-soft); }
   .shop-card .body{ padding:var(--s3); display:flex; flex-direction:column; gap:8px; flex:1; }
   .shop-card h3{ font-size:.98rem; line-height:1.3; margin:0; letter-spacing:-.015em; }
   .shop-card h3 a{ color:inherit; text-decoration:none; }
@@ -69,16 +67,6 @@
   .shop-card .preis .ust{ margin:0; }
   .shop-card .sizes{ margin:0; font-size:.78rem; color:var(--ink-soft); line-height:1.45; }
   .shop-card .btn{ margin-top:auto; align-self:flex-start; }
-
-  /* Starterpakete: 3 Karten, Inhaltsliste statt Groessen */
-  .shop-starter{ grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .shop-starter .thumb{ aspect-ratio:3/4; }
-  .shop-starter .thumb img{ object-fit:cover; }
-  .shop-starter .shop-card h3{ font-size:1.1rem; }
-  .shop-inhalt{ list-style:none; margin:0; padding:0; }
-  .shop-inhalt li{ padding:7px 0; border-top:1px solid var(--line-2);
-    font-size:.82rem; line-height:1.4; color:var(--ink-soft); }
-  .shop-inhalt li:first-child{ border-top:0; }
 
   /* Fussnoten: Vorlaeufiges, Leerzustand, Hinweise */
   .shop-fussnote{ margin:var(--s3) 0 0; max-width:62ch;
@@ -101,8 +89,12 @@
     text-align:center; font-size:.92rem; }
   .shop-compare tbody th{ text-align:left; font-weight:500; color:var(--ink-soft); }
   .shop-compare thead th{ font-weight:700; color:var(--ink); }
-  .shop-compare .yes{ color:var(--copper-dim); font-weight:700; }
-  .shop-compare .no{ color:rgba(20,20,20,.45); }
+  /* Enthalten / nicht enthalten als Ring statt als Haken und
+     Gedankenstrich (Verbot 3.3). Was der Ring bedeutet, steht als Text
+     in der Glyphe und wird vorgelesen. */
+  .shop-ring{ width:1.1em; height:1.1em; color:var(--copper-dim); }
+  .shop-compare td:has(.shop-ring:not([aria-hidden])){ color:var(--ink-soft); }
+  .shop-knopf{ margin:var(--s4) 0 0; }
   .shop-compare .row-price td{ font-weight:700; color:var(--copper-dim);
     font-variant-numeric:tabular-nums; white-space:nowrap; }
   .shop-compare tr:last-child th, .shop-compare tr:last-child td{ border-bottom:0; }
@@ -112,19 +104,65 @@
   /* Angekuendigte Ausruestung: Index-Zeilen, kein Kauf-Link.
      Gestrichelter Rahmen wie beim Leerzustand — das Signal „noch nicht da“
      ist auf der ganzen Seite dasselbe. */
+  /* Kein umrandeter Kasten mehr: eine Haarlinie trennt den Block,
+     die Ueberschrift traegt ihn. */
   .shop-angekuendigt{
-    margin-top:var(--s5); padding:clamp(20px,3vw,32px);
-    border:1px dashed var(--copper-dim); border-radius:var(--radius);
+    margin-top:var(--s6); padding-top:var(--s4);
+    border-top:1px solid var(--line);
   }
   .shop-angekuendigt > h3{ margin:0 0 var(--s2); font-size:1.15rem; }
   .shop-angekuendigt > p{ margin:0 0 var(--s4); max-width:62ch; color:var(--ink-soft); }
-  .shop-angekuendigt h4{ margin:var(--s4) 0 0; font-size:.9rem; font-weight:600; color:var(--copper-dim); }
-  .shop-angekuendigt h4:first-of-type{ margin-top:0; }
-  .shop-angekuendigt .index{ margin-top:10px; }
-  .shop-angekuendigt .index-zeile{ padding-top:12px; padding-bottom:12px; }
-  .shop-angekuendigt .index-titel{ font-size:1rem; font-weight:600; letter-spacing:0; }
-  .shop-angekuendigt .index-rechts strong{ font-size:1rem; color:var(--ink-soft); font-weight:600; }
   .shop-angekuendigt .btn{ margin-top:var(--s3); }
+
+  /* Artikel ohne Produktfoto: Zeilen statt Karten mit grauer Flaeche
+     (Verbot 3.11). */
+  .shop-weitere{ margin-top:var(--s5); }
+  .shop-weitere > h3{ margin:0 0 var(--s2); font-size:1.15rem; letter-spacing:-.02em; }
+  .shop-weitere > p{ margin:0 0 var(--s3); max-width:62ch; color:var(--ink-soft); }
+
+  /* Angekuendigt: zweispaltige Definitionsliste, Name links, Preis
+     rechts. Keine Karten, keine Zahlen in Kaesten. */
+  .shop-ankuendigung{ margin-top:var(--s4); }
+  .shop-ankuendigung:first-of-type{ margin-top:0; }
+  .shop-ankuendigung h4{
+    margin:0 0 6px; font-size:.9rem; font-weight:600; color:var(--copper-dim);
+  }
+  .shop-ankuendigung-liste{
+    display:grid; grid-template-columns:minmax(0,1fr) auto;
+    gap:0 var(--s3); margin:0;
+  }
+  .shop-ankuendigung-liste dt{
+    padding:12px 0; border-top:1px solid var(--line-2);
+    font-size:1rem; font-weight:600; line-height:1.35;
+  }
+  .shop-ankuendigung-liste dd{
+    margin:0; padding:12px 0; border-top:1px solid var(--line-2);
+    text-align:end; font-weight:600; color:var(--ink-soft);
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  .shop-nur-training{
+    display:block; margin-top:3px;
+    font-size:.78rem; font-weight:400; line-height:1.45; color:var(--ink-soft);
+  }
+
+  /* Versand: dieselbe zweispaltige Liste, Zahlen aus fakten.json. */
+  .shop-liefer{
+    display:grid; grid-template-columns:minmax(0,auto) minmax(0,3fr);
+    gap:0 var(--s4); margin:0 0 var(--s3); max-width:72ch;
+  }
+  .shop-liefer dt{
+    padding:14px 0; border-top:1px solid var(--line);
+    font-size:1.15rem; font-weight:700; letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  .shop-liefer dd{
+    margin:0; padding:14px 0; border-top:1px solid var(--line);
+    line-height:1.6; color:var(--ink-soft);
+  }
+  @media (max-width:560px){
+    .shop-liefer{ grid-template-columns:minmax(0,1fr); gap:0; }
+    .shop-liefer dd{ border-top:0; padding-top:0; }
+  }
 
   /* Freizeitlinie */
   .shop-freizeit-bild{ margin:0; }
@@ -135,7 +173,6 @@
   /* Versand und Waschtipps: ruhige Infobloecke statt Dialoge.
      Bis Runde 15 lagen beide in <dialog>-Fenstern. Die Angaben gehoeren
      aber auf die Seite, nicht hinter einen Knopf. */
-  .shop-versand{ margin:0 0 var(--s3); }
   .shop-wasch{ margin-top:var(--s4); border:1px solid var(--line); background:#fff; }
   .shop-wasch summary{
     cursor:pointer; list-style:none; padding:var(--s3);
@@ -165,48 +202,11 @@
     .shop-freizeit-bild{ max-width:420px; }
   }
   @media (max-width:720px){
-    .shop-products, .shop-starter{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s2); }
+    .shop-products{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s2); }
     .shop-card .body{ padding:var(--s2); }
-    .shop-angekuendigt{ padding:var(--s3); }
   }
   @media (prefers-reduced-motion:reduce){
     .shop-catnav a, .shop-filter button{ transition:none; }
   }
 
-  /* ------------------------------------------------------------------
-     Starterpakete auf dem Handy wischbar — Muster aus Nils' Vorlage.
-     Auf dem Desktop bleibt das Raster, nur unter 720 px wird gewischt.
-     ------------------------------------------------------------------ */
-  @media (max-width:720px){
-    .shop-starter{
-      display:flex;
-      gap:var(--s2);
-      overflow-x:auto;
-      scroll-snap-type:x mandatory;
-      -webkit-overflow-scrolling:touch;
-      scrollbar-width:none;
-      padding-bottom:var(--s2);
-      /* Der Streifen laeuft bis an den Fensterrand. Der negative Rand
-         muss genau dem Seitenrand entsprechen, sonst steht die Seite
-         vier Pixel ueber - das war bei 375 px der Fall. */
-      margin-right:calc(var(--rand) * -1);
-    }
-    .shop-starter::-webkit-scrollbar{ display:none; }
-    .shop-starter > li{
-      flex:0 0 78%;
-      scroll-snap-align:start;
-    }
-    .shop-starter > li:last-child{ margin-right:var(--rand); }
-    /* Hinweis, dass sich hier wischen laesst */
-    .shop-swipe-hint{ display:flex; }
-  }
-  .shop-swipe-hint{
-    display:none;
-    align-items:center;
-    gap:8px;
-    margin:0 0 var(--s2);
-    font-size:.82rem;
-    color:var(--ink-soft);
-  }
-  .shop-swipe-hint .icon{ width:15px; height:15px; color:var(--copper-dim); }
 }

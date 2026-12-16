@@ -1,5 +1,47 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import Index from '../../components/grafik/Index.astro';
+import Kennzeile from '../../components/grafik/Kennzeile.astro';
+import fakten from '../../data/fakten.json';
+import shop from '../../data/shop.json';
+
+/* Die beiden Artikel ohne Produktfoto stehen nicht mehr als Karte mit
+   grauer Flaeche „Produktfoto folgt" im Raster (Verbot 3.11), sondern
+   als Zeilen. Fehlt ein Bild, fehlt eine Zeile nichts. */
+const ohneFoto = [
+  {
+    titel: 'Becher WACHSTUM-DEFENCE',
+    angabe: '9,60 €',
+    url: 'https://shop.wachstum-hoch-zwei.de/product/becher-wachstum-defence/',
+  },
+  {
+    titel: 'Schlüsselband Wachstum',
+    angabe: '9,00 €',
+    url: 'https://shop.wachstum-hoch-zwei.de/product/schluesselband-wachstum/',
+  },
+];
+
+const versand = fakten.werte.versand;
+
+/* Angekuendigt, aber noch nicht bestellbar. Die Preise stehen in
+   shop.json unter `preis_entwurf` — eine Quelle, kein zweiter Stand. */
+const GRUPPENNAME: Record<string, string> = {
+  schutz: 'Schutzausrüstung',
+  geraete: 'Trainingsgeräte',
+  selbstschutz: 'Selbstschutz für den Alltag',
+};
+const nurPersoenlich = new Set(shop.versand.nur_uebergabe.map((n) => n.toLowerCase()));
+const angekuendigt = ['schutz', 'geraete', 'selbstschutz'].map((g) => ({
+  name: GRUPPENNAME[g],
+  stuecke: shop.ausruestung
+    .filter((a) => !a.bestellbar && a.gruppe === g)
+    .map((a) => ({
+      name: a.name,
+      preis: a.preis_entwurf,
+      nurImTraining: [...nurPersoenlich].some((n) => a.name.toLowerCase().includes(n)),
+    })),
+})).filter((g) => g.stuecke.length > 0);
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
@@ -43,12 +85,11 @@ const strukturdaten = [
     <p class="shop-lead">Du bist hier im Schaufenster. Größe aussuchen, bestellen
       und bezahlen läuft danach in unserem Shop. Wenn du bei uns trainierst,
       bekommst du deine Sachen ohne Versandkosten im Training.</p>
-    <dl class="fakten shop-fakten">
-      <div><dt>18 Artikel</dt><dd>sind im Shop bestellbar</dd></div>
-      <div><dt>ca. 10 Werktage</dt><dd>Lieferzeit, wenn am Artikel nichts anderes steht</dd></div>
-      <div><dt>Kostenfrei</dt><dd>Übergabe im Training, für Mitglieder</dd></div>
-      <div><dt>Eigenes Design</dt><dd>Defence-Motive, nirgendwo sonst zu haben</dd></div>
-    </dl>
+    <Kennzeile
+      werte={fakten.kennzeilen.shop}
+      beschriftung="Der Shop in Zahlen"
+      klasse="shop-kennzeile"
+    />
     <p class="shop-sprung"><a href="#lieferung">Versand, Übergabe und Waschtipps</a></p>
   </div>
 </section>
@@ -71,61 +112,25 @@ const strukturdaten = [
         <p>Du fängst neu an und willst nicht einzeln zusammensuchen?
           Wir stellen dir das Paket zusammen – sag uns deine Größen.</p>
       </div>
-      <p class="shop-swipe-hint"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Zum Blättern wischen</p>
-      <ul class="shop-products shop-starter">
-        <li>
-          <article class="shop-card">
-            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/starter-klein-360.avif 360w, /assets/shop-fotos/starter-klein-560.avif 560w, /assets/shop-fotos/starter-klein-720.avif 720w" sizes="(max-width:720px) 74vw, (max-width:1024px) 30vw, 370px"><source type="image/webp" srcset="/assets/shop-fotos/starter-klein-360.webp 360w, /assets/shop-fotos/starter-klein-560.webp 560w, /assets/shop-fotos/starter-klein-720.webp 720w" sizes="(max-width:720px) 74vw, (max-width:1024px) 30vw, 370px"><img src="/assets/shop-fotos/starter-klein-720.webp" alt="Kleines Starterpaket" width="720" height="960" loading="lazy" decoding="async"></picture></div>
-            <div class="body">
-              <h3>Kleines Starterpaket</h3>
-              <p class="preis preis--klein"><strong>29,00 €</strong>
-                <span class="einheit">Preis vorläufig</span></p>
-              <ul class="shop-inhalt"><li>T-Shirt mit WH²-Logo</li><li>Broschüre: Schülergrade &amp; Regeln</li><li>Mitgliedsausweis / WH²-Pass</li></ul>
-              <a class="btn btn-outline btn-sm" href="/kontakt/?thema=starterpaket">Paket anfragen</a>
-            </div>
-          </article>
-        </li>
-        <li>
-          <article class="shop-card">
-            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/starter-mittel-360.avif 360w, /assets/shop-fotos/starter-mittel-560.avif 560w, /assets/shop-fotos/starter-mittel-720.avif 720w" sizes="(max-width:720px) 74vw, (max-width:1024px) 30vw, 370px"><source type="image/webp" srcset="/assets/shop-fotos/starter-mittel-360.webp 360w, /assets/shop-fotos/starter-mittel-560.webp 560w, /assets/shop-fotos/starter-mittel-720.webp 720w" sizes="(max-width:720px) 74vw, (max-width:1024px) 30vw, 370px"><img src="/assets/shop-fotos/starter-mittel-720.webp" alt="Mittleres Starterpaket" width="720" height="960" loading="lazy" decoding="async"></picture></div>
-            <div class="body">
-              <h3>Mittleres Starterpaket</h3>
-              <p class="preis preis--klein"><strong>41,00 €</strong>
-                <span class="einheit">Preis vorläufig</span></p>
-              <ul class="shop-inhalt"><li>T-Shirt mit WH²-Logo</li><li>Broschüre: Schülergrade &amp; Regeln</li><li>Mitgliedsausweis / WH²-Pass</li><li>Faustschoner</li></ul>
-              <a class="btn btn-outline btn-sm" href="/kontakt/?thema=starterpaket">Paket anfragen</a>
-            </div>
-          </article>
-        </li>
-        <li>
-          <article class="shop-card">
-            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/starter-gross-360.avif 360w, /assets/shop-fotos/starter-gross-560.avif 560w, /assets/shop-fotos/starter-gross-720.avif 720w" sizes="(max-width:720px) 74vw, (max-width:1024px) 30vw, 370px"><source type="image/webp" srcset="/assets/shop-fotos/starter-gross-360.webp 360w, /assets/shop-fotos/starter-gross-560.webp 560w, /assets/shop-fotos/starter-gross-720.webp 720w" sizes="(max-width:720px) 74vw, (max-width:1024px) 30vw, 370px"><img src="/assets/shop-fotos/starter-gross-720.webp" alt="Großes Starterpaket" width="720" height="960" loading="lazy" decoding="async"></picture></div>
-            <div class="body">
-              <h3>Großes Starterpaket</h3>
-              <p class="preis preis--klein"><strong>72,99 €</strong>
-                <span class="einheit">Preis vorläufig</span></p>
-              <ul class="shop-inhalt"><li>T-Shirt mit WH²-Logo</li><li>Broschüre: Schülergrade &amp; Regeln</li><li>Mitgliedsausweis / WH²-Pass</li><li>Faustschoner</li><li>WH²-Hose (mit oder ohne Bündchen)</li></ul>
-              <a class="btn btn-outline btn-sm" href="/kontakt/?thema=starterpaket">Paket anfragen</a>
-            </div>
-          </article>
-        </li>
-      </ul>
       <div class="shop-compare">
         <h3>Die Pakete im Vergleich</h3>
         <section class="scroll" tabindex="0" aria-label="Starterpakete im Vergleich, Tabelle waagerecht scrollen">
           <table>
             <thead><tr><th scope="col"><span class="vh">Inhalt</span></th><th scope="col">Kleines</th><th scope="col">Mittleres</th><th scope="col">Großes</th></tr></thead>
             <tbody>
-            <tr><th scope="row">T-Shirt mit WH²-Logo</th><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td></tr>
-            <tr><th scope="row">Broschüre: Schülergrade &amp; Regeln</th><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td></tr>
-            <tr><th scope="row">Mitgliedsausweis / WH²-Pass</th><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td></tr>
-            <tr><th scope="row">Faustschoner</th><td><span class="vh">nicht enthalten</span><span class="no" aria-hidden="true">–</span></td><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td></tr>
-            <tr><th scope="row">WH²-Hose (mit oder ohne Bündchen)</th><td><span class="vh">nicht enthalten</span><span class="no" aria-hidden="true">–</span></td><td><span class="vh">nicht enthalten</span><span class="no" aria-hidden="true">–</span></td><td><span class="vh">enthalten</span><span class="yes" aria-hidden="true">✓</span></td></tr>
+            <tr><th scope="row">T-Shirt mit WH²-Logo</th><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td></tr>
+            <tr><th scope="row">Broschüre: Schülergrade &amp; Regeln</th><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td></tr>
+            <tr><th scope="row">Mitgliedsausweis / WH²-Pass</th><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td></tr>
+            <tr><th scope="row">Faustschoner</th><td><Glyphe art="ring" text="nicht enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td></tr>
+            <tr><th scope="row">WH²-Hose (mit oder ohne Bündchen)</th><td><Glyphe art="ring" text="nicht enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" text="nicht enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td></tr>
             <tr class="row-price"><th scope="row">Preis</th><td>29,00 €</td><td>41,00 €</td><td>72,99 €</td></tr>
             </tbody>
           </table>
         </section>
       </div>
+      <p class="shop-knopf">
+        <a class="btn btn-primary" href="/kontakt/?thema=starterpaket">Paket anfragen <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+      </p>
       <p class="shop-fussnote">Die Pakete stehen noch nicht im Shop. Preise und Inhalte
         stammen aus unserer Planung und können sich ändern – deshalb läuft die
         Bestellung bis auf Weiteres über das Kontaktformular.</p>
@@ -361,77 +366,37 @@ const strukturdaten = [
             </div>
           </article>
         </li>
-        <li>
-          <article class="shop-card">
-            <div class="thumb thumb--leer"><span>Produktfoto folgt</span></div>
-            <div class="body">
-              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/becher-wachstum-defence/">Becher WACHSTUM-DEFENCE</a></h3>
-              <p class="preis preis--klein"><strong>9,60 €</strong>
-                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
-              
-              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/becher-wachstum-defence/">Im Shop ansehen</a>
-            </div>
-          </article>
-        </li>
-        <li>
-          <article class="shop-card">
-            <div class="thumb thumb--leer"><span>Produktfoto folgt</span></div>
-            <div class="body">
-              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/schluesselband-wachstum/">Schlüsselband Wachstum</a></h3>
-              <p class="preis preis--klein"><strong>9,00 €</strong>
-                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
-              
-              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/schluesselband-wachstum/">Im Shop ansehen</a>
-            </div>
-          </article>
-        </li>
       </ul>
+      <div class="shop-weitere">
+        <h3>Weitere Artikel</h3>
+        <p>Von diesen beiden gibt es noch kein Foto. Bestellen kannst du sie
+          trotzdem.</p>
+        <Index
+          zeilen={ohneFoto}
+          beschriftung="Artikel ohne Produktfoto"
+          klasse="shop-weitere-liste"
+        />
+      </div>
       <div class="shop-angekuendigt">
         <h3>Angekündigt, noch nicht bestellbar</h3>
         <p>Diese Sachen nutzen wir im Training. Im Shop liegen sie noch nicht –
           die Preise stammen aus unserer Planung. Frag uns danach, wir sagen dir,
           was gerade da ist.</p>
-        <h4>Schutzausrüstung</h4>
-        <ul class="index index--eng">
-          <li><div class="index-zeile">
-            <p class="index-titel">Wh2-Schienbeinschoner</p>
-            <span class="index-rechts"><strong>27,95 €</strong></span>
-          </div></li>
-        </ul>
-        <h4>Trainingsgeräte</h4>
-        <ul class="index index--eng">
-          <li><div class="index-zeile">
-            <p class="index-titel">Wh2-Safety-Stock</p>
-            <span class="index-rechts"><strong>17,90 €</strong></span>
-          </div></li>
-          <li><div class="index-zeile">
-            <p class="index-titel">Wh2-Gummimesser (Trainingsmesser)</p>
-            <span class="index-rechts"><strong>11,90 €</strong></span>
-          </div></li>
-        </ul>
-        <h4>Selbstschutz für den Alltag</h4>
-        <ul class="index index--eng">
-          <li><div class="index-zeile">
-            <p class="index-titel">Wh2-Security-Bundle (Selbstschutz-Kurs)</p>
-            <p class="index-nutzen">nur persönlich im Training, kein Versand</p><span class="index-rechts"><strong>39,90 €</strong></span>
-          </div></li>
-          <li><div class="index-zeile">
-            <p class="index-titel">Wh2-Kubotan</p>
-            <span class="index-rechts"><strong>9,90 €</strong></span>
-          </div></li>
-          <li><div class="index-zeile">
-            <p class="index-titel">Wh2-Taschenalarm mit Taschenlampe</p>
-            <span class="index-rechts"><strong>19,90 €</strong></span>
-          </div></li>
-          <li><div class="index-zeile">
-            <p class="index-titel">Wh2-Tactical Pen</p>
-            <span class="index-rechts"><strong>14,90 €</strong></span>
-          </div></li>
-          <li><div class="index-zeile">
-            <p class="index-titel">Ballistol Pfeffer-KO JET 50 ml (Tierabwehrspray)</p>
-            <p class="index-nutzen">nur persönlich im Training, kein Versand</p><span class="index-rechts"><strong>12,90 €</strong></span>
-          </div></li>
-        </ul>
+        {angekuendigt.map((g) => (
+          <div class="shop-ankuendigung">
+            <h4>{g.name}</h4>
+            <dl class="shop-ankuendigung-liste">
+              {g.stuecke.map((st) => (
+                <>
+                  <dt>{st.name}{st.nurImTraining && (
+                    <span class="shop-nur-training">nur persönlich im Training, kein Versand</span>
+                  )}</dt>
+                  <dd>{st.preis}</dd>
+                </>
+              ))}
+            </dl>
+          </div>
+        ))}
         <a class="btn btn-outline btn-sm" href="/kontakt/?thema=ausruestung">Nach einem Artikel fragen</a>
       </div>
       <div class="shop-compare shop-grade-tabelle">
@@ -482,10 +447,16 @@ const strukturdaten = [
         <p class="kicker">Bevor du bestellst</p>
         <h2>Versand, Übergabe und Pflege</h2>
       </div>
-      <dl class="fakten shop-versand">
-        <div><dt>6,90 €</dt><dd>Versandkosten pro Bestellung nach Deutschland &amp; Österreich</dd></div>
-        <div><dt>Kostenfrei</dt><dd>Als Mitglied bekommst du deine Bestellung kostenfrei im Unterricht – wähle dazu im Bestellvorgang „Übergabe im Training“.</dd></div>
-        <div><dt>Nur persönlich</dt><dd>Tierabwehrspray und Security-Bundle geben wir ausschließlich im Training heraus, nicht per Versand</dd></div>
+      <dl class="shop-liefer">
+        <dt>{versand.wert}</dt>
+        <dd>Versandkosten {shop.versand.gebiet}.</dd>
+        <dt>Kostenfrei</dt>
+        <dd>{shop.versand.uebergabe}</dd>
+        <dt>Nur persönlich</dt>
+        <dd>{shop.versand.nur_uebergabe.join(' und ')} geben wir ausschließlich im
+          Training heraus, nicht per Versand.</dd>
+        <dt>{fakten.werte.lieferzeit.wert}</dt>
+        <dd>Lieferzeit, wenn am Artikel nichts anderes steht.</dd>
       </dl>
       <p class="shop-sprung"><a href="/versand__lieferung/">Alle Angaben zu Versand und Lieferung</a></p>
       <details class="shop-wasch">
