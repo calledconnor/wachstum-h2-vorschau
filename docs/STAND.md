@@ -634,6 +634,46 @@ vier Preise nebeneinander sind kein Kastenraster, sondern Haarlinien.
 
 ---
 
+## 0g · Runde 16, P5 und P6 – Ferienprogramm und Shop
+
+Stand 16.12.2026. Beide Seiten liegen in getrennten Commits.
+
+### P5 · Ferienprogramm: Ferientermine als Jahresband
+
+Neuer Baustein `src/components/grafik/Jahresband.astro`. Er zeichnet zur
+Bauzeit ein SVG ueber zwoelf Monate, beginnend mit dem laufenden Monat.
+Die Ferienzeiten aus `src/data/ferien.json` werden als gefuellte
+Abschnitte in Kupfer eingetragen, das Datum steht daneben. Eine duenne
+Marke zeigt den heutigen Tag; sie wird beim Bauen berechnet, nicht im
+Browser.
+
+| Breite | Form |
+| --- | --- |
+| ab 700 px | waagerechtes Band, Monatsnamen darunter |
+| unter 700 px | senkrechtes Band, Monatsnamen links |
+
+Beide SVG tragen `aria-hidden`. Darunter steht dieselbe Angabe noch
+einmal als Liste mit Name, Zeitraum und Stand – das ist die Fassung, die
+Vorleseprogramme, der Ausdruck und ein Browser ohne CSS zeigen.
+
+Die Abschnitte wachsen einmal von links (bzw. von oben) ein, 400 ms,
+gestaffelt. Das laeuft ueber `animation-timeline: view()` und nur, wenn
+`html.bewegt` gesetzt ist – also nicht bei reduzierter Bewegung und
+nicht ohne JavaScript.
+
+Weiter ersetzt auf der Seite:
+
+| vorher | jetzt |
+| --- | --- |
+| Vier umrandete Kaesten unter der Ueberschrift | `Kennzeile` (Haarlinien, keine Rahmen) |
+| Rechte Kopfhaelfte leer | Foto „Ringen und Raufen“ in Graustufen, 4:5, ab 900 px |
+| „Wann die Ferien liegen“ als zwei Listeneintraege | Jahresband |
+| Angebote als Karten | aufklappbare Liste im `Index`-Stil mit Filter |
+| „Was erwartet dein Kind?“ als Aufzaehlung | drei grosse Saetze neben dem Foto |
+
+
+---
+
 ## 1 · Seitenbestand
 
 28 HTML-Dateien in `/public`, 250 Dateien insgesamt, 12 MB, davon 171

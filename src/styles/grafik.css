@@ -913,4 +913,88 @@
        Fensterbreite. */
     .haus-buehne{ position:relative; top:auto; max-width:min(100%, 360px); }
   }
+
+  /* ==================================================================
+     Jahresband — zwoelf Monate als Band (P5)
+
+     Die Ferien standen vorher als zwei Zeilen Text da. Jetzt sieht
+     man, wann sie liegen und wie lang sie sind, von heute aus.
+     Zwei Zeichnungen aus denselben Zahlen: liegend fuer breite
+     Fenster, stehend fuers Handy.
+     ================================================================== */
+  .jahresband{ margin:var(--s5) 0 0; }
+  .jahresband-svg{ display:block; width:100%; height:auto; overflow:visible; }
+  .jahresband-svg--hoch{ display:none; max-width:360px; }
+  @media (max-width:700px){
+    .jahresband-svg--quer{ display:none; }
+    .jahresband-svg--hoch{ display:block; }
+  }
+
+  .jahresband-achse{ stroke:var(--line); stroke-width:1; }
+  .jahresband-tick{ stroke:var(--line); stroke-width:1; }
+  .jahresband-monat{
+    fill:var(--ink-soft); font-size:15px; text-anchor:middle;
+    font-variant-numeric:tabular-nums;
+  }
+  .jahresband-monat--links{ text-anchor:end; dominant-baseline:middle; }
+  .jahresband-monat--jahr{ fill:var(--ink); font-weight:700; }
+  .jahresband-datum{
+    fill:var(--ink); font-size:17px; font-weight:700;
+    font-variant-numeric:tabular-nums; text-anchor:start;
+  }
+  .jahresband-datum--rechts{ text-anchor:end; }
+  .jahresband-datum--hoch{ font-size:19px; text-anchor:start; }
+  .jahresband-balken{ fill:var(--copper); }
+  .jahresband-heute{ stroke:var(--ink); stroke-width:1; }
+  .jahresband-heute-schild{
+    fill:var(--ink-soft); font-size:14px; text-anchor:middle;
+  }
+  .jahresband-heute-schild--hoch{ text-anchor:start; }
+
+  /* Die einzige Bewegung: jeder Abschnitt waechst einmal auf, wenn er
+     ins Bild kommt — waagerecht von links, senkrecht von oben. Keine
+     Wiederholung, keine Dauerschleife. */
+  .jahresband-balken{ transform-box:fill-box; }
+  @supports (animation-timeline: view()){
+    @media (prefers-reduced-motion: no-preference){
+      html.bewegt .jahresband-balken{
+        transform-origin:left center; transform:scaleX(0);
+        animation-name:bandAuf; animation-duration:1ms;
+        animation-timing-function:linear; animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range-start:entry 40%; animation-range-end:entry 90%;
+      }
+      html.bewegt .jahresband-balken[data-nr="1"]{
+        animation-range-start:entry 55%; animation-range-end:cover 5%;
+      }
+      html.bewegt .jahresband-balken--hoch{
+        transform-origin:center top; transform:scaleY(0);
+        animation-name:bandAufHoch;
+      }
+    }
+  }
+  @keyframes bandAuf{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+  @keyframes bandAufHoch{ from{ transform:scaleY(0); } to{ transform:scaleY(1); } }
+
+  .jahresband-liste{
+    list-style:none; margin:var(--s4) 0 0; padding:0;
+    display:grid; gap:0 var(--s5);
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  }
+  .jahresband-liste > li{
+    padding-block:var(--s3); border-block-start:1px solid var(--line);
+  }
+  .jahresband-name{
+    margin:0; font-size:var(--h3); line-height:1.25; font-weight:700;
+    letter-spacing:-.02em;
+  }
+  .jahresband-zeitraum{
+    margin:2px 0 0; font-weight:700; font-variant-numeric:tabular-nums;
+    color:var(--copper-dim);
+  }
+  .jahresband-stand{
+    margin:8px 0 0; font-size:.9rem; line-height:1.55; color:var(--ink-soft);
+    max-width:40ch;
+  }
+  .auf-soft .jahresband-liste > li{ border-block-start-color:var(--line); }
 }

@@ -171,7 +171,13 @@
 
   /* Kompakter Hero für Unterseiten (Leistungen) */
   .hero-sub{ padding:clamp(56px,8vw,88px) 0; }
-  .hero-sub .hero-inner{ max-width:760px; gap:var(--s2); }
+  /* Der Kopf steht auf demselben Raster wie der Rest der Seite.
+     Vorher begrenzte max-width die .wrap selbst — und die steht
+     mittig, sodass der Text auf breiten Fenstern 324 statt 104 px vom
+     Rand begann (Befund 2.5). Begrenzt werden jetzt die Zeilen, nicht
+     der Rahmen. */
+  .hero-sub .hero-inner{ max-width:var(--max); gap:var(--s2); }
+  .hero-sub .hero-inner > *{ max-width:760px; }
   .hero-sub h1{ font-size:clamp(2rem,5vw,3.1rem); }
   .breadcrumb{ display:flex; align-items:center; gap:8px; font-size:.8rem; color:rgba(245,245,244,.5); margin-bottom:var(--s1); }
   .breadcrumb a{ color:rgba(245,245,244,.7); }

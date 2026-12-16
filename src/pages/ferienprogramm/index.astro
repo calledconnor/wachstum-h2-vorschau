@@ -1,6 +1,19 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
+import Jahresband from '../../components/grafik/Jahresband.astro';
+import Kennzeile from '../../components/grafik/Kennzeile.astro';
+import daten from '../../data/ferien.json';
+import fakten from '../../data/fakten.json';
+
+const foto = daten.fotos[0];
+
+/* Die Angebote nach Zielgruppe sortiert — dieselbe Reihenfolge wie
+   die Filterknoepfe darueber. */
+const gruppen = daten.gruppen.map((g) => ({
+  ...g,
+  angebote: daten.angebote.filter((a) => a.gruppe === g.id),
+}));
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Start\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Ferienprogramm\",\n      \"item\": \"https://wachstum-hoch-zwei.de/ferienprogramm/\"\n    }\n  ]\n}",
@@ -24,25 +37,40 @@ const strukturdaten = [
 
 <main id="inhalt" tabindex="-1">
 
-<section class="seiten-kopf">
+<section class="seiten-kopf ferien-kopf">
   <div class="wrap">
-    <nav class="brotkrumen" aria-label="Sie sind hier">
-      <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Ferienprogramm</span>
-    </nav>
-    <p class="seiten-kicker">Ferien in Büdelsdorf</p>
-    <h1>Ferienprogramm</h1>
-    <p class="seiten-lead">Kampfkunst, Selbstbehauptung und Bewegung in kleinen Gruppen
-      bei erfahrenen Trainern – für Kinder, Jugendliche und Erwachsene.</p>
-    <p class="ferien-einstiege">
-      <a class="btn btn-primary" href="#angebote">Angebote ansehen</a>
-      <a class="btn btn-outline" href="#anmeldung">Direkt zur Anmeldung</a>
-    </p>
-    <dl class="fakten ferien-fakten">
-      <div><dt>8 Angebote</dt><dd>für Kinder, Jugendliche und Erwachsene</dd></div>
-      <div><dt>ab 4 Jahren</dt><dd>beim Kindertanz</dd></div>
-      <div><dt>Kleine Gruppen</dt><dd>mit erfahrenen Trainerinnen und Trainern</dd></div>
-      <div><dt>Büdelsdorf</dt><dd>Fehmarnstraße 16, bei Rendsburg</dd></div>
-    </dl>
+    <div class="ferien-kopf-raster">
+      <div>
+        <nav class="brotkrumen" aria-label="Sie sind hier">
+          <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Ferienprogramm</span>
+        </nav>
+        <p class="seiten-kicker">Ferien in Büdelsdorf</p>
+        <h1>Ferienprogramm</h1>
+        <p class="seiten-lead">Kampfkunst, Selbstbehauptung und Bewegung in kleinen Gruppen
+          bei erfahrenen Trainern – für Kinder, Jugendliche und Erwachsene.</p>
+        <p class="ferien-einstiege">
+          <a class="btn btn-primary" href="#angebote">Angebote ansehen</a>
+          <a class="btn btn-outline" href="#anmeldung">Direkt zur Anmeldung</a>
+        </p>
+      </div>
+      <!-- Die rechte Kopfhaelfte stand leer (Befund 2.4). Jetzt steht
+           dort das Bild, um das es geht. -->
+      <figure class="ferien-kopf-bild">
+        <img
+          src={`/assets/ferien/${foto.datei}.webp`}
+          alt={foto.alt}
+          width={foto.voll}
+          height={foto.hoehe}
+          decoding="async"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+    <Kennzeile
+      werte={fakten.kennzeilen.ferienprogramm}
+      beschriftung="Das Ferienprogramm in Zahlen"
+      klasse="ferien-kennzeile"
+    />
   </div>
 </section>
 <section class="ferien-zeiten auf-soft" id="ferienzeiten">
@@ -53,22 +81,11 @@ const strukturdaten = [
       <p>Die Angebote unten laufen das ganze Jahr. Welche davon in welcher Ferienzeit
         stattfinden, hängt an der Trainerplanung – sobald sie steht, steht es hier.</p>
     </div>
-    <ul class="index ferien-saisons">
-      <li>
-        <div class="index-zeile ferien-saison">
-          <span class="index-titel">Osterferien 2027</span>
-          <span class="index-nutzen">Die Ferientermine stehen. Welche Angebote in dieser Zeit laufen, legen wir fest, sobald die Trainerplanung steht.</span>
-          <span class="index-rechts"><strong>30.03. – 09.04.2027</strong></span>
-        </div>
-      </li>
-      <li>
-        <div class="index-zeile ferien-saison">
-          <span class="index-titel">Sommerferien 2027</span>
-          <span class="index-nutzen">Die Ferientermine stehen. Welche Angebote in dieser Zeit laufen, legen wir fest, sobald die Trainerplanung steht.</span>
-          <span class="index-rechts"><strong>03.07. – 14.08.2027</strong></span>
-        </div>
-      </li>
-    </ul>
+    <Jahresband
+      abschnitte={daten.saisons}
+      beschriftung="Die Ferienzeiten mit Datum"
+      klasse="ferien-band"
+    />
     <p class="ferien-merken">Du willst es als Erste oder Erster wissen?
       <a href="#anmeldung">Trag dich unten ein</a>, dann melden wir uns, sobald die
       Termine stehen.</p>
@@ -83,191 +100,73 @@ const strukturdaten = [
     </div>
     <div class="ferien-schalter-reihe" role="group" aria-label="Nach Zielgruppe filtern">
       <button type="button" class="ferien-schalter" aria-pressed="true" data-filter="alle">Alle</button>
-      <button type="button" class="ferien-schalter" aria-pressed="false" data-filter="kinder">Kinder und Jugendliche</button><button type="button" class="ferien-schalter" aria-pressed="false" data-filter="erwachsene">Eltern und Erwachsene</button>
+      {daten.gruppen.map((g) => (
+        <button type="button" class="ferien-schalter" aria-pressed="false" data-filter={g.id}>{g.name}</button>
+      ))}
     </div>
-    <h3 class="ferien-gruppe" id="kinder">Kinder und Jugendliche
-      <span class="ferien-anzahl">3 Angebote</span></h3>
-    <ul class="index ferien-liste" data-gruppe-liste="kinder">
-      <li>
-        <details class="ferien-angebot" id="angebot-kiyo" data-gruppe="kinder">
-          <summary class="index-zeile">
-            <span class="index-titel">KiYo: Kindertanz und Yoga</span>
-            <span class="index-nutzen">Kinder von 4 bis 8 Jahren<span class="ferien-laufend">Läuft auch außerhalb der Ferien</span></span>
-            <span class="index-rechts">
-              <span class="preis preis--klein"><strong>35 €</strong><span class="einheit">pro Monat</span></span>
-            </span>
-            <svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </summary>
-          <div class="ferien-angebot-text">
-            <p>Bewegung, Freude und Fantasie: kreativer Kindertanz und Yoga-Elemente für Körpergefühl, Konzentration und Ausgeglichenheit, behutsam angeleitet und ohne Leistungsdruck.</p>
-            <p class="ferien-leitung">Leitung: Tina Witt</p>
-            <ul class="ferien-meta"><li>Montags und mittwochs</li><li>14:15–15:15 Uhr (4 bis 6 Jahre), 15:30–16:30 Uhr (6 bis 8 Jahre)</li><li>Als Workshop und als Schnupperstunde buchbar</li><li>Wachstum²-Akademie, Büdelsdorf</li></ul>
-            <p class="ferien-angebot-knopf">
-              <a class="btn btn-primary" href="#anmeldung" data-vorwahl="KiYo: Kindertanz und Yoga" data-vorwahl-feld="f-programm">Platz sichern</a>
-            </p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="ferien-angebot" id="angebot-mitschnacken" data-gruppe="kinder">
-          <summary class="index-zeile">
-            <span class="index-titel">Mitschnacken durch Fremde</span>
-            <span class="index-nutzen">Kinder und Jugendliche</span>
-            <span class="index-rechts">
-              <span class="preis preis--klein"><strong>9 €</strong><span class="einheit">pro Person</span></span>
-            </span>
-            <svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </summary>
-          <div class="ferien-angebot-text">
-            <p>Was tun, wenn Fremde ansprechen? Altersgerechtes Präventionstraining, das Kindern echte Handlungssicherheit gibt, ohne Angst zu erzeugen.</p>
-            
-            <ul class="ferien-meta"><li>Wachstum²-Akademie, Büdelsdorf</li></ul>
-            <p class="ferien-angebot-knopf">
-              <a class="btn btn-primary" href="#anmeldung" data-vorwahl="Mitschnacken durch Fremde" data-vorwahl-feld="f-programm">Platz sichern</a>
-            </p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="ferien-angebot" id="angebot-muaythai" data-gruppe="kinder">
-          <summary class="index-zeile">
-            <span class="index-titel">Muay Thai</span>
-            <span class="index-nutzen">Kinder und Jugendliche</span>
-            <span class="index-rechts">
-              <span class="preis preis--klein"><strong>10 €</strong><span class="einheit">je Termin</span></span>
-            </span>
-            <svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </summary>
-          <div class="ferien-angebot-text">
-            <p>Thai-Boxen für Einsteiger: Technik, Kondition und Disziplin unter Anleitung erfahrener Trainer.</p>
-            <p class="ferien-leitung">Leitung: Michèle Morell</p>
-            <ul class="ferien-meta"><li>1 Stunde</li><li>Wachstum²-Akademie, Büdelsdorf</li></ul>
-            <p class="ferien-angebot-knopf">
-              <a class="btn btn-primary" href="#anmeldung" data-vorwahl="Muay Thai" data-vorwahl-feld="f-programm">Platz sichern</a>
-            </p>
-          </div>
-        </details>
-      </li>
-    </ul>
-    <h3 class="ferien-gruppe" id="erwachsene">Eltern und Erwachsene
-      <span class="ferien-anzahl">5 Angebote</span></h3>
-    <ul class="index ferien-liste" data-gruppe-liste="erwachsene">
-      <li>
-        <details class="ferien-angebot" id="angebot-selbstschutz-frauen" data-gruppe="erwachsene">
-          <summary class="index-zeile">
-            <span class="index-titel">Selbstschutz für Frauen und Mädchen</span>
-            <span class="index-nutzen">Frauen und Mädchen</span>
-            <span class="index-rechts">
-              <span class="preis preis--klein"><strong>49 €</strong><span class="einheit">pro Teilnehmerin</span></span>
-            </span>
-            <svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </summary>
-          <div class="ferien-angebot-text">
-            <p>Klare Handlungsstrategien für den Ernstfall, vermittelt in ruhiger Atmosphäre. Keine Kampfsport-Erfahrung nötig, jede kann in ihrem eigenen Tempo einsteigen.</p>
-            
-            <ul class="ferien-meta"><li>3 Stunden</li><li>Wachstum²-Akademie, Büdelsdorf</li></ul>
-            <p class="ferien-angebot-knopf">
-              <a class="btn btn-primary" href="#anmeldung" data-vorwahl="Selbstschutz für Frauen und Mädchen" data-vorwahl-feld="f-programm">Platz sichern</a>
-            </p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="ferien-angebot" id="angebot-klangschalen" data-gruppe="erwachsene">
-          <summary class="index-zeile">
-            <span class="index-titel">Klangschalen</span>
-            <span class="index-nutzen">Eltern und Erwachsene<span class="ferien-laufend">Läuft auch außerhalb der Ferien</span></span>
-            <span class="index-rechts">
-              <span class="preis preis--klein"><strong>15 €</strong><span class="einheit">pro Teilnehmer</span></span>
-            </span>
-            <svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </summary>
-          <div class="ferien-angebot-text">
-            <p>Entspannung durch Klang: eine ruhige Auszeit für Körper und Geist während der hektischen Ferienzeit.</p>
-            <p class="ferien-leitung">Leitung: Barbara Nissen</p>
-            <ul class="ferien-meta"><li>15:00–16:30 Uhr</li><li>1,5 Stunden</li><li>Wachstum²-Akademie, Büdelsdorf</li></ul>
-            <p class="ferien-angebot-knopf">
-              <a class="btn btn-primary" href="#anmeldung" data-vorwahl="Klangschalen" data-vorwahl-feld="f-programm">Platz sichern</a>
-            </p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="ferien-angebot" id="angebot-selbstschutz-senioren" data-gruppe="erwachsene">
-          <summary class="index-zeile">
-            <span class="index-titel">Selbstschutz für Senioren</span>
-            <span class="index-nutzen">Seniorinnen und Senioren</span>
-            <span class="index-rechts">
-              <span class="preis preis--klein"><strong>49 €</strong><span class="einheit">pro Person</span></span>
-            </span>
-            <svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </summary>
-          <div class="ferien-angebot-text">
-            <p>Sicherheit im Alltag: einfache, wirkungsvolle Techniken für ein gutes Gefühl unterwegs. Keine Eile, keine Vorführung, jeder übt so oft er mag.</p>
-            
-            <ul class="ferien-meta"><li>3 Stunden</li><li>Wachstum²-Akademie, Büdelsdorf</li></ul>
-            <p class="ferien-angebot-knopf">
-              <a class="btn btn-primary" href="#anmeldung" data-vorwahl="Selbstschutz für Senioren" data-vorwahl-feld="f-programm">Platz sichern</a>
-            </p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="ferien-angebot" id="angebot-elternworkshops" data-gruppe="erwachsene">
-          <summary class="index-zeile">
-            <span class="index-titel">Elternworkshops</span>
-            <span class="index-nutzen">Eltern</span>
-            <span class="index-rechts">
-              <span class="preis preis--klein"><strong>25 €</strong><span class="einheit">pro Person</span></span>
-            </span>
-            <svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </summary>
-          <div class="ferien-angebot-text">
-            <p>Drei Workshops rund um Erziehung, Grenzen und Selbstbehauptung, im Austausch mit unseren Pädagogen.</p>
-            <p class="ferien-leitung">Leitung: Henrik Bornhöft</p>
-            <ul class="ferien-meta"><li>2 Stunden</li></ul>
-            <p class="ferien-angebot-knopf">
-              <a class="btn btn-primary" href="#anmeldung" data-vorwahl="Elternworkshops" data-vorwahl-feld="f-programm">Platz sichern</a>
-            </p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="ferien-angebot" id="angebot-waldbaden" data-gruppe="erwachsene">
-          <summary class="index-zeile">
-            <span class="index-titel">Waldbaden</span>
-            <span class="index-nutzen">Eltern und Erwachsene</span>
-            <span class="index-rechts">
-              <span class="preis preis--klein"><strong>49 €</strong><span class="einheit">pro Person</span></span>
-            </span>
-            <svg class="index-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </summary>
-          <div class="ferien-angebot-text">
-            <p>Bewusstes Innehalten im Wald: Achtsamkeit und Naturerlebnis als Ausgleich zum Alltag.</p>
-            
-            <ul class="ferien-meta"><li>3 Stunden</li></ul>
-            <p class="ferien-angebot-knopf">
-              <a class="btn btn-primary" href="#anmeldung" data-vorwahl="Waldbaden" data-vorwahl-feld="f-programm">Platz sichern</a>
-            </p>
-          </div>
-        </details>
-      </li>
-    </ul>
+    {gruppen.map((g) => (
+      <>
+        <h3 class="ferien-gruppe" id={g.id}>{g.name}
+          <span class="ferien-anzahl">{g.angebote.length} Angebote</span></h3>
+        <ul class="index ferien-liste" data-gruppe-liste={g.id}>
+          {g.angebote.map((a) => (
+            <li class="index-zeile">
+              <details class="ferien-angebot" id={`angebot-${a.id}`} data-gruppe={a.gruppe}>
+                <!-- summary nimmt nur Text und Textauszeichnung auf,
+                     deshalb stehen hier span statt div und p. Das
+                     Raster kommt aus den Klassen, nicht aus den
+                     Elementnamen. -->
+                <summary class="index-feld ferien-angebot-kopf">
+                  <span class="index-titel">
+                    <span class="index-dach">{a.zielgruppe}</span>
+                    <span class="index-name">{a.titel}</span>
+                  </span>
+                  <span class="index-satz">{a.laufend ? 'Läuft auch außerhalb der Ferien.' : ''}</span>
+                  <span class="index-angabe">
+                    <span class="index-wert">{a.preis} <span class="ferien-einheit">{a.einheit}</span></span>
+                    <Glyphe art="pfeil" klasse="index-pfeil ferien-pfeil" />
+                  </span>
+                </summary>
+                <div class="ferien-angebot-text">
+                  <p>{a.text}</p>
+                  {a.leitung && <p class="ferien-leitung">Leitung: {a.leitung}</p>}
+                  <dl class="ferien-meta">
+                    {a.meta.map((m) => <dd>{m}</dd>)}
+                  </dl>
+                  <p class="ferien-angebot-knopf">
+                    <a class="btn btn-primary" href="#anmeldung" data-vorwahl={a.titel} data-vorwahl-feld="f-programm">Platz sichern</a>
+                  </p>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
   </div>
 </section>
 <section class="ferien-erwartung auf-dunkel">
   <div class="wrap">
-    <div class="split split--7-5 split--oben">
+    <div class="ferien-erwartung-raster">
       <div>
         <div class="kopf kopf--breit">
           <p class="kicker">Was erwartet dein Kind?</p>
           <h2>Mehr als Beschäftigung in den Ferien</h2>
         </div>
-        <ul class="ferien-szenen"><li>Dein Kind lernt, laut und deutlich Nein zu sagen, und übt es, bis es sitzt.</li><li>Nach den Tagen im Programm kennt es mehrere neue Kinder mit Namen.</li><li>Es kommt müde nach Hause, ausgepowert vom Training, nicht aufgedreht vom Handy.</li></ul>
+        <div class="ferien-szenen">
+          {daten.erwartung.map((satz) => <p>{satz}</p>)}
+        </div>
       </div>
       <figure class="ferien-bild">
-        <img src="/assets/ferien/ringen-raufen.webp" alt="Trainer im Wachstum²-defence-Shirt mit Kindern in der Halle" width="709" height="531" decoding="async" loading="lazy">
-        <figcaption>Ringen und Raufen in der Halle in Büdelsdorf.</figcaption>
+        <img
+          src={`/assets/ferien/${foto.datei}.webp`}
+          alt={foto.alt}
+          width={foto.voll}
+          height={foto.hoehe}
+          decoding="async"
+          loading="lazy"
+        />
+        <figcaption>{foto.unterschrift}</figcaption>
       </figure>
     </div>
   </div>

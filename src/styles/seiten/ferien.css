@@ -9,21 +9,32 @@
      bewegung.css.
      ================================================================== */
 
-  /* ---------- Seitenkopf ------------------------------------------ */
+  /* ---------- Seitenkopf ------------------------------------------
+     Links der Text, rechts das Foto. Die rechte Haelfte stand vorher
+     leer (Befund 2.4), und das Vier-Kasten-Raster darunter klebte am
+     Knopf (Verbot 3.1).                                              */
+  .ferien-kopf-raster{ display:grid; gap:var(--s5); align-items:center; }
   .ferien-einstiege{
     display:flex; flex-wrap:wrap; gap:var(--s2);
     margin:var(--s4) 0 0;
   }
-  .ferien-fakten{ margin-top:clamp(28px,4vw,48px); }
+  .ferien-kopf-bild{ margin:0; display:none; }
+  .ferien-kopf-bild img{
+    display:block; width:100%; height:auto;
+    aspect-ratio:4/5; object-fit:cover;
+    filter:grayscale(1) contrast(1.05);
+  }
+  .ferien-kennzeile{ margin-top:48px; }
+
+  @media (min-width:900px){
+    .ferien-kopf-raster{
+      grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:var(--s6);
+    }
+    .ferien-kopf-bild{ display:block; }
+  }
 
   /* ---------- Ferienzeiten ---------------------------------------- */
-  /* Die Zeilen sind hier keine Links — es gibt noch nichts zu oeffnen.
-     Darum kein Pfeil und kein Wechsel beim Zeigen.                    */
-  .ferien-saison{ cursor:default; }
-  .ferien-saison:hover{ background:none; }
-  .ferien-saisons .index-rechts strong{
-    font-size:1rem; letter-spacing:-.01em;
-  }
+  .ferien-band{ margin-top:var(--s5); }
   .ferien-merken{
     margin:var(--s4) 0 0; max-width:58ch;
     font-size:.94rem; color:var(--ink-soft);
@@ -64,37 +75,42 @@
   .ferien-angebot summary::marker{ content:""; }
   .ferien-angebot[open] summary .index-pfeil{ transform:rotate(90deg); }
   .ferien-angebot[open] summary{ background:var(--paper-soft); }
-
-  .ferien-laufend{
-    display:block; margin-top:4px;
-    font-size:.78rem; color:var(--copper-dim); font-weight:600;
-  }
+  /* Der Pfeil zeigt hier nach unten: er klappt auf, er fuehrt nicht
+     weiter. */
+  .ferien-pfeil{ transform:rotate(90deg); transition:transform .2s var(--ease); }
+  .ferien-angebot[open] summary .ferien-pfeil{ transform:rotate(-90deg); }
+  .ferien-einheit{ font-weight:400; color:var(--ink-soft); }
+  .ferien-liste{ margin-block-start:0; }
   .ferien-angebot-text{
     padding:0 clamp(10px,1.4vw,18px) clamp(20px,2.6vw,32px);
     max-width:66ch;
   }
   .ferien-angebot-text > p{ margin:0 0 var(--s3); line-height:1.7; }
   .ferien-leitung{ margin:0 0 var(--s3); font-size:.92rem; color:var(--ink-soft); }
-  .ferien-meta{
-    list-style:none; margin:0 0 var(--s3); padding:0;
-    display:grid; gap:0;
-  }
-  .ferien-meta li{
-    padding:8px 0; border-top:1px solid var(--line-2);
+  .ferien-meta{ margin:0 0 var(--s3); }
+  .ferien-meta dd{
+    margin:0; padding:8px 0; border-top:1px solid var(--line-2);
     font-size:.9rem; line-height:1.45; color:var(--ink-soft);
   }
   .ferien-angebot-knopf{ margin:var(--s3) 0 0; }
 
-  /* ---------- Was erwartet dein Kind ------------------------------ */
-  .ferien-szenen{
-    list-style:none; margin:0; padding:0;
-    display:grid; gap:0;
+  /* ---------- Was erwartet dein Kind ------------------------------
+     Drei Saetze, gross, ohne Aufzaehlungszeichen. Sie tragen den
+     Abschnitt allein; eine Liste haette aus drei Bildern drei
+     Stichpunkte gemacht.                                             */
+  .ferien-erwartung-raster{ display:grid; gap:var(--s5); align-items:start; }
+  .ferien-szenen{ margin:0; max-width:34ch; }
+  .ferien-szenen p{
+    margin:0 0 var(--s4);
+    font-size:clamp(1.15rem,1rem + .9vw,1.6rem); line-height:1.4;
+    letter-spacing:-.02em; color:rgba(245,245,244,.92);
+    text-wrap:pretty;
   }
-  .ferien-szenen li{
-    padding:var(--s4) 0;
-    border-top:1px solid var(--line-dark);
-    font-size:clamp(1rem,1.5vw,1.14rem); line-height:1.6;
-    color:rgba(245,245,244,.86);
+  .ferien-szenen p:last-child{ margin-bottom:0; }
+  @media (min-width:820px){
+    .ferien-erwartung-raster{
+      grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:var(--s6);
+    }
   }
 
   /* ---------- Bilder ---------------------------------------------- */
@@ -137,7 +153,6 @@
 
   /* ---------- Schmale Fenster ------------------------------------- */
   @media (max-width:820px){
-    .ferien-erwartung .split--7-5,
     .ferien-stimme .split--5-7,
     .ferien-anmeldung .split--7-5{ grid-template-columns:minmax(0,1fr); }
     .ferien-stimme .ferien-bild{ order:-1; }

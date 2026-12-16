@@ -172,6 +172,13 @@ def pruefe_verbote_html(datei, quelle, text, frei):
                 continue  # der erlaubte Ersatz aus C2
             if 'preisleiste' in klassen:
                 continue  # der erlaubte Ersatz aus C5: Haarlinien, keine Kaesten
+            # Gesucht ist das Kachelraster, nicht die Definitionsliste.
+            # Sein Kennzeichen ist der Kasten um jedes Paar:
+            #   <dl class="fakten"><div><dt>ZAHL</dt><dd>…</dd></div>…
+            # Eine Liste aus blanken dt/dd-Paaren ist genau das, was der
+            # Masterprompt an mehreren Stellen stattdessen verlangt.
+            if '<div' not in leib.lower():
+                continue
             paare = re.findall(r'<dt\b[^>]*>(.*?)</dt>', leib, re.S | re.I)
             if len(paare) < 3:
                 continue
