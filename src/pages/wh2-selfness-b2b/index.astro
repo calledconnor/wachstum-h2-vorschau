@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n \"@context\": \"https://schema.org\",\n \"@type\": \"BreadcrumbList\",\n \"itemListElement\": [\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 1,\n   \"name\": \"Home\",\n   \"item\": \"https://wachstum-hoch-zwei.de/\"\n  },\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 2,\n   \"name\": \"Wh2-selfness B2B\",\n   \"item\": \"https://wachstum-hoch-zwei.de/wh2-selfness-b2b/\"\n  }\n ]\n}",
@@ -12,7 +13,7 @@ const strukturdaten = [
   canonical={"https://wachstum-hoch-zwei.de/wh2-selfness-b2b/"}
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
-  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-info", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
 
@@ -22,7 +23,7 @@ const strukturdaten = [
     <img src="/assets/bilder/yoga-gruppe-inklusiv.webp" alt="" width="709" height="531" decoding="async" fetchpriority="high">
   </div>
   <div class="wrap hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> Wh2-selfness B2B</div>
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Wh2-selfness B2B</span></nav>
     <span class="eyebrow">Für Unternehmen</span>
     <h1>Wh2-selfness B2B</h1>
   </div>

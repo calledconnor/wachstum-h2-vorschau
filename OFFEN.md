@@ -733,3 +733,22 @@ Seitenfuss der Textlink „Nach oben".
 
 Wenn Nils oder Connor den schwebenden Knopf auch am Handy will, ist das
 eine Zeile CSS — dann liegt er aber wieder ueber Text.
+
+### F-11 · Foto bei „Muay Thai für Frauen" zeigt etwas anderes
+Auf `/defence/` steht neben dem Angebot „Muay Thai für Frauen – kein
+Fitnesskurs, echter Kampfsport" ein Foto einer gemischten Gruppe, die im
+Sitzen Dehnuebungen macht (`yoga-gruppe-inklusiv.webp`). Bild und Text
+sagen zwei verschiedene Dinge. Im Bildbestand liegt kein Foto aus dem
+Muay-Thai-Training.
+**Vorlaeufig:** Das Foto bleibt stehen, weil die Stelle sonst leer
+waere. Sobald es ein Foto aus dem Frauentraining gibt, wird es getauscht.
+Wenn keines kommt, ist die Stelle ohne Bild ehrlicher.
+
+### F-12 · Welches Foto gehoert zur Teamberatung?
+Auf `/teamberatung/` steht `generic-team-training.webp`: Tierfiguren auf
+einem Tisch, dahinter ein Stuhlkreis — also eine systemische
+Aufstellung. Das passt inhaltlich, nur hiess der Alternativtext
+„Team-Coaching bei Wachstum²" und sagte damit nichts ueber das Bild.
+**Erledigt in P7:** Der Alternativtext beschreibt jetzt, was zu sehen
+ist. Falls das Foto gar nicht von Wachstum² stammt, bitte Bescheid
+sagen — dann fliegt es raus.

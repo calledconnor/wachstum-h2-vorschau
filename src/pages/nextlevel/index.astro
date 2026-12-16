@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
@@ -14,7 +15,7 @@ const strukturdaten = [
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
-  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
   <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
@@ -28,7 +29,7 @@ const strukturdaten = [
     <img src="/assets/bilder/team-besprechung.webp" alt="" width="1181" height="788" decoding="async" fetchpriority="high" srcset="/assets/bilder/team-besprechung-480.webp 480w, /assets/bilder/team-besprechung-800.webp 800w, /assets/bilder/team-besprechung.webp 1181w" sizes="100vw">
   </div>
 <div class="wrap hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> Wh2-next Level</div>
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Wh2-next Level</span></nav>
     <span class="eyebrow">Für Einrichtungen &amp; Unternehmen</span>
     <h1>Wh2-Fachkraft Weiterbildung</h1>
     <p class="slogan">Systemische Gewaltprävention, Deeskalationstrainings und Teamberatung: Gewaltdynamik verstehen, Prävention und Intervention.</p>
@@ -53,14 +54,14 @@ const strukturdaten = [
           <p>…pädagogischen Fachkräften in Kitas, Schulen, Einrichtungen der Eingliederungshilfe und der Jugendhilfe sowie Fachkräften in Behörden und Ämtern in Schleswig-Holstein und darüber hinaus regelmäßige Fortbildungen im Online- und Präsenzformat oder als Inhouse-Fortbildung an.</p>
           <h3>Unser Fortbildungsangebot</h3>
           <ul class="leistungen staffel">
-            <li><svg class="icon"><use href="#i-check"/></svg> Systemische Gewaltprävention</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Mobbingprävention &amp; Mobbingintervention</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Umgang mit herausforderndem Verhalten</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Kommunikative Deeskalation &amp; Selbstschutz</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Konfliktmanagement</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Teambuilding</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Stressmanagement</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Traumasensibles Arbeiten u.v.m.</li>
+            <li>Systemische Gewaltprävention</li>
+            <li>Mobbingprävention &amp; Mobbingintervention</li>
+            <li>Umgang mit herausforderndem Verhalten</li>
+            <li>Kommunikative Deeskalation &amp; Selbstschutz</li>
+            <li>Konfliktmanagement</li>
+            <li>Teambuilding</li>
+            <li>Stressmanagement</li>
+            <li>Traumasensibles Arbeiten u.v.m.</li>
           </ul>
         </div>
         <div class="angebot-bild bild-auf"><img src="/assets/bilder/fortbildung-wh2-weste.webp" alt="Teilnehmende einer Wachstum²-Fortbildung" width="850" height="479" loading="lazy" decoding="async"></div>
@@ -75,32 +76,32 @@ const strukturdaten = [
         <article class="thema reveal">
           <h3>Systemische Gewaltprävention</h3>
           <p>Gewaltdynamik verstehen, Prävention &amp; Intervention</p>
-          <a class="btn btn-outline btn-sm" href="#gewaltdynamik">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline btn-sm" href="#gewaltdynamik">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
         </article>
         <article class="thema reveal">
           <h3>Deeskalationstrainings</h3>
           <p>Deeskalation &amp; Selbstschutz</p>
-          <a class="btn btn-outline btn-sm" href="#sdk">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline btn-sm" href="#sdk">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
         </article>
         <article class="thema reveal">
           <h3>Gewaltprävention</h3>
           <p>Die Gewaltprävention in Kitas und Schulen setzt niedrigschwellig an, um bereits Kinder ab sechs Jahren zu erreichen.</p>
-          <a class="btn btn-outline btn-sm" href="/gewaltpraevention/">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline btn-sm" href="/gewaltpraevention/">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
         </article>
         <article class="thema reveal">
           <h3>Deeskalation im Amt</h3>
           <p>Gewaltprävention, Deeskalation &amp; Selbstschutz</p>
-          <a class="btn btn-outline btn-sm" href="/deeskalation-amt/">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline btn-sm" href="/deeskalation-amt/">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
         </article>
         <article class="thema reveal">
           <h3>Unser Fortbildungsprogramm 2026</h3>
           <p>Alle Fortbildungen 2026 in unser Wh2-Akademie im Überblick</p>
-          <a class="btn btn-outline btn-sm" href="/aktuelle-kurse/">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline btn-sm" href="/aktuelle-kurse/">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
         </article>
         <article class="thema reveal">
           <h3>Systemische Teamberatungen</h3>
           <p>Mit unseren systemischen Teamberatungen, als Alternative zur klassischen Supervision, suchen wir gemeinsam nach lösungsorientierten Ideen.</p>
-          <a class="btn btn-outline btn-sm" href="/teamberatung/">Mehr dazu <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline btn-sm" href="/teamberatung/">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
         </article>
       </div>
     </div>
@@ -140,23 +141,23 @@ const strukturdaten = [
       <div class="reveal abstand-4">
         <h3>Seminarinhalte</h3>
         <ul class="leistungen zwei-spalten">
-            <li><svg class="icon"><use href="#i-check"/></svg> Sensibilisierung für Gewalt</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Definitionen von Macht, Aggression und Gewalt</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Differenzierung von Aggression &amp; Gewalt</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Ursachen &amp; Dynamiken von Gewalt</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Formen der Gewalt</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Ressourcenaktivierung</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Ebenen &amp; Säulen der Gewaltprävention</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Positive Aufmerksamkeitsfokussierung</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Reframing</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Gruppendynamische Prozesse &amp; Ausgrenzung</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Rollen(-konflikte)</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Konfliktmanagement</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Stressmanagement</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Wiedergutmachung statt Strafe</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Nachsorge bei Gewalt</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Kommunikative Deeskalation</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Selbstreflexion und Nachsorge</li>
+            <li>Sensibilisierung für Gewalt</li>
+            <li>Definitionen von Macht, Aggression und Gewalt</li>
+            <li>Differenzierung von Aggression &amp; Gewalt</li>
+            <li>Ursachen &amp; Dynamiken von Gewalt</li>
+            <li>Formen der Gewalt</li>
+            <li>Ressourcenaktivierung</li>
+            <li>Ebenen &amp; Säulen der Gewaltprävention</li>
+            <li>Positive Aufmerksamkeitsfokussierung</li>
+            <li>Reframing</li>
+            <li>Gruppendynamische Prozesse &amp; Ausgrenzung</li>
+            <li>Rollen(-konflikte)</li>
+            <li>Konfliktmanagement</li>
+            <li>Stressmanagement</li>
+            <li>Wiedergutmachung statt Strafe</li>
+            <li>Nachsorge bei Gewalt</li>
+            <li>Kommunikative Deeskalation</li>
+            <li>Selbstreflexion und Nachsorge</li>
         </ul>
       </div>
     </div>
@@ -180,22 +181,22 @@ const strukturdaten = [
       <div class="reveal abstand-4">
         <h3>Seminarinhalte</h3>
         <ul class="leistungen zwei-spalten">
-            <li><svg class="icon"><use href="#i-check"/></svg> Kommunikative Deeskalation</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Kommunikationsformen</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Kommunikativer Status &amp; Körpersprache</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Umgang mit Widerständen</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Systemische Fragen &amp; Konfliktkommunikation</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Umgang mit eigenen Emotionen und Affektkontrolle</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Distanzzonen</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Selektive Wahrnehmung</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> innere &amp; äußere Haltung</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Konfliktgespräche führen</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Eigene Grenzen setzen</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> defensive Techniken zum Selbstschutz</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Taktiken im Selbstschutz</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Hilfsmittel im Selbstschutz</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Methoden zur Selbstreflexion</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> elementare Aspekte der Nachsorge</li>
+            <li>Kommunikative Deeskalation</li>
+            <li>Kommunikationsformen</li>
+            <li>Kommunikativer Status &amp; Körpersprache</li>
+            <li>Umgang mit Widerständen</li>
+            <li>Systemische Fragen &amp; Konfliktkommunikation</li>
+            <li>Umgang mit eigenen Emotionen und Affektkontrolle</li>
+            <li>Distanzzonen</li>
+            <li>Selektive Wahrnehmung</li>
+            <li>innere &amp; äußere Haltung</li>
+            <li>Konfliktgespräche führen</li>
+            <li>Eigene Grenzen setzen</li>
+            <li>defensive Techniken zum Selbstschutz</li>
+            <li>Taktiken im Selbstschutz</li>
+            <li>Hilfsmittel im Selbstschutz</li>
+            <li>Methoden zur Selbstreflexion</li>
+            <li>elementare Aspekte der Nachsorge</li>
         </ul>
       </div>
     </div>
@@ -221,7 +222,7 @@ const strukturdaten = [
     <div class="wrap">
       <h2>Fortbildung anfragen</h2>
       <p>Online, in Präsenz oder als Inhouse-Fortbildung bei Ihnen vor Ort.</p>
-      <a href="/kontakt/" class="btn btn-primary" data-track="cta_nextlevel_anfrage">Anfrage senden <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a href="/kontakt/" class="btn btn-primary" data-track="cta_nextlevel_anfrage">Anfrage senden <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
     </div>
   </section>
 </main>

@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
@@ -14,7 +15,7 @@ const strukturdaten = [
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
-  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-info", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
   <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
@@ -25,7 +26,7 @@ const strukturdaten = [
     <img src="/assets/bilder/kinder-ausgrenzung.webp" alt="" width="1600" height="1066" decoding="async" fetchpriority="high" srcset="/assets/bilder/kinder-ausgrenzung-480.webp 480w, /assets/bilder/kinder-ausgrenzung-800.webp 800w, /assets/bilder/kinder-ausgrenzung-1200.webp 1200w, /assets/bilder/kinder-ausgrenzung.webp 1600w" sizes="100vw">
   </div>
 <div class="wrap hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> Sozialkompetenz-Training</div>
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Sozialkompetenz-Training</span></nav>
     <span class="eyebrow">Für Einrichtungen</span>
     <h1>Sozialkompetenz-Training</h1>
     <p class="slogan">Für Einrichtungen der Jugend- und Eingliederungshilfe, mit Fokus auf der Selbstwertstärkung der Klient*innen.</p>
@@ -61,7 +62,7 @@ const strukturdaten = [
 
       <div class="reveal abstand-5 breite-78ch">
         <p>Im Zentrum aller Trainings steht der Umgang mit (schwierigen) Gefühlen, als elemantare Säule der Wh2-Gewaltprävention.</p>
-        <p class="hinweis"><svg class="icon"><use href="#i-info"/></svg> Die Sozialen Kompetenz-Trainings beinhalten jeweils <strong>5 Module zu je 90 Minuten</strong> als Basiskurs und weitere <strong>5 Module</strong> als optionaler Aufbaukurs.</p>
+        <p class="hinweis">Die Sozialen Kompetenz-Trainings beinhalten jeweils <strong>5 Module zu je 90 Minuten</strong> als Basiskurs und weitere <strong>5 Module</strong> als optionaler Aufbaukurs.</p>
         <p class="abstand-3">Das jeweilige Konzept für Ihren Fachbereich erhalten Sie auf Anfrage unter <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a></p>
       </div>
 
@@ -73,7 +74,7 @@ const strukturdaten = [
       </div>
 
       <p class="reveal abstand-5">
-        <a class="btn btn-primary" href="mailto:info@wachstum-h2.de?subject=Konzept%20Sozialkompetenz-Training">Konzept anfragen <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-primary" href="mailto:info@wachstum-h2.de?subject=Konzept%20Sozialkompetenz-Training">Konzept anfragen <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
         <!-- OFFEN: Live gibt es einen Button "Download Konzept" mit PDF. Die Datei liegt nicht vor. Siehe OFFEN.md A-11. -->
       </p>
     </div>

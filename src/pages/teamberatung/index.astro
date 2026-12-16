@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
@@ -14,7 +15,7 @@ const strukturdaten = [
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
-  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
   <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
@@ -25,7 +26,7 @@ const strukturdaten = [
     <img src="/assets/bilder/team-besprechung.webp" alt="" width="1181" height="788" decoding="async" fetchpriority="high" srcset="/assets/bilder/team-besprechung-480.webp 480w, /assets/bilder/team-besprechung-800.webp 800w, /assets/bilder/team-besprechung.webp 1181w" sizes="100vw">
   </div>
 <div class="wrap hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> Systemische Teamberatung</div>
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Systemische Teamberatung</span></nav>
     <span class="eyebrow">Für Einrichtungen &amp; Unternehmen</span>
     <h1>Systemische Teamberatung</h1>
     <p class="slogan">Konflikte im Team können Prozesse verlangsamen oder zum Stillstand bringen. Wir suchen gemeinsam nach lösungsorientierten Ideen.</p>
@@ -36,14 +37,14 @@ const strukturdaten = [
       <div class="prose reveal">
         <p>Mit unseren systemischen Teamberatungen, als Alternative zur klassischen Supervision, suchen wir gemeinsam nach lösungsorientierten Ideen. Ob in pädagogischen Einrichtungen oder in Unternehmen: wir bieten unsere systemische Teamberatung als präventive Maßnahme zur Entlastung der Mitarbeitenden, zur akuten Konfliktberatung oder für Fallbesprechungen an.</p>
         <ul>
-          <li><svg class="icon"><use href="#i-check"/></svg> Präventive Beratung zur Entlastung von Teams</li>
-          <li><svg class="icon"><use href="#i-check"/></svg> Akute Konfliktberatung</li>
-          <li><svg class="icon"><use href="#i-check"/></svg> Fallbesprechungen</li>
+          <li>Präventive Beratung zur Entlastung von Teams</li>
+          <li>Akute Konfliktberatung</li>
+          <li>Fallbesprechungen</li>
         </ul>
       </div>
       <div class="reveal gitter-3">
         <div class="photo-frame content-photo">
-          <img src="/assets/fotos/leistungen/generic-team-training.webp" alt="Team-Coaching bei Wachstum²" width="768" height="432">
+          <img src="/assets/fotos/leistungen/generic-team-training.webp" alt="Tierfiguren auf einem Tisch für eine systemische Aufstellung, dahinter ein Stuhlkreis" width="768" height="432" loading="lazy" decoding="async">
         </div>
         <div class="info-card">
           <h2>Auf einen Blick</h2>
@@ -69,7 +70,7 @@ const strukturdaten = [
     <div class="wrap">
       <h2>Sprechen Sie uns an</h2>
       <p>Wir hören uns Ihre Situation gerne unverbindlich an und finden gemeinsam den passenden Rahmen.</p>
-      <a href="/kontakt/" class="btn btn-primary" data-track="cta_teamberatung_kontakt">Jetzt schreiben <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a href="/kontakt/" class="btn btn-primary" data-track="cta_teamberatung_kontakt">Jetzt schreiben <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
     </div>
   </section>
 

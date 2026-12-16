@@ -18,7 +18,12 @@
   .legal-doc th,.legal-doc td{ padding:10px 12px; border:1px solid var(--line); text-align:left; vertical-align:top; }
   .legal-doc th{ background:var(--paper-soft); font-weight:700; }
   .legal-doc .scroll-x{ overflow-x:auto; }
-  .legal-doc blockquote{ margin:0 0 var(--s3); padding:var(--s3); border-left:3px solid var(--copper); background:#fff; }
+  /* Runde 16 P7, Verbot 6: kein farbiger Seitenstrich am Zitat.
+     Der Rechtstext selbst bleibt unangetastet (Regel 1.7). */
+  .legal-doc blockquote{
+    margin:0 0 var(--s3); padding:var(--s3) 0 0;
+    border-top:1px solid var(--line); background:none;
+  }
   .legal-doc img{ max-width:100%; height:auto; }
   @media (max-width:720px){
     .legal-doc table{ display:block; overflow-x:auto; white-space:nowrap; }

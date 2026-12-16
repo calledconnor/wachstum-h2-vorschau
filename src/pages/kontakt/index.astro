@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
@@ -14,7 +15,7 @@ const strukturdaten = [
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}, {"src": "/js/formular.js", "defer": false}]}
-  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-pin", "i-mail", "i-phone", "i-clock", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-pin", "i-mail", "i-phone", "i-clock", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
   <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
@@ -25,7 +26,7 @@ const strukturdaten = [
     <img src="/assets/bilder/akademie-halle.webp" alt="" width="1024" height="683" decoding="async" fetchpriority="high" srcset="/assets/bilder/akademie-halle-480.webp 480w, /assets/bilder/akademie-halle-800.webp 800w, /assets/bilder/akademie-halle.webp 1024w" sizes="100vw">
   </div>
   <div class="wrap hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> Kontakt</div>
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Kontakt</span></nav>
     <span class="eyebrow">Wir sind für dich da</span>
     <h1>Kontakt</h1>
     <p class="slogan">Ob Probetraining, Beratungsanfrage oder Fortbildungskonzept: schreib uns kurz, wir melden uns.</p>
@@ -90,11 +91,10 @@ const strukturdaten = [
             <label for="nachricht">Nachricht</label>
             <textarea class="field-input" id="nachricht" name="nachricht" required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary btn-block" data-track="cta_kontakt_absenden">Nachricht senden <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button type="submit" class="btn btn-primary btn-block" data-track="cta_kontakt_absenden">Nachricht senden <Glyphe art="pfeil" klasse="btn-pfeil" /></button>
           <p class="form-note" id="kontakt-form-note">Der Knopf öffnet dein Mailprogramm mit der fertigen Nachricht an info@wachstum-h2.de. Es wird kein Formulardienst eingeschaltet.</p>
         </form>
         <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-success">
-          <svg class="icon"><use href="#i-check"/></svg>
           <span>Fast geschafft: Dein Mailprogramm ist geöffnet und die Nachricht steht fertig darin. Schick sie ab, dann melden wir uns in der Regel innerhalb von 1–2 Werktagen.</span>
         </div>
         <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-error">

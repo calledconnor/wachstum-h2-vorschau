@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
@@ -14,7 +15,7 @@ const strukturdaten = [
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
-  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-info", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
   <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
@@ -26,7 +27,7 @@ const strukturdaten = [
     <img src="/assets/bilder/klangschalen-anwendung.webp" alt="" width="631" height="742" decoding="async" fetchpriority="high">
   </div>
 <div class="wrap hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> Wh2-selfness</div>
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Wh2-selfness</span></nav>
     <span class="eyebrow">Für Privatpersonen</span>
     <h1>Gesund bleiben</h1>
     <p class="slogan">Die WHO hat Stress im Beruf zu einer der größten Gefahren des 21. Jahrhunderts erklärt. Bei Selfness geht es uns darum, dich zu stärken.</p>
@@ -42,8 +43,8 @@ const strukturdaten = [
           <p>Bei Selfness geht es uns darum den Menschen zu stärken. Wir müssen uns bewusst machen, dass Stress nur zu einem Teil durch äußere Einflüsse entsteht. Eine viel wichtigere Rolle beim Erleben von und Umgang mit Stress spielen unsere eigenen Ressourcen und das Mind-Set mit diesen äußeren Einflüssen umzugehen, unsere Resilienz. Im Sinne der Salutogenese verbinden sich bei uns Einflüsse aus dem Yoga, chinesischer Kampfkünste, Meditation, Naturpädagogik, Ernährungsberatung und Bonsaipflege mit dem Know-How über die Entstehung und Wirkung von Stress.</p>
           <p>So bieten wir individuelle Einzel-Coachings und Gruppen-Kurse an, die dir helfen gesund zu bleiben!</p>
           <p>Für Einrichtungen und Unternehmen bieten wir Yoga-Kurse und Inhouse-Fortbildungen zum Stressmanagement an.</p>
-          <p class="hinweis"><svg class="icon"><use href="#i-info"/></svg> Sprechen Sie uns an!</p>
-          <p class="abstand-3"><a class="btn btn-primary" href="/kontakt/">Kontakt aufnehmen <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+          <p class="hinweis">Sprechen Sie uns an!</p>
+          <p class="abstand-3"><a class="btn btn-primary" href="/kontakt/">Kontakt aufnehmen <Glyphe art="pfeil" klasse="btn-pfeil" /></a></p>
         </div>
         <div class="angebot-bild bild-auf"><img src="/assets/bilder/yoga-gruppe-inklusiv.webp" alt="Gruppe beim gemeinsamen Yoga im Sitzkreis" width="709" height="531" loading="lazy" decoding="async"></div>
       </article>
@@ -118,8 +119,8 @@ const strukturdaten = [
 </div>
       </div>
       <div class="shop-infolinks abstand-5">
-        <a class="btn btn-outline" href="/defence/">Kampfkunst-Training (defence) <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-outline" href="/kindertanz-yoga/">Kindertanz &amp; Yoga <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline" href="/defence/">Kampfkunst-Training (defence) <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        <a class="btn btn-outline" href="/kindertanz-yoga/">Kindertanz &amp; Yoga <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
       </div>
     </div>
   </section>
@@ -137,7 +138,7 @@ const strukturdaten = [
     <div class="wrap">
       <h2>Sprechen Sie uns an</h2>
       <p>Einzel-Coaching, Gruppenkurs oder Inhouse-Fortbildung — schreiben Sie uns, was Sie brauchen.</p>
-      <a href="/kontakt/" class="btn btn-primary" data-track="cta_selfness_kontakt">Zum Kontakt <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a href="/kontakt/" class="btn btn-primary" data-track="cta_selfness_kontakt">Zum Kontakt <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
     </div>
   </section>
 </main>

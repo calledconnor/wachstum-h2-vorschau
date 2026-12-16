@@ -36,12 +36,19 @@ function fertig(el: Element): void {
 
 /** Sofort fertig: ohne Uebergang, das Element steht einfach da. */
 function sofortFertig(el: HTMLElement): void {
-  el.style.transition = 'none';
+  // Bei einer Staffel laeuft der Uebergang nicht am Behaelter, sondern
+  // an seinen Kindern (.staffel > *). transition:none nur am Behaelter
+  // half dort nichts: die Zeilen blendeten nach einem Ankersprung noch
+  // einmal einzeln herein, obwohl sie schon im Bild standen.
+  const betroffen: HTMLElement[] = el.classList.contains('staffel')
+    ? [el, ...(Array.from(el.children) as HTMLElement[])]
+    : [el];
+  for (const e of betroffen) e.style.transition = 'none';
   el.removeAttribute('data-aus');
   // Einmal messen erzwingt, dass der Browser den neuen Zustand
   // uebernimmt, bevor der Uebergang wieder erlaubt wird.
   void el.offsetHeight;
-  el.style.transition = '';
+  for (const e of betroffen) e.style.transition = '';
 }
 
 /**

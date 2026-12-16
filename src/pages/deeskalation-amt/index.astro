@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
@@ -14,7 +15,7 @@ const strukturdaten = [
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
-  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-info", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
   <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
@@ -25,7 +26,7 @@ const strukturdaten = [
     <img src="/assets/bilder/deeskalation-stopp.webp" alt="" width="1600" height="1023" decoding="async" fetchpriority="high" srcset="/assets/bilder/deeskalation-stopp-480.webp 480w, /assets/bilder/deeskalation-stopp-800.webp 800w, /assets/bilder/deeskalation-stopp-1200.webp 1200w, /assets/bilder/deeskalation-stopp.webp 1600w" sizes="100vw">
   </div>
 <div class="wrap hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> Deeskalation im Amt</div>
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Deeskalation im Amt</span></nav>
     <span class="eyebrow">Für Ämter, Behörden &amp; Jobcenter</span>
     <h1>Deeskalation in Amt, Behörde &amp; Jobcenter</h1>
     <p class="slogan">Die Fachkräfte in Ämtern, Behörden und Jobcentern sehen sich vielen Herausforderungen gegenüber, unter anderem aggressivem Verhalten von Kund*innen.</p>
@@ -41,7 +42,7 @@ const strukturdaten = [
           <p>Diese fühlen sich häufig ohnmächtig und haben Schwierigkeiten ihre Grenzen zu setzen und zu wahren.</p>
           <p>Unsere Inhouse-Fortbildungen zur kommunikativen Deeskalation, Gewaltprävention und dem Selbstschutz helfen Fachkräften sich in solchen Situationen selbstsicher zu behaupten ohne dabei die wertschätzende Kommunikation mit dem Klienten oder der Klientin zu vernachlässigen.</p>
           <p>Unser Ansatz liegt dabei in der präventiven Deeskalation um mögliche Eskalationen im Vorfelde zu erkennen und zu verhindern. Mit Empathie, Verständnis und kommunikativen Methoden.</p>
-          <p class="hinweis"><svg class="icon"><use href="#i-info"/></svg> Das Konzept gibt es auf Anfrage unter <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a></p>
+          <p class="hinweis">Das Konzept gibt es auf Anfrage unter <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a></p>
         </div>
         <div class="angebot-bild bild-auf"><img src="/assets/bilder/deeskalation-stopp.webp" alt="Person zeigt mit beiden Händen eine Stopp-Geste" width="1600" height="1023" loading="lazy" decoding="async" srcset="/assets/bilder/deeskalation-stopp-480.webp 480w, /assets/bilder/deeskalation-stopp-800.webp 800w, /assets/bilder/deeskalation-stopp-1200.webp 1200w, /assets/bilder/deeskalation-stopp.webp 1600w" sizes="100vw"></div>
       </article>
@@ -54,7 +55,7 @@ const strukturdaten = [
       </div>
 
       <p class="reveal abstand-4">
-        <a class="btn btn-primary" href="mailto:info@wachstum-h2.de?subject=Konzept%20Deeskalation%20im%20Amt">Konzept anfragen <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-primary" href="mailto:info@wachstum-h2.de?subject=Konzept%20Deeskalation%20im%20Amt">Konzept anfragen <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
         <!-- OFFEN: Live gibt es "Download Konzept" mit PDF. Die Datei liegt nicht vor. Siehe OFFEN.md A-11. -->
       </p>
     </div>

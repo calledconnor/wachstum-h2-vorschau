@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
@@ -14,7 +15,7 @@ const strukturdaten = [
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
-  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
   <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
@@ -25,7 +26,7 @@ const strukturdaten = [
     <img src="/assets/bilder/defence-training-echt.webp" alt="" width="709" height="531" decoding="async" fetchpriority="high">
   </div>
 <div class="wrap hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> Wh2-defence</div>
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Wh2-defence</span></nav>
     <span class="eyebrow">Für Privatpersonen</span>
     <h1>Selbstverteidigung &amp; Kampfkunst</h1>
     <p class="slogan">Realistisches Training für Kinder, Jugendliche und Erwachsene, druckfrei und in kleinen Gruppen, an mehreren Standorten rund um Büdelsdorf.</p>
@@ -46,7 +47,7 @@ const strukturdaten = [
         <div>
           <h2>Selbstbehauptung &amp; Selbstverteidigung für Kinder und Jugendliche</h2>
           <p>Wir bieten Training in unseren Mini-Gruppen für Kinder ab 6 Jahren und in den Maxi-Gruppen für Kinder ab 10 und Jugendliche an. Die Kinder und Jugendlichen lernen sich zu behaupten und Gefahren frühzeitig zu erkennen. Auch die Vermittlung sozialer Kompetenzen stehen im Fokus unseres Trainings. Ziel ist es stets die Eskalation eines Konfliktes zu verhindern, wofür die Kinder und Jugendlichen altersgerecht sensibilisiert werden. Zusätzlich lernen sie effektive Techniken der Kampfkunst und Selbstverteidigung kennen. Unsere Kampfkunst Wing Chun trainiert dabei in einem besonderen Maße die Konzentration, das Körpergefühl, die links-rechts-Koordination und den Gleichgewichtssinn.</p>
-          <p class="hinweis"><svg class="icon"><use href="#i-check"/></svg> Kommt gerne 4&nbsp;× zum kostenlosen Probetraining vorbei!</p>
+          <p class="hinweis">Kommt gerne 4&nbsp;× zum kostenlosen Probetraining vorbei!</p>
           <h3>Unsere aktuellen Trainingsorte</h3>
           <ul class="orte staffel">
             <li>Rendsburg</li>
@@ -81,7 +82,7 @@ const strukturdaten = [
           <span class="eyebrow">sicher &amp; selbstbewusst</span>
           <h2>Selbstverteidigungskurse</h2>
           <p>In unseren Selbstverteidigungskursen steht die realistische Vermittlung und Anwendbarkeit der Techniken genauso im Fokus wie taktische und vorbeugende Techniken um kein Opfer von Gewalttaten zu werden. Wir bieten regelmäßig Kurse für verschiedene Zielgruppen (Frauen, Senioren, Jugendliche, Vereine etc.) in ganz Schleswig-Holstein an.</p>
-          <p class="hinweis"><svg class="icon"><use href="#i-check"/></svg> regelmäßige Kurse speziell für Frauen und Senioren</p>
+          <p class="hinweis">regelmäßige Kurse speziell für Frauen und Senioren</p>
         </div>
         <div class="angebot-bild bild-auf"><img src="/assets/bilder/selbstverteidigung-training.webp" alt="Frau beim Selbstverteidigungstraining" width="1600" height="1068" loading="lazy" decoding="async" srcset="/assets/bilder/selbstverteidigung-training-480.webp 480w, /assets/bilder/selbstverteidigung-training-800.webp 800w, /assets/bilder/selbstverteidigung-training-1200.webp 1200w, /assets/bilder/selbstverteidigung-training.webp 1600w" sizes="(max-width: 820px) 342px, 488px"></div>
       </article>
@@ -103,11 +104,11 @@ const strukturdaten = [
           <p>In einer reinen Frauengruppe trainierst du Schlag-, Tritt-, Knie- und Ellbogentechniken aus dem Muay Thai. Strukturiert. Kontrolliert. Kraftvoll.</p>
           <h3>Was du bekommst</h3>
           <ul class="leistungen staffel">
-            <li><svg class="icon"><use href="#i-check"/></svg> Mehr Kraft und Körperspannung.</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Einen klaren Kopf, Fokus und echtes Selbstvertrauen.</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Selbstbehauptung – körperlich und mental.</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Sinnvolle Fitness, die dich stärker macht.</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Training unter Frauen. Direkt. Wertschätzend. Klar.</li>
+            <li>Mehr Kraft und Körperspannung.</li>
+            <li>Einen klaren Kopf, Fokus und echtes Selbstvertrauen.</li>
+            <li>Selbstbehauptung – körperlich und mental.</li>
+            <li>Sinnvolle Fitness, die dich stärker macht.</li>
+            <li>Training unter Frauen. Direkt. Wertschätzend. Klar.</li>
           </ul>
           <h3>Training</h3>
           <p>Donnerstag · 17:30–19:00<br>Wh² Akademie · mit Michèle</p>
@@ -190,8 +191,8 @@ const strukturdaten = [
 </div>
       </div>
       <div class="shop-infolinks abstand-5">
-        <a class="btn btn-outline" href="/kindertanz-yoga/">Kindertanz &amp; Yoga <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-outline" href="/shop/">Trainingskleidung im Shop <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline" href="/kindertanz-yoga/">Kindertanz &amp; Yoga <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        <a class="btn btn-outline" href="/shop/">Trainingskleidung im Shop <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
       </div>
     </div>
   </section>
@@ -200,7 +201,7 @@ const strukturdaten = [
     <div class="wrap">
       <h2>Erstes Training kostenlos testen</h2>
       <p>Kommt gerne 4 × zum kostenlosen Probetraining vorbei und überzeugt euch selbst.</p>
-      <a href="/kontakt/?thema=probetraining" class="btn btn-primary" data-track="cta_defence_probetraining">Kostenloses Probetraining <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a href="/kontakt/?thema=probetraining" class="btn btn-primary" data-track="cta_defence_probetraining">Kostenloses Probetraining <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
     </div>
   </section>
 </main>

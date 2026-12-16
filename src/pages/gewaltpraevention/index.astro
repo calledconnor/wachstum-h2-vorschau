@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
@@ -14,7 +15,7 @@ const strukturdaten = [
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
-  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart", "i-play"]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart", "i-play"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
   <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
@@ -25,7 +26,7 @@ const strukturdaten = [
     <img src="/assets/bilder/kind-superheld.webp" alt="" width="1600" height="1067" decoding="async" fetchpriority="high" srcset="/assets/bilder/kind-superheld-480.webp 480w, /assets/bilder/kind-superheld-800.webp 800w, /assets/bilder/kind-superheld-1200.webp 1200w, /assets/bilder/kind-superheld.webp 1600w" sizes="100vw">
   </div>
 <div class="wrap hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> Wh2-Gewaltprävention</div>
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Wh2-Gewaltprävention</span></nav>
     <span class="eyebrow">Für Einrichtungen &amp; Schulen</span>
     <h1>Gewaltprävention</h1>
     <p class="slogan">Niedrigschwellig, altersgerecht: Wir erreichen Kinder und Jugendliche jeden Alters in Kitas, Grundschulen und weiterführenden Schulen.</p>
@@ -38,9 +39,9 @@ const strukturdaten = [
         <p>Wir sind bereits in vielen Kitas, Schulen und anderen Einrichtungen in Rendsburg und Umgebung als Dozent*innen und Berater*innen vertreten und bieten unsere Präsenzangebote in ganz Schleswig-Holstein und auch über die Landesgrenze hinaus an.</p>
         <p>Optional bieten wir Elternworkshops für die Klassen und Kita-Gruppen an, zu den Themen:</p>
         <ul>
-          <li><svg class="icon"><use href="#i-check"/></svg> Umgang mit Aggressionen des eigenen Kindes</li>
-          <li><svg class="icon"><use href="#i-check"/></svg> Gelingende Konfliktkommunikation</li>
-          <li><svg class="icon"><use href="#i-check"/></svg> Selbstwertstärkung des Kindes</li>
+          <li>Umgang mit Aggressionen des eigenen Kindes</li>
+          <li>Gelingende Konfliktkommunikation</li>
+          <li>Selbstwertstärkung des Kindes</li>
         </ul>
         <p>Wir empfehlen die Kombination aus Präventionskurs für die Kinder/Jugendlichen, Elternworkshop und Fortbildung für die Fachkräfte, um eine möglichst große Nachhaltigkeit zu gewährleisten.</p>
       </div>
@@ -61,14 +62,18 @@ const strukturdaten = [
     </div>
   </section>
 
+  <section>
+    <div class="wrap">
       <div class="video reveal abstand-5 breite-820">
-        <h3>Gewaltprävention im Film</h3>
+        <h2>Gewaltprävention im Film</h2>
         <div class="video-rahmen" data-video="xrZ87a9QFVY" data-titel="Wachstum² Gewaltprävention">
           <img src="/assets/bilder/kind-superheld.webp" alt="Vorschaubild zum Video über die Wachstum²-Gewaltprävention" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/bilder/kind-superheld-480.webp 480w, /assets/bilder/kind-superheld-800.webp 800w, /assets/bilder/kind-superheld-1200.webp 1200w, /assets/bilder/kind-superheld.webp 1600w" sizes="100vw">
           <button type="button" class="video-start"><svg class="icon"><use href="#i-play"/></svg> Video abspielen</button>
         </div>
         <p class="video-hinweis">Das Video wird erst nach dem Klick von YouTube geladen (über youtube-nocookie.com). Vorher werden keine Daten an YouTube übertragen.</p>
       </div>
+    </div>
+  </section>
   <section class="sec-nur-unten">
     <div class="wrap">
       <div class="bilderband  reveal bild-auf">
@@ -85,7 +90,7 @@ const strukturdaten = [
     <div class="wrap">
       <h2>Konzept für Ihre Einrichtung anfragen</h2>
       <p>Wir stellen Ihnen gerne ein passendes Konzept für Ihre Kita oder Schule zusammen.</p>
-      <a href="/kontakt/" class="btn btn-primary" data-track="cta_gewaltpraevention_kontakt">Jetzt anfragen <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a href="/kontakt/" class="btn btn-primary" data-track="cta_gewaltpraevention_kontakt">Jetzt anfragen <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
     </div>
   </section>
 

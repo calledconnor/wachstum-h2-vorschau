@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
 import Abschnittsnavigation from '../../components/grafik/Abschnittsnavigation.astro';
 import Index from '../../components/grafik/Index.astro';
 import Kennzeile from '../../components/grafik/Kennzeile.astro';
@@ -26,7 +27,7 @@ const strukturdaten = [
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/hrt-og.jpg"}
   preloadHinten={"<link rel=\"preload\" as=\"image\" href=\"/assets/hrt/marke-poster.webp\" fetchpriority=\"high\">"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/hrt.js", "defer": true}, {"src": "/js/interaktiv.js", "defer": false}]}
-  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  sprite={["i-arrow", "i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
@@ -85,7 +86,7 @@ const strukturdaten = [
   </div>
   <div class="wrap hrt-hero-raster">
     <div class="hrt-hero-text">
-      <div class="breadcrumb"><a href="/">Home</a> <svg class="icon"><use href="#i-chevron"/></svg> HRT</div>
+      <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">HRT</span></nav>
       <span class="eyebrow">Für alle, die beruflich mit Menschen arbeiten</span>
       <h1>Sicher im Umgang mit Menschen – <em>auch wenn es schwierig wird.</em></h1>
       <p class="hrt-lead">HRT verbindet Bewegung, Gespräch und praktisches Üben. Für Teams in Ämtern und

@@ -1,5 +1,6 @@
 ---
 import Grundlayout from '../layouts/Grundlayout.astro';
+import Glyphe from '../components/grafik/Glyphe.astro';
 import Chronik from '../components/grafik/Chronik.astro';
 import Index from '../components/grafik/Index.astro';
 import Bereiche from '../components/grafik/Bereiche.astro';
@@ -18,7 +19,7 @@ const strukturdaten = [
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   preloadVorn={"<link rel=\"preload\" as=\"image\" href=\"/assets/bilder/hero-startseite-800.webp\"\n      imagesrcset=\"/assets/bilder/hero-startseite-480.webp 480w, /assets/bilder/hero-startseite-800.webp 800w, /assets/bilder/hero-startseite-1200.webp 1200w, /assets/bilder/hero-startseite.webp 1536w\"\n      imagesizes=\"100vw\" fetchpriority=\"high\">"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
-  sprite={["i-arrow", "i-check", "i-chevron", "i-menu", "i-close", "i-users", "i-calendar", "i-clock", "i-pin", "i-instagram", "i-facebook", "i-youtube", "i-cart", "i-chevrons"]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart", "i-chevrons"]}
 >
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
 
@@ -63,7 +64,7 @@ const strukturdaten = [
         </div>
       </div>
       <div class="kunden-cta reveal">
-        <a class="btn btn-primary" href="/aktuelle-kurse/" data-track="cta_home_seminare">Aktuelle Seminare <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-primary" href="/aktuelle-kurse/" data-track="cta_home_seminare">Aktuelle Seminare <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
       </div>
     </div>
   </div>

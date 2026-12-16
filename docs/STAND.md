@@ -710,6 +710,91 @@ tatsaechlich `<div>`-Kaesten stehen.
 
 ---
 
+## 0h · Runde 16, P7 – die uebrigen Seiten
+
+Stand 16.12.2026. Der Masterprompt nennt in P7 dreizehn Seiten. Zwei
+davon, `/probetraining/` und `/akademie/`, gibt es im Projekt nicht —
+der Knopf „Probetraining“ in der Kopfzeile fuehrt auf `/kontakt/`.
+Dafuer kam `/wh2-selfness-b2b/` dazu, das in der Liste fehlt. Die
+Aenderungen liegen fast alle in den gemeinsamen Bausteinen und gelten
+deshalb fuer alle 30 Seiten, nicht nur fuer die genannten.
+
+### Was ersetzt wurde
+
+| Muster | Verbot | jetzt |
+| --- | --- | --- |
+| Haken-Symbol vor jedem Listenpunkt (90 Stueck) | 3, 9 | Zeilen mit Haarlinie, ohne Zeichen |
+| Info-Symbol vor der Hinweiszeile (7 Stueck) | 2 | Hinweis als Fliesstext unter einer Haarlinie |
+| Drei gleich gebaute Themenkarten nebeneinander | 1, 10 | Zeilen: links der Name, rechts die Erklaerung |
+| „Auf einen Blick“ im umrandeten Kasten | 1 | dieselbe Liste ohne Kasten |
+| Kupferner Seitenstrich am Zitat (`.referenz`, `.quote-card`, Rechtstexte) | 6 | Haarlinie darueber, das Zitat traegt die Schrift |
+| Orte als Plaketten | 4 | ruhige Aufzaehlung |
+| Karten heben sich beim Zeigen an | — | nur noch die Produktkarten im Shop, die wirklich Karten sind |
+
+### Vier Fehler, die dabei auffielen
+
+1. **`.hinweis` zerriss Saetze.** Die Regel war `display:flex`. Jedes
+   `<strong>` im Satz wurde dadurch zu einer eigenen Spalte: auf
+   `/sozialkompetenz/` stand „5 Mo-dule“ senkrecht untereinander. Eine
+   Hinweiszeile ist Fliesstext und wieder `display:block`.
+2. **Der Videoblock auf `/gewaltpraevention/` stand ausserhalb des
+   Rasters.** Er hing direkt unter `<main>`, ohne `<section>` und ohne
+   `.wrap`, und lief deshalb bis an den Fensterrand. Jetzt steht er auf
+   demselben Raster wie der Rest; die Ueberschrift ist ein `h2`, kein
+   `h3` unter einer fremden `h2`.
+3. **Nach einem Ankersprung blendeten Listenzeilen noch einmal
+   herein.** `sofortFertig()` schaltete den Uebergang am Behaelter ab,
+   der Uebergang laeuft aber an dessen Kindern (`.staffel > *`). Jetzt
+   werden beide stillgelegt. Die Bewegungspruefung hatte das auf
+   `/defence/`, `/nextlevel/` und `/selfness/` gemeldet.
+4. **Der Alternativtext des Teamberatungsfotos sagte nichts ueber das
+   Bild.** Er lautete „Team-Coaching bei Wachstum²“, zu sehen sind
+   Tierfiguren einer systemischen Aufstellung. Jetzt steht das da.
+
+### Brotkrumen und Pfeile
+
+Vier Seiten hatten schon die neue Brotkrume, 24 noch die alte: ein
+`<div>` ohne `nav`, ohne Kennzeichnung der aktuellen Seite, mit dem
+Chevron aus der Symbolbibliothek. Alle 30 Seiten tragen jetzt dieselbe:
+
+```html
+<nav class="breadcrumb" aria-label="Sie sind hier">
+  <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" />
+  <span aria-current="page">…</span>
+</nav>
+```
+
+Ebenso die Pfeile in den Knoepfen: 36 Vorkommen des Sprite-Pfeils sind
+jetzt `Glyphe art="pfeil"`. Damit kommen alle Haken und Pfeile aus
+`Glyphe.astro`, wie Verbot 3 es verlangt.
+
+### Sprite ausgemistet
+
+Jede Seite lud bis zu 14 Symbole, von denen sie oft nur sieben
+benutzte. Die Listen stehen jetzt auf dem, was die gebaute Seite
+wirklich aufruft, plus die zwei, die erst das Skript einsetzt
+(`i-chevron` fuers Menue, `i-close`). Zusammen 130 Eintraege weniger.
+`i-check` kommt in keiner Seite mehr vor.
+
+### Gemessen nach P7
+
+| Pruefung | Ergebnis |
+| --- | --- |
+| `npm run build` | gruen, 30 Seiten |
+| html-validate ueber alle Seiten | 0 Fehler |
+| `layout-pruefen.cjs` (29 Seiten x 6 Breiten) | 0 Befunde |
+| `bewegung-pruefen.cjs` | 0 Befunde (vorher 4, siehe Fehler 3) |
+| `links-pruefen.py` | 30 Seiten, 0 Befunde |
+| `fakten-pruefen.py` | 95 Werte belegt, 4 geduldete Widersprueche |
+| `text-waechter.py` | **0 Befunde** — zum ersten Mal in Runde 16 |
+| kein Symbol fehlt nach dem Ausmisten | 0 Seiten mit fehlendem Symbol |
+
+Zwei neue Fragen stehen in `OFFEN.md`: F-11 (das Foto bei „Muay Thai
+fuer Frauen“ zeigt etwas anderes als der Text sagt) und F-12 (Herkunft
+des Teamberatungsfotos).
+
+---
+
 ## 1 · Seitenbestand
 
 28 HTML-Dateien in `/public`, 250 Dateien insgesamt, 12 MB, davon 171
