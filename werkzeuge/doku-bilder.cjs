@@ -62,15 +62,27 @@ async function bewegungAnhalten(seite) {
 
 async function seiteLaden(kontext, pfad) {
   const seite = await kontext.newPage();
+  seite.setDefaultTimeout(20000);
   const fehler = [];
   seite.on('pageerror', (e) => fehler.push(String(e)));
   await seite.goto(BASIS + pfad, { waitUntil: 'networkidle', timeout: 45000 });
   // Bilder und Schriften abwarten, sonst fehlen sie auf dem Foto.
-  await seite.evaluate(() => Promise.all([
-    document.fonts ? document.fonts.ready : Promise.resolve(),
-    ...Array.from(document.images).filter((i) => !i.complete)
-      .map((i) => new Promise((f) => { i.onload = i.onerror = f; })),
-  ])).catch(() => {});
+  // Wichtig: Bilder mit loading="lazy" unterhalb des Bildschirms laden
+  // nie und melden weder load noch error. Ein Promise darauf wuerde
+  // ewig warten, und page.evaluate kennt keine Zeitgrenze. Deshalb
+  // warten wir nur auf sichtbare Bilder und hoechstens vier Sekunden.
+  await seite.evaluate(() => new Promise((fertig) => {
+    const schluss = setTimeout(fertig, 4000);
+    const sichtbar = Array.from(document.images).filter((i) => {
+      if (i.complete) return false;
+      const r = i.getBoundingClientRect();
+      return r.bottom > 0 && r.top < innerHeight * 1.5;
+    });
+    Promise.all([
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+      ...sichtbar.map((i) => new Promise((f) => { i.onload = i.onerror = f; })),
+    ]).then(() => { clearTimeout(schluss); fertig(); }, () => { clearTimeout(schluss); fertig(); });
+  })).catch(() => {});
   await seite.waitForTimeout(600);
   return { seite, fehler };
 }
@@ -266,20 +278,30 @@ async function animationAufnehmen(browser, pfad, groesse, wurzel, bericht) {
   const alle = routen().filter((r) => !filter.length || filter.includes(r));
   console.log(`${alle.length} Routen · 3 Groessen · Commit ${kurz}${sauber ? '' : ' (Arbeitskopie NICHT sauber!)'}`);
 
-  const bericht = { interaktiv: [], animationen: [], konsolenfehler: [], abschnitte: {} };
+  const bericht = { interaktiv: [], animationen: [], konsolenfehler: [], abbrueche: [], abschnitte: {} };
   const browser = await chromium.launch();
 
   for (const [i, pfad] of alle.entries()) {
     process.stdout.write(`[${i + 1}/${alle.length}] ${pfad} `);
     for (const g of GROESSEN) {
-      const n = await routeAufnehmen(browser, pfad, g, wurzel, bericht);
-      bericht.abschnitte[`${pfad} ${g.name}`] = n;
-      process.stdout.write('.');
+      try {
+        const n = await routeAufnehmen(browser, pfad, g, wurzel, bericht);
+        bericht.abschnitte[`${pfad} ${g.name}`] = n;
+        process.stdout.write('.');
+      } catch (e) {
+        bericht.abbrueche.push(`${pfad} · ${g.name} · Seiten: ${e.message}`);
+        process.stdout.write('x');
+      }
     }
     // Interaktives: Handy (Menue) und Desktop
     for (const g of [GROESSEN[2], GROESSEN[0]]) {
-      await interaktivAufnehmen(browser, pfad, g, wurzel, bericht);
-      process.stdout.write('i');
+      try {
+        await interaktivAufnehmen(browser, pfad, g, wurzel, bericht);
+        process.stdout.write('i');
+      } catch (e) {
+        bericht.abbrueche.push(`${pfad} · ${g.name} · Interaktiv: ${e.message}`);
+        process.stdout.write('x');
+      }
     }
     console.log('');
   }
@@ -290,7 +312,11 @@ async function animationAufnehmen(browser, pfad, groesse, wurzel, bericht) {
     if (!alle.includes(pfad)) continue;
     for (const g of [GROESSEN[0], GROESSEN[2]]) {
       console.log(`Animation ${pfad} ${g.name}`);
-      await animationAufnehmen(browser, pfad, g, wurzel, bericht);
+      try {
+        await animationAufnehmen(browser, pfad, g, wurzel, bericht);
+      } catch (e) {
+        bericht.abbrueche.push(`${pfad} · ${g.name} · Animation: ${e.message}`);
+      }
     }
   }
 
