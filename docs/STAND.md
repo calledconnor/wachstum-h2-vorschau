@@ -1,6 +1,6 @@
 # Stand der Vorschauseite
 
-Stand: 17.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · Runde 16 abgeschlossen · PR #1 offen · Cloudflare baut aus diesem Zweig.
+Stand: 17.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · Runde 16 abgeschlossen, Fixrunde zur unabhaengigen Pruefung gelaufen · PR #1 offen · Cloudflare baut aus diesem Zweig.
 
 ---
 
@@ -1516,3 +1516,64 @@ Dazu: Logo liegt nur als WebP und MP4 vor, nicht als SVG.
   erreichbar (Netzregel). Gemessen wird gegen den lokalen Server.
 * `skalwerk.de` und `21st.dev` sind von hier aus nicht erreichbar.
   Referenzen von dort muessen als Screenshot oder CSS geliefert werden.
+
+---
+
+## 0l · Fixrunde zur unabhaengigen Pruefung vom 17.12.2026
+
+Am 17.12.2026 kam eine unabhaengige Pruefung mit 30 Befunden (B-001 bis
+B-030) auf dem Zweig `audit-2026-12-17`. Wichtig zur Einordnung: Diese
+Pruefung lief **rein statisch** — kein Build, keine Browser-Engine, keine
+Screenshots, kein axe, kein Lighthouse, kein Nachweis, welcher Commit
+ausgeliefert ist. Ihre Befunde waren damit Hypothesen aus dem Quelltext,
+und der zugehoerige Fixprompt verlangte ausdruecklich, jeden Befund gegen
+den tatsaechlichen Stand nachzupruefen und bei bereits Erledigtem einen
+Beleg statt einer Aenderung zu liefern.
+
+Das Ergebnis steht vollstaendig in `NACHPRUEFUNG.md` im
+Wurzelverzeichnis, mit Commit und Messwert je Befund. Kurz:
+
+* **11 erledigt**, darunter die HRT-Termine aus der Datendatei, die
+  festen Themen-Kennungen der Kontaktknoepfe, der stillgelegte
+  Hintergrund hinter dem offenen Mobilmenue, die Tabellen am Handy, neun
+  Seitentitel und die Schriftgroessen.
+* **5 teils erledigt**, darunter `npm audit` (4 moderate, 0 high, 0
+  critical) und die Formularfelder.
+* **12 warten auf Nils oder eine Fachperson** — Rechtstexte, Preise,
+  Termine, Freigaben.
+* **2 bleiben offen**: die Navigation (B-018, teils Geschmacksfrage) und
+  die Cache-Regeln (B-024, echte Kopfzeilen erst nach dem Deploy
+  messbar).
+
+### Drei Dinge, die dabei gelernt wurden
+
+**Schichten schlagen Spezifitaet.** Der erste Versuch, die zu kleinen
+Schriftgroessen zu beheben, stand in `komponenten.css` und aenderte fast
+nichts. Grund: `@layer reset, tokens, basis, komponenten, seiten, hilfen`
+— die Seitenstile liegen eine Schicht darueber und gewinnen unabhaengig
+von der Spezifitaet. Der Block steht jetzt in `hilfen.css`, der letzten
+Schicht. Wer hier etwas ueberschreiben will, muss die Schicht beachten,
+nicht die Anzahl der Klassen.
+
+**rem rechnet gegen 16 px, nicht gegen den Fliesstext.** Die Grundschrift
+ist `--text: 1.0625rem`, also 17 px. Eine Regel mit `.82rem` ergibt
+trotzdem 13 px, weil rem immer gegen die Browsergrundschrift rechnet.
+Darum standen 117 echte Absaetze unter 16 px. Wer eine Groesse relativ zum
+Fliesstext meint, schreibt `em` oder `max(1rem, 1em)`.
+
+**Ein Versprechen in der Doku ist eine Zusage.** `docs/HRT-PFLEGE.md`
+versprach, dass ein Eintrag in `src/data/hrt-termine.json` auf der Seite
+erscheint. Die Astro-Seite las diese Datei gar nicht — das Versprechen
+stammte aus der Zeit des alten Bauskripts. Beim Umbau auf Astro muss man
+die Pflegedokumente mitlesen, nicht nur den Code.
+
+### Neue Werkzeuge
+
+| Werkzeug | Was es misst |
+|---|---|
+| `werkzeuge/schrift-pruefen.cjs` | Schriftgroesse jedes Elements mit eigenem Text bei 390 px. Absaetze unter 16 px sind ein Befund, benannte Beschriftungen werden geduldet. |
+| `werkzeuge/doku-bilder.cjs` | Bildschirmaufnahmen jeder Route in drei Groessen, dazu interaktive Zustaende und Animationsfolgen. Aendert keine Datei und sendet kein Formular ab. |
+| `werkzeuge/doku-liesmich.cjs` | Begleitdatei zur Bildersammlung, Zahlen aus dem Bericht und dem Dateibaum. |
+
+`werkzeuge/links-pruefen.py` prueft zusaetzlich jede Adresse der Form
+`/kontakt/?thema=...` gegen die Punkte im Auswahlfeld.
