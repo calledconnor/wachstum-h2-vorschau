@@ -9,6 +9,59 @@ import Zeitbalken from '../../components/grafik/Zeitbalken.astro';
 import Eskalation from '../../components/grafik/Eskalation.astro';
 import HrtKompass from '../../components/grafik/HrtKompass.astro';
 import Distanzringe from '../../components/grafik/Distanzringe.astro';
+import kontakt from '../../data/kontakt.json';
+import termineDaten from '../../data/hrt-termine.json';
+
+/* Offene Seminare stehen in src/data/hrt-termine.json (siehe
+   docs/HRT-PFLEGE.md). Sichtbare Liste und Event-Daten fuer Google
+   entstehen aus derselben Quelle, damit beides nicht auseinanderlaeuft.
+   Leere Liste = der Vormerk-Hinweis, das ist der gewollte Zustand. */
+type Termin = {
+  datum_iso: string;
+  datum_text: string;
+  titel: string;
+  beschreibung: string;
+  preis: string;
+  preis_zahl: string;
+};
+
+const termine: Termin[] = ((termineDaten.termine ?? []) as Termin[])
+  .slice()
+  .sort((a, b) => a.datum_iso.localeCompare(b.datum_iso));
+
+const terminDaten: string[] = termine.map((t) =>
+  JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: t.titel,
+      startDate: t.datum_iso,
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      eventStatus: 'https://schema.org/EventScheduled',
+      location: {
+        '@type': 'Place',
+        name: kontakt.firma,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: kontakt.strasse,
+          postalCode: kontakt.plz,
+          addressLocality: kontakt.ort,
+          addressCountry: kontakt.land,
+        },
+      },
+      organizer: { '@id': 'https://wachstum-hoch-zwei.de/#business' },
+      offers: {
+        '@type': 'Offer',
+        price: t.preis_zahl,
+        priceCurrency: 'EUR',
+        url: 'https://wachstum-hoch-zwei.de/hrt/#termine',
+        availability: 'https://schema.org/InStock',
+      },
+    },
+    null,
+    2,
+  ),
+);
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Course\",\n  \"name\": \"HRT-Videokurs\",\n  \"description\": \"Alle sechs HRT-Module als Videokurs, je rund 20 Minuten, als Teamlizenz.\",\n  \"url\": \"https://wachstum-hoch-zwei.de/hrt/#online\",\n  \"inLanguage\": \"de\",\n  \"provider\": {\n    \"@id\": \"https://wachstum-hoch-zwei.de/#business\"\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": \"590\",\n    \"priceCurrency\": \"EUR\",\n    \"category\": \"Teamlizenz\",\n    \"url\": \"https://wachstum-hoch-zwei.de/hrt/#online\"\n  },\n  \"hasCourseInstance\": {\n    \"@type\": \"CourseInstance\",\n    \"courseMode\": \"online\",\n    \"courseWorkload\": \"PT2H\"\n  }\n}",
@@ -34,6 +87,9 @@ const strukturdaten = [
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[2]} />
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[3]} />
   <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[4]} />
+  {terminDaten.map((daten) => (
+    <script slot="kopf" type="application/ld+json" is:inline set:html={daten} />
+  ))}
 
 <main id="inhalt" tabindex="-1">
 <svg class="hrt-symbole" aria-hidden="true" focusable="false">
@@ -491,11 +547,27 @@ const strukturdaten = [
   <div class="wrap">
     <span class="eyebrow">Termine</span>
     <h2>Nächste offene Seminare</h2>
-      <div class="hrt-leer">
-        <p>Neue Termine folgen – jetzt unverbindlich vormerken.</p>
-        <p><a class="btn btn-outline" href="mailto:info@wachstum-h2.de?subject=Vormerkung%20offenes%20HRT-Seminar" data-kopieren="nein">Per Mail vormerken</a></p>
+      {termine.length > 0 ? (
+      <Fragment>
+        <ul class="hrt-termine">
+          {termine.map((t) => (
+            <li class="hrt-termin">
+              <time datetime={t.datum_iso}>{t.datum_text}</time>
+              <div><strong>{t.titel}</strong><span>{t.beschreibung}</span></div>
+              <span class="hrt-termin-preis">{t.preis}</span>
+              <a class="btn btn-outline btn-sm" href={`mailto:${kontakt.mail}?subject=${encodeURIComponent(t.titel)}`} data-kopieren="nein">Platz anfragen</a>
+            </li>
+          ))}
+        </ul>
         <p class="hrt-ust">Preise pro Person.</p>
-      </div>
+      </Fragment>
+      ) : (
+        <div class="hrt-leer">
+          <p>Neue Termine folgen – jetzt unverbindlich vormerken.</p>
+          <p><a class="btn btn-outline" href={`mailto:${kontakt.mail}?subject=Vormerkung%20offenes%20HRT-Seminar`} data-kopieren="nein">Per Mail vormerken</a></p>
+          <p class="hrt-ust">Preise pro Person.</p>
+        </div>
+      )}
 
     <h3 class="hrt-unter">Gut zu wissen</h3>
     <div class="hrt-wissen">
