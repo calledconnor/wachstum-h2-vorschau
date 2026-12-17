@@ -6,10 +6,35 @@
      Dadurch ist es weder fuer die Tastatur noch fuer einen Screenreader
      erreichbar, solange es zu ist. Beim Oeffnen fallen beide Zustaende weg,
      der Fokus wandert in das Menue und kehrt beim Schliessen auf den
-     Menueknopf zurueck. Escape schliesst. */
+     Menueknopf zurueck. Escape schliesst.
+
+     Fixrunde B-009: Solange das Menue offen ist, wird alles andere im
+     Dokument inert gesetzt. Damit kommt die Tabulatortaste nicht mehr
+     hinter das Menue in die Seite dahinter — ohne eine eigene
+     Fokusfalle, die der Browser besser kann. Das Menue fuellt den
+     ganzen Bildschirm, es gibt also keine Flaeche daneben, auf die man
+     klicken koennte; der sichtbare Schliessweg ist das Kreuz oben
+     rechts, dazu Escape.
+
+     Ohne JavaScript bleibt das Menue zu. Der Seitenfuss fuehrt jede
+     Seite auf, die Navigation ist also auch dann vollstaendig; der
+     Knopf, der ohne JavaScript nichts tun wuerde, wird per noscript
+     ausgeblendet (siehe Grundlayout.astro). */
   var toggle = document.querySelector('.nav-toggle');
   var mobileMenu = document.querySelector('.mobile-menu');
   var mobileClose = document.querySelector('.mobile-menu-close');
+  var stillgelegt = [];
+
+  function hintergrundStilllegen(){
+    stillgelegt = Array.prototype.filter.call(document.body.children, function(el){
+      return el !== mobileMenu && !el.hasAttribute('inert');
+    });
+    stillgelegt.forEach(function(el){ el.setAttribute('inert', ''); });
+  }
+  function hintergrundWecken(){
+    stillgelegt.forEach(function(el){ el.removeAttribute('inert'); });
+    stillgelegt = [];
+  }
 
   function menueOeffnen(){
     mobileMenu.classList.add('open');
@@ -17,6 +42,7 @@
     mobileMenu.setAttribute('aria-hidden', 'false');
     if (toggle) toggle.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    hintergrundStilllegen();
     var ziel = mobileClose || mobileMenu.querySelector('a');
     if (ziel) ziel.focus();
   }
@@ -26,6 +52,7 @@
     mobileMenu.setAttribute('aria-hidden', 'true');
     if (toggle) toggle.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    hintergrundWecken();
     if (fokusZurueck && toggle) toggle.focus();
   }
 
