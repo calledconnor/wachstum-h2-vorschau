@@ -940,61 +940,93 @@
      Zeichnung gliedern. */
 
   /* --- Schmetterlinge ---
-     Die Lage jedes Schmetterlings. Stand bis Runde 15 als style-Attribut
-     am <g>; die fuenf Falter sind auf allen drei Seiten dieselben. Sie
-     flogen in Dauerschleife aus dem Bild. Jetzt steigen sie genau einmal
-     auf, an die Scrollposition gebunden, und ziehen nach rechts oben
-     davon — einmal vorwaerts beim Herunterscrollen, rueckwaerts beim
-     Hochscrollen, nie von selbst. */
-  /* --x/--y Standort, --s Groesse, --dreh Neigung. --ab/--bis ist der
-     Scrollabschnitt, in dem der Falter aufsteigt.
+     Die fuenf Falter sind auf allen drei Seiten dieselben.
 
-     Die Bahn laeuft von --von-x/--von-y nach null, also *zum* Standort
-     hin, nicht von ihm weg. Dadurch steigen die Falter beim Scrollen
-     aus der Krone auf und kommen an ihrem Platz an — genau das, was
-     <desc> beschreibt. Und der Ruhezustand ist der fertige Standort:
-     ohne Bewegung, ohne JavaScript, bei reduzierter Bewegung und im
-     Ausdruck steht die Zeichnung vollstaendig da. Andersherum (vom
-     Standort weg nach oben) flogen die Falter aus dem Bild heraus und
-     ueberdeckten den Text daneben.
+     Sie fliegen in Dauerschleife aus dem Bild heraus, so wie in
+     Runde 15 — ausdruecklicher Wunsch von Connor am 17.12.2026. Der
+     Zwischenstand mit einer scroll-gebundenen Bahn ist damit hinfaellig
+     und ganz entfernt. Zwei Gruende sprachen ohnehin dagegen: eine
+     scroll-gebundene Bahn steht still, sobald man nicht scrollt, und
+     `animation-timeline` kann Safari erst ab 26 und Firefox erst ab
+     159. Gewoehnliche Keyframes laufen in jedem Browser.
 
-     Die drei schon fliegenden Falter ziehen zuerst los, die zwei
-     sitzenden folgen. Dadurch liest sich die Reihe als Ablauf und
-     nicht als fuenf gleichzeitige Zuckungen.
+     Drei Ebenen, jede mit eigener Dauer, damit nichts im Gleichschritt
+     laeuft und es nicht nach Maschine aussieht:
+       .falter-flug    die Bahn nach rechts oben, mit Ein- und
+                       Ausblenden an beiden Enden (kein Sprung)
+       .falter-koerper ein leichtes Pendeln quer zur Bahn
+       .fluegel        der Fluegelschlag
 
-     Alle Bahnen sind bis `cover 62%` fertig, also waehrend die Szene
-     noch gut im Bild steht. Reicht der Abschnitt weiter, sieht man
-     ueberwiegend den halben Weg statt der fertigen Zeichnung. */
-  .falter[data-falter="1"]{ --x:300px; --y:150px; --s:1.05; --dreh:-18deg; --ab:22%; --bis:58%; --von-x:-18px; --von-y:52px; }
-  .falter[data-falter="2"]{ --x:372px; --y:128px; --s:0.88; --dreh:12deg;  --ab:26%; --bis:62%; --von-x:-26px; --von-y:46px; }
-  .falter[data-falter="3"]{ --x:430px; --y:196px; --s:1.2;  --dreh:-8deg;  --ab:10%; --bis:46%; --von-x:-14px; --von-y:60px; }
-  .falter[data-falter="4"]{ --x:452px; --y:150px; --s:0.92; --dreh:-22deg; --ab:14%; --bis:50%; --von-x:-30px; --von-y:54px; }
-  .falter[data-falter="5"]{ --x:408px; --y:112px; --s:0.76; --dreh:-14deg; --ab:18%; --bis:54%; --von-x:-22px; --von-y:68px; }
+     Alles haengt an `html.bewegt .im-bild`. `.bewegt` setzt nur das
+     Skript und nur ohne reduzierte Bewegung; `.im-bild` nur, solange
+     die Szene im Bild steht. Ohne JavaScript, bei reduzierter Bewegung
+     und im Ausdruck sitzen die Falter still an ihrem Platz und die
+     Zeichnung ist vollstaendig. */
+
+  /* --x/--y Standort, --s Groesse, --dreh Neigung.
+     --flug-x/--flug-y die Bahn, --dauer ihre Laenge, --verzug ein
+     negativer Vorlauf: damit startet jeder Falter mitten in seiner
+     Runde und die fuenf sind von der ersten Sekunde an verteilt.
+     --schlag der Fluegeltakt, --pendel das Querpendeln. */
+  .falter[data-falter="1"]{ --x:300px; --y:150px; --s:1.05; --dreh:-18deg;
+    --flug-x:86px;  --flug-y:-168px; --dauer:17s; --verzug:-3s;  --schlag:.52s; --pendel:4.3s; }
+  .falter[data-falter="2"]{ --x:372px; --y:128px; --s:0.88; --dreh:12deg;
+    --flug-x:104px; --flug-y:-152px; --dauer:21s; --verzug:-12s; --schlag:.46s; --pendel:3.7s; }
+  .falter[data-falter="3"]{ --x:430px; --y:196px; --s:1.2;  --dreh:-8deg;
+    --flug-x:72px;  --flug-y:-196px; --dauer:19s; --verzug:-7s;  --schlag:.58s; --pendel:5.1s; }
+  .falter[data-falter="4"]{ --x:452px; --y:150px; --s:0.92; --dreh:-22deg;
+    --flug-x:118px; --flug-y:-174px; --dauer:23s; --verzug:-17s; --schlag:.50s; --pendel:4.7s; }
+  .falter[data-falter="5"]{ --x:408px; --y:112px; --s:0.76; --dreh:-14deg;
+    --flug-x:92px;  --flug-y:-142px; --dauer:15s; --verzug:-9s;  --schlag:.42s; --pendel:3.3s; }
   .falter{
     transform:translate(var(--x), var(--y)) rotate(var(--dreh)) scale(var(--s));
   }
-  /* Scroll-gebunden, deshalb als Einzeleigenschaften: der Minifizierer
-     faltet die Kurzform mit animation-timeline falsch zusammen. Ohne
-     view()-Zeitleiste und ohne Klasse .bewegt sitzen die Falter still an
-     ihrem Platz — die Zeichnung ist vollstaendig. */
-  @supports (animation-timeline:view()){
-    html.bewegt .falter-flug{
-      animation-name:falterAuf;
-      animation-duration:1ms;
-      animation-timing-function:linear;
-      animation-fill-mode:both;
-      animation-timeline:view();
-      animation-range-start:entry var(--ab);
-      animation-range-end:cover var(--bis);
-    }
+
+  /* Am Handy ist die Szene so breit wie die Spalte, und ueber ihr steht
+     Text. Die Bahn wird deshalb kuerzer, damit kein Falter in den
+     Absatz darueber fliegt. */
+  @media (max-width:760px){
+    .falter[data-falter="1"]{ --flug-x:52px;  --flug-y:-100px; }
+    .falter[data-falter="2"]{ --flug-x:62px;  --flug-y:-92px;  }
+    .falter[data-falter="3"]{ --flug-x:44px;  --flug-y:-118px; }
+    .falter[data-falter="4"]{ --flug-x:70px;  --flug-y:-104px; }
+    .falter[data-falter="5"]{ --flug-x:56px;  --flug-y:-86px;  }
   }
-  @keyframes falterAuf{
-    /* Beim Start liegen die Falter zwischen den Blaettern und haben
-       deren Farbe — sie loesen sich sichtbar aus der Krone heraus.
-       Deckkraft nur auf dem Weg; am Ziel und im Ruhezustand voll. */
-    from{ transform:translate(var(--von-x), var(--von-y)); opacity:.55; }
-    to  { transform:translate(0, 0); opacity:1; }
+
+  html.bewegt .im-bild .falter-flug{
+    animation:falterZug var(--dauer) linear var(--verzug) infinite;
   }
+  html.bewegt .im-bild .falter-koerper{
+    animation:falterPendel var(--pendel) ease-in-out var(--verzug) infinite alternate;
+  }
+  html.bewegt .im-bild .fluegel{
+    animation:falterSchlag var(--schlag) ease-in-out 0s infinite alternate;
+  }
+
+  /* Bild 0 ist der Ruhezustand: am Platz und voll sichtbar. So sieht
+     niemand einen Sprung, wenn die Schleife anlaeuft oder anhaelt.
+     Zwischen 86 und 100 % kehrt der Falter unsichtbar an den Platz
+     zurueck und blendet dort wieder auf. */
+  @keyframes falterZug{
+    0%   { transform:translate(0,0); opacity:1; }
+    58%  { transform:translate(calc(var(--flug-x) * .62), calc(var(--flug-y) * .62)); opacity:1; }
+    85%  { transform:translate(var(--flug-x), var(--flug-y)); opacity:0; }
+    86%  { transform:translate(0,0); opacity:0; }
+    100% { transform:translate(0,0); opacity:1; }
+  }
+  @keyframes falterPendel{
+    from{ transform:translateX(-5px); }
+    to  { transform:translateX(5px); }
+  }
+  @keyframes falterSchlag{
+    from{ transform:scaleX(1); }
+    to  { transform:scaleX(.42); }
+  }
+  /* Der Schlag dreht jeden Fluegel um die Seite am Leib, nicht um seine
+     Mitte — sonst klappt er durch den Koerper hindurch. */
+  .fluegel--l{ transform-origin:100% 50%; }
+  .fluegel--r{ transform-origin:0% 50%; }
+
   .fluegel{ fill:var(--szene-blatt); transform-box:fill-box; }
   .falter--mittel .fluegel{ fill:var(--szene-blatt-hell); }
   .falter--fern   .fluegel{ fill:var(--szene-blatt-hell); opacity:.62; }
