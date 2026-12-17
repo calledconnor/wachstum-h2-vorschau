@@ -1,6 +1,6 @@
 # Stand der Vorschauseite
 
-Stand: 16.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · Runde 16 abgeschlossen · PR #1 offen.
+Stand: 17.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · Runde 16 abgeschlossen · PR #1 offen · Cloudflare baut aus diesem Zweig.
 
 ---
 
@@ -114,15 +114,23 @@ wie bisher draussen.
 
 ### Cloudflare Pages
 
-In den Projekteinstellungen muss stehen:
+Stand 17.12.2026, von Connor im Cloudflare-Dashboard gesetzt:
 
 * **Build-Befehl:** `npm run build`
-* **Ausgabeverzeichnis:** `dist`
-* **Node-Version:** 22 (oder neuer)
+* **Ausgabeverzeichnis:** `dist` (vorher `public`)
+* **NODE_VERSION = 22**, gesetzt fuer Production *und* Preview, damit
+  Vorschauen anderer Zweige genauso bauen
+* **Production-Branch:** `claude/relaxed-euler-00lcsx` — **nicht** `main`
 
-Bisher lieferte Cloudflare `public/` ohne Build aus. Ohne diese Umstellung
-zeigt die Vorschau nur noch die Dateien aus `public/`, also keine Seiten.
-An den Cloudflare-Einstellungen wurde von hier aus nichts geaendert.
+Der Production-Branch ist der entscheidende Punkt:
+`wachstum-h2-vorschau.pages.dev` wird aus dem Arbeitszweig gebaut, nicht
+aus `main`. Ein Merge von PR #1 nach `main` schaltet darum nichts live.
+Live geht die Seite mit einem **Push auf `claude/relaxed-euler-00lcsx`**.
+
+Bis zum 17.12.2026 lieferte Cloudflare `public/` ohne Build aus. Deshalb
+zeigte die Vorschau trotz aller gepushten Arbeit weiter den alten,
+flachen HTML-Stand. Von hier aus wurden die Cloudflare-Einstellungen
+nicht angefasst (Masterprompt Runde 16, Abschnitt 1).
 
 ### Nachweis, dass sich nichts veraendert hat
 
@@ -1294,10 +1302,17 @@ bleibt nur als Vergleich stehen.
 * Zweig `claude/relaxed-euler-00lcsx`, Stand Runde 16 abgeschlossen, gepusht
 * PR #1 offen gegen `main` — **kein zweiter PR**, ein Push aktualisiert ihn
 * 30 Seiten, gebaut nach `dist/` (steht in `.gitignore`)
-* Cloudflare Pages: Build-Befehl `npm run build`, Ausgabeverzeichnis
-  `dist`, Node 22. Die Einstellungen bei Cloudflare sind nicht angefasst
-  worden — die Anleitung dazu steht in **0a**, Abschnitt
-  „Cloudflare Pages".
+* Cloudflare Pages baut aus **diesem Zweig**, nicht aus `main`: der
+  Production-Branch ist `claude/relaxed-euler-00lcsx`. Build-Befehl
+  `npm run build`, Ausgabeverzeichnis `dist`, `NODE_VERSION = 22` —
+  seit dem 17.12.2026 richtig gesetzt, Einzelheiten in **0a**,
+  Abschnitt „Cloudflare Pages". Von hier aus wurde nichts daran
+  geaendert.
+* Soll spaeter `main` die Live-Fassung tragen, dann in dieser
+  Reihenfolge: erst PR #1 zusammenfuehren, danach den Production-Branch
+  unter „Branch control" auf `main` umstellen. Andersherum baut
+  Cloudflare einen `main`-Stand ohne `package.json`, der Build schlaegt
+  fehl und die letzte erfolgreiche Auslieferung bleibt stehen.
 
 ---
 
