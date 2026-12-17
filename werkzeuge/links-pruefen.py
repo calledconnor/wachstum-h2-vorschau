@@ -86,6 +86,21 @@ def main():
     for zuviel in sorted(gelistet - oeffentlich):
         befunde.append(('sitemap.xml', f'Eintrag ohne Seite: {zuviel}'))
 
+    # Fixrunde B-008: Jeder Knopf mit /kontakt/?thema=... muss einen
+    # Punkt im Auswahlfeld treffen. Sonst landet ein Besucher mit einer
+    # Paketanfrage bei einem anderen Anliegen.
+    kontakt = os.path.join(WURZEL, 'kontakt', 'index.html')
+    if os.path.exists(kontakt):
+        roh = open(kontakt, encoding='utf-8').read()
+        auswahl = re.search(r'<select[^>]*id="betreff".*?</select>', roh, re.S)
+        kennungen = set(re.findall(r'data-slug="([^"]*)"', auswahl.group(0))) if auswahl else set()
+        kennungen.discard('')
+        for datei in seiten:
+            for thema in re.findall(r'/kontakt/\?thema=([a-z0-9_-]+)',
+                                    open(datei, encoding='utf-8').read()):
+                if thema not in kennungen:
+                    befunde.append((datei, f'thema={thema} hat keinen Punkt im Auswahlfeld'))
+
     for datei, was in befunde:
         print(f'  {datei}: {was}')
     if befunde:

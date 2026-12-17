@@ -29,20 +29,37 @@
     if (!feld) return;
     /* Runde 16 B4: /kontakt/?thema=probetraining soll den Punkt
        "Kostenloses Probetraining" treffen, ohne dass die Adresse den
-       ganzen Satz nennen muss. Deshalb erst genau, dann als Teilwort. */
+       ganzen Satz nennen muss. Dafuer traegt jeder Punkt eine feste
+       Kennung in data-slug.
+
+       Fixrunde B-008: Frueher suchte das Skript bei Nichttreffer nach
+       Teilwoertern und liess sonst den ersten Punkt stehen. Aus
+       ?thema=starterpaket wurde so ein Probetraining. Jetzt wird nur
+       genau verglichen — erst die Kennung, dann der sichtbare Wert.
+       Eine unbekannte Kennung aendert nichts. */
     function schluss(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, ''); }
     var gesucht = schluss(wert);
-    var treffer = null, grob = null;
+    if (!gesucht) return;
+    var treffer = null;
     Array.prototype.forEach.call(feld.options, function (o) {
-      var kandidat = schluss(o.value);
-      if (kandidat === gesucht) treffer = o;
-      else if (!grob && gesucht && kandidat.indexOf(gesucht) !== -1) grob = o;
+      if (treffer) return;
+      var kennung = o.getAttribute('data-slug');
+      if (kennung && schluss(kennung) === gesucht) treffer = o;
+      else if (schluss(o.value) === gesucht) treffer = o;
     });
-    if (!treffer) treffer = grob;
     if (!treffer) return;
     feld.value = treffer.value;
     feld.dispatchEvent(new Event('change', { bubbles: true }));
   }
+
+  /* Fixrunde B-019: Ein Wunschtermin in der Vergangenheit hilft
+     niemandem. data-min="heute" setzt die Untergrenze beim Laden, damit
+     sie nicht wie ein fest eingebautes Datum veraltet. */
+  document.querySelectorAll('input[type="date"][data-min="heute"]').forEach(function (feld) {
+    var heute = new Date();
+    var z = function (n) { return (n < 10 ? '0' : '') + n; };
+    feld.min = heute.getFullYear() + '-' + z(heute.getMonth() + 1) + '-' + z(heute.getDate());
+  });
 
   var adresse = new URLSearchParams(window.location.search);
   Object.keys(AUS_ADRESSE).forEach(function (schluessel) {

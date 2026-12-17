@@ -70,34 +70,57 @@ const strukturdaten = [
           <div class="field-row abstand-unten-3">
             <div class="field-group">
               <label for="name">Name</label>
-              <input class="field-input" type="text" id="name" name="name" required>
+              <input class="field-input" type="text" id="name" name="name" autocomplete="name" maxlength="100" required>
             </div>
             <div class="field-group">
               <label for="email">E-Mail</label>
-              <input class="field-input" type="email" id="email" name="email" required>
+              <input class="field-input" type="email" id="email" name="email" autocomplete="email" maxlength="120" required>
             </div>
           </div>
           <div class="field-group abstand-unten-3">
             <label for="betreff">Worum geht es?</label>
-            <select class="field-input" id="betreff" name="betreff">
-              <option>Kostenloses Probetraining</option>
-              <option>Allgemeine Frage</option>
-              <option>Beratungsanfrage (Coaching)</option>
-              <option>Fortbildung/Konzept für Einrichtung anfragen</option>
-              <option>Sonstiges</option>
+            <!-- Fixrunde B-008: Jeder Punkt hat eine feste Kennung in
+                 data-slug. Ein Knopf wie /kontakt/?thema=starterpaket
+                 trifft damit genau diesen Punkt. Frueher suchte das
+                 Skript nach Teilwoertern; fand es nichts, blieb der
+                 erste Punkt stehen und aus einer Paketanfrage wurde ein
+                 Probetraining. Deshalb steht jetzt vorn ein leerer
+                 Punkt: unbekannte Kennungen aendern nichts und die
+                 Auswahl bleibt eine bewusste Entscheidung. -->
+            <select class="field-input" id="betreff" name="betreff" required>
+              <option value="" data-slug="">Bitte auswählen</option>
+              <option value="Kostenloses Probetraining" data-slug="probetraining">Kostenloses Probetraining</option>
+              <option value="Allgemeine Frage" data-slug="frage">Allgemeine Frage</option>
+              <option value="Beratungsanfrage (Coaching)" data-slug="coaching">Beratungsanfrage (Coaching)</option>
+              <option value="Fortbildung/Konzept für Einrichtung anfragen" data-slug="fortbildung">Fortbildung/Konzept für Einrichtung anfragen</option>
+              <option value="Starterpaket anfragen" data-slug="starterpaket">Starterpaket anfragen</option>
+              <option value="Frage zu einem Ausrüstungsartikel" data-slug="ausruestung">Frage zu einem Ausrüstungsartikel</option>
+              <option value="Polo-Shirt vormerken" data-slug="polo">Polo-Shirt vormerken</option>
+              <option value="Online-Akademie vormerken" data-slug="akademie">Online-Akademie vormerken</option>
+              <option value="Sonstiges" data-slug="sonstiges">Sonstiges</option>
             </select>
           </div>
           <div class="field-group abstand-unten-3">
             <label for="nachricht">Nachricht</label>
-            <textarea class="field-input" id="nachricht" name="nachricht" required></textarea>
+            <textarea class="field-input" id="nachricht" name="nachricht" maxlength="2000" required></textarea>
           </div>
+          <!-- Fixrunde B-019: Honigfalle wie in den beiden anderen
+               Formularen. Kein Mensch sieht dieses Feld; ist es
+               ausgefuellt, war ein Robot am Werk und es passiert
+               nichts. Eine Einwilligungspflicht kommt hier bewusst
+               nicht dazu: fuer die Beantwortung einer Anfrage ist sie
+               nicht die Rechtsgrundlage. -->
+          <p class="feld-falle" aria-hidden="true">
+            <label for="kontakt-ort">Ort (bitte frei lassen)</label>
+            <input type="text" id="kontakt-ort" name="ort" tabindex="-1" autocomplete="off"></p>
           <button type="submit" class="btn btn-primary btn-block" data-track="cta_kontakt_absenden">Nachricht senden <Glyphe art="pfeil" klasse="btn-pfeil" /></button>
           <p class="form-note" id="kontakt-form-note">Der Knopf öffnet dein Mailprogramm mit der fertigen Nachricht. Öffnet sich nichts, schreib direkt an <a href="mailto:info@wachstum-h2.de" data-kopieren="nein">info@wachstum-h2.de</a> oder ruf an: <a href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>.</p>
+          <p class="form-note">Wie wir mit deinen Angaben umgehen, steht in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
         </form>
-        <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-success">
+        <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-success" role="status" aria-live="polite">
           <span>Fast geschafft: Dein Mailprogramm ist geöffnet und die Nachricht steht fertig darin. Schick sie ab, dann melden wir uns in der Regel innerhalb von 1–2 Werktagen.</span>
         </div>
-        <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-error">
+        <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-error" role="alert">
           <svg class="icon"><use href="#i-close"/></svg>
           <span>Da ist etwas schiefgelaufen. Schreib uns stattdessen direkt an <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a>.</span>
         </div>

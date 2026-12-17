@@ -133,19 +133,6 @@ const strukturdaten = [
   </div>
 </section>
 
-<section class="raeume-modell" id="im-haus">
-  <div class="wrap">
-    <div class="kopf">
-      <p class="kicker">Das Haus</p>
-      <h2>Wo welcher Raum liegt</h2>
-      <p>Drei Etagen – vom großen Kursraum im Erdgeschoss bis zum Baumhaus unterm Dach.
-        Das Haus liegt hier auseinandergezogen vor dir: welcher Raum auf welcher Etage
-        liegt und wie groß er ist.</p>
-    </div>
-    <Haus raeume={imHaus} klasse="raeume-haus" />
-  </div>
-</section>
-
 <section class="raeume-haupt" id="kursraum">
   <div class="wrap">
     <div class="kopf">
@@ -240,6 +227,25 @@ const strukturdaten = [
   </div>
 </section>
 
+<!-- Fixrunde B-027: Das Haus stand frueher vor den Raeumen. Wer
+     einen Raum mieten will, fragt aber zuerst nach Groesse, Preis und
+     Anfrage — das Modell beantwortet die zweite Frage, wo der Raum
+     liegt. Deshalb steht es jetzt hinter dem Angebot, als freiwillige
+     Vertiefung. Der Querschnitt im Seitenkopf zeigt die Lage weiter
+     sofort. -->
+<section class="raeume-modell" id="im-haus">
+  <div class="wrap">
+    <div class="kopf">
+      <p class="kicker">Das Haus</p>
+      <h2>Wo welcher Raum liegt</h2>
+      <p>Drei Etagen – vom großen Kursraum im Erdgeschoss bis zum Baumhaus unterm Dach.
+        Das Haus liegt hier auseinandergezogen vor dir: welcher Raum auf welcher Etage
+        liegt und wie groß er ist.</p>
+    </div>
+    <Haus raeume={imHaus} klasse="raeume-haus" />
+  </div>
+</section>
+
 <section class="raeume-parken auf-soft" id="parken">
   <div class="wrap">
     <div class="kopf kopf--breit">
@@ -319,19 +325,35 @@ const strukturdaten = [
             </select></p>
           <div class="feldpaar">
             <p class="field-group"><label for="raum-termin">Wunschtermin</label>
-              <input class="field-input" type="date" id="raum-termin" name="termin"></p>
-            <p class="field-group"><label for="raum-zeit">Wunschzeit</label>
+              <!-- Fixrunde B-019: data-min="heute" setzt das Skript beim Laden
+                   auf das heutige Datum. Fest eingebaut wuerde es veralten. -->
+              <input class="field-input" type="date" id="raum-termin" name="termin" data-min="heute"></p>
+            <p class="field-group"><label for="raum-zeit">Von</label>
               <input class="field-input" type="time" id="raum-zeit" name="zeit"></p>
           </div>
+          <!-- Fixrunde B-027: Aus "Dauer" und "Rhythmus" als Freitext sind
+               klare Angaben geworden: Anfang und Ende als Uhrzeit, der
+               Rhythmus als Auswahl. Damit steht in der Anfrage, was wir
+               fuer ein Angebot brauchen, ohne Rueckfrage. Ob der Termin
+               frei ist, sagt die Seite weiterhin nicht — das klaeren wir
+               persoenlich. -->
           <div class="feldpaar">
-            <p class="field-group"><label for="raum-dauer">Dauer</label>
-              <input class="field-input" type="text" id="raum-dauer" name="dauer" placeholder="z. B. 90 Minuten"></p>
+            <p class="field-group"><label for="raum-bis">Bis</label>
+              <input class="field-input" type="time" id="raum-bis" name="bis"></p>
             <p class="field-group"><label for="raum-rhythmus">Rhythmus</label>
-              <input class="field-input" type="text" id="raum-rhythmus" name="rhythmus" placeholder="einmalig oder wöchentlich"></p>
+              <select class="field-input" id="raum-rhythmus" name="rhythmus">
+                <option value="">Bitte auswählen</option>
+                <option value="einmalig">einmalig</option>
+                <option value="wöchentlich">wöchentlich</option>
+                <option value="14-täglich">14-täglich</option>
+                <option value="monatlich">monatlich</option>
+                <option value="mehrere Tage am Stück">mehrere Tage am Stück</option>
+                <option value="noch offen">noch offen</option>
+              </select></p>
           </div>
           <div class="feldpaar">
             <p class="field-group"><label for="raum-gruppe">Gruppengröße</label>
-              <input class="field-input" type="text" id="raum-gruppe" name="gruppe" inputmode="numeric"></p>
+              <input class="field-input" type="number" id="raum-gruppe" name="gruppe" min="1" step="1" inputmode="numeric"></p>
             <p class="field-group"><label for="raum-taetigkeit">Deine Tätigkeit</label>
               <input class="field-input" type="text" id="raum-taetigkeit" name="taetigkeit" placeholder="z. B. Yogalehrerin"></p>
           </div>
