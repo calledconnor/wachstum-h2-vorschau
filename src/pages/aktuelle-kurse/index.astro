@@ -1,6 +1,12 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
+// B-004: Der Gutscheinabsatz nannte info@wachstum-hoch-zwei.de, waehrend
+// die uebrigen 91 Stellen im gebauten HTML info@wachstum-h2.de nennen.
+// Die Adresse kommt jetzt aus der zentralen Quelle, damit sie nicht
+// wieder auseinanderlaeuft. Ob die alte Adresse weiterhin Post
+// empfaengt, muss Nils bestaetigen (FRAGEN-AN-NILS, B-004).
+import kontakt from '../../data/kontakt.json';
 
 const strukturdaten = [
   "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
@@ -189,8 +195,8 @@ const strukturdaten = [
           <h3>Klangschalen Meditation</h3>
           <p>Klangschalen werden in angenehmer Folge angespielt, es bilden sich Obertöne und Klänge, die anders als Musikstücke nicht emotional oder mental mit Erinnerungen behaftet sind. Das Gehirn kann den Klängen schnell nicht mehr folgen, sodass zeitnah der Alpha-/Thetazustand hergestellt wird, in dem die Selbstheilungskräfte durch Tiefenentspannung wirken können.</p>
           <p class="preis"><strong>15 € / Teilnehmende</strong> <span class="einheit">nachmittags 15:00 – 16:30 Uhr</span></p>
-          <p class="hinweis abstand-3">Wie wäre es mit einem Gutschein für Achtsamkeit im neuen Jahr? Die Gutscheine könnt ihr euch unter <a href="mailto:info@wachstum-hoch-zwei.de">info@wachstum-hoch-zwei.de</a> bestellen und bekommt diese dann ganz bequem per E-Mail zum Selbstausdrucken oder ihr holt euch euren Gutschein in der Wh2-Akademie in Büdelsdorf ab.</p>
-          <p class="abstand-3"><a class="btn btn-primary" href="mailto:info@wachstum-hoch-zwei.de?subject=Koerpereinklang%20Anmeldung%20oder%20Gutschein">Hier anmelden oder Gutschein bestellen <Glyphe art="pfeil" klasse="btn-pfeil" /></a></p>
+          <p class="hinweis abstand-3">Wie wäre es mit einem Gutschein für Achtsamkeit im neuen Jahr? Die Gutscheine könnt ihr euch unter <a href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a> bestellen und bekommt diese dann ganz bequem per E-Mail zum Selbstausdrucken oder ihr holt euch euren Gutschein in der Wh2-Akademie in Büdelsdorf ab.</p>
+          <p class="abstand-3"><a class="btn btn-primary" href={`mailto:${kontakt.mail}?subject=Koerpereinklang%20Anmeldung%20oder%20Gutschein`}>Hier anmelden oder Gutschein bestellen <Glyphe art="pfeil" klasse="btn-pfeil" /></a></p>
         </div>
         <div class="angebot-bild bild-auf"><img src="/assets/bilder/klangschalen-breit.webp" alt="Klangschalen-Anwendung während einer Körpereinklang-Einheit" width="1600" height="900" loading="lazy" decoding="async" srcset="/assets/bilder/klangschalen-breit-480.webp 480w, /assets/bilder/klangschalen-breit-800.webp 800w, /assets/bilder/klangschalen-breit-1200.webp 1200w, /assets/bilder/klangschalen-breit.webp 1600w" sizes="(max-width: 820px) 342px, 488px"></div>
       </article>
