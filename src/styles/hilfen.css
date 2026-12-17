@@ -61,4 +61,36 @@
     .einblenden, .reveal, .staffel > *{ opacity:1 !important; transform:none !important; }
     .site-header, .mobile-menu, .nach-oben, .fortschritt{ display:none !important; }
   }
+
+  /* Fixrunde B-030: Die Grundschrift ist 17 px, mehrere Beschreibungen
+     standen aber auf .82rem bis .88rem — das sind 13 bis 15 px, weil rem
+     gegen die Browsergrundschrift von 16 px rechnet und nicht gegen die
+     17 px des Fliesstextes. Gemessen mit werkzeuge/schrift-pruefen.cjs
+     bei 390 px, nicht geschaetzt.
+
+     Der Block steht in der letzten Schicht. Ein erster Versuch in
+     komponenten.css aenderte fast nichts: die Seitenstile liegen in der
+     Schicht darueber und gewinnen unabhaengig von der Spezifitaet.
+
+     Echte Absaetze: mindestens 16 px, sonst die geerbte Groesse, wenn
+     sie groesser ist. max() statt eines festen Werts, damit grosse
+     Einleitungssaetze gross bleiben. Ausgenommen sind Beschriftungen:
+     Fussnoten unter Preisen, der Hinweis unter jedem Formular,
+     Vorzeilen, Rollenangaben, Wischhinweise, Groessenlisten und die
+     Aufzaehlung der Einrichtungen. Bildunterschriften, Kennzahlen und
+     Tabellenzellen bleiben ebenfalls kleiner — sie sind keine Absaetze. */
+  @media (max-width:760px){
+    main p:not(
+      .form-note, .hrt-ust, .preisleiste-fussnote, .shop-fussnote,
+      .video-hinweis, .tabellen-wisch, .sizes, .kicker, .person-rolle,
+      .hrt-geschult-liste, .chronik-satz, .ferien-banner-note
+    ){ font-size:max(1rem, 1em); }
+
+    .team-card ul,
+    .spaltenliste li,
+    .index-nutzen,
+    .service-card p,
+    .footer-brand p,
+    .shop-note{ font-size:1rem; }
+  }
 }

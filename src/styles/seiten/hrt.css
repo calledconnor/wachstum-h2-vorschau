@@ -614,6 +614,15 @@
     width:100%; min-width:680px;
     border-collapse:collapse; text-align:left;
   }
+
+  /* Fixrunde B-020: Wie im Shop bleibt die erste Spalte beim Wischen
+     stehen. Der Hintergrund ist der des Abschnitts (.hrt-hell). */
+  @media (max-width:760px){
+    .hrt-vergleich tbody th{
+      position:sticky; left:0; z-index:1;
+      background:var(--paper-soft); box-shadow:1px 0 0 var(--line);
+    }
+  }
   .hrt-vergleich th, .hrt-vergleich td{
     padding:var(--s3) var(--s3) var(--s3) 0;
     border-top:1px solid var(--line);

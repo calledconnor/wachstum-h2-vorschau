@@ -44,6 +44,19 @@
   .btn-block{ width:100%; justify-content:center; }
   .btn-sm{ padding:.6em 1.1em; font-size:.82rem; }
 
+  /* Fixrunde B-020: Eine Vergleichstabelle passt am Handy nicht in die
+     Breite. Sie bleibt eine Tabelle — gestapelte Zeilen beantworten die
+     Frage „was ist anders?" schlechter. Stattdessen zwei Hilfen: dieser
+     Satz sagt, dass man wischen kann, und die erste Spalte bleibt beim
+     Wischen stehen (siehe shop.css und hrt.css). */
+  .tabellen-wisch{ display:none; }
+  @media (max-width:760px){
+    .tabellen-wisch{
+      display:block; margin:var(--s2) 0 0;
+      font-size:.82rem; color:var(--ink-soft);
+    }
+  }
+
   /* ============================================================
      HEADER / NAVIGATION — auf jeder Seite gleich
      ============================================================ */
@@ -1566,4 +1579,5 @@
      trotzdem mit dem Daumen zu treffen. */
   .kopieren{ position:relative; }
   .kopieren::after{ content:''; position:absolute; left:0; right:0; top:-9px; bottom:-9px; }
+
 }

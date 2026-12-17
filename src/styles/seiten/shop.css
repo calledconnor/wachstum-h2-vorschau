@@ -101,6 +101,16 @@
   .shop-grade-tabelle td{ text-align:left; }
   .shop-grade-tabelle table{ min-width:460px; }
 
+  /* Fixrunde B-020: Beim waagerechten Wischen bleibt die Zeilenbeschriftung
+     stehen, sonst weiss man nach zwei Spalten nicht mehr, welche Zeile
+     man liest. Nur am Handy — am Rechner scrollt hier nichts. */
+  @media (max-width:760px){
+    .shop-compare tbody th{
+      position:sticky; left:0; z-index:1;
+      background:#fff; box-shadow:1px 0 0 var(--line-2);
+    }
+  }
+
   /* Angekuendigte Ausruestung: Index-Zeilen, kein Kauf-Link.
      Gestrichelter Rahmen wie beim Leerzustand — das Signal „noch nicht da“
      ist auf der ganzen Seite dasselbe. */
