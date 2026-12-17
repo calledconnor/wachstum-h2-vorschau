@@ -1015,6 +1015,59 @@ Zwei Dinge dazu, damit die Zahlen spaeter nicht falsch gelesen werden:
 
 ---
 
+### 0k · Die eingefrorene Zeitleiste — warum die Pflanze stillstand
+
+Connor meldete am 17.12.2026, die Wachstums-Szene auf der Startseite sei
+"nicht mehr animiert wie frueher". Das war kein Geschmacksurteil,
+sondern ein echter Fehler.
+
+**Befund.** Die fuenf Falter standen bei *jeder* Scrollposition schon am
+Endpunkt. Der Browser meldete `playState: finished` und einen
+`currentTime`, der sich nie aenderte: fest auf 46,8 %.
+
+**Ursache.** `animation-timeline: view()` misst die Lage des Elements
+gegen den naechsten *scrollbaren* Vorfahren. Hat irgendein Vorfahre
+`overflow` ungleich `visible`, wird dieser Kasten zum Bezug. Er scrollt
+selbst nie, also steht der Fortschritt fest und die Animation klebt
+stumm an ihrem Endzustand.
+
+Der Vorfahre war `.bild-auf{ overflow:hidden }`. Die Ausnahmeliste
+daneben nennt `.ueberuns-bild` und `.angebot-bild` — der Bildkasten der
+Startseite heisst aber `.start-ueberuns-bild`. Und selbst auf
+`/coaching/` haette die Ausnahme nicht gereicht: `.bild-auf` steht
+weiter unten im Stylesheet und gewinnt bei gleicher Spezifitaet.
+Betroffen waren alle drei Seiten mit der Szene.
+
+**Behoben** mit `.bild-auf:has(.szene-wachstum){ overflow:visible; }` —
+`:has()` sticht `.bild-auf` unabhaengig von der Reihenfolge.
+
+**Was dabei ausgeschlossen wurde** (jeweils im Browser gemessen, nicht
+vermutet): `animation-duration:1ms` ist unschuldig, dasselbe Muster
+laeuft in einer Minimalseite einwandfrei. `view()` auf einem SVG-`<g>`
+ist ebenfalls in Ordnung. Beides war naheliegend und beides war falsch.
+
+**Die Bahn** laeuft jetzt von `--von-x/--von-y` nach null, also *zum*
+Standort hin: die Falter steigen beim Scrollen aus der Krone auf und
+kommen an ihrem Platz an. Dadurch ist der Ruhezustand die fertige
+Zeichnung — ohne Bewegung, ohne JavaScript, bei reduzierter Bewegung
+und im Ausdruck steht sie vollstaendig da. Andersherum (vom Standort
+weg nach oben) flogen die Falter aus dem Bild und ueberdeckten den Text
+daneben; das war der erste Versuch und ist verworfen. Alle Bahnen sind
+bis `cover 62%` fertig, also waehrend die Szene gut im Bild steht.
+
+**Neues Werkzeug: `werkzeuge/zeitleisten-pruefen.cjs`.** Es sammelt auf
+jeder Seite alle Elemente mit fortschrittsgebundener Zeitleiste, liest
+ihren Fortschritt an elf Scrollstellen ab und meldet jede, die sich nie
+aendert — mitsamt dem Vorfahren, der abschneidet. Zeitleisten an einem
+eigenen Scrollbalken (`scroll(self inline)`, die Wischleiste auf
+`/hrt/`) bekommen eine eigene Probe, sonst gaebe es dort einen
+Fehlalarm. Ergebnis nach der Reparatur: **43 Zeitleisten, 0 Befunde.**
+
+**Lehre.** Text-Waechter, Layout-, Bewegungs- und axe-Pruefung waren
+gruen, waehrend die Animation stillstand: Markup, CSS und Inhalt waren
+ja in Ordnung. Eine Animation gilt erst als geprueft, wenn gemessen
+ist, dass ihr Fortschritt sich beim Scrollen *aendert*.
+
 ## 1 · Seitenbestand
 
 28 HTML-Dateien in `/public`, 250 Dateien insgesamt, 12 MB, davon 171
