@@ -1,0 +1,119 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+
+const strukturdaten = [
+  "{\n \"@context\": \"https://schema.org\",\n \"@type\": \"BreadcrumbList\",\n \"itemListElement\": [\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 1,\n   \"name\": \"Home\",\n   \"item\": \"https://wachstum-hoch-zwei.de/\"\n  },\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 2,\n   \"name\": \"Vertrag widerrufen\",\n   \"item\": \"https://wachstum-hoch-zwei.de/vertrag-widerrufen/\"\n  }\n ]\n}",
+];
+
+---
+<Grundlayout
+  titel={"Vertrag widerrufen · Wachstum²"}
+  beschreibung={"Vertrag bei Wachstum² widerrufen: Formular, Fristen und alle Angaben, die wir für die Rückabwicklung Ihrer Bestellung benötigen."}
+  canonical={"https://wachstum-hoch-zwei.de/vertrag-widerrufen/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+>
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
+
+<main id="inhalt" tabindex="-1">
+<header class="hero hero-legal">
+  <div class="wrap hero-inner">
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Vertrag widerrufen</span></nav>
+    <span class="eyebrow">Rechtliches</span>
+    <h1>Vertrag widerrufen</h1>
+  </div>
+</header>
+  <section>
+    <div class="wrap">
+      <div class="legal-doc">
+<form method="post">
+
+	
+	<div>
+
+		
+
+		<div aria-hidden="false">
+			
+			<div>
+				<label for="withdrawal-form-order-ident">
+					Bestellnummer&nbsp;<span aria-hidden="true">*</span><span>erforderlich</span>				</label>
+				<input id="withdrawal-form-order-ident" type="text" name="withdrawal-form-order-ident" autocomplete="off" required/>
+			</div>
+
+			<div>
+				<label for="withdrawal-form-email">
+					E-Mail&nbsp;<span aria-hidden="true">*</span><span>erforderlich</span>				</label>
+				<input id="withdrawal-form-email" type="email" name="withdrawal-form-email" autocomplete="email" required/>
+			</div>
+
+			<div>
+				<label for="withdrawal-form-first-name">
+					Vorname	
+				</label>
+				<input id="withdrawal-form-first-name" type="text" name="withdrawal-form-first-name" autocomplete="off" />
+			</div>
+
+			<div>
+				<label for="withdrawal-form-last-name">
+					Nachname&nbsp;<span aria-hidden="true">*</span><span>erforderlich</span>				</label>
+				<input id="withdrawal-form-last-name" type="text" name="withdrawal-form-last-name" autocomplete="off" required/>
+			</div>
+
+					<div aria-hidden="true">
+			<label for="withdrawal-form-cc-site-url">
+				Page URI *erforderlich			</label>
+
+			<input id="withdrawal-form-cc-site-url" type="text" value="" name="withdrawal-form-cc-site-url" autocomplete="off" tabindex="-1"/>
+		</div>
+				<input
+		    type="hidden"
+		    name="withdrawal-form-time"
+		   
+		    value="1796046615"
+		>
+					
+			
+			
+							<div>
+					<label for="withdrawal-form-comments">
+						Deine Kommentare					</label>
+
+					<textarea
+						id="withdrawal-form-comments"
+						name="withdrawal-form-comments"
+					
+						rows="5"
+					></textarea>
+				</div>
+						
+			<div>
+					
+				<input type="hidden" name="german-market-withdrawal-form" value="7a78242f56" /><input type="hidden" name="_wp_http_referer" value="/vertrag-widerrufen/" />				
+				<div>
+					<span>
+						Es gilt unsere <a href="https://wachstum-hoch-zwei.de/datenschutz/" title="Datenschutzerklärung" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.	
+					</span>
+				</div>
+
+				<button 
+					type="submit" 
+				 
+					name="submit-withdrawal" 
+					value="Widerruf bestätigen"
+				>Widerruf bestätigen</button>
+			</div>
+
+		</div>
+
+	</div>
+
+	</form>
+      </div>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

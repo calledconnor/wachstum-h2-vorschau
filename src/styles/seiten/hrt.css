@@ -1,0 +1,701 @@
+/* Nur fuer eine Seite. Aus public/css/hrt.css. */
+@layer seiten {
+  /* ==================================================================
+     HRT – Handlungsorientiertes Ressourcentraining
+     Inhalt und Reihenfolge stammen aus Nils' Entwurf, die Gestaltung aus
+     DESIGN.md. Nils' Entwurf arbeitet mit Kursiv-Grossbuchstaben,
+     schraegen Balken, Verlaeufen und Glanzeffekten — das bleibt draussen.
+     Uebernommen ist sein Petrol als einzige neue Farbe, weil das Video
+     darin gehalten ist.
+     ================================================================== */
+  .hrt-hero,
+  #modell,
+  #distanzen,
+  #auswahl,
+  #referenzen,
+  #beratung{
+    --petrol:#081517;          /* gemessen aus dem Logo-Video */
+    --petrol-soft:#0E2124;
+  }
+
+  /* ---------- Kopfbereich: Text links, Logo-Film dahinter ----------
+     Der Film ist Nils' Logo-Animation. Er liegt als eigene Ebene hinter
+     dem Text, auf demselben Petrol wie die Flaeche (im Film gemessen:
+     rgb(9,22,24)), deshalb sieht man keine Kante. Beim Laden klappt er
+     von der Mitte her auf, beim Scrollen wandert er langsamer als der
+     Text und blendet aus. Das rechnet der Browser selbst ueber
+     animation-timeline, es gibt keinen Scroll-Listener und keine
+     Nutzlast. Bei "Bewegung reduzieren" steht das Posterbild still.
+
+     Die Hoehe ist gedeckelt: ein Kopfbereich, der hoeher ist als das
+     Fenster, verdeckt die Knoepfe. 760 px ist die Obergrenze, der
+     Rest richtet sich nach der Fensterhoehe abzueglich der Kopfzeile. */
+  .hrt-hero{
+    position:relative; isolation:isolate;
+    display:grid; grid-template-rows:1fr auto;
+    min-height:clamp(480px, calc(100svh - var(--kopfhoehe,76px)), 760px);
+    background:var(--petrol);
+    color:var(--paper);
+    padding-top:clamp(20px,3.4vh,44px);
+    overflow:clip;
+  }
+  /* Ebene 1: die fuenf Distanzringe als Textur, gross und schwach.
+     Sie sitzen auf derselben Achse wie der Film, damit der Kopfbereich
+     einen klaren Schwerpunkt hat und nicht zwei. */
+  .hrt-hero-grund{
+    position:absolute; z-index:-2; pointer-events:none;
+    top:46%; right:max(-9vw, calc(50% - var(--max,1200px) / 2 - 130px));
+    width:min(92vh,840px); aspect-ratio:1;
+    translate:0 -50%;
+    opacity:1;
+  }
+  .hrt-ringe-svg{
+    position:absolute; inset:0; width:100%; height:100%;
+    fill:none; overflow:visible;
+  }
+  /* Umfang jedes Rings, fuer das Zeichnen per stroke-dashoffset.
+     Stand bis Runde 15 als style-Attribut am <circle>. */
+  .hrt-ring[data-ring="0"]{ --i:0; --umfang:741.4; }
+  .hrt-ring[data-ring="1"]{ --i:1; --umfang:942.5; }
+  .hrt-ring[data-ring="2"]{ --i:2; --umfang:1168.7; }
+  .hrt-ring[data-ring="3"]{ --i:3; --umfang:1432.6; }
+  .hrt-ring[data-ring="4"]{ --i:4; --umfang:1721.6; }
+  /* Befund 2.3: „Der Kreis-Hintergrund ist kaum sichtbar." Der
+     Masterprompt laesst die Wahl zwischen deutlich und weg. Deutlich:
+     eine Haarlinie in Kupfer bei 25 Prozent, fuer alle fuenf Ringe
+     gleich. Vorher verblasste jeder weitere Ring zusaetzlich, zusammen
+     mit der Flaechendeckkraft von 0,55 blieben unten 7 Prozent. */
+  .hrt-ring{
+    stroke:var(--copper);
+    stroke-width:1;
+    opacity:.25;
+    vector-effect:non-scaling-stroke;
+  }
+  .hrt-signet-rand{ stroke:rgba(247,237,219,.34); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+  .hrt-quadrat{ stroke:rgba(245,245,244,.1); stroke-width:1; vector-effect:non-scaling-stroke; }
+  .hrt-teilstriche path{ stroke:rgba(245,245,244,.16); stroke-width:1; vector-effect:non-scaling-stroke; }
+
+  /* Ebene 2: der Film. Rechte Haelfte, auf der Mittelachse des Textes. */
+  .hrt-hero-film{
+    position:absolute; z-index:-1; pointer-events:none;
+    top:46%; right:max(0px, calc(50% - var(--max,1200px) / 2));
+    width:min(45%,580px);
+    translate:0 -50%;
+  }
+  /* Der Film traegt einen leichten Lichtschein in der Mitte: aussen
+     rgb(9,22,24), innen rgb(15,28,30). Ohne Gegenmassnahme steht da ein
+     helles Rechteck auf der Flaeche. Zwei Griffe loesen das: der gleiche
+     Schein liegt als Verlauf hinter dem Film und reicht weiter hinaus,
+     und die Raender des Films laufen weich aus. Oben und unten darf das
+     kraeftig sein, dort ist im Bild nichts; links und rechts steht der
+     Schriftzug fast bis an den Rand. */
+  .hrt-hero-film::before{
+    content:''; position:absolute; z-index:-1; inset:-46% -20%;
+    background:radial-gradient(closest-side,
+                rgba(16,33,36,1) 0%, rgba(13,27,30,.75) 46%, rgba(8,21,23,0) 100%);
+  }
+  .hrt-film{
+    display:block; width:100%; height:auto;
+    -webkit-mask-image:linear-gradient(to right,  transparent 0, #000 11%, #000 96%, transparent 100%),
+                       linear-gradient(to bottom, transparent 0, #000 17%, #000 83%, transparent 100%);
+            mask-image:linear-gradient(to right,  transparent 0, #000 11%, #000 96%, transparent 100%),
+                       linear-gradient(to bottom, transparent 0, #000 17%, #000 83%, transparent 100%);
+    -webkit-mask-composite:source-in;
+            mask-composite:intersect;
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    /* Aufklappen: der Film oeffnet sich aus der Mitte nach beiden
+       Seiten, waehrend die erste Sekunde der Animation laeuft. */
+    .hrt-film{ animation:hrtFilmAuf 1s cubic-bezier(.16,1,.3,1) both .15s; }
+    @keyframes hrtFilmAuf{
+      from{ clip-path:inset(14% 50% 14% 50%); opacity:0; }
+      to  { clip-path:inset(0 0 0 0);         opacity:1; }
+    }
+    .hrt-ring{
+      stroke-dasharray:var(--umfang);
+      animation:hrtRingZeichnen 1.1s cubic-bezier(.2,.75,.3,1) both;
+      animation-delay:calc(var(--i) * .12s);
+    }
+    @keyframes hrtRingZeichnen{
+      from{ stroke-dashoffset:var(--umfang); opacity:0; }
+    }
+  }
+
+  /* Beim Scrollen: Film und Ringe wandern nach unten weg, also langsamer
+     als die Seite, und werden blass. Der Text zieht gleichzeitig nach
+     oben ab. Drei Geschwindigkeiten, eine Bewegung. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion:no-preference){
+      /* Alle drei Ebenen haengen an derselben Zeitachse, naemlich daran,
+         wie weit der Kopfbereich schon aus dem Bild gelaufen ist. Haette
+         jede Ebene ihre eigene, liefen sie unterschiedlich los. */
+      .hrt-hero{ view-timeline-name:--hrt-kopf; }
+      .hrt-hero-film,
+      .hrt-hero-grund,
+      .hrt-hero-text{
+        animation-timeline:--hrt-kopf;
+        animation-range:exit 0% exit 100%;
+        animation-fill-mode:both;
+        animation-timing-function:linear;
+      }
+      .hrt-hero-film{ animation-name:hrtFilmWeg; }
+      @keyframes hrtFilmWeg{
+        from{ translate:0 -50%; opacity:1; }
+        to  { translate:0 -14%; opacity:0;  }
+      }
+      .hrt-hero-grund{ animation-name:hrtGrundWeg; }
+      @keyframes hrtGrundWeg{
+        from{ translate:0 -50%; opacity:1; }
+        to  { translate:0 -26%; opacity:0;   }
+      }
+      .hrt-hero-text{ animation-name:hrtTextWeg; }
+      @keyframes hrtTextWeg{
+        from{ translate:0 0;     opacity:1; }
+        to  { translate:0 -40px; opacity:.25; }
+      }
+    }
+  }
+
+  .hrt-hero-raster{
+    width:100%; align-self:center;
+    padding-bottom:clamp(20px,3vh,40px);
+  }
+  .hrt-hero-text{ max-width:34rem; }
+
+  /* Die Kundenliste schliesst den Kopfbereich ab, wie bei Nils: eine
+     Haarlinie, darueber die Kleinzeile, daneben die Namen. Kein eigener
+     Abschnitt mehr - das sparte eine volle Bildschirmhoehe. */
+  .hrt-hero-fuss{
+    border-top:1px solid rgba(245,245,244,.14);
+    padding:clamp(12px,1.8vh,20px) 0 clamp(14px,2vh,22px);
+  }
+  .hrt-hero-fuss .wrap{
+    display:flex; flex-wrap:wrap; align-items:baseline;
+    gap:4px clamp(14px,2.4vw,30px);
+  }
+  .hrt-hero-fuss .hrt-klein{
+    flex:none; margin:0;
+    font-size:.82rem; letter-spacing:0;
+    color:var(--copper-light);
+  }
+  .hrt-geschult-liste{
+    margin:0; min-width:0;
+    color:rgba(245,245,244,.74); font-size:.88rem; line-height:1.55;
+  }
+
+  .hrt-hero .eyebrow,
+  .hrt-dunkel .eyebrow{ color:var(--copper-light); }
+
+  /* Der Kopieren-Knopf wird vom Skript neben Telefon- und Mailadressen
+     gesetzt. Seine Standardfarbe ist fuer helle Flaechen gedacht, auf dem
+     dunklen Petrol waere sie unlesbar (1,12:1). */
+  .hrt-hero .kopieren,
+  .hrt-dunkel .kopieren{ color:rgba(245,245,244,.75); border-color:rgba(245,245,244,.28); }
+  .hrt-hero .kopieren:hover,
+  .hrt-dunkel .kopieren:hover{ color:var(--sand); border-color:var(--sand); }
+  .hrt-hero .kopieren.fertig,
+  .hrt-dunkel .kopieren.fertig{ color:var(--copper-light); border-color:var(--copper-light); }
+  .hrt-hero .breadcrumb{ color:rgba(245,245,244,.55); }
+  .hrt-hero .breadcrumb a{ color:rgba(245,245,244,.78); }
+  .hrt-hero h1{
+    font-size:clamp(1.9rem,min(4.2vw,5vh),3rem);
+    line-height:1.12; letter-spacing:-.02em; max-width:19ch;
+    margin-top:6px;
+  }
+  .hrt-hero h1 em{ font-style:normal; color:var(--copper-light); }
+  .hrt-lead{
+    margin-top:var(--s2); max-width:52ch;
+    color:rgba(245,245,244,.82); line-height:1.6;
+  }
+  .hrt-hero-aktion{
+    display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s3);
+    margin-top:var(--s3);
+  }
+  .hrt-tel{
+    display:inline-flex; align-items:center; min-height:44px;
+    font-weight:700; color:var(--paper);
+    border-bottom:1px solid rgba(245,245,244,.4);
+  }
+  .hrt-tel:hover{ border-bottom-color:var(--copper-light); color:var(--copper-light); }
+  .hrt-merkmale{
+    display:flex; flex-wrap:wrap; gap:var(--s1) var(--s4);
+    list-style:none; margin:var(--s4) 0 0; padding:0;
+    color:rgba(245,245,244,.72); font-size:.9rem;
+  }
+  .hrt-merkmale li{ position:relative; padding-left:16px; }
+  .hrt-merkmale li::before{
+    content:''; position:absolute; left:0; top:.52em;
+    width:6px; height:6px; border-radius:50%; background:var(--copper);
+  }
+
+  /* ---------- Flaechen ---------- */
+  .hrt-hell{ background:var(--paper-soft); }
+  .hrt-dunkel{ background:var(--petrol); color:var(--paper); }
+  .hrt-dunkel h2, .hrt-dunkel h3, .hrt-dunkel strong{ color:var(--paper); }
+  .hrt-dunkel .hrt-absatz{ color:rgba(245,245,244,.82); }
+  .hrt-absatz{ max-width:65ch; line-height:1.65; margin-top:var(--s2); }
+  .hrt-unter{ margin-top:var(--s5); font-size:clamp(1.15rem,2vw,1.5rem); }
+  /* Steht eine Vorzeile darueber, gehoert der Abstand vor die Vorzeile. */
+  .eyebrow + .hrt-unter{ margin-top:0; }
+  .hrt-wegkopf + .eyebrow,
+  .hrt-videos + .eyebrow{ margin-top:var(--s5); }
+  .hrt-ust{ margin-top:var(--s2); font-size:.82rem; color:var(--ink-soft); }
+  .hrt-dunkel .hrt-ust{ color:rgba(245,245,244,.6); }
+
+  .hrt-symbole{ position:absolute; width:0; height:0; overflow:hidden; }
+
+
+  /* ---------- Eckdaten als Karte ---------- */
+  .hrt-wegkopf{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px);
+    gap:clamp(24px,4vw,64px); align-items:start;
+  }
+  .hrt-wegkopf > div > .hrt-absatz{ margin-left:0; }
+
+  /* ---------- Der HRT-Kompass ----------
+     Eine Karte, die aussieht wie das Blatt, das sie beschreibt: Nummer,
+     Thema, und rechts eine gepunktete Zeile zum Eintragen. */
+  .hrt-kompass{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:var(--s4); margin-top:var(--s5); align-items:start;
+  }
+  .hrt-kompass p{ margin-top:var(--s2); line-height:1.65; color:var(--ink-soft); }
+  .hrt-kompass-karte{
+    padding:var(--s3); background:#fff;
+    border:1px solid var(--line); border-radius:var(--radius);
+  }
+  .hrt-kompass-kopf{
+    display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+    gap:4px 16px; margin:0 0 var(--s2) !important;
+    padding-bottom:var(--s2); border-bottom:2px solid var(--ink);
+  }
+  .hrt-kompass-kopf strong{ font-size:1.05rem; }
+  .hrt-kompass-kopf span{ font-size:.78rem; color:var(--ink-soft); }
+  .hrt-kompass-karte ul{ list-style:none; margin:0; padding:0; display:grid; }
+  .hrt-kompass-karte li{
+    display:grid; grid-template-columns:minmax(0,auto) minmax(40px,1fr);
+    align-items:baseline; gap:10px;
+    font-size:.92rem; padding:10px 0; border-bottom:1px solid var(--line);
+  }
+  .hrt-kompass-karte li:last-child{ border-bottom:0; }
+  .hrt-kompass-linie{ border-bottom:1px dotted rgba(20,20,20,.3); }
+
+  /* ---------- Die Raeume ----------
+     Drei Fotos gleicher Hoehe mit einer Zeile darunter, damit man
+     weiss, was man sieht. Beim Zeigen hebt sich das Bild leicht. */
+  /* .bilderband gibt den Bildern height:100%. In einem Raster streckt
+     sich die Figur auf die Zeilenhoehe, das Bild nimmt sie ganz ein und
+     die Bildunterschrift faellt aus dem beschnittenen Kasten heraus -
+     sie war schlicht unsichtbar. Zwei feste Zeilen loesen das. */
+  .hrt-raeume figure{
+    margin:0; overflow:hidden; border-radius:4px;
+    display:grid; grid-template-rows:auto auto; align-content:start;
+  }
+  .hrt-raeume img{
+    width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block;
+    border:0; border-radius:4px;
+    transition:transform .5s var(--ease);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .hrt-raeume figure:hover img{ transform:scale(1.035); }
+  }
+  .hrt-raeume figcaption{
+    margin-top:10px; font-size:.84rem; line-height:1.5; color:var(--ink-soft);
+  }
+
+  /* ---------- Tagesablauf als Zeitleiste ----------
+     Eine durchgehende Linie mit einem Punkt je Programmpunkt. Pausen
+     bekommen einen kleinen offenen Punkt und treten zurueck. */
+  .hrt-ablauf{ list-style:none; margin:var(--s4) 0 0; padding:0; }
+  .hrt-ablauf li{
+    position:relative;
+    display:grid; grid-template-columns:minmax(104px,auto) 26px 1fr; gap:0 var(--s2);
+    padding:var(--s3) 0;
+  }
+  .hrt-ablauf li::before{
+    /* die Linie */
+    content:''; position:absolute; top:0; bottom:0;
+    left:calc(104px + var(--s2) + 12px); width:1px; background:var(--line);
+  }
+  .hrt-ablauf li:first-child::before{ top:50%; }
+  .hrt-ablauf li:last-child::before{ bottom:50%; }
+  .hrt-ablauf li::after{
+    /* der Punkt */
+    content:''; position:absolute; top:calc(var(--s3) + .45em);
+    left:calc(104px + var(--s2) + 7px);
+    width:11px; height:11px; border-radius:50%;
+    background:var(--copper-dim); box-shadow:0 0 0 4px var(--paper);
+  }
+  .hrt-hell .hrt-ablauf li::after{ box-shadow:0 0 0 4px var(--paper); }
+  /* Masterprompt Runde 16, P4: „Pausen als Luecke." Die Linie setzt
+     an der Pause aus, der Punkt faellt weg. Die Unterbrechung ist die
+     Pause — man sieht den Tag in drei Bloecken. */
+  .hrt-ablauf .ist-pause::after{ display:none; }
+  .hrt-ablauf .ist-pause::before{ background:none; }
+  .hrt-ablauf time{
+    grid-column:1; justify-self:end; padding-top:.1em;
+    font-size:clamp(.95rem,1.5vw,1.1rem); font-weight:700;
+    font-variant-numeric:tabular-nums; color:var(--copper-dim); white-space:nowrap;
+  }
+  .hrt-ablauf li > div{ grid-column:3; }
+  .hrt-ablauf .ist-pause time{ color:var(--ink-soft); font-weight:600; }
+  .hrt-ablauf .ist-pause strong{ font-weight:600; color:var(--ink-soft); }
+  .hrt-ablauf strong{ display:block; font-size:1.02rem; }
+  .hrt-ablauf-unter{
+    display:block; font-size:.78rem; font-weight:600; color:var(--copper-dim); margin-top:2px;
+  }
+  .hrt-ablauf p{ margin:7px 0 0; font-size:.92rem; line-height:1.6; color:var(--ink-soft); max-width:62ch; }
+
+  /* ---------- Der Preiskasten unter dem Ablauf ----------
+     Dunkel wie die empfohlene Karte, damit der Abschluss eines langen
+     hellen Abschnitts sitzt. */
+  /* Zeitleiste und Preiskasten nebeneinander. Vorher stand der Kasten
+     unter der Leiste, die halbe Seite daneben blieb leer und der
+     Abschnitt war doppelt so lang. */
+  .hrt-tagesraster{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,360px);
+    gap:clamp(24px,4vw,64px); align-items:start;
+  }
+  .hrt-preisbox{
+    --petrol:#081517;
+    --ink-soft:rgba(245,245,244,.78);
+    --line:rgba(245,245,244,.16);
+    position:sticky; top:calc(var(--kopfhoehe,76px) + 58px);
+    margin-top:var(--s4); padding:var(--s3);
+    background:var(--petrol); color:var(--paper);
+    border:1px solid var(--petrol); border-radius:3px;
+  }
+  .hrt-hell .hrt-preisbox{ background:var(--petrol); }
+  .hrt-preisbox .hrt-preis strong{ color:var(--copper-light); }
+  .hrt-preisbox-titel{ margin:0 0 var(--s2); font-weight:700; font-size:1.05rem; }
+  .hrt-preisbox .hrt-preis{ padding-top:var(--s2); border-top:1px solid rgba(245,245,244,.16); }
+  .hrt-preisbox ul{ list-style:none; margin:var(--s3) 0; padding:0; display:grid; gap:9px; }
+  .hrt-preisbox li{ position:relative; padding-left:27px; font-size:.93rem; line-height:1.5; }
+  .hrt-preisbox li::before{
+    content:''; position:absolute; left:0; top:1px; width:18px; height:18px;
+    border-radius:50%; background:rgba(240,133,74,.16) center/11px no-repeat;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23F0854A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .hrt-preisbox .btn-primary{ background:var(--copper); color:var(--ink); }
+  .hrt-preisbox .btn-primary:hover{ background:var(--copper-light); }
+  /* Auf breiten Bildschirmen stehen die sechs Karten in zwei Reihen zu
+     dritt. Mit subgrid liegen Nummer, Titel, Liste und Ergebniszeile in
+     allen Karten einer Reihe auf derselben Hoehe; ohne das klaffte in
+     den kurzen Karten unten ein leeres Feld. */
+  @supports (grid-template-rows:subgrid){
+    @media (min-width:1001px){
+    }
+  }
+  .hrt-ergebnis{
+    margin:var(--s3) 0 0 !important; padding-left:12px;
+    border-left:2px solid var(--copper-dim);
+    font-size:.88rem; line-height:1.55; color:var(--ink-soft);
+  }
+  .hrt-ergebnis strong{ color:var(--ink); }
+
+  /* ---------- Termine ---------- */
+  .hrt-termine{ list-style:none; margin:var(--s4) 0 0; padding:0; }
+  .hrt-termin{
+    display:grid; grid-template-columns:minmax(130px,auto) 1fr auto auto;
+    gap:var(--s2) var(--s3); align-items:center;
+    padding:var(--s3) 0; border-top:1px solid var(--line);
+  }
+  .hrt-termin:last-child{ border-bottom:1px solid var(--line); }
+  .hrt-termin time{ font-weight:700; font-variant-numeric:tabular-nums; color:var(--copper-dim); }
+  .hrt-termin strong{ display:block; }
+  .hrt-termin span{ font-size:.9rem; color:var(--ink-soft); }
+  .hrt-termin-preis{ font-weight:700; }
+  /* Noch stehen keine Termine fest. Statt einer leeren Tabelle ein
+     klarer Hinweis mit einem Knopf - mittig, damit er nicht wie ein
+     vergessener Rest aussieht. */
+  .hrt-leer{
+    margin:var(--s4) 0 0; padding:var(--s4) var(--s3);
+    background:var(--paper); border:1px dashed rgba(168,68,19,.4); border-radius:3px;
+    text-align:center; line-height:1.6;
+  }
+  .hrt-leer .btn{ margin-top:var(--s2); }
+  .hrt-leer .hrt-ust{ margin-top:10px; }
+
+  /* Vier Hinweise als Register, mit denselben Haarlinien wie oben bei
+     den Zielgruppen. Die Regeln zielten frueher auf h4, im Markup steht
+     h3 - deshalb waren die Ueberschriften ungestaltet. */
+  .hrt-wissen{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:0; margin-top:var(--s3);
+    border-top:1px solid var(--line);
+  }
+  .hrt-wissen > div{
+    padding:var(--s3) var(--s3) var(--s3) 0;
+    border-bottom:1px solid var(--line);
+  }
+  .hrt-wissen > div + div{ padding-left:var(--s3); border-left:1px solid var(--line); }
+  .hrt-wissen h3{ font-size:.95rem; margin:0 0 5px; color:var(--copper-dim); }
+  .hrt-wissen p{ margin:0; font-size:.92rem; line-height:1.6; color:var(--ink-soft); }
+
+  /* Verweise im Fliesstext sollen als Verweis erkennbar sein. */
+  .hrt-absatz a:not(.btn),
+  .hrt-wissen a:not(.btn),
+  .hrt-leer a:not(.btn){
+    color:var(--copper-dim); text-decoration:underline;
+    text-underline-offset:3px; text-decoration-thickness:1px;
+  }
+  .hrt-dunkel .hrt-absatz a:not(.btn){ color:var(--copper-light); }
+
+  /* ---------- Zitat, Dozent, FAQ ---------- */
+  /* Das Zitat steht allein auf der dunklen Flaeche, mittig. Die
+     Anfuehrungszeichen stehen schon im Text, deshalb kein zweites
+     grosses Zeichen als Schmuck. */
+  /* 18em rechneten gegen die Schriftgroesse des Elternteils, nicht
+     gegen die grosse Zitatschrift - daraus wurden 288 px und fuenf
+     Zeilen Stapel. In rem sind es jetzt zwei bis drei Zeilen. */
+  .hrt-zitat{
+    position:relative; margin:0 auto; max-width:min(92%,36rem); text-align:center;
+  }
+  .hrt-zitat p{
+    position:relative; margin:0;
+    font-size:clamp(1.5rem,3.4vw,2.4rem); line-height:1.3; font-weight:600;
+    letter-spacing:-.01em;
+  }
+  .hrt-zitat footer{
+    margin-top:var(--s3); color:rgba(245,245,244,.72); font-size:.92rem;
+  }
+  /* Name und Funktion stehen untereinander; der Name traegt mehr
+     Gewicht, weil ein Zitat ohne Person nichts belegt. */
+  .hrt-zitat footer b{ display:block; color:var(--paper); font-weight:600; }
+  .hrt-zitat footer span{ display:block; margin-top:2px; }
+  .hrt-zitat footer::before{
+    content:''; display:block; width:40px; height:2px; margin:0 auto var(--s2);
+    background:var(--copper);
+  }
+  .hrt-rolle{ margin-top:6px; color:var(--copper-dim); font-weight:600; }
+  .hrt-dozent-fuss{ margin-top:var(--s4); }
+  .hrt-faq{ margin-top:var(--s4); }
+  .hrt-faq-eintrag{ border-top:1px solid var(--line); }
+  .hrt-faq-eintrag:last-child{ border-bottom:1px solid var(--line); }
+  .hrt-faq-eintrag summary{
+    display:flex; align-items:center; justify-content:space-between; gap:var(--s2);
+    min-height:56px; padding:var(--s2) 0; cursor:pointer;
+    font-weight:600; list-style:none;
+  }
+  .hrt-faq-eintrag summary::-webkit-details-marker{ display:none; }
+  .hrt-faq-eintrag summary::after{
+    content:''; flex:none; width:9px; height:9px;
+    border-right:2px solid var(--copper-dim); border-bottom:2px solid var(--copper-dim);
+    transform:rotate(45deg) translateY(-2px);
+    transition:transform .25s var(--ease);
+  }
+  .hrt-faq-eintrag[open] summary::after{ transform:rotate(-135deg) translateY(-2px); }
+  .hrt-faq-eintrag p{ margin:0 0 var(--s3); max-width:65ch; line-height:1.65; color:var(--ink-soft); }
+
+  /* ---------- Schmale Bildschirme ---------- */
+  @media (max-width:1000px){
+  }
+  @media (max-width:900px){
+    /* Schmaler Bildschirm: neben dem Text ist kein Platz mehr, und
+       hinter ihm wuerde der Film die Zeilen unleserlich machen. Deshalb
+       steht er hier im Fluss, unter dem Text und ueber der Kundenliste.
+       Die Ringe bleiben als Textur dahinter. */
+    .hrt-hero{
+      grid-template-rows:1fr auto auto;
+      min-height:clamp(440px, calc(100svh - var(--kopfhoehe,76px)), 680px);
+    }
+    .hrt-hero-raster{ order:1; }
+    .hrt-hero-film{
+      order:2; position:relative; inset:auto; z-index:auto;
+      width:min(100%,430px); translate:none; opacity:1;
+      margin:0 auto; padding:0 var(--s4) clamp(12px,2.4vh,22px);
+    }
+    .hrt-hero-film::before{ inset:-30% -12%; }
+    .hrt-hero-fuss{ order:3; }
+    .hrt-hero-grund{ top:40%; right:auto; left:50%; translate:-50% -50%; width:min(96vw,620px); opacity:.8; }
+    .hrt-hero-text{ max-width:30rem; }
+    .hrt-wegkopf{ grid-template-columns:1fr; gap:var(--s3); }
+    .hrt-tagesraster{ grid-template-columns:1fr; gap:var(--s3); }
+    .hrt-preisbox{ position:static; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (max-width:900px){
+      /* Der Film steht hier im Fluss, er darf nicht verschoben werden.
+         Die Ringe haben eine andere Ruhelage als auf dem grossen Bild. */
+      .hrt-hero-film{ animation-name:none; }
+      @keyframes hrtGrundWeg{
+        from{ translate:-50% -50%; opacity:.8; }
+        to  { translate:-50% -28%; opacity:0;   }
+      }
+    }
+  }
+
+  @media (max-width:620px){
+    .hrt-ablauf li{ grid-template-columns:1fr; gap:4px; }
+    .hrt-termin{ grid-template-columns:1fr; }
+    .hrt-merkmale{ gap:6px var(--s3); }
+    .hrt-kompass-linie{ display:none; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hrt-film, .hrt-ring{ animation:none; }
+    .hrt-faq-eintrag summary::after{ transition:none; }
+  }
+
+  /* ---------- Abschluss: persoenliche Beratung ----------
+     Mittig gesetzt, mit den Distanzringen als sehr leisem Muster im
+     Hintergrund. Das schliesst den Bogen zum Kopfbereich. */
+  #beratung{ position:relative; overflow:hidden; text-align:center; }
+  #beratung::before{
+    content:''; position:absolute; inset:-30% -10% auto 50%;
+    translate:-50% 0; aspect-ratio:1; width:min(900px,120%);
+    background:repeating-radial-gradient(circle at 50% 50%,
+      transparent 0 58px, rgba(232,99,31,.1) 58px 59px);
+    opacity:.5; pointer-events:none;
+    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 35%, transparent 72%);
+            mask-image:radial-gradient(circle at 50% 50%, #000 35%, transparent 72%);
+  }
+  #beratung .wrap{ position:relative; }
+  #beratung .hrt-absatz{ margin-left:auto; margin-right:auto; }
+  #beratung .hrt-hero-aktion{ justify-content:center; }
+
+  /* Verweise auf dunklen Flaechen muessen als Verweise zu erkennen sein. */
+  .hrt-dunkel a:not(.btn){
+    color:var(--copper-light);
+    text-decoration:underline; text-underline-offset:3px;
+    text-decoration-thickness:1px;
+  }
+  .hrt-dunkel a:not(.btn):hover{ color:var(--paper); }
+
+  /* ==================================================================
+     Runde 16, P4 — was an die Stelle der Kaesten getreten ist
+     ================================================================== */
+
+  /* ---------- Zweispaltiger Text ohne Kasten ----------
+     Arbeitsschutz und Sicherheit standen in zwei umrandeten Kaesten mit
+     farbigem Strich oben (Verbote 3.1 und 3.6). Jetzt zwei Spalten
+     Text, jede mit einer Haarlinie ueber der Ueberschrift.            */
+  .hrt-zweispalt{
+    display:grid; gap:var(--s4) clamp(24px,4vw,64px);
+    margin-top:var(--s5);
+  }
+  @media (min-width:760px){
+    .hrt-zweispalt{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  .hrt-zweispalt > div > h3{
+    margin:0 0 var(--s2); padding-top:var(--s2);
+    border-top:1px solid var(--line);
+    font-size:1rem; color:var(--copper-dim);
+  }
+  .hrt-dunkel .hrt-zweispalt > div > h3{ border-top-color:var(--line-dark); color:var(--copper-light); }
+  .hrt-zweispalt p{ margin:0 0 var(--s2); line-height:1.65; max-width:52ch; }
+  .hrt-zweispalt p:last-child{ margin-bottom:0; }
+
+  /* ---------- Der Dreischritt als Satz ---------- */
+  .hrt-dreischritt{
+    margin-top:var(--s5); max-width:58ch;
+    font-size:clamp(1.05rem,.95rem + .6vw,1.3rem); line-height:1.55;
+  }
+  .hrt-dunkel .hrt-dreischritt{ color:rgba(245,245,244,.88); }
+
+  /* ---------- Zielgruppen und Videos als Index ----------
+     Beides sind Index-Listen; hier steht nur, was sie von der
+     Grundform unterscheidet.                                          */
+  .hrt-zielgruppen, .hrt-videos{ margin-top:var(--s5); }
+
+  /* ---------- Die drei Wege als Tabelle ----------
+     Vorher drei gleich gebaute Preiskarten mit Haekchenlisten und
+     einem Banner (Verbote 3.4, 3.9, 3.10). Eine Tabelle laesst sich
+     zeilenweise quer lesen — genau das will man hier.
+     Am Handy wischbar: eine Tabelle mit drei Angeboten laesst sich
+     nicht sinnvoll stapeln, ohne den Vergleich zu verlieren.          */
+  .hrt-vergleich{
+    margin-top:var(--s5);
+    overflow-x:auto; contain:paint;
+    margin-right:calc(var(--rand) * -1);
+    padding-right:var(--rand);
+  }
+  .hrt-vergleich table{
+    width:100%; min-width:680px;
+    border-collapse:collapse; text-align:left;
+  }
+
+  /* Fixrunde B-020: Wie im Shop bleibt die erste Spalte beim Wischen
+     stehen. Der Hintergrund ist der des Abschnitts (.hrt-hell). */
+  @media (max-width:760px){
+    .hrt-vergleich tbody th{
+      position:sticky; left:0; z-index:1;
+      background:var(--paper-soft); box-shadow:1px 0 0 var(--line);
+    }
+  }
+  .hrt-vergleich th, .hrt-vergleich td{
+    padding:var(--s3) var(--s3) var(--s3) 0;
+    border-top:1px solid var(--line);
+    vertical-align:top; line-height:1.5; font-size:.95rem;
+  }
+  .hrt-vergleich thead th{
+    border-top:0; border-bottom:2px solid var(--ink);
+    font-size:1.05rem; font-weight:700; letter-spacing:-.01em;
+    width:26%;
+  }
+  .hrt-vergleich thead td{ border:0; width:22%; }
+  .hrt-vergleich-dach{
+    display:block; margin-bottom:4px;
+    font-size:.78rem; font-weight:600; color:var(--copper-dim);
+  }
+  .hrt-vergleich tbody th{
+    font-weight:600; color:var(--ink-soft); font-size:.88rem;
+    padding-right:var(--s3);
+  }
+  .hrt-vergleich-preis td{ font-variant-numeric:tabular-nums; }
+  .hrt-vergleich-preis b{ font-size:1.15rem; }
+  .hrt-vergleich .btn{ white-space:nowrap; }
+
+  /* ---------- Weg-Dachzeile ----------
+     War eine Pille mit Ziffer (Verbot 3.4). Jetzt eine Dachzeile.     */
+  .hrt-wegmarke{
+    margin:0 0 var(--s2);
+    font-size:.82rem; font-weight:600; color:var(--copper-dim);
+  }
+  .hrt-dunkel .hrt-wegmarke{ color:var(--copper-light); }
+
+  /* ---------- Vertiefungsmodule als Aufklapper ----------
+     Sechs gleich gebaute Karten mit Nummer und Punktlisten sind
+     Verbote 3.1, 3.5 und 3.10. Sechs <details> zeigen dieselben
+     Inhalte und nehmen ein Sechstel des Platzes.                      */
+  .hrt-vertiefungen{ margin-top:var(--s5); }
+  .hrt-vertiefung{ border-top:1px solid var(--line); }
+  .hrt-vertiefung:last-of-type{ border-bottom:1px solid var(--line); }
+  .hrt-vertiefung summary{
+    display:grid; gap:2px;
+    padding:var(--s3) var(--s5) var(--s3) 0; cursor:pointer;
+    position:relative; list-style:none;
+  }
+  .hrt-vertiefung summary::-webkit-details-marker{ display:none; }
+  .hrt-vertiefung-titel{ font-size:1.1rem; font-weight:700; letter-spacing:-.01em; }
+  .hrt-vertiefung-unter{ font-size:.85rem; color:var(--ink-soft); }
+  /* Das Zeichen ist ein Plus, das beim Oeffnen zum Minus wird — eine
+     eigene Linie, kein Zeichen aus einer Schrift (Verbot 3.2). */
+  .hrt-vertiefung summary::after,
+  .hrt-vertiefung summary::before{
+    content:''; position:absolute; right:6px; top:calc(50% - 1px);
+    width:14px; height:2px; background:var(--copper-dim);
+    transition:transform .18s var(--bew-kurve);
+  }
+  .hrt-vertiefung summary::before{ transform:rotate(90deg); }
+  .hrt-vertiefung[open] summary::before{ transform:rotate(0deg); }
+  .hrt-vertiefung summary:hover .hrt-vertiefung-titel{ color:var(--copper-dim); }
+  .hrt-vertiefung > p{
+    margin:0 0 var(--s3); max-width:62ch; line-height:1.65;
+  }
+  .hrt-vertiefung > p:first-of-type{ margin-top:0; }
+  .hrt-ergebnis{ font-size:.92rem; color:var(--ink-soft); }
+  @media (prefers-reduced-motion:reduce){
+    .hrt-vertiefung summary::after, .hrt-vertiefung summary::before{ transition:none; }
+  }
+
+  /* ---------- Dozent ohne Bildflaeche ---------- */
+  .hrt-dozent-kopf > div{ max-width:70ch; }
+  .hrt-quali{ margin-top:var(--s3); max-width:62ch; line-height:1.65; color:var(--ink-soft); }
+  .hrt-dozent-fuss{
+    margin-top:var(--s5); padding-top:var(--s3);
+    border-top:1px solid var(--line); max-width:62ch;
+  }
+  .hrt-dozent-fuss h3{ margin:0 0 var(--s2); font-size:1.05rem; }
+  .hrt-dozent-fuss p{ margin:0 0 var(--s2); line-height:1.6; }
+}

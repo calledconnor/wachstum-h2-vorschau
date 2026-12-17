@@ -1,0 +1,203 @@
+{
+  "_quellen": [
+    "public/ferienprogramm/index.html (Stand vor Runde 15) — Texte, Zielgruppen, Zeiten, Leitungen",
+    "referenz/nils/preisliste-2026-12-11.txt — Preisliste, neueste Fassung",
+    "Nils' Preisliste vom 19.08.2026 — aeltere Fassung, nur noch als Hinweis in _klaeren"
+  ],
+  "_regel": "Kein Preis und kein Termin wird erfunden. Wo die Preisliste abweicht, gilt sie; der Konflikt steht in _klaeren und in OFFEN.md.",
+  "saisons": [
+    {
+      "id": "ostern",
+      "name": "Osterferien 2027",
+      "zeitraum": "30.03. – 09.04.2027",
+      "von": "2027-03-30",
+      "bis": "2027-04-09",
+      "stand": "Die Ferientermine stehen. Welche Angebote in dieser Zeit laufen, legen wir fest, sobald die Trainerplanung steht."
+    },
+    {
+      "id": "sommer",
+      "name": "Sommerferien 2027",
+      "zeitraum": "03.07. – 14.08.2027",
+      "von": "2027-07-03",
+      "bis": "2027-08-14",
+      "stand": "Die Ferientermine stehen. Welche Angebote in dieser Zeit laufen, legen wir fest, sobald die Trainerplanung steht."
+    }
+  ],
+  "gruppen": [
+    {
+      "id": "kinder",
+      "name": "Kinder und Jugendliche"
+    },
+    {
+      "id": "erwachsene",
+      "name": "Eltern und Erwachsene"
+    }
+  ],
+  "angebote": [
+    {
+      "id": "kiyo",
+      "gruppe": "kinder",
+      "titel": "KiYo: Kindertanz und Yoga",
+      "zielgruppe": "Kinder von 4 bis 8 Jahren",
+      "preis": "35 €",
+      "einheit": "pro Monat",
+      "laufend": true,
+      "text": "Bewegung, Freude und Fantasie: kreativer Kindertanz und Yoga-Elemente für Körpergefühl, Konzentration und Ausgeglichenheit, behutsam angeleitet und ohne Leistungsdruck.",
+      "leitung": "Tina Witt",
+      "meta": [
+        "Montags und mittwochs",
+        "14:15–15:15 Uhr (4 bis 6 Jahre), 15:30–16:30 Uhr (6 bis 8 Jahre)",
+        "Als Workshop und als Schnupperstunde buchbar",
+        "Wachstum²-Akademie, Büdelsdorf"
+      ],
+      "_klaeren": "Preisliste 11.12.2026: Kindertanz 35 €. Die Seite zeigte vorher 34 € aus Nils' Liste vom 19.08.2026. Auf die neuere Liste umgestellt (OFFEN E-16)."
+    },
+    {
+      "id": "mitschnacken",
+      "gruppe": "kinder",
+      "titel": "Mitschnacken durch Fremde",
+      "zielgruppe": "Kinder und Jugendliche",
+      "preis": "9 €",
+      "einheit": "pro Person",
+      "text": "Was tun, wenn Fremde ansprechen? Altersgerechtes Präventionstraining, das Kindern echte Handlungssicherheit gibt, ohne Angst zu erzeugen.",
+      "meta": [
+        "Wachstum²-Akademie, Büdelsdorf"
+      ],
+      "_klaeren": "Die Preisliste 11.12.2026 nennt 90 € je Termin — das ist der Satz für Kitas und Schulen, nicht für eine einzelne Ferienanmeldung. Die 9 € je Person stehen seit Langem auf der Seite, sind aber nirgends belegt (OFFEN E-17)."
+    },
+    {
+      "id": "muaythai",
+      "gruppe": "kinder",
+      "titel": "Muay Thai",
+      "zielgruppe": "Kinder und Jugendliche",
+      "preis": "10 €",
+      "einheit": "je Termin",
+      "text": "Thai-Boxen für Einsteiger: Technik, Kondition und Disziplin unter Anleitung erfahrener Trainer.",
+      "leitung": "Michèle Morell",
+      "meta": [
+        "1 Stunde",
+        "Wachstum²-Akademie, Büdelsdorf"
+      ],
+      "_klaeren": "Die Preisliste nennt für Muay Thai Kids 35 € im Monat — das ist der laufende Kurs, nicht der Ferientermin. Die 10 € je Termin sind nicht belegt (OFFEN E-17)."
+    },
+    {
+      "id": "selbstschutz-frauen",
+      "gruppe": "erwachsene",
+      "titel": "Selbstschutz für Frauen und Mädchen",
+      "zielgruppe": "Frauen und Mädchen",
+      "preis": "49 €",
+      "einheit": "pro Teilnehmerin",
+      "text": "Klare Handlungsstrategien für den Ernstfall, vermittelt in ruhiger Atmosphäre. Keine Kampfsport-Erfahrung nötig, jede kann in ihrem eigenen Tempo einsteigen.",
+      "meta": [
+        "3 Stunden",
+        "Wachstum²-Akademie, Büdelsdorf"
+      ],
+      "_klaeren": "Belegt: Preisliste 11.12.2026, „Frauen SV Einzeltermine 49,00 € pro Teilnehmer\"."
+    },
+    {
+      "id": "klangschalen",
+      "gruppe": "erwachsene",
+      "titel": "Klangschalen",
+      "zielgruppe": "Eltern und Erwachsene",
+      "preis": "15 €",
+      "einheit": "pro Teilnehmer",
+      "laufend": true,
+      "text": "Entspannung durch Klang: eine ruhige Auszeit für Körper und Geist während der hektischen Ferienzeit.",
+      "leitung": "Barbara Nissen",
+      "meta": [
+        "15:00–16:30 Uhr",
+        "1,5 Stunden",
+        "Wachstum²-Akademie, Büdelsdorf"
+      ],
+      "_klaeren": "Die Preisliste nennt nur „Klangschale & Yoga 131 €\" für zehn Einheiten, also 13,10 € je Einheit. 15 € als Einzelpreis ist plausibel, steht aber nirgends (OFFEN E-17). Die vier Termine, die vorher hier standen (24.04., 22.05., 09.10., 20.11.), hatten kein Jahr und sind darum raus."
+    },
+    {
+      "id": "selbstschutz-senioren",
+      "gruppe": "erwachsene",
+      "titel": "Selbstschutz für Senioren",
+      "zielgruppe": "Seniorinnen und Senioren",
+      "preis": "49 €",
+      "einheit": "pro Person",
+      "text": "Sicherheit im Alltag: einfache, wirkungsvolle Techniken für ein gutes Gefühl unterwegs. Keine Eile, keine Vorführung, jeder übt so oft er mag.",
+      "meta": [
+        "3 Stunden",
+        "Wachstum²-Akademie, Büdelsdorf"
+      ],
+      "_klaeren": "Die Preisliste 11.12.2026 führt „Seniorentraining\" als „Noch in Planung\" ohne Preis. Die 49 € stehen seit Langem auf der Seite (OFFEN E-17)."
+    },
+    {
+      "id": "elternworkshops",
+      "gruppe": "erwachsene",
+      "titel": "Elternworkshops",
+      "zielgruppe": "Eltern",
+      "preis": "25 €",
+      "einheit": "pro Person",
+      "text": "Drei Workshops rund um Erziehung, Grenzen und Selbstbehauptung, im Austausch mit unseren Pädagogen.",
+      "leitung": "Henrik Bornhöft",
+      "meta": [
+        "2 Stunden"
+      ],
+      "_klaeren": "Die Preisliste nennt Elternabende mit 275 € in Präsenz und 200 € digital für bis zu 20 Teilnehmer — das ist der Satz je gebuchtem Abend. 25 € je Person passt rechnerisch dazu, steht so aber nirgends (OFFEN E-17)."
+    },
+    {
+      "id": "waldbaden",
+      "gruppe": "erwachsene",
+      "titel": "Waldbaden",
+      "zielgruppe": "Eltern und Erwachsene",
+      "preis": "49 €",
+      "einheit": "pro Person",
+      "text": "Bewusstes Innehalten im Wald: Achtsamkeit und Naturerlebnis als Ausgleich zum Alltag.",
+      "meta": [
+        "3 Stunden"
+      ],
+      "_klaeren": "Waldbaden steht in keiner Preisliste. Die 49 € stehen seit Langem auf der Seite (OFFEN E-17)."
+    }
+  ],
+  "erwartung": [
+    "Dein Kind lernt, laut und deutlich Nein zu sagen, und übt es, bis es sitzt.",
+    "Nach den Tagen im Programm kennt es mehrere neue Kinder mit Namen.",
+    "Es kommt müde nach Hause, ausgepowert vom Training, nicht aufgedreht vom Handy."
+  ],
+  "fotos": [
+    {
+      "datei": "ringen-raufen",
+      "breiten": [],
+      "voll": 709,
+      "hoehe": 531,
+      "alt": "Trainer im Wachstum²-defence-Shirt mit Kindern in der Halle",
+      "unterschrift": "Ringen und Raufen in der Halle in Büdelsdorf."
+    }
+  ],
+  "stimme": {
+    "text": "Ferien dürfen Spaß machen – und Kinder können gleichzeitig etwas fürs Leben mitnehmen.",
+    "wer": "Nils Hadenfeld",
+    "rolle": "Gründer, Wachstum²"
+  },
+  "faq": [
+    {
+      "f": "Wer betreut die Angebote?",
+      "a": "Alle Kurse werden von erfahrenen Wachstum²-Trainern geleitet, die mit der jeweiligen Altersgruppe vertraut sind, unter anderem Tina Witt, Michèle Morell, Barbara Nissen und Henrik Bornhöft."
+    },
+    {
+      "f": "Wie läuft die Betreuung ab?",
+      "a": "In kleinen Gruppen, mit klarer Struktur und viel individueller Aufmerksamkeit. Kein Kind wird zum Mitmachen gedrängt, jedes bestimmt sein Tempo selbst."
+    },
+    {
+      "f": "Welche Kleidung braucht mein Kind?",
+      "a": "Bequeme Sportkleidung reicht in der Regel aus. Was ein einzelnes Angebot darüber hinaus braucht, sagen wir dir bei der Bestätigung."
+    },
+    {
+      "f": "Was muss mein Kind mitbringen?",
+      "a": "Bequeme Kleidung und etwas zu trinken."
+    },
+    {
+      "f": "Was passiert bei Krankheit oder Verhinderung?",
+      "a": "Melde dich einfach kurz unter info@wachstum-h2.de oder telefonisch, wir finden gemeinsam eine Lösung."
+    },
+    {
+      "f": "Wie erfahre ich, ob noch Plätze frei sind?",
+      "a": "Nach dem Absenden der Anmeldung meldet sich das Team direkt bei dir — mit einer Bestätigung oder dem Hinweis, dass ein Angebot schon voll ist."
+    }
+  ],
+  "_fotos_hinweis": "Von den Fotos der alten Seite ist nur ringen-raufen zweifelsfrei in der Akademie aufgenommen. Geloescht wurden: kind-thumbs-up (Kinder in Superheldenkostuemen auf der Wiese), selbstschutz-training (Maedchen mit blauer Maske), kindertraining (Stopp-Hand vor weissem Grund), b2b-team (Kinder vor tuerkisem Grund), wh2-training-collage (Collage, deren groesstes Bild eines dieser Stockfotos ist) und das alte og-Bild, das auf demselben Stockfoto beruht — alle nach Masterprompt Abschnitt 6. Ebenfalls geloescht: kiyo-kindertanz, ein echtes Foto von Tina Witt, das aber auf keiner Seite mehr gebraucht wird; es steht in der Git-Historie vor dem Commit 'R15 P3'. Siehe OFFEN A-9."
+}

@@ -1,0 +1,80 @@
+/* Elemente ohne Klasse plus .wrap, .icon, .eyebrow. */
+@layer basis {
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    /* Runde 16 B2: 1.0625rem statt 15.5px, Zeilenhoehe 1.6 statt 1.7.
+       Groesser und etwas enger gesetzt liest sich der Fliesstext ruhiger. */
+    font-size:var(--text);
+    line-height:var(--zeile-text);
+    /* Lange deutsche Woerter duerfen trennen statt ueber den Rand zu
+       laufen. Behebt "Fussbodenhei/zung" und "Schleswig-Hol/stein". */
+    hyphens:auto;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  button{font:inherit; cursor:pointer; background:none; border:0;}
+
+  h1,h2,h3,h4{
+    font-weight:700;
+    line-height:var(--zeile-eng);
+    margin:0;
+    letter-spacing:-.01em;
+    overflow-wrap:break-word;
+  }
+  /* Grosse Ueberschriften brechen ausgeglichen und werden nicht
+     getrennt - ein Trennstrich in der Schlagzeile faellt auf.
+     Ab h3 darf getrennt werden, dort ist der Platz knapp. */
+  h1,h2{ font-family:var(--font-display); letter-spacing:-.02em; text-wrap:balance; hyphens:manual; }
+  h3,h4{ font-family:var(--font-body); font-weight:700; letter-spacing:-.01em; line-height:1.2; hyphens:auto; }
+
+  /* Die Groessen sind Vorgaben. Jede Komponente und jede Seite darf sie
+     ueberschreiben; sie liegen in frueheren Schichten als "komponenten"
+     und "seiten" und stehen denen deshalb nie im Weg. */
+  h1{ font-size:var(--h1); }
+  h2{ font-size:var(--h2); }
+  h3{ font-size:var(--h3); }
+
+  p{ margin:0; text-wrap:pretty; }
+
+  /* Zahlen, die untereinander stehen sollen: Preise, Uhrzeiten,
+     Kennzahlen, Tabellenspalten. */
+  td,th,time,output,
+  .preis,.zahl b,.kennzahl,.tabellenziffern{ font-variant-numeric:tabular-nums; }
+
+  /* Runde 16 B1: eine Kante fuer alle Seiten. Der Rand waechst mit der
+     Breite mit, statt bei 640 px zu springen - damit sitzt auch der
+     Shop-Kopf wieder buendig zu allem anderen. */
+  .wrap{ max-width:var(--max); margin-inline:auto; padding-inline:var(--rand); }
+
+  .icon{ width:1em; height:1em; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; vertical-align:-.15em; }
+  .icon-lg{ width:1.4em; height:1.4em; }
+
+  /* Frueher standen hier gesperrte Grossbuchstaben mit einem kupfernen
+     Strich davor. Genau so sieht jede zweite automatisch erzeugte Seite
+     aus. Jetzt ist es eine ruhige Vorzeile in normaler Schreibweise:
+     dieselbe Information, ohne die Schablone. Der Text steht in den
+     Seiten schon richtig geschrieben, es war nur CSS, das ihn in
+     Versalien verwandelt hat. */
+  .eyebrow{
+    display:block;
+    font-family:var(--font-body);
+    font-size:.82rem;
+    font-weight:600;
+    letter-spacing:0;
+    text-transform:none;
+    color:var(--copper-dim);
+    margin-bottom:2px;
+  }
+  .on-dark .eyebrow{ color:var(--copper-light); }
+  /* Auf dem Foto-Hero ist die Eyebrow hell statt kupfern: copper-dim erreichte
+     dort nur 2,6:1, copper-light je nach Foto 3,1-3,9:1 - beides zu wenig fuer
+     11px-Text. Weiss kommt auf ueber 7:1. Der kupferne Strich davor bleibt als
+     Akzent, er traegt keine Information. */
+  .hero .eyebrow{ color:rgba(245,245,244,.94); }
+}

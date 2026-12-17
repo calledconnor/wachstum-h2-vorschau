@@ -1,0 +1,67 @@
+---
+/**
+ * Zeitbalken — ein Ablauf als Balken, nicht als Liste mit Minutenangaben.
+ *
+ * Masterprompt Runde 16, P4: „Ablauf als Zeitbalken ueber 180 Minuten
+ * mit Abschnitten 15/40/90/20/15."
+ *
+ * Zwei Teile, die zusammengehoeren:
+ *   - der Balken: jeder Abschnitt so breit, wie er lang dauert. Man
+ *     sieht auf einen Blick, dass das Ueben die Haelfte der Zeit
+ *     einnimmt. Er traegt keine Schrift, denn in 42 Pixel passt kein
+ *     Satz — der erste Versuch brach „Rueckblick" in vier Zeilen.
+ *   - die Liste darunter: Dauer und Text, lesbar in jeder Breite.
+ * Der Balken ist deshalb aria-hidden; er zeigt nur die Verhaeltnisse,
+ * die Inhalte stehen in der Liste.
+ *
+ * Die Breite kommt nicht aus einem style-Attribut (Inline-Stile sind
+ * seit Runde 16 verboten und der Pruefer schlaegt an), sondern aus
+ * data-einheiten: eine Einheit sind fuenf Minuten, dazu stehen in
+ * grafik.css feste flex-grow-Werte.
+ *
+ * Keine Bewegung: der Balken zeigt eine Dauer, keinen Fortschritt.
+ */
+export interface Abschnitt {
+  /** Dauer in Minuten. Bestimmt die Breite. */
+  minuten: number;
+  /** Was in dieser Zeit passiert. */
+  titel: string;
+  /** Eine Pause erscheint im Balken als Luecke. */
+  pause?: boolean;
+}
+
+interface Props {
+  abschnitte: Abschnitt[];
+  /** Beschriftung fuer Vorlesegeraete. */
+  beschriftung?: string;
+  klasse?: string;
+}
+
+const { abschnitte, beschriftung = 'Ablauf', klasse = '' } = Astro.props;
+
+/** Eine Einheit = 5 Minuten, hoechstens 24 (zwei Stunden). */
+const einheiten = (min: number) => String(Math.min(Math.max(Math.round(min / 5), 1), 24));
+const gesamt = abschnitte.reduce((s, a) => s + a.minuten, 0);
+---
+
+<div class={['zeitbalken-block', klasse].filter(Boolean).join(' ')}>
+  <div class="zeitbalken-balken" aria-hidden="true">
+    {abschnitte.map((a) => (
+      <span
+        class:list={['zeitbalken-strich', a.pause && 'zeitbalken-strich--pause']}
+        data-einheiten={einheiten(a.minuten)}
+      ></span>
+    ))}
+  </div>
+
+  <ol class="zeitbalken" aria-label={beschriftung}>
+    {abschnitte.map((a) => (
+      <li class:list={['zeitbalken-teil', a.pause && 'zeitbalken-teil--pause']}>
+        <span class="zeitbalken-dauer">{a.minuten} Min.</span>
+        <span class="zeitbalken-titel">{a.titel}</span>
+      </li>
+    ))}
+  </ol>
+
+  <p class="zeitbalken-summe">Zusammen {gesamt} Minuten.</p>
+</div>

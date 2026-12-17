@@ -1,0 +1,689 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import Abschnittsnavigation from '../../components/grafik/Abschnittsnavigation.astro';
+import Index from '../../components/grafik/Index.astro';
+import Kennzeile from '../../components/grafik/Kennzeile.astro';
+import Preisleiste from '../../components/grafik/Preisleiste.astro';
+import Zeitbalken from '../../components/grafik/Zeitbalken.astro';
+import Eskalation from '../../components/grafik/Eskalation.astro';
+import HrtKompass from '../../components/grafik/HrtKompass.astro';
+import Distanzringe from '../../components/grafik/Distanzringe.astro';
+import kontakt from '../../data/kontakt.json';
+import termineDaten from '../../data/hrt-termine.json';
+
+/* Offene Seminare stehen in src/data/hrt-termine.json (siehe
+   docs/HRT-PFLEGE.md). Sichtbare Liste und Event-Daten fuer Google
+   entstehen aus derselben Quelle, damit beides nicht auseinanderlaeuft.
+   Leere Liste = der Vormerk-Hinweis, das ist der gewollte Zustand. */
+type Termin = {
+  datum_iso: string;
+  datum_text: string;
+  titel: string;
+  beschreibung: string;
+  preis: string;
+  preis_zahl: string;
+};
+
+const termine: Termin[] = ((termineDaten.termine ?? []) as Termin[])
+  .slice()
+  .sort((a, b) => a.datum_iso.localeCompare(b.datum_iso));
+
+const terminDaten: string[] = termine.map((t) =>
+  JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: t.titel,
+      startDate: t.datum_iso,
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      eventStatus: 'https://schema.org/EventScheduled',
+      location: {
+        '@type': 'Place',
+        name: kontakt.firma,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: kontakt.strasse,
+          postalCode: kontakt.plz,
+          addressLocality: kontakt.ort,
+          addressCountry: kontakt.land,
+        },
+      },
+      organizer: { '@id': 'https://wachstum-hoch-zwei.de/#business' },
+      offers: {
+        '@type': 'Offer',
+        price: t.preis_zahl,
+        priceCurrency: 'EUR',
+        url: 'https://wachstum-hoch-zwei.de/hrt/#termine',
+        availability: 'https://schema.org/InStock',
+      },
+    },
+    null,
+    2,
+  ),
+);
+
+const strukturdaten = [
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Course\",\n  \"name\": \"HRT-Videokurs\",\n  \"description\": \"Alle sechs HRT-Module als Videokurs, je rund 20 Minuten, als Teamlizenz.\",\n  \"url\": \"https://wachstum-hoch-zwei.de/hrt/#online\",\n  \"inLanguage\": \"de\",\n  \"provider\": {\n    \"@id\": \"https://wachstum-hoch-zwei.de/#business\"\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": \"590\",\n    \"priceCurrency\": \"EUR\",\n    \"category\": \"Teamlizenz\",\n    \"url\": \"https://wachstum-hoch-zwei.de/hrt/#online\"\n  },\n  \"hasCourseInstance\": {\n    \"@type\": \"CourseInstance\",\n    \"courseMode\": \"online\",\n    \"courseWorkload\": \"PT2H\"\n  }\n}",
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"HRT-Tagesseminar für Teams\",\n  \"serviceType\": \"Fortbildung\",\n  \"url\": \"https://wachstum-hoch-zwei.de/hrt/#tagesseminar\",\n  \"provider\": {\n    \"@id\": \"https://wachstum-hoch-zwei.de/#business\"\n  },\n  \"areaServed\": \"Schleswig-Holstein\",\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": \"1800\",\n    \"priceCurrency\": \"EUR\",\n    \"description\": \"pro Seminartag für Teams bis rund 20 Personen\"\n  }\n}",
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"HRT-Vertiefungsmodul\",\n  \"serviceType\": \"Fortbildung\",\n  \"url\": \"https://wachstum-hoch-zwei.de/hrt/#schwerpunkte\",\n  \"provider\": {\n    \"@id\": \"https://wachstum-hoch-zwei.de/#business\"\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": \"990\",\n    \"priceCurrency\": \"EUR\",\n    \"description\": \"pro Vertiefungsmodul, 3 Stunden\"\n  }\n}",
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Brauche ich Vorkenntnisse?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Nein. Für alle Angebote sind keine sportlichen Vorkenntnisse nötig. Die Übungen richten sich nach den persönlichen Voraussetzungen.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Wo findet das Training statt?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Den Videokurs schaut Ihr Team, wann und wo es passt. Vor Ort kommen wir zu Ihnen ins Haus, oder Sie kommen in unseren Schulungsraum in der Fehmarnstraße 16 in Büdelsdorf.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Womit fangen wir am besten an?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Teams starten am einfachsten mit dem HRT-Videokurs. Wer danach mehr will, bucht das Tagesseminar oder einzelne Vertiefungsmodule vor Ort.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Was ist der Unterschied zwischen Tagesseminar und Vertiefungsmodul?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Im Tagesseminar lernt Ihr Team an einem Tag alle sechs Module kennen. Ein Vertiefungsmodul greift danach ein einzelnes Modul heraus und geht drei Stunden lang in die Tiefe.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Wie viele Personen können teilnehmen?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Vor Ort bei Ihnen oder in Büdelsdorf: Teams bis rund 20 Personen. In den offenen Seminaren: bis zu 12 Personen. Der Videokurs gilt für Ihr ganzes Team. Für größere Teams planen wir mehrere Termine.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Wie läuft die Anfrage ab?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Sie schreiben uns eine kurze Mail oder rufen an. Wir klären Termin, Ort und Teamgröße und schicken Ihnen ein Angebot.\"\n      }\n    }\n  ]\n}",
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Startseite\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Leistungen\",\n      \"item\": \"https://wachstum-hoch-zwei.de/#leistungen\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"HRT\",\n      \"item\": \"https://wachstum-hoch-zwei.de/hrt/\"\n    }\n  ]\n}",
+];
+
+---
+<Grundlayout
+  titel={"HRT – Handlungsorientiertes Ressourcentraining · Wachstum²"}
+  beschreibung={"Training für Ämter, Schulen, soziale Dienste und Betriebe in Büdelsdorf: Videokurs, Tagesseminar und offene Seminare für sichere Gespräche."}
+  canonical={"https://wachstum-hoch-zwei.de/hrt/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/hrt-og.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/hrt-og.jpg"}
+  preloadHinten={"<link rel=\"preload\" as=\"image\" href=\"/assets/hrt/marke-poster.webp\" fetchpriority=\"high\">"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/hrt.js", "defer": true}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-arrow", "i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+>
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[2]} />
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[3]} />
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[4]} />
+  {terminDaten.map((daten) => (
+    <script slot="kopf" type="application/ld+json" is:inline set:html={daten} />
+  ))}
+
+<main id="inhalt" tabindex="-1">
+<svg class="hrt-symbole" aria-hidden="true" focusable="false">
+  <symbol id="h-herz" viewBox="0 0 24 24">
+    <path d="M12 20.3C8.6 17.8 4 14.6 4 10.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 8 2.4c0 4.2-4.6 7.4-8 9.9Z"/>
+    <path d="M6.6 12.4h2.6l1.3-2.3 1.9 4.3 1.3-2.6h2.9"/></symbol>
+  <symbol id="h-wellen" viewBox="0 0 24 24">
+    <path d="M3 8.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+    <path d="M3 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+    <path d="M3 17.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></symbol>
+  <symbol id="h-tausch" viewBox="0 0 24 24">
+    <path d="M4 9h13M13.5 5.5 17 9l-3.5 3.5"/>
+    <path d="M20 15H7M10.5 11.5 7 15l3.5 3.5"/></symbol>
+  <symbol id="h-sprechen" viewBox="0 0 24 24">
+    <path d="M3.5 5.5h11v7h-6l-3 2.6v-2.6h-2Z"/>
+    <path d="M9.5 15.5h11v-7h-3"/></symbol>
+  <symbol id="h-schild" viewBox="0 0 24 24">
+    <path d="M12 3.5 19.5 6v5.6c0 4.2-3 7.2-7.5 8.9-4.5-1.7-7.5-4.7-7.5-8.9V6Z"/>
+    <path d="M8.6 11.8 11 14.3l4.4-4.6"/></symbol>
+  <symbol id="h-ziel" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.6"/>
+    <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<header class="hrt-hero" id="top">
+  <!-- Zwei Ebenen hinter dem Text: die Distanzringe, die sich langsam
+       drehen, und darueber die Logo-Animation von Nils. Beide liegen auf
+       demselben Petrol wie der Kopfbereich, deshalb sieht man keine
+       Kante. Beim Scrollen bewegen sie sich verschieden schnell. -->
+  <div class="hrt-hero-grund" aria-hidden="true">
+        <svg class="hrt-ringe-svg" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+      <circle class="hrt-signet-rand" cx="300" cy="300" r="99"/>
+      <circle class="hrt-ring" data-ring="0" cx="300" cy="300" r="118"/>
+      <circle class="hrt-ring" data-ring="1" cx="300" cy="300" r="150"/>
+      <circle class="hrt-ring" data-ring="2" cx="300" cy="300" r="186"/>
+      <circle class="hrt-ring" data-ring="3" cx="300" cy="300" r="228"/>
+      <circle class="hrt-ring" data-ring="4" cx="300" cy="300" r="274"/>
+      <rect class="hrt-quadrat" x="217" y="217" width="166" height="166"/>
+      <g class="hrt-teilstriche"><path d="M574.0 300.0L590.0 300.0"/><path d="M564.7 370.9L572.4 373.0"/><path d="M537.3 437.0L544.2 441.0"/><path d="M493.7 493.7L499.4 499.4"/><path d="M437.0 537.3L441.0 544.2"/><path d="M370.9 564.7L373.0 572.4"/><path d="M300.0 574.0L300.0 590.0"/><path d="M229.1 564.7L227.0 572.4"/><path d="M163.0 537.3L159.0 544.2"/><path d="M106.3 493.7L100.6 499.4"/><path d="M62.7 437.0L55.8 441.0"/><path d="M35.3 370.9L27.6 373.0"/><path d="M26.0 300.0L10.0 300.0"/><path d="M35.3 229.1L27.6 227.0"/><path d="M62.7 163.0L55.8 159.0"/><path d="M106.3 106.3L100.6 100.6"/><path d="M163.0 62.7L159.0 55.8"/><path d="M229.1 35.3L227.0 27.6"/><path d="M300.0 26.0L300.0 10.0"/><path d="M370.9 35.3L373.0 27.6"/><path d="M437.0 62.7L441.0 55.8"/><path d="M493.7 106.3L499.4 100.6"/><path d="M537.3 163.0L544.2 159.0"/><path d="M564.7 229.1L572.4 227.0"/></g>
+        </svg>
+  </div>
+  <div class="hrt-hero-film" aria-hidden="true">
+    <!-- Kein autoplay-Attribut: das Skript startet den Film nur, wenn
+         der Besucher keine reduzierte Bewegung eingestellt hat. Sonst
+         bleibt das Standbild stehen, das ohnehin das fertige Logo
+         zeigt. -->
+    <video class="hrt-film" data-film muted playsinline preload="metadata"
+           width="848" height="480" poster="/assets/hrt/marke-poster.webp">
+      <source src="/assets/hrt/marke.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap hrt-hero-raster">
+    <div class="hrt-hero-text">
+      <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">HRT</span></nav>
+      <span class="eyebrow">Für alle, die beruflich mit Menschen arbeiten</span>
+      <h1>Sicher im Umgang mit Menschen – <em>auch wenn es schwierig wird.</em></h1>
+      <p class="hrt-lead">HRT verbindet Bewegung, Gespräch und praktisches Üben. Für Teams in Ämtern und
+        Betrieben genauso wie für einzelne Menschen, die mehr Ruhe und Klarheit in schwierigen
+        Situationen wollen.</p>
+      <p class="hrt-hero-aktion">
+        <a class="btn btn-primary" href="#auswahl">Passendes Angebot finden <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="hrt-tel" href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>
+      </p>
+      <ul class="hrt-merkmale">
+        <li>Online oder vor Ort</li>
+        <li>Vor Ort für Teams bis rund 20 Personen</li>
+        <li>Ohne Vorkenntnisse</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hrt-hero-fuss">
+    <div class="wrap">
+      <p class="hrt-klein">Bereits geschult</p>
+      <p class="hrt-geschult-liste">Ordnungsamt Rendsburg · Jobcenter Flensburg ·
+        Sozialer Dienst Kieler Umland · Bewährungshilfe Rendsburg · Brücke Rendsburg · THW</p>
+    </div>
+  </div>
+</header>
+
+<Abschnittsnavigation beschriftung="Abschnitte dieser Seite" marken={[
+  { id: 'modell', titel: 'Das Modell' },
+  { id: 'distanzen', titel: 'Fünf Distanzen' },
+  { id: 'auswahl', titel: 'Angebot finden' },
+  { id: 'online', titel: 'Videokurs' },
+  { id: 'live', titel: 'Live vor Ort' },
+  { id: 'offen', titel: 'Offene Seminare' },
+]} />
+<section id="warum">
+  <div class="wrap">
+    <span class="eyebrow">Warum jetzt</span>
+    <h2>Die Gesellschaft hat sich verändert – und mit ihr der Arbeitsalltag.</h2>
+    <p class="hrt-absatz">Die Herausforderungen sind heute andere als noch vor einigen Jahren. Wer
+      beruflich mit Menschen arbeitet, spürt das jeden Tag. Deshalb gehören zwei Dinge zusammen:
+      Arbeitsschutz und Sicherheit.</p>
+    <div class="hrt-zweispalt">
+      <div>
+        <h3>Arbeitsschutz</h3>
+        <p>Arbeitgeber beurteilen nach § 5 Arbeitsschutzgesetz die Gefährdungen am Arbeitsplatz,
+           psychische Belastungen eingeschlossen. Ein Training für schwierige Situationen ist eine
+           konkrete Maßnahme daraus.</p>
+      </div>
+      <div>
+        <h3>Sicherheit</h3>
+        <p>Die gesetzliche Unfallversicherung macht mit der Kampagne #GewaltAngehen auf Übergriffe
+           gegen Beschäftigte aufmerksam – auch in Ämtern, Bürgerbüros und Jobcentern.</p>
+      </div>
+    </div>
+    <Eskalation
+      saetze={['Ein Gespräch wird lauter.', 'Jemand kommt zu nah.', 'Und keiner weiß, wer eingreift.']}
+      pointe="Genau hier setzt HRT an: Ihr Team lernt, früh zu erkennen, ruhig zu bleiben und gemeinsam zu handeln."
+    />
+  </div>
+</section>
+
+<section class="hrt-hell">
+  <div class="wrap">
+    <span class="eyebrow">Für wen ist HRT?</span>
+    <h2>Für alle, die im Beruf mit Menschen zu tun haben.</h2>
+    <Index klasse="hrt-zielgruppen" ueberschriften beschriftung="Für wen HRT gedacht ist" zeilen={[
+      { titel: 'Ämter und Behörden', satz: 'Bürgerbüro, Ordnungsamt, Jobcenter, Sozialamt' },
+      { titel: 'Schulen und Kitas', satz: 'Lehrkräfte, pädagogische Fachkräfte, Schulsekretariat' },
+      { titel: 'Soziale Dienste', satz: 'Beratung, Bewährungshilfe, Jugend- und Eingliederungshilfe' },
+      { titel: 'Betriebe', satz: 'Teams mit Kunden- und Publikumskontakt' },
+      { titel: 'Einzelpersonen', satz: 'Alle, die für sich mehr Sicherheit wollen – in den offenen Seminaren' },
+    ]} />
+  </div>
+</section>
+<section id="modell" class="hrt-dunkel">
+  <div class="wrap">
+    <span class="eyebrow">Das HRT-Modell</span>
+    <h2>Sechs Module für den Alltag</h2>
+    <p class="hrt-absatz">Jedes Angebot baut auf denselben sechs Bereichen auf. Jedes Modul folgt dem
+      gleichen Weg: verstehen, ausprobieren, in den Alltag übertragen.</p>
+    <HrtKompass module={[
+      {
+        titel: 'Körper & Gesundheit', unter: 'Physical Training',
+        satz: 'Kraft, Haltung und Beweglichkeit – den eigenen Körper als Ressource stärken.',
+      },
+      {
+        titel: 'Stress & Resilienz', unter: 'Mental Balance',
+        satz: 'Belastung früh erkennen, Kraftquellen stärken, schneller wieder ins Gleichgewicht kommen.',
+      },
+      {
+        titel: 'Actio & Reactio', unter: 'Emotional Balance',
+        satz: 'Woher Wut, Angst und Aggression kommen – und wie wir bewusst reagieren.',
+      },
+      {
+        titel: 'Wirkung & Kommunikation', unter: 'Body & Communication',
+        satz: 'Stimme, Haltung und Abstand – Gespräche sicher führen.',
+      },
+      {
+        titel: 'Selbstschutz & Grenzen', unter: 'Self Protection',
+        satz: 'Die fünf Selbstschutz-Distanzen: früh erkennen, Abstand halten, Grenzen setzen, Hilfe holen.',
+      },
+      {
+        titel: 'Selbstführung & Ziele', unter: 'Self Leadership',
+        satz: 'Persönlichkeitsentwicklung mit klarem Ziel: Stärken erkennen, Prioritäten setzen, den nächsten Schritt festlegen.',
+      },
+    ]} />
+    <p class="hrt-dreischritt">Jedes Modul folgt demselben Weg: <strong>verstehen</strong>, was im
+      Körper und im Gespräch passiert, <strong>ausprobieren</strong> in Bewegung und in Übungen,
+      <strong>übertragen</strong> in den eigenen Alltag.</p>
+  </div>
+</section>
+<section id="distanzen" class="hrt-dunkel">
+  <div class="wrap">
+    <span class="eyebrow">Ein Blick in Modul 05 · Selbstschutz &amp; Grenzen</span>
+    <h2>Die fünf Selbstschutz-Distanzen</h2>
+    <p class="hrt-absatz">Selbstschutz beginnt lange, bevor jemand Sie erreicht. Jede Distanz hat ihre
+      eigene Dynamik und ihre eigenen Werkzeuge – wer sie kennt, handelt früh statt spät.</p>
+    <Distanzringe
+      grundsatz="Grundsatz: Ziel ist nicht der Sieg, sondern die Rückkehr in die sichere Distanz – dorthin, wo Sie wieder klar denken und handeln können."
+      distanzen={[
+        { titel: 'Visuelle Distanz', satz: 'Wahrnehmen, einschätzen, erkennen – Gefahr sehen, bevor sie Sie erreicht.' },
+        { titel: 'Trittdistanz', satz: 'Abstand halten, Grenzen setzen – mit Raum, Stimme und Haltung.' },
+        { titel: 'Schlag- und Armdistanz', satz: 'Reaktion und Deckung – hier entscheidet das Timing.' },
+        { titel: 'Nahdistanz', satz: 'Kontakt, Kontrolle, Befreiung – körperlich nah, taktisch klar.' },
+        { titel: 'Bodendistanz', satz: 'Schützen, bewegen, wieder aufstehen.' },
+      ]} />
+  </div>
+</section>
+<section id="auswahl" class="hrt-hell">
+  <div class="wrap">
+    <span class="eyebrow">Ihr Weg ins HRT</span>
+    <h2>Drei Wege ins HRT – wählen Sie, was zu Ihnen passt.</h2>
+    <p class="hrt-absatz">Individuell auf Sie zugeschnitten – online oder vor Ort, für Ihr ganzes Team
+      oder für Sie allein. Mit Beispielen aus Ihrem Arbeitsalltag.</p>
+    <!-- Bis Runde 15 drei gleich gebaute Preiskarten mit Haekchenliste
+         und einem Banner „Empfohlen zum Einstieg". Drei gleiche Karten
+         nebeneinander sind Verbot 3.10, das Banner ist Verbot 3.4. Eine
+         Tabelle beantwortet dieselbe Frage schneller: Sie lesen eine
+         Zeile quer und vergleichen. -->
+    <p class="tabellen-wisch">Seitlich wischen, um alle drei Wege zu sehen.</p>
+    <!-- Fixrunde B-020: Der Rahmen scrollt waagerecht, also muss er auch
+         mit der Tastatur erreichbar sein und sagen, was er enthaelt. -->
+    <div class="hrt-vergleich" tabindex="0" role="group" aria-label="Die drei Wege ins HRT im Vergleich, Tabelle waagerecht scrollen">
+      <table>
+        <caption class="nur-lesen">Die drei Wege ins HRT im Vergleich</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><span class="hrt-vergleich-dach">Weg 1 · online</span>HRT-Videokurs</th>
+            <th scope="col"><span class="hrt-vergleich-dach">Weg 2 · vor Ort</span>Teamworkshop</th>
+            <th scope="col"><span class="hrt-vergleich-dach">Weg 3 · in Büdelsdorf</span>Offene Seminare</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Für wen</th>
+            <td>Ihr ganzes Team</td>
+            <td>Ihr Team, mit Beispielen aus Ihrem Haus</td>
+            <td>Sie allein, zu zweit oder mit einigen Kolleginnen und Kollegen</td>
+          </tr>
+          <tr>
+            <th scope="row">Ort</th>
+            <td>online, jederzeit abrufbar</td>
+            <td>bei Ihnen oder in Büdelsdorf</td>
+            <td>Büdelsdorf, Fehmarnstraße 16</td>
+          </tr>
+          <tr>
+            <th scope="row">Umfang</th>
+            <td>6 Videomodule à rund 20 Minuten</td>
+            <td>ein Tag, 9 bis 16 Uhr, alle sechs Module; Vertiefungsmodule à 3 Stunden</td>
+            <td>Tagesseminar, Vertiefungsmodule einzeln</td>
+          </tr>
+          <tr>
+            <th scope="row">Gruppengröße</th>
+            <td>unbegrenzt, eine Teamlizenz</td>
+            <td>bis rund 20 Personen</td>
+            <td>höchstens 12 Plätze</td>
+          </tr>
+          <tr class="hrt-vergleich-preis">
+            <th scope="row">Preis</th>
+            <td><b>590 €</b> pro Team</td>
+            <td><b>1.800 €</b> pro Tag</td>
+            <td><b>225 €</b> pro Person</td>
+          </tr>
+          <tr>
+            <th scope="row">Nächster Schritt</th>
+            <td><a class="btn btn-outline" href="#online">Zum Videokurs</a></td>
+            <td><a class="btn btn-outline" href="#live">Zu den Live-Seminaren</a></td>
+            <td><a class="btn btn-outline" href="#offen">Zu den Terminen</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hrt-ust">Alle Preise zzgl. USt., falls anfallend.</p>
+  </div>
+</section>
+<section id="online">
+  <div class="wrap">
+    <div class="hrt-wegkopf">
+      <div>
+        <p class="hrt-wegmarke">Weg 1 · Für Ihr Team · online</p>
+        <h2>Der HRT-Videokurs für Ihr Team.</h2>
+        <p class="hrt-absatz">Alle sechs Module als kurze Videoschulungen, je rund 20 Minuten, mit
+          Übungen zum Mitmachen. Ihr Team schaut, wann es passt – gemeinsam in der Teamsitzung oder
+          jede und jeder für sich. Und wenn Sie mehr wollen, kommen wir zu Ihnen.</p>
+        <p><a class="btn btn-primary" href="mailto:info@wachstum-h2.de?subject=HRT-Videokurs%20anfragen">Videokurs anfragen</a></p>
+      </div>
+      <Kennzeile klasse="hrt-eckzeile" beschriftung="Eckdaten des Videokurses" werte={[
+        { wert: '6', text: 'Videomodule, je rund 20 Minuten' },
+        { wert: '1', text: 'Teamlizenz für Ihr ganzes Team – zum Anschauen und Herunterladen' },
+        { wert: '590 €', text: 'pro Team, zzgl. USt., falls anfallend' },
+      ]} />
+    </div>
+    <span class="eyebrow">Der Inhalt</span>
+    <h3 class="hrt-unter">Sechs Module, je rund 20 Minuten.</h3>
+    <p class="hrt-absatz">Jedes Modul ist eine kurze Schulung für sich: ein Einstieg ins Thema und eine
+      Übung zum Ausprobieren. So nimmt Ihr Team schon etwas für den Alltag mit – und weiß, wo es
+      weitergehen soll.</p>
+    <Index klasse="hrt-videos" ueberschriften beschriftung="Die sechs Videomodule" zeilen={[
+      { dach: 'Modul 1', titel: 'Körper & Gesundheit', satz: 'Haltung und Beweglichkeit – Übungen für den Arbeitsplatz.', angabe: '20 Minuten' },
+      { dach: 'Modul 2', titel: 'Stress & Resilienz', satz: 'Stresssignale erkennen, Atemübung und Kraftquellen.', angabe: '20 Minuten' },
+      { dach: 'Modul 3', titel: 'Actio & Reactio', satz: 'Was im Körper passiert, wenn eine Situation eskaliert – und wie wir reagieren.', angabe: '20 Minuten' },
+      { dach: 'Modul 4', titel: 'Wirkung & Kommunikation', satz: 'Stimme, Haltung und Abstand – Grenzen klar formulieren.', angabe: '20 Minuten' },
+      { dach: 'Modul 5', titel: 'Selbstschutz & Grenzen', satz: 'Die fünf Selbstschutz-Distanzen und was Sie in jeder tun können.', angabe: '20 Minuten' },
+      { dach: 'Modul 6', titel: 'Selbstführung & Ziele', satz: 'Eigene Stärken erkennen und einen nächsten Schritt festlegen.', angabe: '20 Minuten' },
+    ]} />
+    <div class="hrt-kompass">
+      <div>
+        <span class="eyebrow">Das Ergebnis</span>
+        <h3 class="hrt-unter">Am Ende weiß Ihr Team, wo es weitergehen soll.</h3>
+        <p>Zum Kurs gehört eine Seite als PDF: die sechs Module, je eine Übung für den Alltag und Platz
+          für die eigene Einschätzung. Daraus wird Ihre Empfehlung für das Tagesseminar oder ein
+          Vertiefungsmodul.</p>
+      </div>
+      <div class="hrt-kompass-karte">
+        <p class="hrt-kompass-kopf"><strong>HRT-Kompass</strong><span>Ihr Überblick nach dem Kurs</span></p>
+        <ul><li><span class="hrt-kompass-t">Körper &amp; Gesundheit</span><span class="hrt-kompass-linie" aria-hidden="true"></span></li><li><span class="hrt-kompass-t">Stress &amp; Resilienz</span><span class="hrt-kompass-linie" aria-hidden="true"></span></li><li><span class="hrt-kompass-t">Actio &amp; Reactio</span><span class="hrt-kompass-linie" aria-hidden="true"></span></li><li><span class="hrt-kompass-t">Wirkung &amp; Kommunikation</span><span class="hrt-kompass-linie" aria-hidden="true"></span></li><li><span class="hrt-kompass-t">Selbstschutz &amp; Grenzen</span><span class="hrt-kompass-linie" aria-hidden="true"></span></li><li><span class="hrt-kompass-t">Selbstführung &amp; Ziele</span><span class="hrt-kompass-linie" aria-hidden="true"></span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="live" class="hrt-hell">
+  <div class="wrap">
+    <p class="hrt-wegmarke">Weg 2 · Für Ihr Team · vor Ort</p>
+    <h2>Live-Seminare: ein Tag für alle sechs Module, danach gezielt vertiefen.</h2>
+    <p class="hrt-absatz">Bei Ihnen im Haus oder in unserem Schulungsraum in Büdelsdorf. Inhalte und
+      Beispiele stimmen wir auf Ihren Betrieb ab.</p>
+    <p class="hrt-hero-aktion">
+      <a class="btn btn-primary" href="#tagesseminar">Zum Tagesablauf</a>
+      <a class="btn btn-outline" href="#schwerpunkte">Vertiefungsmodule</a>
+    </p>
+    <div class="bilderband hrt-raeume">
+      <figure><img src="/assets/hrt/raum-bestuhlt.webp" alt="Schulungsraum mit Stuhlreihen und Leinwand" width="1050" height="787" loading="lazy" decoding="async" srcset="/assets/hrt/raum-bestuhlt-480.webp 480w, /assets/hrt/raum-bestuhlt-800.webp 800w, /assets/hrt/raum-bestuhlt.webp 1050w" sizes="(max-width: 820px) 100vw, 380px">
+        <figcaption>Seminarraum mit Stuhlreihen – für den theoretischen Teil</figcaption></figure>
+      <figure><img src="/assets/hrt/raum-leer.webp" alt="Leerer Schulungsraum mit Holzboden" width="1050" height="590" loading="lazy" decoding="async" srcset="/assets/hrt/raum-leer-480.webp 480w, /assets/hrt/raum-leer-800.webp 800w, /assets/hrt/raum-leer.webp 1050w" sizes="(max-width: 820px) 100vw, 380px">
+        <figcaption>Freie Fläche – für die Übungen in Bewegung</figcaption></figure>
+      <figure><img src="/assets/hrt/gebaeude.webp" alt="Das Gebäude der Akademie von außen" width="1000" height="750" loading="lazy" decoding="async" srcset="/assets/hrt/gebaeude-480.webp 480w, /assets/hrt/gebaeude-800.webp 800w, /assets/hrt/gebaeude.webp 1000w" sizes="(max-width: 820px) 100vw, 380px">
+        <figcaption>Büdelsdorf – Parkplätze direkt am Haus</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tagesseminar">
+  <div class="wrap">
+    <span class="eyebrow">Tagesseminar · 9 bis 16 Uhr</span>
+    <h2>HRT kompakt: sechs Module an einem Tag</h2>
+    <p class="hrt-absatz">Handlungsorientiertes Ressourcentraining verbindet Bewegung, Gespräch und
+      praktisches Üben. An einem Tag durchläuft Ihr Team alle sechs Bereiche – vom eigenen Körper über
+      Stress und Emotionen bis zu Kommunikation, Selbstschutz und dem persönlichen nächsten Schritt.</p>
+    <!-- Zeitleiste links, Preiskasten rechts. Der Kasten bleibt beim
+         Scrollen stehen, solange die Zeitleiste laeuft: so ist der
+         Preis die ganze Zeit zu sehen und der Abschnitt wird kuerzer. -->
+    <div class="hrt-tagesraster">
+    <ol class="hrt-ablauf">
+        <li><time>09:00 – 09:15</time>
+          <div><strong>Ankommen und Standortbestimmung</strong><p>Erwartungen, Anliegen aus dem Arbeitsalltag</p></div></li>
+        <li><time>09:15 – 10:05</time>
+          <div><strong>Modul 1 · Körper &amp; Gesundheit</strong><span class="hrt-ablauf-unter">Physical Training</span><p>Gesund und belastbar bleiben – Haltung, Kraft, Beweglichkeit, Körperwahrnehmung, kampfkunstbasierte Bewegung und eine Übung für die eigene Woche.</p></div></li>
+        <li><time>10:05 – 10:55</time>
+          <div><strong>Modul 2 · Stress &amp; Resilienz</strong><span class="hrt-ablauf-unter">Mental Balance</span><p>Stress verstehen, Widerstandskraft stärken – Stresssignale früh erkennen, Atemtechniken, ruhige Bewegung, Regeneration.</p></div></li>
+        <li class="ist-pause"><time>10:55 – 11:10</time>
+          <div><strong>Pause</strong></div></li>
+        <li><time>11:10 – 12:05</time>
+          <div><strong>Modul 3 · Actio &amp; Reactio</strong><span class="hrt-ablauf-unter">Emotional Balance</span><p>Woher unsere Gefühle kommen und wie wir reagieren: Wut, Aggression und eigene Auslöser – Kampf, Flucht, Erstarren, die sechs Phasen der Eskalation, innehalten statt impulsiv reagieren.</p></div></li>
+        <li class="ist-pause"><time>12:05 – 12:50</time>
+          <div><strong>Mittagspause</strong></div></li>
+        <li><time>12:50 – 13:45</time>
+          <div><strong>Modul 4 · Wirkung &amp; Kommunikation</strong><span class="hrt-ablauf-unter">Body &amp; Communication</span><p>Körpersprache und Konfliktkommunikation – Stimme, Haltung und Abstand erleben, Grenzen klar formulieren, ein schwieriges Gespräch üben.</p></div></li>
+        <li><time>13:45 – 14:40</time>
+          <div><strong>Modul 5 · Selbstschutz &amp; Grenzen</strong><span class="hrt-ablauf-unter">Self Protection</span><p>Die fünf Selbstschutz-Distanzen – von der ersten Wahrnehmung bis zur Befreiung. Grundsatz: zurück in die sichere Distanz.</p></div></li>
+        <li class="ist-pause"><time>14:40 – 14:55</time>
+          <div><strong>Pause</strong></div></li>
+        <li><time>14:55 – 15:45</time>
+          <div><strong>Modul 6 · Selbstführung &amp; Ziele</strong><span class="hrt-ablauf-unter">Self Leadership</span><p>Persönlichkeitsentwicklung mit klarem Ziel – Stärken und Handlungsspielräume erkennen, Prioritäten setzen, einen persönlichen Handlungsplan erstellen.</p></div></li>
+        <li><time>15:45 – 16:00</time>
+          <div><strong>Abschluss</strong><p>Ihr nächster Schritt für den Alltag, Rückmeldung, Ausblick</p></div></li>
+    </ol>
+    <div class="hrt-preisbox">
+      <p class="hrt-preisbox-titel">Tagesseminar für Ihr Team</p>
+      <Preisleiste klasse="hrt-tagespreis" beschriftung="Preis des Tagesseminars" preise={[
+        { wert: '1.800 €', einheit: 'pro Seminartag, zzgl. USt., falls anfallend' },
+      ]} />
+      <p>9 bis 16 Uhr, alle sechs Module, für Teams bis rund 20 Personen – bei Ihnen oder in
+        unserem Schulungsraum in Büdelsdorf. Inhalte stimmen wir auf Ihren Betrieb ab, danach
+        geht es mit Vertiefungsmodulen weiter.</p>
+      <a class="btn btn-primary" href="mailto:info@wachstum-h2.de?subject=HRT-Tagesseminar%20anfragen">Tagesseminar anfragen</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="schwerpunkte" class="hrt-hell">
+  <div class="wrap">
+    <span class="eyebrow">Vertiefung · je 3 Stunden</span>
+    <h2>Vertiefungsmodule</h2>
+    <p class="hrt-absatz">Zu jedem der sechs Module gibt es ein eigenes Vertiefungsmodul. Sie wählen,
+      was Ihr Team gerade braucht – separat buchbar nach dem Tagesseminar oder dem Videokurs.</p>
+    <div class="hrt-vertiefungen">
+        <details class="hrt-vertiefung">
+          <summary>
+            <span class="hrt-vertiefung-titel">Körper &amp; Gesundheit</span>
+            <span class="hrt-vertiefung-unter">Physical Training · gesund und belastbar bleiben</span>
+          </summary>
+          <p>Haltung, Kraft und Beweglichkeit, Körperwahrnehmung schulen, Kampfkunstbasierte Bewegung, Übungen für die eigene Woche.</p>
+        </details>
+        <details class="hrt-vertiefung">
+          <summary>
+            <span class="hrt-vertiefung-titel">Stress &amp; Resilienz</span>
+            <span class="hrt-vertiefung-unter">Mental Balance · Stress verstehen, Widerstandskraft stärken</span>
+          </summary>
+          <p>Stresssignale früh erkennen, Atemtechniken für den Alltag, Ruhige Bewegung und Regeneration, Eigene Kraftquellen stärken.</p>
+        </details>
+        <details class="hrt-vertiefung">
+          <summary>
+            <span class="hrt-vertiefung-titel">Actio &amp; Reactio</span>
+            <span class="hrt-vertiefung-unter">Woher Wut, Angst und Aggression kommen – und wie wir reagieren</span>
+          </summary>
+          <p>Wie Wut und Aggression entstehen, Bedürfnisse, Gefühle und Verhalten, Kampf, Flucht, Erstarren – was im Körper passiert, Die sechs Phasen der Eskalation erkennen, Eigene Auslöser und Reaktionsmuster, Innehalten statt impulsiv reagieren.</p>
+          <p class="hrt-ergebnis"><b>Ergebnis:</b> Jede und jeder kennt die eigenen Auslöser und hat eine persönliche Stopp-Strategie.</p>
+        </details>
+        <details class="hrt-vertiefung">
+          <summary>
+            <span class="hrt-vertiefung-titel">Wirkung &amp; Kommunikation</span>
+            <span class="hrt-vertiefung-unter">Body &amp; Communication · Körpersprache und Konfliktkommunikation</span>
+          </summary>
+          <p>Eigene Wirkung: Haltung, Stimme, Blick, Nähe und Distanz bewusst steuern, Grenzen klar und ruhig formulieren, Deeskalationsstrategien im Gespräch, Aktives Zuhören und Fragetechniken, Gesprächssimulationen mit Rückmeldung.</p>
+          <p class="hrt-ergebnis"><b>Ergebnis:</b> Ihre Sätze für die Grenzsetzung und ein gemeinsamer Gesprächsleitfaden für schwierige Situationen.</p>
+        </details>
+        <details class="hrt-vertiefung">
+          <summary>
+            <span class="hrt-vertiefung-titel">Selbstschutz &amp; Grenzen</span>
+            <span class="hrt-vertiefung-unter">Self Protection · die fünf Selbstschutz-Distanzen in der Praxis</span>
+          </summary>
+          <p>Von der ersten Wahrnehmung bis zur Befreiung, Abstand halten und Grenzen setzen, Einsatz von Hilfsmitteln, Grundsatz: zurück in die sichere Distanz.</p>
+        </details>
+        <details class="hrt-vertiefung">
+          <summary>
+            <span class="hrt-vertiefung-titel">Selbstführung &amp; Ziele</span>
+            <span class="hrt-vertiefung-unter">Self Leadership · Persönlichkeitsentwicklung mit klarem Ziel</span>
+          </summary>
+          <p>Stärken und Handlungsspielräume erkennen, Prioritäten setzen, Einen persönlichen Handlungsplan erstellen, Den nächsten Schritt festlegen.</p>
+        </details>
+    </div>
+    <div class="hrt-zweispalt">
+      <div>
+        <h3>So laufen die drei Stunden</h3>
+        <Zeitbalken beschriftung="Ablauf eines Vertiefungsmoduls" abschnitte={[
+          { minuten: 15, titel: 'Rückblick: Was hat seit dem Tagesseminar funktioniert?' },
+          { minuten: 40, titel: 'Verstehen' },
+          { minuten: 90, titel: 'Üben in zwei Blöcken mit kurzer Pause' },
+          { minuten: 20, titel: 'Ein Fall aus Ihrem Haus' },
+          { minuten: 15, titel: 'Übertragen: Ihr nächster Schritt' },
+        ]} />
+      </div>
+      <div>
+        <h3>Preise</h3>
+        <Preisleiste beschriftung="Preise der Vertiefungsmodule" preise={[
+          { wert: '990 €', einheit: 'ein Vertiefungsmodul' },
+          { wert: '1.800 €', einheit: 'zwei an einem Tag' },
+        ]} fussnote="zzgl. USt., falls anfallend. Für Teams bis rund 20 Personen, bei Ihnen oder in Büdelsdorf." />
+        <p><a class="btn btn-primary" href="mailto:info@wachstum-h2.de?subject=HRT-Vertiefungsmodul%20anfragen">Vertiefungsmodul anfragen</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="offen">
+  <div class="wrap">
+    <div class="hrt-wegkopf">
+      <div>
+        <p class="hrt-wegmarke">Weg 3 · Für Sie persönlich</p>
+        <h2>Offene Seminare in Büdelsdorf – einzeln buchbar.</h2>
+        <p class="hrt-absatz">Sie kommen allein, zu zweit oder mit ein paar Kolleginnen und
+          Kollegen? Dann buchen Sie Ihren Platz. Sportliche Vorkenntnisse brauchen Sie nicht.</p>
+        <p><a class="btn btn-primary" href="#termine">Zu den Terminen</a></p>
+      </div>
+      <Kennzeile klasse="hrt-eckzeile" beschriftung="Eckdaten der offenen Seminare" werte={[
+        { wert: '225 €', text: 'Tagesseminar pro Person' },
+        { wert: '125 €', text: 'Vertiefungsmodul pro Person' },
+        { wert: '12', text: 'Plätze pro Seminar' },
+      ]} />
+    </div>
+  </div>
+</section>
+
+<section id="termine" class="hrt-hell">
+  <div class="wrap">
+    <span class="eyebrow">Termine</span>
+    <h2>Nächste offene Seminare</h2>
+      {termine.length > 0 ? (
+      <Fragment>
+        <ul class="hrt-termine">
+          {termine.map((t) => (
+            <li class="hrt-termin">
+              <time datetime={t.datum_iso}>{t.datum_text}</time>
+              <div><strong>{t.titel}</strong><span>{t.beschreibung}</span></div>
+              <span class="hrt-termin-preis">{t.preis}</span>
+              <a class="btn btn-outline btn-sm" href={`mailto:${kontakt.mail}?subject=${encodeURIComponent(t.titel)}`} data-kopieren="nein">Platz anfragen</a>
+            </li>
+          ))}
+        </ul>
+        <p class="hrt-ust">Preise pro Person.</p>
+      </Fragment>
+      ) : (
+        <div class="hrt-leer">
+          <p>Neue Termine folgen – jetzt unverbindlich vormerken.</p>
+          <p><a class="btn btn-outline" href={`mailto:${kontakt.mail}?subject=Vormerkung%20offenes%20HRT-Seminar`} data-kopieren="nein">Per Mail vormerken</a></p>
+          <p class="hrt-ust">Preise pro Person.</p>
+        </div>
+      )}
+
+    <h3 class="hrt-unter">Gut zu wissen</h3>
+    <div class="hrt-wissen">
+      <div><h3>Ort</h3><p>Schulungsraum von Wachstum², Fehmarnstraße 16, 24782 Büdelsdorf</p></div>
+      <div><h3>Gruppe</h3><p>Höchstens 12 Plätze. Das Seminar findet ab 8 Anmeldungen statt. Den
+        Tagesablauf finden Sie oben beim <a href="#tagesseminar">Tagesseminar</a>.</p></div>
+      <div><h3>Voraussetzungen</h3><p>Keine sportlichen Vorkenntnisse. Bequeme Kleidung reicht.</p></div>
+      <div><h3>Anmeldung</h3><p>Per Mail oder Telefon. Die Teilnahme wird im Voraus bezahlt.</p></div>
+    </div>
+    <p class="hrt-absatz">Sie möchten mit Ihrem ganzen Team kommen? Dann buchen Sie das Seminar
+      exklusiv – bei Ihnen oder in Büdelsdorf.
+      <a href="mailto:info@wachstum-h2.de?subject=HRT-Seminar%20f%C3%BCr%20mein%20Team" data-kopieren="nein">Seminar für Ihr Team</a></p>
+  </div>
+</section>
+
+<section id="referenzen" class="hrt-dunkel">
+  <div class="wrap">
+    <blockquote class="hrt-zitat">
+      <p>„… einen zuverlässigen und kompetenten Anbieter gefunden, dem es
+        immer wieder gelingt, Inhalte praxisnah und mit Herz und Humor zu
+        vermitteln.“</p>
+      <footer>
+        <b>Carola Herzberg</b>
+        <span>Hauptamtliche Gleichstellungsbeauftragte, Amt Mittelholstein</span>
+      </footer>
+    </blockquote>
+  </div>
+</section>
+
+<section id="dozent">
+  <div class="wrap">
+    <!-- Bis Runde 15 stand hier eine leere graue Flaeche mit der
+         Unterschrift „Portraetfoto folgt". Leere Platzhalter sind
+         Verbot 3.11. Solange kein Foto da ist (OFFEN.md F-7), steht der
+         Text ueber die volle Breite. -->
+    <div class="hrt-dozent-kopf">
+      <div>
+        <span class="eyebrow">Ihr Dozent</span>
+        <h2>Nils Hadenfeld</h2>
+        <p class="hrt-rolle">Fachpädagoge für Konfliktkommunikation · Dozent für Gewaltprävention seit
+          über 25 Jahren</p>
+        <p class="hrt-absatz">Inhaber von Wachstum² – Akademie für Selbstbehauptung in Büdelsdorf. Er
+          schult Teams in Verwaltungen, sozialen Diensten und Betrieben – praxisnah, ruhig und ohne
+          Drohkulisse.</p>
+        <p class="hrt-quali">Außerdem lizenzierter Fitnesstrainer des DSSV, Sport- und
+          Fitnesskaufmann, lizenzierter Trainer für Waldbaden und Kampfkunstlehrer mit dem
+          2. Technikergrad im Wing Chun.</p>
+      </div>
+    </div>
+    <div class="hrt-dozent-fuss">
+      <div>
+        <h3>Entwickler des Wh² Defence Systems</h3>
+        <p>Sein eigenes System für Selbstschutz und Selbstbehauptung – aufgebaut in 12 Schülergraden.</p>
+        <p>Kontakt: <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a> ·
+          <a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="hrt-hell">
+  <div class="wrap">
+    <span class="eyebrow">Häufige Fragen</span>
+    <h2>Gut, dass Sie fragen.</h2>
+    <div class="hrt-faq">
+      <details class="hrt-faq-eintrag">
+        <summary>Brauche ich Vorkenntnisse?</summary>
+        <p>Nein. Für alle Angebote sind keine sportlichen Vorkenntnisse nötig. Die Übungen richten sich nach den persönlichen Voraussetzungen.</p>
+      </details>
+      <details class="hrt-faq-eintrag">
+        <summary>Wo findet das Training statt?</summary>
+        <p>Den Videokurs schaut Ihr Team, wann und wo es passt. Vor Ort kommen wir zu Ihnen ins Haus, oder Sie kommen in unseren Schulungsraum in der Fehmarnstraße 16 in Büdelsdorf.</p>
+      </details>
+      <details class="hrt-faq-eintrag">
+        <summary>Womit fangen wir am besten an?</summary>
+        <p>Teams starten am einfachsten mit dem HRT-Videokurs. Wer danach mehr will, bucht das Tagesseminar oder einzelne Vertiefungsmodule vor Ort.</p>
+      </details>
+      <details class="hrt-faq-eintrag">
+        <summary>Was ist der Unterschied zwischen Tagesseminar und Vertiefungsmodul?</summary>
+        <p>Im Tagesseminar lernt Ihr Team an einem Tag alle sechs Module kennen. Ein Vertiefungsmodul greift danach ein einzelnes Modul heraus und geht drei Stunden lang in die Tiefe.</p>
+      </details>
+      <details class="hrt-faq-eintrag">
+        <summary>Wie viele Personen können teilnehmen?</summary>
+        <p>Vor Ort bei Ihnen oder in Büdelsdorf: Teams bis rund 20 Personen. In den offenen Seminaren: bis zu 12 Personen. Der Videokurs gilt für Ihr ganzes Team. Für größere Teams planen wir mehrere Termine.</p>
+      </details>
+      <details class="hrt-faq-eintrag">
+        <summary>Wie läuft die Anfrage ab?</summary>
+        <p>Sie schreiben uns eine kurze Mail oder rufen an. Wir klären Termin, Ort und Teamgröße und schicken Ihnen ein Angebot.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="beratung" class="hrt-dunkel">
+  <div class="wrap">
+    <span class="eyebrow">Persönliche Beratung</span>
+    <h2>Unsicher, was passt? Rufen Sie an.</h2>
+    <p class="hrt-absatz">Wir klären in einem kurzen Gespräch, welches Angebot zu Ihnen oder Ihrem
+      Team passt.</p>
+    <p class="hrt-hero-aktion">
+      <a class="btn btn-primary" href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>
+      <a class="btn btn-ghost" href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a>
+    </p>
+    <p class="hrt-absatz">Passend dazu: <a href="/deeskalation-amt/">Deeskalation im Amt</a>,
+      <a href="/gewaltpraevention/">Wh2-Gewaltprävention</a>,
+      <a href="/teamberatung/">Systemische Teamberatung</a> und
+      <a href="/kontakt/">Kontakt</a>.</p>
+    <p class="hrt-absatz">Die offenen Seminare finden in unseren eigenen Räumen in Büdelsdorf
+      statt. Diese <a href="/raeume/">Räume vermieten wir auch</a> – stundenweise, tageweise
+      oder als festen Standort.</p>
+  </div>
+</section>
+
+</main>
+
+</Grundlayout>

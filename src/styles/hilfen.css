@@ -1,0 +1,96 @@
+/* Hilfen. Runde 16, Paket B.
+   Diese Schicht liegt ganz hinten und gewinnt deshalb immer. Hier steht
+   nur, was ueberall gelten soll - keine Gestaltung einzelner Seiten. */
+@layer hilfen {
+  /* --- Abstand nach einer Knopfreihe ---------------------------------
+     Auf /raeume/ und /ferienprogramm/ klebte der naechste Block direkt
+     unter den Knoepfen. Mindestens 48 px, mehr geht ueber
+     --knopf-abstand an der Stelle selbst. Das Startbild der Startseite
+     ist ausgenommen, es bleibt unveraendert. */
+  :is(p, div, ul):has(> .btn):not(.hero *, .mobile-menu *, .header-cta){
+    margin-block-end:max(var(--s5), var(--knopf-abstand, 0px));
+  }
+
+  /* --- Nur fuer Hilfsmittel sichtbar --------------------------------- */
+  /* ------------------------------------------------------------------
+     Abstands- und Lagehilfen.
+
+     Bis Runde 15 standen diese Werte als style-Attribut im Markup — 95
+     Stueck ueber alle Seiten. Inline-Stile gewinnen gegen jede Regel,
+     also war nie zu sehen, woher ein Abstand kommt; html-validate
+     meldete sie als Fehler. Jetzt stehen sie hier, in der obersten
+     Schicht, und gewinnen genauso.
+     ------------------------------------------------------------------ */
+  .abstand-3{ margin-block-start:var(--s3); }
+  .abstand-4{ margin-block-start:var(--s4); }
+  .abstand-5{ margin-block-start:var(--s5); }
+  .abstand-6{ margin-block-start:var(--s6); }
+  .abstand-unten-3{ margin-block-end:var(--s3); }
+  .sec-nur-unten{ padding:0 0 clamp(28px, 3.4vw, 44px); }
+  .sec-ohne-oben{ padding-block-start:0; }
+  .sec-grau{ background:var(--paper-soft); }
+  .ohne-oberkante{ border-block-start:0; padding-block-start:0; }
+  .zwei-spalten{ columns:2; column-gap:var(--s5); }
+  .gitter-3{ display:grid; gap:var(--s3); }
+  .eine-spalte{ grid-template-columns:1fr; }
+  .breite-820{ max-width:820px; }
+  .breite-78ch{ max-width:78ch; }
+  .oben-ausrichten{ align-items:flex-start; }
+  /* Wird vom Formularskript auf display:flex gesetzt, sobald die
+     Antwort da ist; das Inline-Stil des Skripts gewinnt gegen diese
+     Regel. */
+  .verborgen{ display:none; }
+
+  .nur-vorlesen{
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+    overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;
+  }
+
+  /* --- Fokus --------------------------------------------------------
+     Zwei Pixel in Kupfer, drei Pixel Abstand. Ueberall gleich, damit man
+     mit der Tastatur jederzeit sieht, wo man ist. */
+  :focus-visible{
+    outline:2px solid var(--copper-dim);
+    outline-offset:3px;
+  }
+  .on-dark :focus-visible, .marken :focus-visible{ outline-color:var(--copper-light); }
+
+  /* --- Drucken -------------------------------------------------------
+     Beim Ausdruck ist alles da, nichts haengt in einer Einblendung. */
+  @media print{
+    .einblenden, .reveal, .staffel > *{ opacity:1 !important; transform:none !important; }
+    .site-header, .mobile-menu, .nach-oben, .fortschritt{ display:none !important; }
+  }
+
+  /* Fixrunde B-030: Die Grundschrift ist 17 px, mehrere Beschreibungen
+     standen aber auf .82rem bis .88rem — das sind 13 bis 15 px, weil rem
+     gegen die Browsergrundschrift von 16 px rechnet und nicht gegen die
+     17 px des Fliesstextes. Gemessen mit werkzeuge/schrift-pruefen.cjs
+     bei 390 px, nicht geschaetzt.
+
+     Der Block steht in der letzten Schicht. Ein erster Versuch in
+     komponenten.css aenderte fast nichts: die Seitenstile liegen in der
+     Schicht darueber und gewinnen unabhaengig von der Spezifitaet.
+
+     Echte Absaetze: mindestens 16 px, sonst die geerbte Groesse, wenn
+     sie groesser ist. max() statt eines festen Werts, damit grosse
+     Einleitungssaetze gross bleiben. Ausgenommen sind Beschriftungen:
+     Fussnoten unter Preisen, der Hinweis unter jedem Formular,
+     Vorzeilen, Rollenangaben, Wischhinweise, Groessenlisten und die
+     Aufzaehlung der Einrichtungen. Bildunterschriften, Kennzahlen und
+     Tabellenzellen bleiben ebenfalls kleiner — sie sind keine Absaetze. */
+  @media (max-width:760px){
+    main p:not(
+      .form-note, .hrt-ust, .preisleiste-fussnote, .shop-fussnote,
+      .video-hinweis, .tabellen-wisch, .sizes, .kicker, .person-rolle,
+      .hrt-geschult-liste, .chronik-satz, .ferien-banner-note
+    ){ font-size:max(1rem, 1em); }
+
+    .team-card ul,
+    .spaltenliste li,
+    .index-nutzen,
+    .service-card p,
+    .footer-brand p,
+    .shop-note{ font-size:1rem; }
+  }
+}

@@ -1,0 +1,146 @@
+/* ------------------------------------------------------------------
+   HRT-Seite. Die Marke im Kopfbereich und die Ringe zeichnet CSS,
+   hier steht nur, was ohne Skript nicht geht:
+   1. Der Kopfbereich folgt dem Zeiger.
+   2. Das Vertiefungsmodul klappt in der Karte auf.
+   3. Die Distanzringe reagieren auf Zeigen und Tastatur.
+   4. Der aktive Punkt in der Ankernavigation.
+   ------------------------------------------------------------------ */
+(function () {
+  var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- 0b. Der Kopfbereich folgt dem Zeiger ---
+     Eine einzige Bewegung, auf ein Element begrenzt und auf 6 Pixel
+     gedeckelt. Kein Handler pro Karte, kein Scroll-Listener. */
+  var kopf = document.querySelector('.hrt-hero');
+  var marke = document.querySelector('.hrt-hero-marke');
+  if (kopf && marke && !ruhig && !window.matchMedia('(hover: none)').matches) {
+    var laeuft = false, zx = 0, zy = 0;
+    kopf.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || laeuft) return;
+      laeuft = true;
+      requestAnimationFrame(function () {
+        laeuft = false;
+        var r = kopf.getBoundingClientRect();
+        zx = ((e.clientX - r.left) / r.width - .5) * 14;
+        zy = ((e.clientY - r.top) / r.height - .5) * 10;
+        marke.style.setProperty('--zx', zx.toFixed(1) + 'px');
+        marke.style.setProperty('--zy', zy.toFixed(1) + 'px');
+      });
+    });
+    kopf.addEventListener('pointerleave', function () {
+      marke.style.setProperty('--zx', '0px');
+      marke.style.setProperty('--zy', '0px');
+    });
+  }
+
+  /* --- 1. Vertiefungsmodul --- */
+  var dialog = document.getElementById('hrt-vertiefung-dialog');
+  if (dialog) {
+    var titelFeld = dialog.querySelector('[data-modul-titel]');
+    var zuletzt = null;
+    document.querySelectorAll('.hrt-vertiefen').forEach(function (knopf) {
+      knopf.addEventListener('click', function () {
+        var karte = knopf.closest('.hrt-modul');
+        var name = karte ? karte.querySelector('h3').childNodes[0].textContent.trim() : 'Modul';
+        if (titelFeld) titelFeld.textContent = name;
+        zuletzt = knopf;
+        if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+      });
+    });
+    dialog.querySelectorAll('[data-schliessen]').forEach(function (b) {
+      b.addEventListener('click', function () { dialog.close(); });
+    });
+    dialog.addEventListener('close', function () { if (zuletzt) zuletzt.focus(); });
+    /* Klick auf die Flaeche daneben schliesst */
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
+  /* --- 1a. Die Logo-Animation im Kopfbereich ---
+     Der Film traegt kein autoplay-Attribut. Wer reduzierte Bewegung
+     eingestellt hat, sieht nur das Standbild - und das zeigt bereits
+     das fertige Logo. Alle anderen bekommen den Film, sobald er
+     abspielbar ist. */
+  var film = document.querySelector('[data-film]');
+  if (film && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var ab = function () {
+      var v = film.play();
+      if (v && typeof v.catch === 'function') v.catch(function () {});
+    };
+    if (film.readyState >= 2) ab(); else film.addEventListener('loadeddata', ab, { once: true });
+  }
+
+  /* --- 1b. Die fuenf Distanzen ---
+     Zeigen, Tippen oder Tastatur hebt einen Ring hervor. Ohne Skript
+     bleibt die Liste vollstaendig lesbar, nur die Hervorhebung fehlt. */
+  var ringbild = document.querySelector('[data-ringbild]');
+  var zonen = document.querySelectorAll('.hrt-zone');
+  if (ringbild && zonen.length) {
+    var name = ringbild.querySelector('[data-zonenname]');
+    var ruhe = name ? name.textContent : '';
+    var setzen = function (nr) {
+      zonen.forEach(function (z) {
+        var an = z.dataset.zone === nr;
+        if (an) z.setAttribute('aria-current', 'true'); else z.removeAttribute('aria-current');
+      });
+      ringbild.querySelectorAll('[data-zone]').forEach(function (e) {
+        e.classList.toggle('ist-aktiv', e.dataset.zone === nr);
+      });
+      if (nr) ringbild.setAttribute('data-aktiv', nr); else ringbild.removeAttribute('data-aktiv');
+      if (name) {
+        var treffer = document.querySelector('.hrt-zone[data-zone="' + nr + '"] strong');
+        name.textContent = nr && treffer ? treffer.textContent : ruhe;
+      }
+    };
+    /* "fest" merkt sich die angeklickte Zone. Zeigen blendet nur
+       vorübergehend eine andere ein; danach kehrt die feste zurück. */
+    var fest = '';
+    zonen.forEach(function (z) {
+      z.addEventListener('mouseenter', function () { setzen(z.dataset.zone); });
+      z.addEventListener('focus', function () { setzen(z.dataset.zone); });
+      z.addEventListener('click', function () {
+        fest = fest === z.dataset.zone ? '' : z.dataset.zone;
+        setzen(fest || z.dataset.zone);
+      });
+    });
+    /* Auch im Bild selbst laesst sich zeigen und klicken: jede Zone
+       hat dort eine breite Trefferflaeche. Das ist eine Zugabe fuer
+       die Maus - mit der Tastatur fuehren die Knoepfe daneben. */
+    ringbild.querySelectorAll('.hrt-band').forEach(function (b) {
+      b.addEventListener('mouseenter', function () { setzen(b.dataset.zone); });
+      b.addEventListener('click', function () {
+        fest = fest === b.dataset.zone ? '' : b.dataset.zone;
+        setzen(fest || b.dataset.zone);
+      });
+    });
+    ringbild.addEventListener('mouseleave', function () { setzen(fest); });
+
+    var liste = zonen[0].closest('ol');
+    liste.addEventListener('mouseleave', function () { setzen(fest); });
+    liste.addEventListener('focusout', function (e) {
+      if (!liste.contains(e.relatedTarget)) setzen(fest);
+    });
+  }
+
+  /* --- 2. Aktiver Punkt in der Ankernavigation --- */
+  var punkte = document.querySelectorAll('.hrt-anker a[href^="#"]');
+  if (!punkte.length || !('IntersectionObserver' in window)) return;
+  var zuId = {};
+  punkte.forEach(function (a) { zuId[a.getAttribute('href').slice(1)] = a; });
+  var beobachter = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) {
+      var a = zuId[e.target.id];
+      if (!a) return;
+      if (e.isIntersecting) {
+        punkte.forEach(function (x) { x.classList.remove('aktiv'); });
+        a.classList.add('aktiv');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(zuId).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) beobachter.observe(el);
+  });
+})();

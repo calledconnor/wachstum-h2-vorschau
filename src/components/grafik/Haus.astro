@@ -1,0 +1,124 @@
+---
+/**
+ * Haus — das Gebaeude in der Fehmarnstrasse 16, zum Anfassen.
+ *
+ * Masterprompt Runde 16, P3, der starke Moment dieser Seite. Links das
+ * Modell, rechts die Liste der Raeume. Beim Scrollen faehrt das Haus
+ * auseinander und jeder vermietbare Raum leuchtet einmal auf — so
+ * beantwortet die Seite die Frage, die auf der alten nirgends stand:
+ * wo im Haus liegt welcher Raum.
+ *
+ * Was hier im HTML steht, ist die vollstaendige Fassung: die
+ * isometrische Zeichnung (zur Bauzeit gerechnet) und die Liste als
+ * Text. Die Echtzeitszene legt sich nur darueber, wenn der Browser sie
+ * tragen kann. Ohne JavaScript, ohne WebGL2, bei wenig Speicher, im
+ * Datensparmodus und bei reduzierter Bewegung bleibt es bei der
+ * Zeichnung — mit demselben Inhalt.
+ */
+import HausSchnitt from './HausSchnitt.astro';
+import type { Raum as SchnittRaum } from './HausSchnitt.astro';
+
+export interface HausRaum extends SchnittRaum {
+  etage: string;
+  flaeche_m2: number;
+  lage: { x: number; y: number; b: number; t: number };
+  /** Einstiegspreis, etwa „ab 39 €“. */
+  ab?: string;
+  /** Ziel des Verweises in der Liste. */
+  url?: string;
+}
+
+interface Props {
+  raeume: HausRaum[];
+  klasse?: string;
+}
+
+const { raeume, klasse = '' } = Astro.props;
+
+const ETAGENNAME: Record<string, string> = {
+  EG: 'Erdgeschoss',
+  OG: 'Obergeschoss',
+  DG: 'Dachgeschoss',
+};
+
+/* Dieselben Daten, die das Skript braucht — als JSON im Dokument,
+   damit nichts nachgeladen werden muss. */
+const daten = JSON.stringify(
+  raeume.map((r) => ({
+    id: r.id, name: r.name, etage: r.etage,
+    flaeche_m2: r.flaeche_m2, lage: r.lage,
+  })),
+);
+---
+
+<div class={['haus', klasse].filter(Boolean).join(' ')} data-haus data-raeume={daten}>
+  <div class="haus-buehne" data-haus-buehne>
+    <HausSchnitt raeume={raeume} kennung="haus-modell" klasse="haus-schnitt" />
+  </div>
+
+  <ol class="haus-liste">
+    {raeume.map((r) => (
+      <li class="haus-eintrag" data-raum-eintrag={r.id}>
+        <a class="haus-feld" href={r.url ?? `#${r.id}`}>
+          <span class="haus-etage">{ETAGENNAME[r.etage] ?? r.etage}</span>
+          <span class="haus-name">{r.name}</span>
+          <span class="haus-zahlen">
+            <span class="haus-flaeche">{String(r.flaeche_m2).replace('.', ',')} m²</span>
+            {r.ab && <span class="haus-ab">{r.ab}</span>}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  /* Die Szene wird nur geladen, wenn sie etwas bringt und das Geraet
+     sie tragen kann. Jede dieser Pruefungen hat einen Grund:
+       - kein WebGL2: es gaebe nichts zu rendern
+       - wenig Speicher: ein altes Geraet soll nicht einbrechen
+       - saveData: wer Daten spart, bekommt keine 150 KB Szene
+       - reduzierte Bewegung: die Szene IST die Bewegung
+     In allen Faellen bleibt die Zeichnung stehen, die ohnehin schon
+     da ist. Geladen wird erst nach dem ersten Bildaufbau.           */
+  const wurzel = document.querySelector<HTMLElement>('[data-haus]');
+  if (wurzel) {
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
+    const kannWebGL2 = (() => {
+      try {
+        return !!document.createElement('canvas').getContext('webgl2');
+      } catch {
+        return false;
+      }
+    })();
+    const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wenigSpeicher = typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4;
+    const sparsam = nav.connection?.saveData === true;
+
+    if (kannWebGL2 && !ruhig && !wenigSpeicher && !sparsam) {
+      const los = () => {
+        let raeume: unknown = [];
+        try {
+          raeume = JSON.parse(wurzel.dataset.raeume || '[]');
+        } catch {
+          return;
+        }
+        import('../../scripts/haus')
+          .then((m) => m.starteHaus(wurzel, raeume as never))
+          .catch(() => {
+            /* Faellt das Laden aus, bleibt die Zeichnung stehen.
+               Kein Hinweis, kein Platzhalter — es fehlt nichts. */
+          });
+      };
+      if ('requestIdleCallback' in window) {
+        (window as Window & { requestIdleCallback: (cb: () => void, o?: object) => void })
+          .requestIdleCallback(los, { timeout: 2500 });
+      } else {
+        window.setTimeout(los, 800);
+      }
+    }
+  }
+</script>

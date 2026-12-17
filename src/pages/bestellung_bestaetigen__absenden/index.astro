@@ -1,0 +1,42 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+
+const strukturdaten = [
+  "{\n \"@context\": \"https://schema.org\",\n \"@type\": \"BreadcrumbList\",\n \"itemListElement\": [\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 1,\n   \"name\": \"Home\",\n   \"item\": \"https://wachstum-hoch-zwei.de/\"\n  },\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 2,\n   \"name\": \"Bestellung bestätigen & absenden\",\n   \"item\": \"https://wachstum-hoch-zwei.de/bestellung_bestaetigen__absenden/\"\n  }\n ]\n}",
+];
+
+---
+<Grundlayout
+  titel={"Bestellung bestätigen & absenden · Wachstum²"}
+  beschreibung={"Der letzte Schritt Ihrer Bestellung im Wh2-Shop: Angaben prüfen, Zahlungsart bestätigen und die Bestellung verbindlich absenden."}
+  canonical={"https://wachstum-hoch-zwei.de/bestellung_bestaetigen__absenden/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+>
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
+
+<main id="inhalt" tabindex="-1">
+<header class="hero hero-legal">
+  <div class="wrap hero-inner">
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Bestellung bestätigen &amp; absenden</span></nav>
+    <span class="eyebrow">Shop-Infos</span>
+    <h1>Bestellung bestätigen &amp; absenden</h1>
+  </div>
+</header>
+  <section>
+    <div class="wrap">
+      <div class="legal-doc">
+<div role="alert">
+<ul>
+			<li>
+			<p>Deine Bestellung scheint keine Produkte zu enthalten. Bitte überprüfe deinen <a href="https://shop.wachstum-hoch-zwei.de/cart/">Warenkorb</a>.</p>		</li>
+	</ul>
+</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

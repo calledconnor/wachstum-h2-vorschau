@@ -1,0 +1,92 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+
+const strukturdaten = [
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Sozialkompetenz-Training\",\n      \"item\": \"https://wachstum-hoch-zwei.de/sozialkompetenz/\"\n    }\n  ]\n}",
+];
+
+---
+<Grundlayout
+  titel={"Sozialkompetenz-Training für Einrichtungen · Wachstum²"}
+  beschreibung={"Sozialkompetenz-Training für Einrichtungen der Jugend- und Eingliederungshilfe: Selbstbehauptung, Anti-Gewalt-Training, Mobbing-Workshop."}
+  canonical={"https://wachstum-hoch-zwei.de/sozialkompetenz/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+>
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
+  <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
+
+<main id="inhalt" tabindex="-1">
+<header class="hero hero-sub">
+  <div class="photo-loop single" aria-hidden="true">
+    <img src="/assets/bilder/kinder-ausgrenzung.webp" alt="" width="1600" height="1066" decoding="async" fetchpriority="high" srcset="/assets/bilder/kinder-ausgrenzung-480.webp 480w, /assets/bilder/kinder-ausgrenzung-800.webp 800w, /assets/bilder/kinder-ausgrenzung-1200.webp 1200w, /assets/bilder/kinder-ausgrenzung.webp 1600w" sizes="100vw">
+  </div>
+<div class="wrap hero-inner">
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Sozialkompetenz-Training</span></nav>
+    <span class="eyebrow">Für Einrichtungen</span>
+    <h1>Sozialkompetenz-Training</h1>
+    <p class="slogan">Für Einrichtungen der Jugend- und Eingliederungshilfe, mit Fokus auf der Selbstwertstärkung der Klient*innen.</p>
+  </div>
+</header>
+  <section>
+    <div class="wrap">
+      <article class="angebot reveal">
+        <div>
+          <span class="eyebrow">Sozialkompetenz-Training</span>
+          <h2>Ziele</h2>
+          <p>Das Sozialkompetenz-Training richtet sich an Einrichtungen der Jugend- und Eingliederungshilfe. Das Training ist situativ ausgerichtet und der Fokus des liegt in der Selbstwertstärkung der Klient*innen.</p>
+          <p>Durch eine positive Aufmerksamkeits-Fokussierung, Ressourcenaktivierung und einen Methodenmix aus Selbsterfahrungsübungen, dialogorientierten Interventionen und Rollenspielen wird das Selbstwirksamkeitsgefühl der Teilnehmenden gestärkt.</p>
+        </div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/kinder-ausgrenzung.webp" alt="Kinder in einer Gruppensituation" width="1600" height="1066" loading="lazy" decoding="async" srcset="/assets/bilder/kinder-ausgrenzung-480.webp 480w, /assets/bilder/kinder-ausgrenzung-800.webp 800w, /assets/bilder/kinder-ausgrenzung-1200.webp 1200w, /assets/bilder/kinder-ausgrenzung.webp 1600w" sizes="100vw"></div>
+      </article>
+
+      <h2 class="abstand-6">Die Trainings können mit unterschiedlichen Schwerpunkten gebucht werden</h2>
+      <div class="themen reveal abstand-4">
+        <article class="thema reveal">
+          <h3>Selbstbehauptung</h3>
+          <p>In den Selbstbehauptungskursen liegt der Fokus auf Übungen um eigene Grenzen zu setzen und dies in Rollenspielen und Praxisübungen zu trainieren.</p>
+        </article>
+        <article class="thema reveal">
+          <h3>Anti-Gewalt-Training</h3>
+          <p>Die Frage wie die Teilnehmenden ihre Wut ausleben können ohne anderen oder sich selbst zu schaden steht in den AGT-Kursen besonders im Fokus.</p>
+        </article>
+        <article class="thema reveal">
+          <h3>Mobbing-Workshop</h3>
+          <p>In der Mobbingprävention steht die Sensibilisierung für die verschiedenen Formen von Gewalt im Vordergrund.</p>
+        </article>
+      </div>
+
+      <div class="reveal abstand-5 breite-78ch">
+        <p>Im Zentrum aller Trainings steht der Umgang mit (schwierigen) Gefühlen, als elemantare Säule der Wh2-Gewaltprävention.</p>
+        <p class="hinweis">Die Sozialen Kompetenz-Trainings beinhalten jeweils <strong>5 Module zu je 90 Minuten</strong> als Basiskurs und weitere <strong>5 Module</strong> als optionaler Aufbaukurs.</p>
+        <p class="abstand-3">Das jeweilige Konzept für Ihren Fachbereich erhalten Sie auf Anfrage unter <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a></p>
+      </div>
+
+      <div class="referenzen reveal abstand-6">
+        <figure class="referenz reveal">
+          <blockquote>„Henrik hat eine inklusive und unterstützende Lernumgebung erzeugt. Vielen Dank für dein Engagement und die Flexibilität dich an die Bedürfnisse der TN anzupassen."</blockquote>
+          <figcaption><b>Sabine Bsdurrek</b>Fachkraft im Berufsbildungsbereich, Rendsburger Werkstätten — zum Wh2-Sozialkompetenz-Training</figcaption>
+        </figure>
+      </div>
+
+      <p class="reveal abstand-5">
+        <a class="btn btn-primary" href="mailto:info@wachstum-h2.de?subject=Konzept%20Sozialkompetenz-Training">Konzept anfragen <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        <!-- OFFEN: Live gibt es einen Button "Download Konzept" mit PDF. Die Datei liegt nicht vor. Siehe OFFEN.md A-11. -->
+      </p>
+    </div>
+  </section>
+  <section class="sec-nur-unten">
+    <div class="wrap">
+      <div class="bilderband bilderband--breit reveal bild-auf">
+        <figure><img src="/assets/bilder/gewaltpraevention-gruppe.webp" alt="Gruppenarbeit im Sozialkompetenz-Training" width="1600" height="1082" loading="lazy" decoding="async" srcset="/assets/bilder/gewaltpraevention-gruppe-480.webp 480w, /assets/bilder/gewaltpraevention-gruppe-800.webp 800w, /assets/bilder/gewaltpraevention-gruppe-1200.webp 1200w, /assets/bilder/gewaltpraevention-gruppe.webp 1600w" sizes="(max-width: 820px) 342px, 1136px"></figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+</Grundlayout>

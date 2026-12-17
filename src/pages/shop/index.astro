@@ -1,0 +1,490 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import Index from '../../components/grafik/Index.astro';
+import Kennzeile from '../../components/grafik/Kennzeile.astro';
+import fakten from '../../data/fakten.json';
+import shop from '../../data/shop.json';
+
+/* Die beiden Artikel ohne Produktfoto stehen nicht mehr als Karte mit
+   grauer Flaeche „Produktfoto folgt" im Raster (Verbot 3.11), sondern
+   als Zeilen. Fehlt ein Bild, fehlt eine Zeile nichts. */
+const ohneFoto = [
+  {
+    titel: 'Becher WACHSTUM-DEFENCE',
+    angabe: '9,60 €',
+    url: 'https://shop.wachstum-hoch-zwei.de/product/becher-wachstum-defence/',
+  },
+  {
+    titel: 'Schlüsselband Wachstum',
+    angabe: '9,00 €',
+    url: 'https://shop.wachstum-hoch-zwei.de/product/schluesselband-wachstum/',
+  },
+];
+
+const versand = fakten.werte.versand;
+
+/* Angekuendigt, aber noch nicht bestellbar. Die Preise stehen in
+   shop.json unter `preis_entwurf` — eine Quelle, kein zweiter Stand. */
+const GRUPPENNAME: Record<string, string> = {
+  schutz: 'Schutzausrüstung',
+  geraete: 'Trainingsgeräte',
+  selbstschutz: 'Selbstschutz für den Alltag',
+};
+const nurPersoenlich = new Set(shop.versand.nur_uebergabe.map((n) => n.toLowerCase()));
+const angekuendigt = ['schutz', 'geraete', 'selbstschutz'].map((g) => ({
+  name: GRUPPENNAME[g],
+  stuecke: shop.ausruestung
+    .filter((a) => !a.bestellbar && a.gruppe === g)
+    .map((a) => ({
+      name: a.name,
+      preis: a.preis_entwurf,
+      nurImTraining: [...nurPersoenlich].some((n) => a.name.toLowerCase().includes(n)),
+    })),
+})).filter((g) => g.stuecke.length > 0);
+
+const strukturdaten = [
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Shop\",\n      \"item\": \"https://wachstum-hoch-zwei.de/shop/\"\n    }\n  ]\n}",
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ItemList\",\n  \"name\": \"Artikel im Wh2-Shop\",\n  \"itemListOrder\": \"https://schema.org/ItemListUnordered\",\n  \"numberOfItems\": 18,\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Hoodie „DEFENCE“ Grau\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/hoodie-defence-grau/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Hoodie „DEFENCE“ Kids Grau\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/hoodie-defence-kids-grau/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"Zipper-Hoodie „DEFENCE“ Grau\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/zipper-hoodie-defence-grau/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 4,\n      \"name\": \"Result-Steppweste recycelt\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/result-steppweste-recycelt/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 5,\n      \"name\": \"T-Shirt „DEFENCE“ – Erwachsene blau\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-blau/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 6,\n      \"name\": \"T-Shirt „DEFENCE“ – Erwachsene schwarz\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-schwarz/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 7,\n      \"name\": \"T-Shirt „DEFENCE“ – Erwachsene weiß\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-weiss/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 8,\n      \"name\": \"T-Shirt „Techniker“ – Erwachsene Weinrot\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-techniker-erwachsene-weinrot/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 9,\n      \"name\": \"T-Shirt „DEFENCE“ Kids weiß (Schülergrad 1-4)\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-weiss-schuelergrad-1-4/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 10,\n      \"name\": \"T-Shirt „DEFENCE“ Kids blau (Schülergrad 5-8)\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-blau-schuelergrad-5-8/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 11,\n      \"name\": \"T-Shirt „DEFENCE“ Kids Schwarz (Schülergrad 9-10)\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-schwarz-schuelergrad-9-10/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 12,\n      \"name\": \"T-Shirt „Glück gestalten“ Kids Schwarz\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-glueck-gestalten-kids-schwarz/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 13,\n      \"name\": \"Trainingshose mit Bündchen\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/trainingshose-mit-buendchen/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 14,\n      \"name\": \"Trainingshose ohne Bündchen\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/trainingshose-ohne-buendchen/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 15,\n      \"name\": \"WH²-Sport Shorts „DEFENCE“\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/wh%c2%b2-sport-shorts-defence/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 16,\n      \"name\": \"Wh2-Faustschoner (Lat Sao)\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/wh2-faustschoner-lat-sao/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 17,\n      \"name\": \"Becher WACHSTUM-DEFENCE\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/becher-wachstum-defence/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 18,\n      \"name\": \"Schlüsselband Wachstum\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/schluesselband-wachstum/\"\n    }\n  ]\n}",
+];
+
+---
+<Grundlayout
+  titel={"Shop · Bekleidung und Ausrüstung · Wachstum² Büdelsdorf"}
+  beschreibung={"Bekleidung, Schutzausrüstung und Starterpakete von Wachstum² aus Büdelsdorf: Hoodies, Shirts nach Schülergrad, Trainingshosen und Zubehör im Defence-Design."}
+  canonical={"https://wachstum-hoch-zwei.de/shop/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}, {"src": "/js/shop.js", "defer": true}]}
+  sprite={["i-arrow", "i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+>
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
+  <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
+  <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[2]} />
+
+<main id="inhalt" tabindex="-1">
+<header class="hero hero-sub">
+  <div class="photo-loop single" aria-hidden="true">
+    <img src="/assets/bilder/defence-training-echt.webp" alt="" width="709" height="531" decoding="async" fetchpriority="high">
+  </div>
+  <div class="wrap hero-inner">
+    <nav class="breadcrumb" aria-label="Sie sind hier">
+      <a href="/">Start</a>
+      <Glyphe art="pfeil" klasse="brot-pfeil" />
+      <span aria-current="page">Shop</span>
+    </nav>
+    <span class="eyebrow">Ausrüstung</span>
+    <h1>Wh2-Shop</h1>
+    <p class="slogan">Bekleidung, Ausrüstung und Starterpakete für dein Training –
+      vom ersten Shirt bis zum Schutzzeug.</p>
+  </div>
+</header>
+<section class="shop-ueberblick">
+  <div class="wrap">
+    <p class="shop-lead">Du bist hier im Schaufenster. Größe aussuchen, bestellen
+      und bezahlen läuft danach in unserem Shop. Wenn du bei uns trainierst,
+      bekommst du deine Sachen ohne Versandkosten im Training.</p>
+    <Kennzeile
+      werte={fakten.kennzeilen.shop}
+      beschriftung="Der Shop in Zahlen"
+      klasse="shop-kennzeile"
+    />
+    <p class="shop-sprung"><a href="#lieferung">Versand, Übergabe und Waschtipps</a></p>
+  </div>
+</section>
+<nav class="shop-catnav" aria-label="Shop-Bereiche">
+    <div class="wrap">
+      <ul>
+        <li><a href="#starterpakete">Starterpakete</a></li>
+        <li><a href="#bekleidung">Bekleidung</a></li>
+        <li><a href="#ausruestung">Ausrüstung</a></li>
+        <li><a href="#freizeit">Freizeit</a></li>
+        <li><a href="#lieferung">Versand</a></li>
+      </ul>
+    </div>
+  </nav>
+<section id="starterpakete" class="shop-sec">
+    <div class="wrap">
+      <div class="kopf kopf--breit">
+        <p class="kicker">Für den Anfang</p>
+        <h2>Starterpakete</h2>
+        <p>Du fängst neu an und willst nicht einzeln zusammensuchen?
+          Wir stellen dir das Paket zusammen – sag uns deine Größen.</p>
+      </div>
+      <div class="shop-compare">
+        <h3>Die Pakete im Vergleich</h3>
+        <p class="tabellen-wisch">Seitlich wischen, um alle Spalten zu sehen.</p>
+        <section class="scroll" tabindex="0" aria-label="Starterpakete im Vergleich, Tabelle waagerecht scrollen">
+          <table>
+            <thead><tr><th scope="col"><span class="vh">Inhalt</span></th><th scope="col">Kleines</th><th scope="col">Mittleres</th><th scope="col">Großes</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">T-Shirt mit WH²-Logo</th><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td></tr>
+            <tr><th scope="row">Broschüre: Schülergrade &amp; Regeln</th><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td></tr>
+            <tr><th scope="row">Mitgliedsausweis / WH²-Pass</th><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td></tr>
+            <tr><th scope="row">Faustschoner</th><td><Glyphe art="ring" text="nicht enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td></tr>
+            <tr><th scope="row">WH²-Hose (mit oder ohne Bündchen)</th><td><Glyphe art="ring" text="nicht enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" text="nicht enthalten" klasse="shop-ring" /></td><td><Glyphe art="ring" gefuellt={true} text="enthalten" klasse="shop-ring" /></td></tr>
+            <tr class="row-price"><th scope="row">Preis</th><td>29,00 €</td><td>41,00 €</td><td>72,99 €</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+      <p class="shop-knopf">
+        <a class="btn btn-primary" href="/kontakt/?thema=starterpaket">Paket anfragen <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+      </p>
+      <p class="shop-fussnote">Die Pakete stehen noch nicht im Shop. Preise und Inhalte
+        stammen aus unserer Planung und können sich ändern – deshalb läuft die
+        Bestellung bis auf Weiteres über das Kontaktformular.</p>
+    </div>
+  </section>
+<section id="bekleidung" class="shop-sec auf-soft">
+    <div class="wrap">
+      <div class="kopf kopf--breit">
+        <p class="kicker">Für das Training</p>
+        <h2>Bekleidung</h2>
+        <p>Shirts nach Schülergrad, Trainingshosen, Hoodies und Westen –
+          alles mit dem Defence-Motiv.</p>
+      </div>
+      <div class="shop-filter" role="group" aria-label="Produkte filtern">
+        <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
+        <button type="button" data-filter="tshirts" aria-pressed="false">T-Shirts</button>
+        <button type="button" data-filter="hoodies" aria-pressed="false">Hoodies &amp; Westen</button>
+        <button type="button" data-filter="hosen" aria-pressed="false">Hosen &amp; Shorts</button>
+        <button type="button" data-filter="kids" aria-pressed="false">Kids</button>
+      </div>
+      <div class="shop-grade" role="group" aria-label="Kids-Shirt nach Schülergrad finden">
+        <p>Welches Kids-Shirt gehört zu welchem Schülergrad?</p>
+        <div class="shop-filter shop-filter--eng">
+          <button type="button" data-grad="1-4" aria-pressed="false">Grad 1–4</button>
+          <button type="button" data-grad="5-8" aria-pressed="false">Grad 5–8</button>
+          <button type="button" data-grad="9-10" aria-pressed="false">Grad 9–10</button>
+        </div>
+      </div>
+      <ul class="shop-products" id="grid-bekleidung">
+        <li data-filter="hoodies">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/hoodie-defence-grau-400.avif 400w, /assets/shop-fotos/hoodie-defence-grau-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/hoodie-defence-grau-400.webp 400w, /assets/shop-fotos/hoodie-defence-grau-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/hoodie-defence-grau-800.webp" alt="Hoodie „DEFENCE“ Grau" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/hoodie-defence-grau/">Hoodie „DEFENCE“ Grau</a></h3>
+              <p class="preis preis--klein"><strong>45,00 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: S, M, L, XL, XXL, 3XL</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/hoodie-defence-grau/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="hoodies kids">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/hoodie-defence-kids-grau-400.avif 400w, /assets/shop-fotos/hoodie-defence-kids-grau-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/hoodie-defence-kids-grau-400.webp 400w, /assets/shop-fotos/hoodie-defence-kids-grau-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/hoodie-defence-kids-grau-800.webp" alt="Hoodie „DEFENCE“ Kids Grau" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/hoodie-defence-kids-grau/">Hoodie „DEFENCE“ Kids Grau</a></h3>
+              <p class="preis preis--klein"><strong>35,00 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: XS (98/104), S (110/116), M (122/128), L (134/140), XL (146/152), XXL (158/164)</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/hoodie-defence-kids-grau/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="hoodies">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/zipper-hoodie-defence-grau-400.avif 400w, /assets/shop-fotos/zipper-hoodie-defence-grau-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/zipper-hoodie-defence-grau-400.webp 400w, /assets/shop-fotos/zipper-hoodie-defence-grau-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/zipper-hoodie-defence-grau-800.webp" alt="Zipper-Hoodie „DEFENCE“ Grau" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/zipper-hoodie-defence-grau/">Zipper-Hoodie „DEFENCE“ Grau</a></h3>
+              <p class="preis preis--klein"><strong>59,00 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: S, M, L, XL, XXL, 3XL</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/zipper-hoodie-defence-grau/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="hoodies">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/result-steppweste-recycelt-400.avif 400w, /assets/shop-fotos/result-steppweste-recycelt-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/result-steppweste-recycelt-400.webp 400w, /assets/shop-fotos/result-steppweste-recycelt-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/result-steppweste-recycelt-800.webp" alt="Result-Steppweste recycelt" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/result-steppweste-recycelt/">Result-Steppweste recycelt</a></h3>
+              <p class="preis preis--klein"><strong>69,00 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: XS, S, M, L, XL, XXL, 3XL</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/result-steppweste-recycelt/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="tshirts">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/t-shirt-defence-erwachsene-blau-400.avif 400w, /assets/shop-fotos/t-shirt-defence-erwachsene-blau-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/t-shirt-defence-erwachsene-blau-400.webp 400w, /assets/shop-fotos/t-shirt-defence-erwachsene-blau-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/t-shirt-defence-erwachsene-blau-800.webp" alt="T-Shirt „DEFENCE“ – Erwachsene blau" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-blau/">T-Shirt „DEFENCE“ – Erwachsene blau</a></h3>
+              <p class="preis preis--klein"><strong>25,00 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: S, M, L, XL, XXL, 3XL</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-blau/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="tshirts">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/t-shirt-defence-erwachsene-schwarz-400.avif 400w, /assets/shop-fotos/t-shirt-defence-erwachsene-schwarz-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/t-shirt-defence-erwachsene-schwarz-400.webp 400w, /assets/shop-fotos/t-shirt-defence-erwachsene-schwarz-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/t-shirt-defence-erwachsene-schwarz-800.webp" alt="T-Shirt „DEFENCE“ – Erwachsene schwarz" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-schwarz/">T-Shirt „DEFENCE“ – Erwachsene schwarz</a></h3>
+              <p class="preis preis--klein"><strong>25,00 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: S, M, L, XL, XXL, 3XL</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-schwarz/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="tshirts">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/t-shirt-defence-erwachsene-weiss-400.avif 400w, /assets/shop-fotos/t-shirt-defence-erwachsene-weiss-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/t-shirt-defence-erwachsene-weiss-400.webp 400w, /assets/shop-fotos/t-shirt-defence-erwachsene-weiss-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/t-shirt-defence-erwachsene-weiss-800.webp" alt="T-Shirt „DEFENCE“ – Erwachsene weiß" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-weiss/">T-Shirt „DEFENCE“ – Erwachsene weiß</a></h3>
+              <p class="preis preis--klein"><strong>25,00 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: S, M, L, XL, XXL, 3XL</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-weiss/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="tshirts">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/t-shirt-techniker-erwachsene-weinrot-400.avif 400w, /assets/shop-fotos/t-shirt-techniker-erwachsene-weinrot-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/t-shirt-techniker-erwachsene-weinrot-400.webp 400w, /assets/shop-fotos/t-shirt-techniker-erwachsene-weinrot-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/t-shirt-techniker-erwachsene-weinrot-800.webp" alt="T-Shirt „Techniker“ – Erwachsene Weinrot" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-techniker-erwachsene-weinrot/">T-Shirt „Techniker“ – Erwachsene Weinrot</a></h3>
+              <p class="preis preis--klein"><strong>25,00 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: S, M, L, XL, XXL, 3XL</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-techniker-erwachsene-weinrot/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="tshirts kids" data-grad="1-4">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/t-shirt-defence-kids-weiss-schuelergrad-1-4-400.avif 400w, /assets/shop-fotos/t-shirt-defence-kids-weiss-schuelergrad-1-4-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/t-shirt-defence-kids-weiss-schuelergrad-1-4-400.webp 400w, /assets/shop-fotos/t-shirt-defence-kids-weiss-schuelergrad-1-4-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/t-shirt-defence-kids-weiss-schuelergrad-1-4-800.webp" alt="T-Shirt „DEFENCE“ Kids weiß (Schülergrad 1-4)" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-weiss-schuelergrad-1-4/">T-Shirt „DEFENCE“ Kids weiß (Schülergrad 1-4)</a></h3>
+              <p class="preis preis--klein"><strong>19,00 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: 98, 104, 110, 116, 122, 128, 134, 140, 146, 152, 164</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-weiss-schuelergrad-1-4/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="tshirts kids" data-grad="5-8">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/t-shirt-defence-kids-blau-schuelergrad-5-8-400.avif 400w, /assets/shop-fotos/t-shirt-defence-kids-blau-schuelergrad-5-8-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/t-shirt-defence-kids-blau-schuelergrad-5-8-400.webp 400w, /assets/shop-fotos/t-shirt-defence-kids-blau-schuelergrad-5-8-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/t-shirt-defence-kids-blau-schuelergrad-5-8-800.webp" alt="T-Shirt „DEFENCE“ Kids blau (Schülergrad 5-8)" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-blau-schuelergrad-5-8/">T-Shirt „DEFENCE“ Kids blau (Schülergrad 5-8)</a></h3>
+              <p class="preis preis--klein"><strong>19,00 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: 90, 104, 116, 128, 140, 152</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-blau-schuelergrad-5-8/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="tshirts kids" data-grad="9-10">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/t-shirt-defence-kids-schwarz-schuelergrad-9-10-400.avif 400w, /assets/shop-fotos/t-shirt-defence-kids-schwarz-schuelergrad-9-10-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/t-shirt-defence-kids-schwarz-schuelergrad-9-10-400.webp 400w, /assets/shop-fotos/t-shirt-defence-kids-schwarz-schuelergrad-9-10-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/t-shirt-defence-kids-schwarz-schuelergrad-9-10-800.webp" alt="T-Shirt „DEFENCE“ Kids Schwarz (Schülergrad 9-10)" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-schwarz-schuelergrad-9-10/">T-Shirt „DEFENCE“ Kids Schwarz (Schülergrad 9-10)</a></h3>
+              <p class="preis preis--klein"><strong>19,00 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: 90, 104, 116, 128, 140, 152</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-schwarz-schuelergrad-9-10/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="tshirts kids">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/t-shirt-glueck-gestalten-kids-schwarz-400.avif 400w, /assets/shop-fotos/t-shirt-glueck-gestalten-kids-schwarz-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/t-shirt-glueck-gestalten-kids-schwarz-400.webp 400w, /assets/shop-fotos/t-shirt-glueck-gestalten-kids-schwarz-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/t-shirt-glueck-gestalten-kids-schwarz-800.webp" alt="T-Shirt „Glück gestalten“ Kids Schwarz" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-glueck-gestalten-kids-schwarz/">T-Shirt „Glück gestalten“ Kids Schwarz</a></h3>
+              <p class="preis preis--klein"><strong>18,50 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: 90, 104, 116, 128, 140, 152</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/t-shirt-glueck-gestalten-kids-schwarz/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="hosen">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/trainingshose-mit-buendchen-400.avif 400w, /assets/shop-fotos/trainingshose-mit-buendchen-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/trainingshose-mit-buendchen-400.webp 400w, /assets/shop-fotos/trainingshose-mit-buendchen-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/trainingshose-mit-buendchen-800.webp" alt="Trainingshose mit Bündchen" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/trainingshose-mit-buendchen/">Trainingshose mit Bündchen</a></h3>
+              <p class="preis preis--klein"><strong>31,99 € – 32,99 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/trainingshose-mit-buendchen/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="hosen">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/trainingshose-ohne-buendchen-400.avif 400w, /assets/shop-fotos/trainingshose-ohne-buendchen-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/trainingshose-ohne-buendchen-400.webp 400w, /assets/shop-fotos/trainingshose-ohne-buendchen-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/trainingshose-ohne-buendchen-800.webp" alt="Trainingshose ohne Bündchen" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/trainingshose-ohne-buendchen/">Trainingshose ohne Bündchen</a></h3>
+              <p class="preis preis--klein"><strong>31,99 € – 32,99 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/trainingshose-ohne-buendchen/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+        <li data-filter="hosen">
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/wh2-sport-shorts-defence-400.avif 400w, /assets/shop-fotos/wh2-sport-shorts-defence-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/wh2-sport-shorts-defence-400.webp 400w, /assets/shop-fotos/wh2-sport-shorts-defence-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/wh2-sport-shorts-defence-800.webp" alt="WH²-Sport Shorts „DEFENCE“" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/wh%c2%b2-sport-shorts-defence/">WH²-Sport Shorts „DEFENCE“</a></h3>
+              <p class="preis preis--klein"><strong>24,99 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: XS, S, M, L, XL, XXL, 3XL</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/wh%c2%b2-sport-shorts-defence/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <p class="shop-fussnote" data-empty hidden>Zu dieser Auswahl haben wir nichts.
+        <button type="button" class="btn btn-ghost btn-sm" data-filter-reset>Filter zurücksetzen</button></p>
+    </div>
+  </section>
+<section id="ausruestung" class="shop-sec">
+    <div class="wrap">
+      <div class="kopf kopf--breit">
+        <p class="kicker">Für die Hände, die Schienbeine, den Alltag</p>
+        <h2>Ausrüstung und Selbstschutz</h2>
+        <p>Schutzausrüstung, Trainingsgeräte und Dinge für den Alltag –
+          so, wie wir sie im Training benutzen.</p>
+      </div>
+      <ul class="shop-products">
+        <li>
+          <article class="shop-card">
+            <div class="thumb"><picture><source type="image/avif" srcset="/assets/shop-fotos/wh2-faustschoner-lat-sao-400.avif 400w, /assets/shop-fotos/wh2-faustschoner-lat-sao-800.avif 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><source type="image/webp" srcset="/assets/shop-fotos/wh2-faustschoner-lat-sao-400.webp 400w, /assets/shop-fotos/wh2-faustschoner-lat-sao-800.webp 800w" sizes="(max-width:720px) 44vw, (max-width:1024px) 30vw, 280px"><img src="/assets/shop-fotos/wh2-faustschoner-lat-sao-800.webp" alt="Wh2-Faustschoner (Lat Sao)" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+            <div class="body">
+              <h3><a href="https://shop.wachstum-hoch-zwei.de/product/wh2-faustschoner-lat-sao/">Wh2-Faustschoner (Lat Sao)</a></h3>
+              <p class="preis preis--klein"><strong>11,99 €</strong>
+                <span class="ust">inkl. MwSt., zzgl. <a href="/versand__lieferung/">Versand</a></span></p>
+              <p class="sizes">Größen: Junior, S-M, L-XL</p>
+              <a class="btn btn-outline btn-sm" href="https://shop.wachstum-hoch-zwei.de/product/wh2-faustschoner-lat-sao/">Größe wählen</a>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <div class="shop-weitere">
+        <h3>Weitere Artikel</h3>
+        <p>Von diesen beiden gibt es noch kein Foto. Bestellen kannst du sie
+          trotzdem.</p>
+        <Index
+          zeilen={ohneFoto}
+          beschriftung="Artikel ohne Produktfoto"
+          klasse="shop-weitere-liste"
+        />
+      </div>
+      <div class="shop-angekuendigt">
+        <h3>Angekündigt, noch nicht bestellbar</h3>
+        <p>Diese Sachen nutzen wir im Training. Im Shop liegen sie noch nicht –
+          die Preise stammen aus unserer Planung. Frag uns danach, wir sagen dir,
+          was gerade da ist.</p>
+        {angekuendigt.map((g) => (
+          <div class="shop-ankuendigung">
+            <h4>{g.name}</h4>
+            <dl class="shop-ankuendigung-liste">
+              {g.stuecke.map((st) => (
+                <>
+                  <dt>{st.name}{st.nurImTraining && (
+                    <span class="shop-nur-training">nur persönlich im Training, kein Versand</span>
+                  )}</dt>
+                  <dd>{st.preis}</dd>
+                </>
+              ))}
+            </dl>
+          </div>
+        ))}
+        <a class="btn btn-outline btn-sm" href="/kontakt/?thema=ausruestung">Nach einem Artikel fragen</a>
+      </div>
+      <div class="shop-compare shop-grade-tabelle">
+        <h3>Was brauche ich für meinen Schülergrad?</h3>
+        <p class="tabellen-wisch">Seitlich wischen, um alle Spalten zu sehen.</p>
+        <section class="scroll" tabindex="0" aria-label="Ausstattung nach Schülergrad, Tabelle waagerecht scrollen">
+          <table>
+            <thead><tr><th scope="col">Schülergrad</th><th scope="col">Grundausstattung</th><th scope="col">Dazu</th></tr></thead>
+            <tbody>
+          <tr><th scope="row">Grad 1–4</th><td>Hoodie, Trainingshose, Sport Shorts</td><td>–</td></tr>
+          <tr><th scope="row">Grad 5–8</th><td>Hoodie, Trainingshose, Sport Shorts</td><td>Faustschoner</td></tr>
+          <tr><th scope="row">Grad 9–10</th><td>Hoodie, Trainingshose, Sport Shorts</td><td>Faustschoner, Schienbeinschoner, Safety-Stock</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </section>
+<section id="freizeit" class="shop-sec auf-soft">
+    <div class="wrap">
+      <div class="kopf kopf--breit">
+        <p class="kicker">Für draußen</p>
+        <h2>W²-Freizeitlinie</h2>
+        <p>Unsere Linie für den Alltag: ruhig, zeitlos, ohne großes Motiv.</p>
+      </div>
+      <div class="split split--5-7">
+        <figure class="shop-freizeit-bild"><picture><source type="image/avif" srcset="/assets/shop-fotos/w2-polo-model-400.avif 400w, /assets/shop-fotos/w2-polo-model-800.avif 800w" sizes="(max-width:860px) 92vw, 460px"><source type="image/webp" srcset="/assets/shop-fotos/w2-polo-model-400.webp 400w, /assets/shop-fotos/w2-polo-model-800.webp 800w" sizes="(max-width:860px) 92vw, 460px"><img src="/assets/shop-fotos/w2-polo-model-800.webp" alt="Polo-Shirt W² in Schwarz, getragen" width="800" height="800" loading="lazy" decoding="async"></picture></figure>
+        <div>
+          <h3>Polo-Shirt W² Schwarz</h3>
+          <p class="shop-status">Bald erhältlich</p>
+          <p>Das Polo ist entworfen, aber noch nicht produziert. Es gibt weder
+            Preis noch Liefertermin. Wenn du es haben willst, schreib uns –
+            wir melden uns, sobald es da ist.</p>
+          <a class="btn btn-outline btn-sm" href="/kontakt/?thema=polo">Vormerken lassen</a>
+        </div>
+      </div>
+      <ul class="index index--eng shop-akademie">
+        <li><a class="index-zeile" href="/kontakt/?thema=akademie">
+          <p class="index-titel">Online-Akademie – im Aufbau</p>
+          <p class="index-nutzen">Kurse zum Nachlernen zwischen den Trainings. Sag uns Bescheid, wenn du dabei sein willst.</p>
+          <Glyphe art="pfeil" klasse="index-pfeil" />
+        </a></li>
+      </ul>
+    </div>
+  </section>
+<section id="lieferung" class="shop-sec">
+    <div class="wrap">
+      <div class="kopf kopf--breit">
+        <p class="kicker">Bevor du bestellst</p>
+        <h2>Versand, Übergabe und Pflege</h2>
+      </div>
+      <dl class="shop-liefer">
+        <dt>{versand.wert}</dt>
+        <dd>Versandkosten {shop.versand.gebiet}.</dd>
+        <dt>Kostenfrei</dt>
+        <dd>{shop.versand.uebergabe}</dd>
+        <dt>Nur persönlich</dt>
+        <dd>{shop.versand.nur_uebergabe.join(' und ')} geben wir ausschließlich im
+          Training heraus, nicht per Versand.</dd>
+        <dt>{fakten.werte.lieferzeit.wert}</dt>
+        <dd>Lieferzeit, wenn am Artikel nichts anderes steht.</dd>
+      </dl>
+      <p class="shop-sprung"><a href="/versand__lieferung/">Alle Angaben zu Versand und Lieferung</a></p>
+      <details class="shop-wasch">
+        <summary>Waschtipps für bedruckte Kleidung</summary>
+        <div class="shop-wasch-inhalt">
+          <p>Unsere (nicht ganz ernste) Waschanleitung für bedruckte Kleidung. Damit dein Lieblingsteil lange schön bleibt, gibt’s hier ein paar Regeln – und ja, die lohnen sich wirklich:</p>
+          <ul class="wash-list">
+          <li><strong>Dreh mich um!</strong><p>Bitte immer auf links waschen – sonst fühlt sich der Druck wie in der Waschmaschine auf dem Rummelplatz.</p></li>
+          <li><strong>Cool bleiben</strong><p>Wasch mich bei maximal 30 °C. Ich mag’s frisch und kühl – Sauna ist eher nichts für mich.</p></li>
+          <li><strong>Sanft, bitte!</strong><p>Kein aggressives Waschmittel mit Bleichzeug. Color- oder Feinwaschmittel sind mein Wellnessprogramm.</p></li>
+          <li><strong>Trocknen wie ein Star</strong><p>Trockner? Nein danke – ich steh mehr auf Frischluft. Am liebsten flattere ich draußen im Wind (oder hänge brav auf der Leine).</p></li>
+          <li><strong>Bügeln mit Köpfchen</strong><p>Wenn schon bügeln, dann bitte von links. Und bitte, bitte – nicht auf meinem Druck rumbügeln. Ich bin ein Motiv, kein Bügelbrett.</p></li>
+          <li><strong>Extra-Tipp</strong><p>Nicht knicken, nicht quetschen, nicht verdrehen – ich bin schließlich ein Kunstwerk!</p></li>
+          </ul>
+          <p class="shop-wasch-schluss">So bleibt dein Teil lange hübsch, und du hast Freude statt Falten im Shirt.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+<section class="cta-band">
+    <div class="wrap">
+      <h2>Erst trainieren, dann einkleiden</h2>
+      <p>Das Probetraining ist kostenlos. Danach weißt du, welche Größe du brauchst.</p>
+      <a class="btn btn-primary" href="/kontakt/?thema=probetraining">Probetraining anfragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

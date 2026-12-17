@@ -1,0 +1,85 @@
+---
+/**
+ * Glyphe — die einzigen fuenf Zeichen, die als Grafik erlaubt sind.
+ *
+ * Masterprompt Runde 16, Verbot 3.3: Haken, Pfeile, Sterne, Punkte und
+ * Pfeilspitzen duerfen nicht als Schriftzeichen (✓ ✔ ✗ ★ → » •) im Text
+ * stehen. Wo ein solches Zeichen gebraucht wird, kommt es von hier: als
+ * SVG, gezeichnet mit der Linienstaerke der Schrift drumherum, in
+ * currentColor.
+ *
+ * Mehr als diese fuenf gibt es nicht. Wer ein sechstes braucht, braucht
+ * in Wahrheit ein Wort.
+ *
+ * Standardmaessig ist die Glyphe aria-hidden: sie steht neben einem
+ * Wort, das schon alles sagt. Steht sie allein — etwa in einer Tabelle
+ * fuer "enthalten" / "nicht enthalten" —, bekommt sie mit `text` eine
+ * Beschriftung, die nur vorgelesen wird.
+ */
+interface Props {
+  /** pfeil | plus | haken | ring | kreuz */
+  art: 'pfeil' | 'plus' | 'haken' | 'ring' | 'kreuz';
+  /** Nur bei art="ring": gefuellt heisst "ja, enthalten". */
+  gefuellt?: boolean;
+  /** Dreht den Pfeil: rechts (Vorgabe), oben, unten, links. */
+  richtung?: 'rechts' | 'oben' | 'unten' | 'links';
+  /** Beschriftung fuer Vorlesegeraete, wenn die Glyphe allein steht. */
+  text?: string;
+  /** Zusaetzliche Klasse, etwa fuer die Groesse. */
+  klasse?: string;
+}
+
+const { art, gefuellt = false, richtung = 'rechts', text, klasse = '' } = Astro.props;
+
+const klassen = [
+  'glyphe',
+  `glyphe--${art}`,
+  art === 'pfeil' && richtung !== 'rechts' ? `glyphe--${richtung}` : '',
+  klasse,
+].filter(Boolean).join(' ');
+---
+
+{art === 'pfeil' && (
+  <svg class={klassen} viewBox="0 0 16 16" aria-hidden={text ? undefined : 'true'}
+       role={text ? 'img' : undefined} focusable="false">
+    {text && <title>{text}</title>}
+    <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+
+{art === 'plus' && (
+  <svg class={klassen} viewBox="0 0 16 16" aria-hidden={text ? undefined : 'true'}
+       role={text ? 'img' : undefined} focusable="false">
+    {text && <title>{text}</title>}
+    <path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" />
+  </svg>
+)}
+
+{art === 'haken' && (
+  <svg class={klassen} viewBox="0 0 16 16" aria-hidden={text ? undefined : 'true'}
+       role={text ? 'img' : undefined} focusable="false">
+    {text && <title>{text}</title>}
+    <path d="M3 8.5l3.5 3.5L13 4.5" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+
+{art === 'ring' && (
+  <svg class={klassen} viewBox="0 0 16 16" aria-hidden={text ? undefined : 'true'}
+       role={text ? 'img' : undefined} focusable="false">
+    {text && <title>{text}</title>}
+    <circle cx="8" cy="8" r="5" fill={gefuellt ? 'currentColor' : 'none'}
+            stroke="currentColor" stroke-width="1.5" />
+  </svg>
+)}
+
+{art === 'kreuz' && (
+  <svg class={klassen} viewBox="0 0 16 16" aria-hidden={text ? undefined : 'true'}
+       role={text ? 'img' : undefined} focusable="false">
+    {text && <title>{text}</title>}
+    <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" />
+  </svg>
+)}

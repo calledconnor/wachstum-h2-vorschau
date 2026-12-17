@@ -1,0 +1,132 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+
+const strukturdaten = [
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Kontakt\",\n      \"item\": \"https://wachstum-hoch-zwei.de/kontakt/\"\n    }\n  ]\n}",
+];
+
+---
+<Grundlayout
+  titel={"Kontakt · Wachstum²"}
+  beschreibung={"Kontaktiere Wachstum² für ein kostenloses Probetraining oder eine Beratungsanfrage. Fehmarnstraße 16, 24782 Büdelsdorf."}
+  canonical={"https://wachstum-hoch-zwei.de/kontakt/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}, {"src": "/js/formular.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-pin", "i-mail", "i-phone", "i-clock", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+>
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
+  <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
+
+<main id="inhalt" tabindex="-1">
+<header class="hero hero-sub">
+  <div class="photo-loop single" aria-hidden="true">
+    <img src="/assets/bilder/akademie-halle.webp" alt="" width="1024" height="683" decoding="async" fetchpriority="high" srcset="/assets/bilder/akademie-halle-480.webp 480w, /assets/bilder/akademie-halle-800.webp 800w, /assets/bilder/akademie-halle.webp 1024w" sizes="100vw">
+  </div>
+  <div class="wrap hero-inner">
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Kontakt</span></nav>
+    <span class="eyebrow">Wir sind für dich da</span>
+    <h1>Kontakt</h1>
+    <p class="slogan">Ob Probetraining, Beratungsanfrage oder Fortbildungskonzept: schreib uns kurz, wir melden uns.</p>
+  </div>
+</header>
+  <section>
+    <div class="wrap contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-info-item">
+          <svg class="icon"><use href="#i-pin"/></svg>
+          <div>
+            <h2>Adresse</h2>
+            <p>Fehmarnstraße 16<br>24782 Büdelsdorf</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <svg class="icon"><use href="#i-mail"/></svg>
+          <div>
+            <h2>E-Mail</h2>
+            <p><a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a></p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <svg class="icon"><use href="#i-phone"/></svg>
+          <div>
+            <h2>Telefon</h2>
+            <p><a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a></p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <svg class="icon"><use href="#i-clock"/></svg>
+          <div>
+            <h2>Antwortzeit</h2>
+            <p>Wir melden uns in der Regel innerhalb von 1–2 Werktagen.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form id="kontakt-form" data-formular="mailto" data-erfolg="#kontakt-form-success" data-ziel="info@wachstum-h2.de" data-betreff="Nachricht über die Webseite" action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
+          <div class="field-row abstand-unten-3">
+            <div class="field-group">
+              <label for="name">Name</label>
+              <input class="field-input" type="text" id="name" name="name" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field-group">
+              <label for="email">E-Mail</label>
+              <input class="field-input" type="email" id="email" name="email" autocomplete="email" maxlength="120" required>
+            </div>
+          </div>
+          <div class="field-group abstand-unten-3">
+            <label for="betreff">Worum geht es?</label>
+            <!-- Fixrunde B-008: Jeder Punkt hat eine feste Kennung in
+                 data-slug. Ein Knopf wie /kontakt/?thema=starterpaket
+                 trifft damit genau diesen Punkt. Frueher suchte das
+                 Skript nach Teilwoertern; fand es nichts, blieb der
+                 erste Punkt stehen und aus einer Paketanfrage wurde ein
+                 Probetraining. Deshalb steht jetzt vorn ein leerer
+                 Punkt: unbekannte Kennungen aendern nichts und die
+                 Auswahl bleibt eine bewusste Entscheidung. -->
+            <select class="field-input" id="betreff" name="betreff" required>
+              <option value="" data-slug="">Bitte auswählen</option>
+              <option value="Kostenloses Probetraining" data-slug="probetraining">Kostenloses Probetraining</option>
+              <option value="Allgemeine Frage" data-slug="frage">Allgemeine Frage</option>
+              <option value="Beratungsanfrage (Coaching)" data-slug="coaching">Beratungsanfrage (Coaching)</option>
+              <option value="Fortbildung/Konzept für Einrichtung anfragen" data-slug="fortbildung">Fortbildung/Konzept für Einrichtung anfragen</option>
+              <option value="Starterpaket anfragen" data-slug="starterpaket">Starterpaket anfragen</option>
+              <option value="Frage zu einem Ausrüstungsartikel" data-slug="ausruestung">Frage zu einem Ausrüstungsartikel</option>
+              <option value="Polo-Shirt vormerken" data-slug="polo">Polo-Shirt vormerken</option>
+              <option value="Online-Akademie vormerken" data-slug="akademie">Online-Akademie vormerken</option>
+              <option value="Sonstiges" data-slug="sonstiges">Sonstiges</option>
+            </select>
+          </div>
+          <div class="field-group abstand-unten-3">
+            <label for="nachricht">Nachricht</label>
+            <textarea class="field-input" id="nachricht" name="nachricht" maxlength="2000" required></textarea>
+          </div>
+          <!-- Fixrunde B-019: Honigfalle wie in den beiden anderen
+               Formularen. Kein Mensch sieht dieses Feld; ist es
+               ausgefuellt, war ein Robot am Werk und es passiert
+               nichts. Eine Einwilligungspflicht kommt hier bewusst
+               nicht dazu: fuer die Beantwortung einer Anfrage ist sie
+               nicht die Rechtsgrundlage. -->
+          <p class="feld-falle" aria-hidden="true">
+            <label for="kontakt-ort">Ort (bitte frei lassen)</label>
+            <input type="text" id="kontakt-ort" name="ort" tabindex="-1" autocomplete="off"></p>
+          <button type="submit" class="btn btn-primary btn-block" data-track="cta_kontakt_absenden">Nachricht senden <Glyphe art="pfeil" klasse="btn-pfeil" /></button>
+          <p class="form-note" id="kontakt-form-note">Der Knopf öffnet dein Mailprogramm mit der fertigen Nachricht. Öffnet sich nichts, schreib direkt an <a href="mailto:info@wachstum-h2.de" data-kopieren="nein">info@wachstum-h2.de</a> oder ruf an: <a href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>.</p>
+          <p class="form-note">Wie wir mit deinen Angaben umgehen, steht in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+        </form>
+        <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-success" role="status" aria-live="polite">
+          <span>Fast geschafft: Dein Mailprogramm ist geöffnet und die Nachricht steht fertig darin. Schick sie ab, dann melden wir uns in der Regel innerhalb von 1–2 Werktagen.</span>
+        </div>
+        <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-error" role="alert">
+          <svg class="icon"><use href="#i-close"/></svg>
+          <span>Da ist etwas schiefgelaufen. Schreib uns stattdessen direkt an <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a>.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

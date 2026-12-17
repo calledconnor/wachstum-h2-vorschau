@@ -1,0 +1,185 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import Chronik from '../../components/grafik/Chronik.astro';
+import Index from '../../components/grafik/Index.astro';
+import fakten from '../../data/fakten.json';
+
+const strukturdaten = [
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"AboutPage\",\n  \"name\": \"Über uns – Wachstum²\",\n  \"url\": \"https://wachstum-hoch-zwei.de/ueber-uns/\",\n  \"mainEntity\": {\n    \"@type\": \"Organization\",\n    \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\",\n    \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n    \"url\": \"https://wachstum-hoch-zwei.de/\",\n    \"email\": \"info@wachstum-h2.de\",\n    \"telephone\": \"+4943311340064\",\n    \"foundingDate\": \"2023\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"streetAddress\": \"Fehmarnstraße 16\",\n      \"postalCode\": \"24782\",\n      \"addressLocality\": \"Büdelsdorf\",\n      \"addressCountry\": \"DE\"\n    },\n    \"founder\": {\n      \"@type\": \"Person\",\n      \"name\": \"Nils Hadenfeld\"\n    },\n    \"member\": [\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Nils Hadenfeld\",\n        \"jobTitle\": \"Inhaber & Fachbereichsleitung Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Henrik Bornhöft\",\n        \"jobTitle\": \"Fachbereichsleitung Wh2-next level\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Barbara Nissen\",\n        \"jobTitle\": \"Controlling & Wh2-selfness\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Kim Schulz\",\n        \"jobTitle\": \"Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Michèle Morell\",\n        \"jobTitle\": \"Wh2-defence\"\n      }\n    ]\n  }\n}",
+  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Start\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Über uns\",\n      \"item\": \"https://wachstum-hoch-zwei.de/ueber-uns/\"\n    }\n  ]\n}",
+];
+
+---
+<Grundlayout
+  titel={"Über uns · Team und Haltung · Wachstum² Büdelsdorf"}
+  beschreibung={"Wachstum² wurde 2023 gegründet. Team, Haltung und Fachbereiche der Akademie für Selbstbehauptung in Büdelsdorf bei Rendsburg."}
+  canonical={"https://wachstum-hoch-zwei.de/ueber-uns/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+>
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
+
+<main id="inhalt" tabindex="-1">
+  <header class="seiten-kopf">
+    <div class="wrap">
+      <nav class="brotkrumen" aria-label="Sie sind hier">
+        <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Über uns</span>
+      </nav>
+      <p class="seiten-kicker">Über uns</p>
+      <h1>Die Akademie für Selbstbehauptung</h1>
+      <p class="seiten-lead">Wachstum² wurde 2023 aus der Idee und dem Anspruch heraus
+        gegründet, Menschen zu stärken und zu befähigen, stetig weiter zu wachsen –
+        uns selbst inbegriffen.</p>
+    </div>
+  </header>
+
+  <section class="ueber-haltung">
+    <div class="wrap">
+      <Chronik punkte={fakten.chronik} beschriftung="Von 2001 bis heute" klasse="ueber-chronik" />
+      <div class="prose ueber-prose">
+          <p>So haben wir es uns zum Ziel gesetzt, Kinder und Jugendliche, Eltern,
+            pädagogische Fachkräfte und Unternehmer*innen in ihrer Resilienz,
+            Selbstbehauptung und Handlungskompetenz zu stärken.</p>
+          <p>Bei uns verbindet sich das Know-how und die Erfahrung aus über 20 Jahren
+            der Gewaltprävention, Kampfkunst, psychosozialer Arbeit und des Elternseins
+            mit einer ressourcenorientierten, auf Wachstum basierten Haltung, mit der
+            wir den Menschen aus einem umfassenden Blickwinkel heraus betrachten.</p>
+          <p>So bieten wir neben der Gewaltprävention Angebote in der systemischen
+            Beratung für Familien und Teams (coaching), im Stressmanagement (selfness),
+            in Kampfkunst und Selbstverteidigung (defence) sowie Fort- und
+            Weiterbildungen für pädagogische Fachkräfte (next level) an.</p>
+          <p>Wir sind in vielen Kitas, Schulen und anderen Einrichtungen der Jugendhilfe
+            sowie der Eingliederungshilfe im Kreis Rendsburg-Eckernförde und Umgebung als
+            Dozent*innen, Trainer*innen und Berater*innen vertreten und bieten unsere
+            Präsenzangebote in ganz Schleswig-Holstein und auch über die Landesgrenze
+            hinaus an.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ueber-team" id="team">
+    <div class="wrap">
+      <div class="kopf">
+        <span class="kicker">Das sind wir</span>
+        <h2>Team und Fachbereiche</h2>
+      </div>
+    <article class="person-akte">
+      <figure class="person-foto"><img src="/assets/bilder/portrait-sw-sitzend.webp" alt="Nils Hadenfeld im Porträt" width="1200" height="795" loading="lazy" decoding="async" srcset="/assets/bilder/portrait-sw-sitzend-480.webp 480w, /assets/bilder/portrait-sw-sitzend-800.webp 800w, /assets/bilder/portrait-sw-sitzend.webp 1200w" sizes="(max-width: 760px) 100vw, 260px"></figure>
+      <div class="person-akte-text">
+        <h3>Nils Hadenfeld</h3>
+        <p class="person-rolle">Inhaber &amp; Fachbereichsleitung Wh2-defence</p>
+        <p>…ist selbstständiger Trainer und Ausbilder mit 25 Jahren Berufserfahrung. Seit 2001 ist er als Trainer tätig und arbeitet in den Bereichen Selbstbehauptung, Körpersprache und Persönlichkeitsentwicklung.</p>
+        <p>Er verfolgt einen generationsübergreifenden Ansatz: praxisnah, verantwortungsbewusst und auf nachhaltige Entwicklung ausgerichtet.</p>
+        <p class="person-quali-satz">Kampfkunst-Ausbilder, Gewaltpräventionslehrer, Dozent für
+          Selbstbehauptung und Resilienz, Sport- und Fitnesskaufmann, lizenzierter
+          Fitnesstrainer des DSSV, Fachpädagoge für Konfliktkommunikation.</p>
+      </div>
+    </article>
+    <article class="person-akte">
+      <figure class="person-foto"><img src="/assets/bilder/portrait-sw-kapuze.webp" alt="Henrik Bornhöft im Porträt" width="567" height="756" loading="lazy" decoding="async" srcset="/assets/bilder/portrait-sw-kapuze.webp 567w" sizes="(max-width: 760px) 100vw, 260px"></figure>
+      <div class="person-akte-text">
+        <h3>Henrik Bornhöft</h3>
+        <p class="person-rolle">Fachbereichsleitung Wh2-next level</p>
+        <p>… ist Vater von drei Töchtern. Nachdem er über 10 Jahre in den Bereichen Marketing und Projektmanagement tätig war, hat er seit 2015 in sonderpädagogischen und sozialpsychiatrischen Arbeitsfeldern gearbeitet. Dazu absolvierte er diverse Weiterbildungen u.a. in den Bereichen der Sonder- und Arbeitspädagogik, der (Konflikt-)Kommunikation &amp; Gewalt(-prävention).</p>
+        <p>Seit 2022 ist er als Gewaltpräventionstrainer, Dozent für pädagogische Fachkräfte und pädagogischer Lehrgangsleiter tätig.</p>
+        <details class="person-quali">
+          <summary>Qualifikationen (10)</summary>
+          <ul class="spaltenliste">
+          <li>Systemischer Berater</li>
+          <li>Traumapädagoge und -fachberater</li>
+          <li>Anti-Gewalt-Trainer</li>
+          <li>Fachpädagoge für Konfliktkommunikation</li>
+          <li>Fachkraft für Gewaltprävention</li>
+          <li>Fachkraft für Integrations- &amp; Inklusionsaufgaben</li>
+          <li>Fachkraft für Stressmanagement (IHK)</li>
+          <li>gFAB (sonderpädagogische Zusatzqualifikation)</li>
+          <li>Mediengestalter und -fachwirt</li>
+          <li>im Studium Soziale Arbeit B.A.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="person-akte">
+      <figure class="person-foto"><img src="/assets/bilder/barbara-nissen.webp" alt="Barbara Nissen mit Klangschalen" width="567" height="378" loading="lazy" decoding="async" srcset="/assets/bilder/barbara-nissen.webp 567w" sizes="(max-width: 760px) 100vw, 260px"></figure>
+      <div class="person-akte-text">
+        <h3>Barbara Nissen</h3>
+        <p class="person-rolle">Controlling &amp; Wh2-selfness</p>
+        <p>…ist Mutter von zwei Söhnen und war bereits in diversen Branchen, darunter Marketing, Qualitätsmanagement, Verwaltung und kulturelle Kinder- und Jugendbildung tätig.</p>
+        <p>Vor über 20 Jahren führte sie der Weg zum Yoga. Sofort war ihr klar, dass dies von nun an ihr Leben begleiten würde. Seit 2009 ist sie zertifizierte Yogalehrerin und bietet neben Yoga-Kursen als zertifizierte Klangtherapeutin auch Klangschalen-Meditationen, -Reisen und -Massagen an.</p>
+        <p class="person-quali-satz">Bürokauffrau, Qualitätsmanagementbeauftragte,
+          Yoga-Lehrerin, Klangtherapeutin.</p>
+      </div>
+    </article>
+    <div class="person-weitere">
+      <h3>Außerdem im Trainerteam</h3>
+      <Index beschriftung="Weitere Trainerinnen und Trainer" zeilen={[
+        {
+          titel: 'Kim Schulz',
+          dach: 'Wh2-defence',
+          satz: 'Wh2-Defence Trainer für Kinder und Jugendliche, Auszubildender zum Sport- und Fitnesskaufmann.',
+        },
+        {
+          titel: 'Michèle Morell',
+          dach: 'Wh2-defence',
+          satz: 'Kursleitung für Muay Thai für Kinder, Jugendliche und Frauen.',
+        },
+      ]} />
+    </div>
+      <div class="ueber-netzwerk">
+        <h3>Unser multiprofessionelles Netzwerk umfasst Trainer*innen und Dozent*innen aus den Bereichen</h3>
+        <p class="ueber-netzwerk-satz">Traumapädagogik, Ergotherapie, Fitnesstraining,
+          Ernährungsberatung, Systemik, Neue Autorität, verschiedene Kampfkünste
+          und mehr.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ueber-stimmen mit-ringen auf-dunkel" id="stimmen">
+    <div class="wrap">
+      <div class="kopf">
+        <span class="kicker">Rückmeldungen</span>
+        <h2>Was Einrichtungen sagen</h2>
+      </div>
+      <div class="ueber-stimmen-reihe">
+      <figure class="stimme">
+        <blockquote>„Dank der Kooperation zwischen WH2 und dem IBAF wird das wichtige Thema der systemischen Gewaltprävention durch die vielfältigen Kompetenzen, die das Team von WH2 mitbringt, Fachkräften der EGH mit Begeisterung und Praxisnähe zugänglich gemacht."</blockquote>
+        <figcaption><b>Maike Förster &amp; Dr. Lena Steidtmann</b>IBAF (Institut für berufliche Aus- und Fortbildung) – Fachbereich Sonderpädagogik</figcaption>
+      </figure>
+      <figure class="stimme stimme--gross">
+        <blockquote>„Durch die ausdrucksstarke und praxisbezogene Gestaltung der Gewaltschutz-Fortbildung konnten alle Teilnehmer*innen – Nutzer*innen sowie Mitarbeiter*innen – neue Handlungsoptionen für Krisenkommunikation erlernen. Sie konnten sich mit interessanten Sichtweisen auf gewaltvolles Handeln aus der Systemik auseinandersetzen und Erfahrungen aus ihrem Lebens- und Arbeitsalltag zur Diskussion und Betrachtung einbringen. Vielen Dank und gerne wieder."</blockquote>
+        <figcaption><b>Julia Hillerkuß &amp; Tim Reininghaus</b>Koordination Gewaltschutz, Brücke Flensburg gGmbH</figcaption>
+      </figure>
+      <figure class="stimme">
+        <blockquote>„Ein zuverlässiger und kompetenter Anbieter."</blockquote>
+        <figcaption><b>Amt Mittelholstein</b></figcaption>
+      </figure>
+      </div>
+      <p class="ueber-geschult"><span class="geschult-wort">Bereits geschult</span><span class="geschult-namen">Ordnungsamt Rendsburg · Jobcenter Flensburg</span></p>
+    </div>
+  </section>
+
+  <section class="ueber-schluss">
+    <div class="wrap">
+      <div class="split split--7-5">
+        <div>
+          <div class="kopf">
+            <span class="kicker">Kontakt</span>
+            <h2>Sprechen Sie uns an</h2>
+            <p>Für ein Angebot, eine Fortbildung oder ein Probetraining – melden Sie
+              sich einfach.</p>
+          </div>
+          <p class="ueber-schluss-knoepfe">
+            <a class="btn btn-primary" href="/kontakt/">Zum Kontakt</a>
+            <span class="ueber-tel">oder anrufen: <a href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

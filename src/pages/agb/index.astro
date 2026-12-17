@@ -1,0 +1,59 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+
+const strukturdaten = [
+  "{\n \"@context\": \"https://schema.org\",\n \"@type\": \"BreadcrumbList\",\n \"itemListElement\": [\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 1,\n   \"name\": \"Home\",\n   \"item\": \"https://wachstum-hoch-zwei.de/\"\n  },\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 2,\n   \"name\": \"AGB\",\n   \"item\": \"https://wachstum-hoch-zwei.de/agb/\"\n  }\n ]\n}",
+];
+
+---
+<Grundlayout
+  titel={"AGB · Wachstum²"}
+  beschreibung={"Allgemeine Geschäftsbedingungen von Wachstum² – Akademie für Selbstbehauptung: Geltung, Leistungen, Preise und Stornobedingungen."}
+  canonical={"https://wachstum-hoch-zwei.de/agb/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+>
+  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
+
+<main id="inhalt" tabindex="-1">
+<header class="hero hero-legal">
+  <div class="wrap hero-inner">
+    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">AGB</span></nav>
+    <span class="eyebrow">Rechtliches</span>
+    <h1>AGB</h1>
+  </div>
+</header>
+  <section>
+    <div class="wrap">
+      <div class="legal-doc">
+<div>
+				<div>
+					<div>
+		<div>
+				<div>
+					<p>AGB</p>				</div>
+				</div>
+					</div>
+				</div>
+		<div>
+					<div>
+		<div>
+				<div>
+									<p><b><span>Allgemeine Geschäftsbedingungen (AGB) für Dienstleister im Rahmen von Veranstaltungen</span></b><span>&nbsp;</span></p><p><span>&nbsp;</span></p><ol><li><b><i><span> Geltungsbereich<br /></span></i></b><span>Diese AGB regeln die vertraglichen Beziehungen zwischen dem Dienstleister und den Kunden für Veranstaltungen, Seminare und Schulungen, sofern nicht ausdrücklich schriftlich etwas anderes vereinbart wurde.</span><span>&nbsp;</span></li></ol><ol start="2"><li><b><i><span> Zahlungsoptionen</span></i></b></li></ol><ul><li aria-setsize="-1"><span>Die Teilnahmegebühr ist nach Erhalt der Rechnung und spätestens 14 Tage vor Veranstaltungsbeginn fällig. Die Zahlungen erfolgen per Überweisung auf das angegebene Bankkonto.</span><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><span>Bei kurzfristigen Buchungen (weniger als 7 Tage vor Veranstaltungsbeginn) ist die Zahlung sofort fällig.</span><span>&nbsp;</span></li></ul><p><span>&nbsp;</span></p><ol start="3"><li><b><i><span> Inhouse-Schulungen</span></i></b></li></ol><ul><li aria-setsize="-1"><span>Der Kunde stellt geeignete Räumlichkeiten und technische Ausrüstung zur Verfügung.</span><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><span>Reise- und Übernachtungskosten des Dienstleisters werden nach vorheriger Absprache separat in Rechnung gestellt.</span><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><span>Zusätzliche Teilnehmer sind vorab anzugeben und können die Kosten beeinflussen.</span><span>&nbsp;</span></li></ul><p><span>&nbsp;</span></p><ol start="4"><li><b><i><span> Schäden im Gebäude</span></i></b></li></ol><ul><li aria-setsize="-1"><span>Für Schäden, die der Kunde oder seine Teilnehmer am Gebäude oder der Ausstattung verursachen, haftet der Kunde. Der Kunde ist verpflichtet, solche Schäden unverzüglich zu melden.</span><span>&nbsp;</span></li></ul><p><span>&nbsp;</span></p><ol start="5"><li><b><i><span> Haftung bei eigenverschuldetem Handeln</span></i></b></li></ol><ul><li aria-setsize="-1"><span>Der Dienstleister übernimmt keine Haftung für Schäden, die durch unsachgemäßes oder eigenverantwortliches Handeln der Teilnehmer entstehen.</span><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><span>Teilnehmer handeln auf eigenes Risiko, insbesondere bei der Nutzung von bereitgestellten Materialien oder Geräten.</span><span>&nbsp;</span></li></ul><p><span>&nbsp;</span></p><ol start="6"><li><b><i><span> Absage durch den Anbieter</span></i></b></li></ol><ul><li aria-setsize="-1"><span>Der Anbieter behält sich das Recht vor, die Veranstaltung aus wichtigen Gründen (z. B. Krankheit des Dozenten, höhere Gewalt) abzusagen.</span><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><span>In diesem Fall wird die Teilnahmegebühr vollständig erstattet. Weitergehende Ansprüche bestehen nicht.</span><span>&nbsp;</span></li></ul><p><span>&nbsp;</span><span>&nbsp;</span></p><ol start="7"><li><b><span> Absage durch den Kunden<br /></span></b><b><span>Verbindlichkeit der Buchung</span></b> <br /><span>Mit der Anmeldung zu einem </span><b><span>Seminar oder einer Fortbildung</span></b><span> oder der Anmietung eines Raums bei Wachstum² gilt der Termin als verbindlich reserviert.</span><span>&nbsp;</span></li></ol><p><b><span>Stornierungsbedingungen für Seminare und Fortbildungen</span></b>&nbsp;<br /><span>Bei Absage einer gebuchten </span><b><span>Fortbildung oder eines Seminars</span></b><span> durch die Teilnehmerin/den Teilnehmer gelten folgende Stornofristen und Gebühren:</span><span>&nbsp;</span></p><ul><li aria-setsize="-1"><b><span>Bis 14 Tage vor Beginn</span></b><span>: Kostenfreie Stornierung möglich.</span>&nbsp;<br /><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><b><span>13 bis 7 Tage vor Beginn</span></b><span>: 50 % der Teilnahmegebühr werden als Stornogebühr fällig.</span>&nbsp;<br /><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><b><span>Weniger als 7 Tage vor Beginn</span></b><span>: 100 % der Teilnahmegebühr sind zu zahlen – oder es wird ein Ersatztermin gefunden.</span>&nbsp;<br /><span>&nbsp;</span></li></ul><p><b><span>Stornierung von gebuchten Räumen oder Einzelnutzung</span></b>&nbsp;<br /><span>Bei Absage eines gebuchten Raumes oder Einzeltermins gelten:</span><span>&nbsp;</span></p><ul><li aria-setsize="-1"><b><span>Bis 7 Tage vor Termin</span></b><span>: Kostenfrei stornierbar.</span>&nbsp;<br /><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><b><span>6 bis 2 Tage vor Termin</span></b><span>: 50 % des Mietpreises werden berechnet.</span>&nbsp;<br /><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><b><span>Ab 48 Stunden vor Termin</span></b><span>: 100 % des Mietpreises sind fällig.</span>&nbsp;<br /><span>&nbsp;</span></li></ul><p><b><span>Ausnahmen</span></b>&nbsp;<br /><span>In begründeten Ausnahmefällen (z. B. Krankheit mit Attest) kann auf Kulanzbasis eine Umbuchung ermöglicht werden. Ein Rechtsanspruch besteht nicht.</span><span>&nbsp;</span></p><p><span>&nbsp;</span></p><ol start="8"><li><b><i><span> Ausfall der Veranstaltung</span></i></b></li></ol><ul><li aria-setsize="-1"><span>Sollte die Veranstaltung aufgrund unvorhersehbarer Ereignisse ausfallen (z. B. Naturkatastrophen, Stromausfall), wird der Dienstleister bemüht sein, einen Ersatztermin anzubieten.</span><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><span>Bereits gezahlte Teilnahmegebühren können auf Wunsch erstattet werden, wenn kein Ersatztermin angeboten wird.</span><span>&nbsp;</span></li></ul><p><span>&nbsp;</span></p><ol start="9"><li><b><i><span> Inhalte der Schulung</span></i></b></li></ol><ul><li aria-setsize="-1"><span>Der Dienstleister behält sich vor, Inhalte der Schulung bei Bedarf geringfügig zu ändern oder anzupassen.</span><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><span>Alle Schulungsinhalte dienen ausschließlich der Information. Eine Erfolgsgarantie wird nicht gegeben.</span><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><span>Schulungsunterlagen dürfen ohne Zustimmung des Dienstleisters nicht vervielfältigt oder weitergegeben werden.</span><span>&nbsp;</span></li></ul><p><span>&nbsp;</span></p><ol start="10"><li><b><i><span> Schlussbestimmungen</span></i></b></li></ol><ul><li aria-setsize="-1"><span>Es gilt das Recht der Bundesrepublik Deutschland.</span><span>&nbsp;</span></li></ul><ul><li aria-setsize="-1"><span>Gerichtsstand ist der Sitz des Dienstleisters.</span><span>&nbsp;</span></li></ul><p><span>&nbsp;</span></p><p><span>Kunden werden gebeten, die AGB sorgfältig zu lesen und zu akzeptieren, bevor sie eine Buchung vornehmen.</span><span>&nbsp;</span></p><p><span>&nbsp;</span></p>								</div>
+				</div>
+		<div>
+				<div>
+									<h2>Design &amp; Umsetzung</h2>
+<p class="design-credit"><a href="https://skalwerk.de" rel="noopener noreferrer"><img src="/assets/inhalt/logo-skalwerk.svg" alt="" width="64" height="64"><span>Skalwerk</span></a></p>								</div>
+				</div>
+					</div>
+				</div>
+				</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>
