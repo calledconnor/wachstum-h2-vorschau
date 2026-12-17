@@ -504,6 +504,9 @@
   .field-row > *{ min-width:0; }
   @media (max-width:520px){ .field-row{ grid-template-columns:1fr; } }
   .form-note{ font-size:.8rem; color:var(--ink-soft); margin-top:var(--s2); }
+  /* Mailadresse und Rufnummer im Hinweis duerfen nicht umbrechen: der
+     Bindestrich in wachstum-h2 saehe sonst wie eine Worttrennung aus. */
+  .form-note a{ hyphens:none; white-space:nowrap; }
 
   /* Warenkorb – fuehrt direkt in den WooCommerce-Warenkorb, ohne Zaehler.
      btn-ghost ist fuer dunkle Flaechen gedacht, im hellen Kopf braucht es Tintenfarbe. */
