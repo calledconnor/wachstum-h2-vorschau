@@ -96,10 +96,19 @@ async function routeAufnehmen(browser, pfad, groesse, wurzel, bericht) {
   const { seite, fehler } = await seiteLaden(kontext, pfad);
   const ordner = lege(wurzel, 'seiten', ordnerName(pfad), groesse.name);
 
-  // Ganze Seite, Bewegung angehalten
+  // Ganze Seite, Bewegung angehalten.
+  // Sehr lange Seiten (die Datenschutzerklaerung am Handy) sprengen die
+  // Groessengrenze von Chromium: "Unable to encode screenshot". Das darf
+  // nicht die Bildschirmabschnitte mitreissen, die danach kommen — die
+  // sind fuer die Beurteilung wichtiger als ein Bild von drei Metern.
   await bewegungAnhalten(seite);
   await seite.waitForTimeout(200);
-  await schuss(seite, path.join(ordner, 'ganze-seite.jpg'), { fullPage: true });
+  try {
+    await schuss(seite, path.join(ordner, 'ganze-seite.jpg'), { fullPage: true });
+  } catch (e) {
+    bericht.abbrueche.push(`${pfad} · ${groesse.name} · ganze Seite: ${e.message.split('\n')[0]}`
+      + ' — die Bildschirmabschnitte stehen vollstaendig daneben.');
+  }
 
   // Bildschirmabschnitte von oben nach unten
   const hoehe = await seite.evaluate(() => document.body.scrollHeight);
@@ -278,7 +287,28 @@ async function animationAufnehmen(browser, pfad, groesse, wurzel, bericht) {
   const alle = routen().filter((r) => !filter.length || filter.includes(r));
   console.log(`${alle.length} Routen · 3 Groessen · Commit ${kurz}${sauber ? '' : ' (Arbeitskopie NICHT sauber!)'}`);
 
-  const bericht = { interaktiv: [], animationen: [], konsolenfehler: [], abbrueche: [], abschnitte: {} };
+  // Ein Lauf ueber einzelne Routen (NUR=...) soll den Bericht des
+  // vollstaendigen Laufs ergaenzen, nicht ueberschreiben. Sonst steht
+  // nach einer Nachaufnahme nur noch diese eine Route darin.
+  const berichtDatei = path.join(wurzel, 'bericht.json');
+  const vorher = fs.existsSync(berichtDatei)
+    ? JSON.parse(fs.readFileSync(berichtDatei, 'utf-8')) : null;
+  const bericht = {
+    interaktiv: [], animationen: [], konsolenfehler: [], abbrueche: [], abschnitte: {},
+  };
+  if (vorher && filter.length) {
+    const fremd = (zeile) => !filter.some((r) => zeile.startsWith(r + ' '));
+    bericht.interaktiv = (vorher.interaktiv || []).filter(fremd);
+    bericht.animationen = (vorher.animationen || []).filter(fremd);
+    bericht.konsolenfehler = (vorher.konsolenfehler || []).filter((z) => !filter.some((r) => z.startsWith(r + ' ')));
+    bericht.abbrueche = (vorher.abbrueche || []).filter(fremd);
+    bericht.abschnitte = Object.fromEntries(Object.entries(vorher.abschnitte || {})
+      .filter(([k]) => !filter.some((r) => k.startsWith(r + ' '))));
+    bericht.routen_vorher = vorher.routen;
+    bericht.nachaufnahme = (vorher.nachaufnahme || []).concat([{
+      routen: filter, zeitpunkt: new Date().toISOString(), sauber,
+    }]);
+  }
   const browser = await chromium.launch();
 
   for (const [i, pfad] of alle.entries()) {
@@ -321,7 +351,13 @@ async function animationAufnehmen(browser, pfad, groesse, wurzel, bericht) {
   }
 
   await browser.close();
-  fs.writeFileSync(path.join(wurzel, 'bericht.json'),
-    JSON.stringify({ commit, sauber, erstellt: new Date().toISOString(), routen: alle, ...bericht }, null, 2));
+  fs.writeFileSync(berichtDatei, JSON.stringify({
+    commit,
+    sauber: vorher && filter.length ? (vorher.sauber && sauber) : sauber,
+    erstellt: vorher && filter.length ? vorher.erstellt : new Date().toISOString(),
+    routen: vorher && filter.length
+      ? Array.from(new Set((vorher.routen || []).concat(alle))).sort() : alle,
+    ...bericht,
+  }, null, 2));
   console.log(`\nFertig: ${wurzel}`);
 })();

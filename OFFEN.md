@@ -829,3 +829,76 @@ Einrichtungen.
 **Nicht geaendert:** Das Startbild bleibt nach ausdruecklicher Ansage
 unveraendert; nur die Fehler aus Abschnitt 2.1 wurden dort repariert.
 Ein sechster Link in der rechten Spalte waere eine Zeile Arbeit.
+
+---
+
+## G. Fragenliste fuer Nils, gebuendelt (Fixrunde 17.12.2026)
+
+Aus der unabhaengigen Pruefung vom 17.12.2026 kam eine eigene
+Fragenliste. Die meisten Punkte stehen oben schon einzeln. Damit Nils
+nicht 831 Zeilen lesen muss, hier alle fuenfzehn Fragen am Stueck, mit
+Verweis auf die Stelle, an der die Einzelheiten stehen. Was neu ist,
+steht als **neu** dabei.
+
+### Vor dem Livegang unbedingt beantworten
+
+1. **Mailadresse.** Welche Adresse gilt fuer alle Anfragen und
+   Gutscheine? Funktioniert `info@wachstum-h2.de`, und ist die zweite
+   Adresse nur ein Alias? → D-2, E-1. Die Seite nennt jetzt ueberall
+   dieselbe Adresse aus `src/data/kontakt.json`.
+2. **Formularweg.** Welcher echte Weg soll es sein — ein
+   Formulardienst oder ein eigener Endpunkt? Dazu das zustaendige
+   Postfach und die Datenschutzangabe. → B-1, E-7. Bis dahin oeffnet
+   jedes Formular das Mailprogramm.
+3. **Rechtstexte.** Welche freigegebenen Fassungen von
+   Datenschutz, Impressum, AGB, Widerruf und Versand gelten? Bitte mit
+   einer Fachperson pruefen, auch Barrierefreiheitsstaerkungsgesetz
+   und Widerrufsweg. → A-2, B-3, B-4. **Die Datenschutzerklaerung
+   enthaelt noch Mustertext-Hinweise und Platzhalter wie XX.XX.20XX.**
+4. **Shop-Preise.** Sind alle Preise brutto inklusive Umsatzsteuer, und
+   stimmen Varianten, Lieferzeit und Versandkosten (6,90 / 5,90 Euro,
+   Freigrenze)? → A-1, A-13.
+5. **Starterpakete und Ausruestung.** Gelten 29 / 41 / 72,99 Euro
+   verbindlich? Welche Artikel stehen wirklich im Shop, welche nur auf
+   Anfrage oder zur persoenlichen Uebergabe? → A-3, A-14, E-4.
+
+### Zahlen und Termine, die wir nicht erfinden duerfen
+
+6. **HRT-Termine 2027.** Welche offenen Seminare, Startzeiten, Plaetze
+   und Preise gelten, mit oder ohne Umsatzsteuer? Gelten 12 Plaetze und
+   die Mindestzahl 8 nur fuer offene Seminare, und wie gross darf ein
+   exklusives Team sein? → D-1, D-3, F-17. Ein Eintrag in
+   `src/data/hrt-termine.json` erscheint ab sofort automatisch auf der
+   Seite und in den Daten fuer Google.
+7. **Ferienangebote 2027.** Welche Angebote laufen Ostern und Sommer, an
+   welchen Tagen, fuer welche Altersgruppen, zu welchen Preisen und mit
+   welcher Leitung? → E-10, A-9.
+8. **Sechs Ferienpreise und Kindertanz.** Bitte die sechs nicht
+   belegten Ferienpreise bestaetigen, dazu 34 oder 35 Euro beim
+   Kindertanz. → E-16, E-17.
+9. **Raeume.** Wie heissen die Raeume genau, wo liegen sie, welche
+   Kapazitaeten und Preise gelten (39 / 29 Euro), gibt es das
+   Podcast-Studio, und welche Stellplaetze gehoeren dazu? → E-11, E-12,
+   E-14, E-15, E-3.
+10. **Probetraining.** Welche Trainingszeiten und Altersgruppen gelten
+    fuer das kostenlose Probetraining? → E-9.
+
+### Namen, Rechte und Nachweise
+
+11. **Schreibweisen.** Hadenfeld oder Hadenfeldt, WH² oder Wh2? Und wie
+    passen „Erfahrung seit 2001“ und die Gruendung 2023 zusammen? **neu.**
+    Die Faktenpruefung duldet vier Stellen mit „seit ueber 25 Jahren“
+    und „ueber 20 Jahren“, bis die Antwort da ist.
+12. **Referenzen.** Duerfen IBAF, Bruecke Flensburg, Amt Mittelholstein
+    und die weiteren genannten Einrichtungen samt Zitaten mit Namen
+    veroeffentlicht werden? **neu**, teilweise D-4.
+13. **Fotos.** Sind die Personen- und Kinderfotos freigegeben, und
+    stimmen die Portraets? Fehlende Raum- und Produktfotos bitte
+    liefern. → A-5, A-10, E-8, E-18.
+14. **Fortbildungen.** Welche Dauer, Preise und welcher Umfang gelten
+    fuer Deeskalation, Gewaltpraevention und Teamberatung? Dazu der
+    Link zum Kursportal Schleswig-Holstein und, falls gewuenscht, die
+    echten Videokennungen. → A-11, A-12, E-6, E-20.
+15. **Online-Angebote.** Welche Seminare und Online-Angebote sind 2027
+    wirklich buchbar? Bei betreuten Onlinekursen bitte FernUSG und ZFU
+    fachlich pruefen lassen. **neu**, teilweise E-19.
