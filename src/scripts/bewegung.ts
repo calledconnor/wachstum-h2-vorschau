@@ -194,6 +194,114 @@ function abschnittsleiste(): void {
   for (const abschnitt of abschnitte) beobachter.observe(abschnitt);
 }
 
+/* ---------- Wachstums-Szene: Ersatzweg fuer aeltere Browser --------
+   Die Falter steigen per `animation-timeline: view()` aus der Krone
+   auf. Das koennen Safari erst ab Version 26 und Firefox erst ab
+   Version 159 (Oktober 2026). Aeltere Browser zeigen die Zeichnung
+   zwar vollstaendig, aber reglos.
+
+   Deshalb hier derselbe Ablauf von Hand: Fortschritt aus der Lage der
+   Szene im Bild rechnen und auf die Falter schreiben. Gerechnet wird
+   genau wie die CSS-Bereiche `entry --ab` bis `cover --bis`, damit
+   beide Wege gleich aussehen:
+
+     entry   0 %  -> Oberkante der Szene am unteren Bildrand (top = V)
+     entry 100 %  -> Szene vollstaendig eingetreten  (top = V - H)
+     cover   0 %  -> wie entry 0 %
+     cover 100 %  -> Szene vollstaendig heraus       (top = -H)
+
+   Laeuft nur, wenn der Browser die CSS-Zeitleiste *nicht* kann, nur
+   solange die Szene im Bild ist, und nie bei reduzierter Bewegung:
+   der Aufruf steht unten im selben Zweig wie die uebrige Bewegung. */
+function szenenErsatz(): void {
+  if (CSS.supports('animation-timeline', 'view()')) return;
+
+  const szenen = Array.from(document.querySelectorAll<HTMLElement>('.szene-wachstum'));
+  if (!szenen.length) return;
+
+  const zahl = (el: Element, name: string): number =>
+    parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
+
+  // `view()` misst jeden Falter fuer sich, nicht die ganze Szene: die
+  // Zeitleiste gehoert dem Element, das die Animation traegt. Ein
+  // Falter ist rund 25 px hoch und sitzt oben in der Krone, tritt also
+  // viel frueher ins Bild als der 517 px hohe Behaelter. Mit dem
+  // Behaelter als Bezug lief der Ersatzweg sichtbar hinterher.
+  //
+  // Die Lage wird einmal im Ruhezustand gemessen und als Abstand zur
+  // Szene gemerkt. Jede Bildfolge rechnet daraus die aktuelle Hoehe.
+  // Direkt messen ginge nicht: die Verschiebung, die wir schreiben,
+  // wandert sonst in die naechste Messung zurueck.
+  type Falter = {
+    flug: HTMLElement; ab: number; bis: number; x: number; y: number;
+    abstand: number; hoehe: number;
+  };
+
+  const gebunden = szenen.map((szene) => {
+    const szeneOben = szene.getBoundingClientRect().top;
+    const falter = Array.from(szene.querySelectorAll<HTMLElement>('.falter'))
+      .map((f): Falter | null => {
+        const flug = f.querySelector<HTMLElement>('.falter-flug');
+        if (!flug) return null;
+        const r = flug.getBoundingClientRect();
+        return {
+          flug,
+          ab: zahl(f, '--ab'), bis: zahl(f, '--bis'),
+          x: zahl(f, '--von-x'), y: zahl(f, '--von-y'),
+          abstand: r.top - szeneOben, hoehe: r.height,
+        };
+      })
+      .filter((f): f is Falter => f !== null);
+    return { szene, falter };
+  }).filter((s) => s.falter.length > 0);
+  if (!gebunden.length) return;
+
+  const sichtbar = new Set<HTMLElement>();
+  let geplant = false;
+
+  function zeichne(): void {
+    geplant = false;
+    const V = window.innerHeight;
+    for (const { szene, falter } of gebunden) {
+      const oben = szene.getBoundingClientRect().top;
+      for (const f of falter) {
+        const H = f.hoehe;
+        const top = oben + f.abstand;
+        const start = V - H * (f.ab / 100);
+        const ende = V - (V + H) * (f.bis / 100);
+        const spanne = start - ende;
+        const roh = spanne === 0 ? 1 : (start - top) / spanne;
+        const p = Math.min(1, Math.max(0, roh));
+        f.flug.style.transform =
+          `translate(${(f.x * (1 - p)).toFixed(2)}px, ${(f.y * (1 - p)).toFixed(2)}px)`;
+        f.flug.style.opacity = (0.55 + 0.45 * p).toFixed(3);
+      }
+    }
+  }
+
+  function anfordern(): void {
+    if (geplant) return;
+    geplant = true;
+    requestAnimationFrame(zeichne);
+  }
+
+  // Der Beobachter spart nur Arbeit: steht keine Szene im Bild, wird
+  // beim Scrollen gar nicht erst gerechnet.
+  const beobachter = new IntersectionObserver((eintraege) => {
+    for (const e of eintraege) {
+      if (e.isIntersecting) sichtbar.add(e.target as HTMLElement);
+      else sichtbar.delete(e.target as HTMLElement);
+    }
+    anfordern();
+  }, { rootMargin: '200px' });
+  for (const { szene } of gebunden) beobachter.observe(szene);
+
+  addEventListener('scroll', () => { if (sichtbar.size) anfordern(); }, { passive: true });
+  addEventListener('resize', anfordern, { passive: true });
+  // Einmal sofort, damit der Anfangszustand stimmt, bevor gescrollt wird.
+  anfordern();
+}
+
 abschnittsleiste();
 
 if (ruhig() || sparsam()) {
@@ -205,4 +313,5 @@ if (ruhig() || sparsam()) {
 } else {
   starte();
   lesefortschritt();
+  szenenErsatz();
 }

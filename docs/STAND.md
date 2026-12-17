@@ -1068,6 +1068,36 @@ gruen, waehrend die Animation stillstand: Markup, CSS und Inhalt waren
 ja in Ordnung. Eine Animation gilt erst als geprueft, wenn gemessen
 ist, dass ihr Fortschritt sich beim Scrollen *aendert*.
 
+**Nachtrag: aeltere Browser.** Nach der Reparatur bewegte sich die
+Szene bei Connor immer noch nicht, obwohl der Cloudflare-Build
+erfolgreich war (per `gh api .../check-runs` nachgesehen: "Cloudflare
+Pages", completed, success). Grund: `animation-timeline: view()` kann
+**Safari erst ab Version 26** (September 2025) und **Firefox erst ab
+Version 159** (27. Oktober 2026). Aelteres zeigt die Zeichnung
+vollstaendig, aber reglos — was fuer Nils' Publikum (Aemter, Schulen,
+Jugendhilfe mit teils alten Geraeten) ein grosser Teil sein kann.
+
+Deshalb hat `src/scripts/bewegung.ts` jetzt `szenenErsatz()`: laeuft
+nur, wenn `CSS.supports('animation-timeline','view()')` falsch ist,
+nie bei reduzierter Bewegung oder Sparmodus (steht im selben Zweig wie
+die uebrige Bewegung), und rechnet denselben Ablauf von Hand.
+
+Zwei Fallen dabei, beide gemessen statt vermutet:
+
+1. **Der Bezug ist der einzelne Falter, nicht die Szene.** `view()`
+   gehoert dem Element, das die Animation traegt. Ein Falter ist rund
+   25 px hoch und sitzt oben in der Krone, tritt also viel frueher ins
+   Bild als der 517 px hohe Behaelter. Mit dem Behaelter als Bezug lief
+   der Ersatzweg sichtbar hinterher.
+2. **Die Lage wird einmal im Ruhezustand gemessen** und als Abstand zur
+   Szene gemerkt. Direkt messen ginge nicht: die Verschiebung, die das
+   Skript schreibt, wanderte sonst in die naechste Messung zurueck.
+
+Gegengeprueft mit einem Browser, dem `CSS.supports` abgeschaltet wurde:
+Anfangs- und Endzustand stimmen auf das Pixel, unterwegs weichen beide
+Wege um hoechstens 8 px ab — bei 52 bis 68 px Weg nicht wahrnehmbar.
+JS-Haushalt und Lighthouse unveraendert: Startseite 100, LCP 1,73 s.
+
 ## 1 · Seitenbestand
 
 28 HTML-Dateien in `/public`, 250 Dateien insgesamt, 12 MB, davon 171
