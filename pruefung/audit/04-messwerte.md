@@ -1,0 +1,3 @@
+# Messwerte
+
+**Eigene Messwerte:** keine. HTTP-Abruf nicht möglich; keine Ausführung von Build, Browser, axe, Lighthouse, Trace, Coverage, Headers oder npm audit. Frühere Werte ausschließlich aus Repo, nicht dieser Commit-Messung: docs/lighthouse.md nennt mobil Start 94/LCP 2,9s/TBT20ms, Defence 97/LCP2,5s, Shop94/LCP2,9s sowie HRT (R12) mobil98/desktop100. docs/STAND.md enthält weitere historische Tests (Paket A Build 30 Seiten, Pixelvergleich 60/60 unter 0,5%, keine Konsolenfehler) – nicht als aktueller Beweis verwenden. Aktuelle Tests nach F0: dreimal je Seite und Gerät, Median; Netzwerk-/Headerprotokoll, Browsermatrix, Screenshots, axe-Regel-IDs, Bytes und CWV. Rohdaten erst bei tatsächlicher Ausführung schreiben.

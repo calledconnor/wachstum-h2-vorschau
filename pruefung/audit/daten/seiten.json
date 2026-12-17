@@ -1,0 +1,157 @@
+{
+  "commit": "cac48d212e1acaa0ee0b3b0a26035f82846e8894",
+  "source": "Git tree + static source",
+  "httpVerified": false,
+  "routes": [
+    {
+      "url": "/",
+      "status": null,
+      "source": "src/pages/index.astro"
+    },
+    {
+      "url": "/404.html",
+      "status": null,
+      "source": "src/pages/404.astro"
+    },
+    {
+      "url": "/agb/",
+      "status": null,
+      "source": "src/pages/agb/index.astro"
+    },
+    {
+      "url": "/aktuelle-kurse/",
+      "status": null,
+      "source": "src/pages/aktuelle-kurse/index.astro"
+    },
+    {
+      "url": "/allgemeine_geschaeftsbedingungen/",
+      "status": null,
+      "source": "src/pages/allgemeine_geschaeftsbedingungen/index.astro"
+    },
+    {
+      "url": "/bestellung_bestaetigen__absenden/",
+      "status": null,
+      "source": "src/pages/bestellung_bestaetigen__absenden/index.astro"
+    },
+    {
+      "url": "/coaching/",
+      "status": null,
+      "source": "src/pages/coaching/index.astro"
+    },
+    {
+      "url": "/cookie-richtlinie-eu/",
+      "status": null,
+      "source": "src/pages/cookie-richtlinie-eu/index.astro"
+    },
+    {
+      "url": "/datenschutz/",
+      "status": null,
+      "source": "src/pages/datenschutz/index.astro"
+    },
+    {
+      "url": "/deeskalation-amt/",
+      "status": null,
+      "source": "src/pages/deeskalation-amt/index.astro"
+    },
+    {
+      "url": "/defence/",
+      "status": null,
+      "source": "src/pages/defence/index.astro"
+    },
+    {
+      "url": "/ferienprogramm/",
+      "status": null,
+      "source": "src/pages/ferienprogramm/index.astro"
+    },
+    {
+      "url": "/gewaltpraevention/",
+      "status": null,
+      "source": "src/pages/gewaltpraevention/index.astro"
+    },
+    {
+      "url": "/hrt/",
+      "status": null,
+      "source": "src/pages/hrt/index.astro"
+    },
+    {
+      "url": "/impressum/",
+      "status": null,
+      "source": "src/pages/impressum/index.astro"
+    },
+    {
+      "url": "/kindertanz-yoga/",
+      "status": null,
+      "source": "src/pages/kindertanz-yoga/index.astro"
+    },
+    {
+      "url": "/kontakt/",
+      "status": null,
+      "source": "src/pages/kontakt/index.astro"
+    },
+    {
+      "url": "/nextlevel/",
+      "status": null,
+      "source": "src/pages/nextlevel/index.astro"
+    },
+    {
+      "url": "/raeume/",
+      "status": null,
+      "source": "src/pages/raeume/index.astro"
+    },
+    {
+      "url": "/selfness/",
+      "status": null,
+      "source": "src/pages/selfness/index.astro"
+    },
+    {
+      "url": "/shop/",
+      "status": null,
+      "source": "src/pages/shop/index.astro"
+    },
+    {
+      "url": "/sozialkompetenz/",
+      "status": null,
+      "source": "src/pages/sozialkompetenz/index.astro"
+    },
+    {
+      "url": "/teamberatung/",
+      "status": null,
+      "source": "src/pages/teamberatung/index.astro"
+    },
+    {
+      "url": "/ueber-uns/",
+      "status": null,
+      "source": "src/pages/ueber-uns/index.astro"
+    },
+    {
+      "url": "/versand__lieferung/",
+      "status": null,
+      "source": "src/pages/versand__lieferung/index.astro"
+    },
+    {
+      "url": "/vertrag-widerrufen/",
+      "status": null,
+      "source": "src/pages/vertrag-widerrufen/index.astro"
+    },
+    {
+      "url": "/wh2-selfness-b2b/",
+      "status": null,
+      "source": "src/pages/wh2-selfness-b2b/index.astro"
+    },
+    {
+      "url": "/widerruf/",
+      "status": null,
+      "source": "src/pages/widerruf/index.astro"
+    },
+    {
+      "url": "/widerruf_fuer_digitale_inhalte/",
+      "status": null,
+      "source": "src/pages/widerruf_fuer_digitale_inhalte/index.astro"
+    },
+    {
+      "url": "/zahlungsweisen/",
+      "status": null,
+      "source": "src/pages/zahlungsweisen/index.astro"
+    }
+  ]
+}
