@@ -26,5 +26,17 @@ echo "== 4. Faktenpruefung =="
 python3 werkzeuge/fakten-pruefen.py || fehler=1
 
 echo
+echo "== 5. eingefrorene Zeitleisten =="
+# Braucht den Messserver. Laeuft er nicht, wird der Schritt uebersprungen
+# statt falschen Alarm zu schlagen.
+port="${MESS_PORT:-8097}"
+if [ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/" || true)" = "200" ]; then
+  node werkzeuge/zeitleisten-pruefen.cjs "$port" || fehler=1
+else
+  echo "   uebersprungen: kein Messserver auf Port $port."
+  echo "   starten mit: python3 werkzeuge/mess-server.py dist $port &"
+fi
+
+echo
 if [ "$fehler" = 0 ]; then echo "Schnelllauf: alles sauber."; else echo "Schnelllauf: Befunde oben."; fi
 exit $fehler
