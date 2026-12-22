@@ -43,6 +43,13 @@
 
   /* Abschnitte */
   .shop-sec{ padding-top:var(--s6); scroll-margin-top:80px; }
+  /* Runde 17 C: Am Handy lagen zwischen der Bereichsleiste und der
+     ersten Vorzeile 120 px leere Flaeche - der Abstand der Leiste und
+     der Innenabstand des Abschnitts addierten sich. */
+  @media (max-width:760px){
+    .shop-catnav{ margin-bottom:var(--s3); }
+    .shop-sec{ padding-top:var(--s4); }
+  }
 
   /* Filter + Schuelergrad */
   .shop-filter{ display:flex; flex-wrap:wrap; gap:var(--s1); margin:0 0 var(--s3); }
@@ -87,6 +94,10 @@
   /* Vergleichstabelle */
   .shop-compare{ margin-top:var(--s5); border:1px solid var(--line); background:#fff; }
   .shop-compare h3{ margin:0; padding:var(--s3); border-bottom:1px solid var(--line); font-size:1.05rem; }
+  /* Runde 17 C: Der Wischhinweis stand buendig am Rahmen, die
+     Ueberschrift darueber 24 px eingerueckt - zwei Kanten in einem
+     Kasten. Jetzt stehen beide auf derselben Linie. */
+  .shop-compare > .tabellen-wisch{ margin:var(--s2) var(--s3) 0; }
   /* Der waagerecht scrollbare Tabellenrahmen ist ein <section>, damit er mit
      der Tastatur erreichbar ist. Die Grundregel fuer section setzt Innenabstand,
      den dieser Rahmen nicht haben darf. */
