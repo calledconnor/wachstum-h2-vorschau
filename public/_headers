@@ -21,10 +21,12 @@ https://:project.pages.dev/*
   # Nachladen — damit ist auch ein Lieferketten-Angriff ausgeschlossen.
   # script-src kommt ohne 'unsafe-inline' aus: es gibt kein einziges
   # Inline-Skript mehr, nur noch ausgelagerte Dateien.
-  # style-src braucht 'unsafe-inline' wegen der style-Attribute im HTML.
+  # style-src kommt seit Runde 17 ebenfalls ohne 'unsafe-inline' aus:
+  # es gibt kein style-Attribut und keinen <style>-Block mehr im HTML.
+  # Geprueft mit werkzeuge/csp-pruefen.cjs.
   # frame-src laesst genau einen fremden Host zu: das Video, und das
   # auch erst nach einem Klick.
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' mailto:; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' mailto:; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
 
   # Der Browser darf den Dateityp nicht raten.
   X-Content-Type-Options: nosniff
