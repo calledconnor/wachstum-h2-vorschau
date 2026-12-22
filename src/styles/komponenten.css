@@ -102,7 +102,7 @@
     transition:opacity .2s ease, transform .2s ease, visibility .2s;
   }
   .site-nav .has-sub:hover .sub-menu{ opacity:1; visibility:visible; pointer-events:auto; transform:translateX(-50%) translateY(0); }
-  .sub-menu-group .sub-menu-titel{ font-size:.78rem; letter-spacing:0; color:var(--ink-soft); margin-bottom:var(--s2); font-family:var(--font-body); font-weight:700; }
+  .sub-menu-group .sub-menu-titel{ font-size:.78rem; letter-spacing:0; color:var(--ink-soft); margin-bottom:var(--s2); font-family:var(--font-ui); font-weight:700; }
   .sub-menu-group ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
   .sub-menu-group a{ display:block; padding:6px 0; font-weight:500; color:var(--ink); }
   .sub-menu-group a:hover{ color:var(--copper); }
@@ -156,6 +156,10 @@
   .mobile-menu > .wrap > ul > li{ border-top:1px solid var(--line-dark); }
   .mobile-menu > .wrap > ul > li:last-child{ border-bottom:1px solid var(--line-dark); }
   .mobile-menu > .wrap > ul > li > a, .mobile-menu-cat > summary{ padding:var(--s3) 0; font-size:1.1rem; font-weight:700; font-family:var(--font-display); display:flex; align-items:center; justify-content:space-between; }
+  /* Runde 17 E: Der Warenkorb hat ein Zeichen VOR dem Wort, keinen
+     Pfeil dahinter. Mit space-between klebte das Zeichen links am Rand
+     und der Text rechts - dazwischen lag die halbe Bildschirmbreite. */
+  .mobile-menu .mobile-cart{ justify-content:flex-start; gap:12px; }
   .mobile-menu-cat[open] summary .icon{ transform:rotate(180deg); }
   .mobile-menu-cat summary{ cursor:pointer; list-style:none; }
   .mobile-menu-cat summary::-webkit-details-marker{ display:none; }
@@ -445,7 +449,7 @@
   @media (max-width:560px){ .footer-grid{ grid-template-columns:1fr; } }
   .footer-brand img{ height:32px; width:auto; margin-bottom:var(--s2); }
   .footer-brand p{ font-size:.86rem; max-width:32ch; }
-  .footer-col h2{ font-size:.86rem; line-height:1.3; letter-spacing:0; color:rgba(245,245,244,.78); margin-bottom:var(--s2); font-family:var(--font-body); font-weight:700; }
+  .footer-col h2{ font-size:.86rem; line-height:1.3; letter-spacing:0; color:rgba(245,245,244,.78); margin-bottom:var(--s2); font-family:var(--font-ui); font-weight:700; }
   .footer-col ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
   .footer-col a{ font-size:.86rem; color:rgba(245,245,244,.7); transition:color .2s ease; }
   .footer-col a:hover{ color:var(--paper); }
@@ -471,7 +475,7 @@
   .product-card img{ aspect-ratio:1/1; object-fit:cover; width:100%; border-bottom:1px solid var(--line); }
   .product-card .product-body{ padding:var(--s3); display:grid; gap:6px; }
   .product-card h3{ font-size:.9rem; letter-spacing:-.005em; }
-  .product-card .price{ font-family:var(--font-body); font-variant-numeric:tabular-nums; font-weight:600; color:var(--copper); font-size:.92rem; }
+  .product-card .price{ font-family:var(--font-ui); font-variant-numeric:tabular-nums; font-weight:600; color:var(--copper); font-size:.92rem; }
   .shop-note{ border:1px solid var(--line); background:var(--paper-soft); padding:var(--s3) var(--s4); font-size:.86rem; color:var(--ink-soft); display:flex; align-items:flex-start; gap:var(--s2); }
   .shop-note .icon{ color:var(--copper); flex:none; margin-top:.2em; }
 
@@ -485,7 +489,7 @@
   .schedule-list li:first-child{ border-top:0; }
   .schedule-list .what{ font-weight:600; font-size:.9rem; }
   .schedule-list .where{ font-size:.78rem; color:var(--ink-soft); display:block; }
-  .schedule-list .when{ font-family:var(--font-body); font-variant-numeric:tabular-nums; font-size:.84rem; color:var(--copper-dim); font-weight:600; white-space:nowrap; text-align:right; }
+  .schedule-list .when{ font-family:var(--font-ui); font-variant-numeric:tabular-nums; font-size:.84rem; color:var(--copper-dim); font-weight:600; white-space:nowrap; text-align:right; }
   .schedule-tag{ display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:0; background:var(--copper-dim); color:#fff; padding:1px 6px; border-radius:3px; margin-left:6px; vertical-align:2px; }
 
   /* ---------- Seminar-Karten (Fortbildungen mit Termin) ---------- */
@@ -494,7 +498,7 @@
   @media (max-width:600px){ .seminar-item{ grid-template-columns:1fr; } }
   .seminar-item h3{ font-size:1.02rem; margin-bottom:4px; }
   .seminar-item p{ font-size:.86rem; color:var(--ink-soft); }
-  .seminar-item .date-badge{ font-family:var(--font-body); font-variant-numeric:tabular-nums; font-size:.8rem; font-weight:600; color:var(--copper-dim); border:1px solid var(--line); padding:.5em 1em; white-space:nowrap; }
+  .seminar-item .date-badge{ font-family:var(--font-ui); font-variant-numeric:tabular-nums; font-size:.8rem; font-weight:600; color:var(--copper-dim); border:1px solid var(--line); padding:.5em 1em; white-space:nowrap; }
 
   /* ============================================================
      KONTAKTSEITE
@@ -508,12 +512,28 @@
   .contact-info-item :is(h2,h3){ font-size:.82rem; font-weight:600; letter-spacing:0; color:var(--ink-soft); margin-bottom:4px; }
   .contact-info-item p, .contact-info-item a{ font-size:.96rem; color:var(--ink); }
   .field-group{ display:grid; gap:6px; }
-  .field-group label{ font-size:.78rem; font-weight:600; color:var(--ink-soft); }
+  /* Runde 17 E: 14 px statt 12,5 px und in Tintenfarbe. Eine
+     Feldbeschriftung ist keine Fussnote - am Handy war sie kleiner als
+     alles andere auf der Seite. */
+  .field-group label{ font-size:.88rem; font-weight:600; color:var(--ink); }
   .field-input{
-    width:100%; border:1px solid var(--line); background:#fff; padding:.85em 1em; font:inherit; font-size:.94rem;
-    color:var(--ink); transition:border-color .2s ease;
+    width:100%;
+    /* Runde 17 E: 1 rem statt .94 rem. Safari auf dem iPhone zoomt in
+       jedes Feld hinein, dessen Schrift kleiner als 16 px ist - danach
+       steht die Seite schief und man muss von Hand zurueckzoomen. */
+    font:inherit; font-size:1rem;
+    /* Die Linie war mit 12 % Deckkraft kaum zu sehen; das Feld wirkte
+       wie eine leere Flaeche. 26 % ist ruhig und trotzdem eine Kante. */
+    border:1px solid rgba(20,20,20,.26); background:#fff;
+    padding:.8em .9em;
+    color:var(--ink); transition:border-color .2s ease, box-shadow .2s ease;
   }
-  .field-input:focus{ outline:none; border-color:var(--copper); }
+  .field-input::placeholder{ color:rgba(20,20,20,.45); }
+  .field-input:focus{
+    outline:none; border-color:var(--copper-dim);
+    box-shadow:0 0 0 2px rgba(232,99,31,.25);
+  }
+  .field-input:user-invalid{ border-color:#9B2C12; }
   textarea.field-input{ resize:vertical; min-height:120px; }
   .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
   .field-row > *{ min-width:0; }

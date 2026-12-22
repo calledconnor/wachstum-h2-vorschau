@@ -41,7 +41,7 @@
      getrennt - ein Trennstrich in der Schlagzeile faellt auf.
      Ab h3 darf getrennt werden, dort ist der Platz knapp. */
   h1,h2{ font-family:var(--font-display); letter-spacing:-.02em; text-wrap:balance; hyphens:manual; }
-  h3,h4{ font-family:var(--font-body); font-weight:700; letter-spacing:-.01em; line-height:1.2; hyphens:auto; }
+  h3,h4{ font-family:var(--font-display); font-weight:700; letter-spacing:-.01em; line-height:1.2; hyphens:auto; }
 
   /* Die Groessen sind Vorgaben. Jede Komponente und jede Seite darf sie
      ueberschreiben; sie liegen in frueheren Schichten als "komponenten"
@@ -49,6 +49,15 @@
   h1{ font-size:var(--h1); }
   h2{ font-size:var(--h2); }
   h3{ font-size:var(--h3); }
+
+  /* Runde 17 D: Fliesstext in der Leseschrift, alles Bedienbare und
+     alle Beschriftungen in der Grotesk. So bleibt der Unterschied
+     zwischen Lesen und Bedienen sichtbar. */
+  button, .btn, input, select, textarea, label, legend, fieldset > legend,
+  th, caption, summary, nav, .kicker, .index-wert, .index-dach,
+  time, output, figcaption, .preis, .zahl b, .kennzahl{
+    font-family:var(--font-ui);
+  }
 
   p{ margin:0; text-wrap:pretty; }
   li{ text-wrap:pretty; }
@@ -84,7 +93,7 @@
      Versalien verwandelt hat. */
   .eyebrow{
     display:block;
-    font-family:var(--font-body);
+    font-family:var(--font-ui);
     font-size:.82rem;
     font-weight:600;
     letter-spacing:0;

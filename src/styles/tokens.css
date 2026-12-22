@@ -23,8 +23,12 @@
     --line-dark: rgba(245,245,244,.16);
     --line-dark-2: rgba(245,245,244,.1);
 
-    --font-display:'Manrope', ui-sans-serif, system-ui, sans-serif;
-    --font-body:'Manrope', ui-sans-serif, system-ui, sans-serif;
+    /* Runde 17 D - zwei Schriften statt einer.
+       Anzeige und Bedienung in Archivo, Fliesstext in Literata.
+       Beide variabel und lokal, siehe public/css/fonts.css. */
+    --font-display:'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --font-ui:'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --font-body:'Literata', Georgia, 'Times New Roman', serif;
 
     --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px; --s9:160px;
 

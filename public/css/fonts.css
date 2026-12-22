@@ -1,24 +1,35 @@
-/* Eine Schriftfamilie: Manrope. Entscheidung aus dem Vault
-   ("nur noch eine Schrift-Familie statt Serife+Kursiv-Akzent").
-   Lokal ausgeliefert, kein Google-Fonts-Aufruf (DSGVO).
-   Manrope, SIL Open Font License 1.1, siehe /fonts/LICENSE-Manrope.txt */
+/* Zwei Schriften, beide lokal ausgeliefert, kein Google-Fonts-Aufruf
+   (DSGVO). Beide als variable Schnitte: eine Datei deckt alle
+   Strichstaerken ab, zusammen 87 KB statt 70 KB fuer die fuenf festen
+   Manrope-Schnitte vorher.
 
-@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;
-  src:url('/fonts/manrope-latin-400-normal.woff2') format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+   Archivo (SIL OFL 1.1, /fonts/LICENSE-Archivo.txt)
+     Ueberschriften, Knoepfe, Navigation, Beschriftungen. Eine
+     Grotesk in der Linie amerikanischer Zeitungsschriften: etwas
+     enger und kantiger als Manrope. Dadurch passen lange deutsche
+     Woerter wie "Ferienprogramm" oder "Gewaltpraevention" am Handy
+     in eine Zeile, statt umzubrechen.
 
-@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;
-  src:url('/fonts/manrope-latin-500-normal.woff2') format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+   Literata (SIL OFL 1.1, /fonts/LICENSE-Literata.txt)
+     Fliesstext. Eine Leseschrift mit grosser x-Hoehe, fuer Bildschirme
+     gezeichnet. Die Seite besteht groesstenteils aus erklaerendem Text
+     - der liest sich in einer Leseschrift ruhiger als in derselben
+     Grotesk, in der auch die Knoepfe stehen. */
 
-@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;
-  src:url('/fonts/manrope-latin-600-normal.woff2') format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{
+  font-family:'Archivo';
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url('/fonts/archivo-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 
-@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;
-  src:url('/fonts/manrope-latin-700-normal.woff2') format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-
-@font-face{font-family:'Manrope';font-style:normal;font-weight:800;font-display:swap;
-  src:url('/fonts/manrope-latin-800-normal.woff2') format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{
+  font-family:'Literata';
+  font-style:normal;
+  font-weight:200 900;
+  font-display:swap;
+  src:url('/fonts/literata-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
