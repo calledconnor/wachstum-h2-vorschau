@@ -22,8 +22,19 @@
   /* Bereichsleiste. Haarlinien statt Pillen, klebt am oberen Rand. */
   .shop-catnav{ position:sticky; top:0; z-index:20; margin:0 0 var(--s5);
     padding:var(--s2) 0; background:var(--paper); border-bottom:1px solid var(--line); }
-  .shop-catnav ul{ list-style:none; margin:0; padding:0; display:flex; gap:var(--s1);
-    overflow-x:auto; scrollbar-width:thin; }
+  .shop-catnav ul{
+    list-style:none; margin:0; padding:0; display:flex; gap:var(--s1);
+    overflow-x:auto; scrollbar-width:thin;
+    /* Runde 17 B: laeuft bis an den Bildschirmrand und blendet dort aus.
+       Vorher endete die Leiste am Textrand und schnitt den letzten
+       Punkt mitten im Wort ab - das sah nach Fehler aus. */
+    margin-inline:calc(var(--rand) * -1);
+    padding-inline:var(--rand);
+    scroll-padding-inline:var(--rand);
+    scroll-snap-type:x proximity;
+    mask-image:linear-gradient(to right, #000 calc(100% - 44px), transparent 100%);
+  }
+  .shop-catnav ul > li{ scroll-snap-align:start; }
   .shop-catnav a{ display:block; padding:10px 16px; border:1px solid var(--line);
     border-radius:var(--radius); font-size:.9rem; font-weight:600; white-space:nowrap;
     color:var(--ink); text-decoration:none; transition:background .18s var(--ease), border-color .18s var(--ease); }
@@ -83,7 +94,11 @@
      rechnet der Browser ihre Breite in die Scrollflaeche der ganzen
      Seite ein, obwohl der Rahmen schon scrollt - daher das waagerechte
      Scrollen auf /shop/ bei 375 und 390 px. */
-  .shop-compare .scroll{ overflow-x:auto; padding:0; contain:paint; }
+  .shop-compare .scroll{
+    overflow-x:auto; padding:0; contain:paint;
+    /* Runde 17 B: die Kante blendet aus statt hart abzuschneiden. */
+    mask-image:linear-gradient(to right, #000 calc(100% - 40px), transparent 100%);
+  }
   .shop-compare table{ width:100%; min-width:520px; border-collapse:collapse; }
   .shop-compare th, .shop-compare td{ padding:12px var(--s3); border-bottom:1px solid var(--line-2);
     text-align:center; font-size:.92rem; }

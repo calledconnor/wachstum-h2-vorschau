@@ -1149,17 +1149,6 @@
   }
   .index--eng .index-titel{ font-size:clamp(1.05rem,1.5vw,1.3rem); }
 
-  @media (max-width:760px){
-    .index-zeile,
-    .index-zeile:has(.index-rechts){
-      grid-template-columns:minmax(0,1fr) 20px; row-gap:6px;
-    }
-    .index-nutzen{ grid-column:1; }
-    .index-rechts{ grid-column:1; justify-self:start; text-align:left; }
-    .index-rechts strong{ display:inline; }
-    .index-pfeil,
-    .index-zeile:has(.index-rechts) .index-pfeil{ grid-column:2; grid-row:1; align-self:start; }
-  }
   @media (prefers-reduced-motion:reduce){
     .index-zeile, .index-pfeil{ transition:none; }
     .index-zeile:hover .index-pfeil{ transform:none; }
@@ -1450,7 +1439,19 @@
     backdrop-filter:none;
     border-bottom:1px solid var(--line);
   }
-  .abschnitte ul{ list-style:none; display:flex; gap:var(--s1); margin:0; padding:0; overflow-x:auto; scrollbar-width:thin; }
+  .abschnitte ul{
+    list-style:none; display:flex; gap:var(--s1); margin:0; padding:0;
+    overflow-x:auto; scrollbar-width:thin;
+    /* Runde 17 B: laeuft bis an den Bildschirmrand und blendet dort aus.
+       Vorher endete die Leiste am Textrand und schnitt den letzten
+       Punkt mitten im Wort ab - das sah nach Fehler aus. */
+    margin-inline:calc(var(--rand) * -1);
+    padding-inline:var(--rand);
+    scroll-padding-inline:var(--rand);
+    scroll-snap-type:x proximity;
+    mask-image:linear-gradient(to right, #000 calc(100% - 44px), transparent 100%);
+  }
+  .abschnitte ul > li{ scroll-snap-align:start; }
   .abschnitte a{
     display:flex; align-items:center; min-height:44px; padding:0 14px;
     border:1px solid var(--line); border-radius:var(--radius);

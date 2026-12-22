@@ -607,6 +607,7 @@
   .hrt-vergleich{
     margin-top:var(--s5);
     overflow-x:auto; contain:paint;
+    mask-image:linear-gradient(to right, #000 calc(100% - 40px), transparent 100%);
     margin-right:calc(var(--rand) * -1);
     padding-right:var(--rand);
   }

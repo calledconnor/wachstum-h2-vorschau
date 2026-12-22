@@ -12,6 +12,16 @@
     /* Lange deutsche Woerter duerfen trennen statt ueber den Rand zu
        laufen. Behebt "Fussbodenhei/zung" und "Schleswig-Hol/stein". */
     hyphens:auto;
+    /* Runde 17 A1: Trennen ja, aber nicht in jeder zweiten Zeile.
+       Chromium bringt ein deutsches Woerterbuch mit und trennte bisher
+       auch "an-deren" oder "Unter-nehmen". Am Handy endete dadurch fast
+       jede Zeile auf einem Strich - das liest sich billig. Jetzt werden
+       nur Woerter ab zehn Zeichen getrennt, und nie naeher als vier
+       Zeichen am Wortanfang oder -ende. */
+    hyphenate-limit-chars:10 4 4;
+    -webkit-hyphenate-limit-before:4;
+    -webkit-hyphenate-limit-after:4;
+    -webkit-hyphenate-limit-lines:2;
     overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;
     -moz-osx-font-smoothing:grayscale;
@@ -41,6 +51,17 @@
   h3{ font-size:var(--h3); }
 
   p{ margin:0; text-wrap:pretty; }
+  li{ text-wrap:pretty; }
+
+  /* Runde 17 A1: Wo ein Trennstrich stoert, wird gar nicht getrennt.
+     Knoepfe, Navigationspunkte, Vorzeilen, Zitate, Bildunterschriften,
+     Tabellenkoepfe und Beschriftungen sind kurz genug, um am Stueck zu
+     stehen. Ein Zitat mit "Praxis-naehe" in der Mitte wirkt wie ein
+     Satzfehler. */
+  .btn, button, nav a, .eyebrow, .kicker, blockquote, blockquote p,
+  figcaption, th, label, summary, time, .person-rolle{
+    hyphens:manual;
+  }
 
   /* Zahlen, die untereinander stehen sollen: Preise, Uhrzeiten,
      Kennzahlen, Tabellenspalten. */
