@@ -55,7 +55,10 @@
      zwischen Lesen und Bedienen sichtbar. */
   button, .btn, input, select, textarea, label, legend, fieldset > legend,
   th, caption, summary, nav, .kicker, .index-wert, .index-dach,
-  time, output, figcaption, .preis, .zahl b, .kennzahl{
+  time, output, figcaption, .preis, .zahl b, .kennzahl,
+  /* Die Linklisten im Seitenfuss sind Navigation, stehen aber nicht in
+     einem nav-Element. */
+  .footer-col ul, .foot-bottom, .skip-link{
     font-family:var(--font-ui);
   }
 
