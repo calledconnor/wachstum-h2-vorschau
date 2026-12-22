@@ -1577,3 +1577,178 @@ die Pflegedokumente mitlesen, nicht nur den Code.
 
 `werkzeuge/links-pruefen.py` prueft zusaetzlich jede Adresse der Form
 `/kontakt/?thema=...` gegen die Punkte im Auswahlfeld.
+
+---
+
+## 0m · Runde 17 vom 22.12.2026 — Durchsicht am Handy
+
+Auftrag von Connor: Die Seite auf dem Handy ansehen, nicht nur im Code.
+„Ganz viele Elemente funktionieren einfach nicht, sind langgezogen,
+nicht richtig formatiert. Die Seite sieht langweilig aus und nach KI."
+Verlangt: professioneller am Handy, bessere Schriften, mehr Elemente,
+die zeigen, dass sich jemand Gedanken gemacht hat. Dazu Sicherheit,
+Suchmaschinen, Indexierung, Textbausteine, Impressum.
+
+### Wie gemessen wurde
+
+Alle 29 Seiten bei 390 x 844 px mit doppelter Pixeldichte fotografiert,
+Abschnitt fuer Abschnitt durchgescrollt, dazu ein Messlauf ueber jedes
+Element: Breite gegen Bildschirmbreite, Seitenhoehe, Schriftgroessen,
+Klickflaechen. Danach eine Bedienprobe mit Finger statt Maus
+(Geraeteprofil Pixel 7, Touch, kein Hover): Mobilmenue auf und zu,
+Untermenue, Shop-Filter, Klappen auf /hrt/, Formular ausfuellen und
+absenden (Anfrage abgefangen, nichts rausgegangen), waagerechtes
+Wischen. Ergebnis der Bedienprobe: alles reagiert. Was Connor als
+„funktioniert nicht" gesehen hat, waren Darstellungsfehler, keine
+toten Knoepfe.
+
+### A — Satzbild am Handy
+
+Befund: An fast jedem Zeilenende stand ein Trennstrich („an-deren",
+„Unter-nehmen", „Fortbil-dungsangebot", „Konfliktma-nagement",
+„Arbeits-schutzgesetz"). Deutsche Texte in schmalen Spalten brauchen
+Trennung, aber nicht in jeder Zeile.
+
+Gemacht: Grenzen fuer die Silbentrennung (`hyphenate-limit-chars`,
+`-webkit-hyphenate-limit-lines:2`) — getrennt wird erst ab zehn
+Buchstaben, mindestens vier vor und nach dem Strich, nie in mehr als
+zwei Zeilen hintereinander. Ueberschriften, Knoepfe, Navigation,
+Zitate, Tabellenkoepfe und Beschriftungen werden gar nicht getrennt.
+`text-wrap:pretty` fuer Absaetze und Listenpunkte.
+
+### B — Querlaufende Leisten
+
+Befund: Sechs Elemente liefen ueber den Bildschirmrand hinaus, ohne
+dass man das sah: die Abschnittsleisten auf /shop/ (212 px zu breit),
+/aktuelle-kurse/ (119), /nextlevel/ (37), das Band auf /hrt/ (401),
+die Vergleichstabelle /hrt/ (330), die Raumbilder (559), zwei
+Tabellenrahmen im Shop (172 und 112). Ohne Maske und ohne Schnappen
+wirkte das wie abgeschnittener Text.
+
+Gemacht: Die Leisten laufen jetzt bis an den echten Bildschirmrand
+(negativer Aussenabstand plus Innenabstand in gleicher Hoehe), blenden
+rechts ueber 40 bis 44 px weich aus und schnappen beim Wischen an den
+Anfang des naechsten Eintrags.
+
+### C — Rhythmus und Dichte
+
+Befund: Auf der Startseite teilten sich Titel und Preis einer
+Teaserzeile bei 390 px eine Zeile, „Raeume mieten" brach dabei um. Auf
+/shop/ lagen 120 px leere Flaeche zwischen Bereichsleiste und erstem
+Abschnitt. Der Wischhinweis im Tabellenrahmen stand an der Kante,
+die Ueberschrift darueber eingerueckt.
+
+Gemacht: `.index-feld` stapelt am Handy Titel, Satz und Angabe
+untereinander (ab 640 px Containerbreite wieder nebeneinander, Preis
+rechtsbuendig). Abstaende im Shop unter 760 px gekuerzt, Wischhinweis
+buendig zur Ueberschrift. /raeume/ ist dadurch von 15.022 auf 12.909 px
+Hoehe geschrumpft.
+
+### D — Zwei Schriften statt einer
+
+Befund: Die ganze Seite lief in Manrope, einer Groteske, auch der
+Fliesstext. Das ist die Schriftwahl, die jede zweite Baukastenseite
+trifft.
+
+Gemacht: **Archivo** fuer Ueberschriften, Navigation, Knoepfe,
+Beschriftungen, Preise und Kennzahlen. **Literata** fuer den
+Fliesstext. Beide als variable Schnitte lokal ausgeliefert (35 KB und
+52 KB, zusammen 87 KB gegen vorher 70 KB in fuenf festen Schnitten),
+beide unter der SIL Open Font License, kein fremder Server. Die
+Trennlinie ist inhaltlich: Was man liest, steht in der Serifenschrift;
+was man bedient oder ablesen soll, in der Groteske. Rueckbau waere eine
+Aenderung von drei Zeilen in `src/styles/tokens.css`.
+
+### E — Handschrift statt Baukasten
+
+- Startbild am Handy: Die Kundenzeile lag genau auf dem Gesicht im
+  Foto; die aufgehellte Flaeche machte es schlimmer. Sie dunkelt jetzt
+  ab. Aufbau und Inhalt des Startbilds bleiben unveraendert.
+- Mobilmenue und Seitenfuss zeigten das dunkle Logo auf schwarzem
+  Grund. Jetzt die negative Fassung.
+- Formularfelder standen auf 15 px — Safari auf dem iPhone zoomt beim
+  Tippen in alles unter 16 px hinein. Jetzt 1 rem. Beschriftungen von
+  12,5 auf 14 px.
+- Warenkorbzeile im Mobilmenue: Zeichen links, Text rechts, eine halbe
+  Bildschirmbreite dazwischen. Jetzt zusammen.
+- Der erste Absatz eines Textblocks steht eine Spur groesser und
+  dunkler und wird nicht getrennt. Vorher: vier bis fuenf gleich grosse
+  Absaetze ohne Anfang.
+- Linklisten im Seitenfuss standen in der Leseschrift, obwohl sie
+  Navigation sind — sie stehen in keinem `nav`-Element und fielen durch
+  die Regel.
+- Feinheiten: markierter Text und Schreibbalken in der Hausfarbe,
+  haengende Anfuehrungszeichen bei Zitaten (Safari), Verweise im
+  Fliesstext mit unterlaengenschonender Unterstreichung, Navigation
+  ohne. Die Unterstreichungsregel steht in der Schicht `hilfen`, weil
+  `.seiten-inhalt a` spezifischer ist als `.brotkrumen a` und Schichten
+  Spezifitaet schlagen.
+
+### F — Sicherheit
+
+Gemessen statt vermutet:
+
+| Geprueft | Ergebnis |
+|---|---|
+| Cookies / localStorage | 0 / leer |
+| Fremde Server beim Laden | keine |
+| `target="_blank"` ohne `noopener` | keine |
+| Inline-`<style>` und `style=` im gebauten HTML | 0 |
+| `npm audit` | 4 moderate (`css-what` ueber `css-select`/`svgo` in Astro), 0 hoch, 0 kritisch |
+
+Gemacht: `style-src` in `public/_headers` kommt jetzt ohne
+`'unsafe-inline'` aus. Dafuer wanderte die letzte Inline-Regel in
+`public/css/ohne-js.css`. Geprueft mit dem neuen Werkzeug
+`werkzeuge/csp-pruefen.cjs`, das die Richtlinie aus `_headers` liest,
+sie an jede Antwort haengt und 29 Seiten bei zwei Breiten mit
+geoeffnetem Menue, geoeffneten Klappen und geklicktem Filter durchgeht:
+**keine Verstoesse**. Die 3D-Szene auf /raeume/ laeuft damit ebenfalls
+(14 Scrollschritte, `Verstoesse: []`, `Fehler: []`, `Szene da: true`).
+
+### G — Suchmaschinen und Indexierung
+
+Neues Werkzeug `werkzeuge/seo-pruefen.cjs`: prueft Titellaenge,
+Beschreibungslaenge, Canonical, genau eine `h1`, `alt` an jedem Bild,
+`og:title`, doppelte Titel und Beschreibungen und gleicht gegen
+`sitemap-0.xml` ab. Ergebnis: 30 Seiten, 29 Adressen in der Sitemap,
+**keine Befunde**. Ein Titel war zu lang (`/raeume/`, 69 Zeichen) und
+wurde auf 56 gekuerzt. 28 von 30 Seiten tragen bereits eine
+BreadcrumbList; eine geplante Integration dafuer war ueberfluessig und
+wurde wieder entfernt.
+
+### H — Textbausteine und Impressum
+
+- Zehn Zitate oeffneten mit `„` und schlossen mit dem geraden
+  Schreibmaschinenzeichen. Jetzt ueberall die deutschen Zeichen, das
+  Zitat im Zitat mit den einfachen.
+- Dasselbe Kundenzitat stand auf /nextlevel/ mit grossem P mitten im
+  Satz und zwei Punkten am Ende, auf /ueber-uns/ richtig. Beide Stellen
+  stimmen jetzt mit `team.json` ueberein.
+- Unter der Ueberschrift „Impressum" stand noch einmal das Wort
+  Impressum als erster Absatz, auf /agb/ genauso „AGB". Rest aus dem
+  WordPress-Export, beides raus.
+- Telefonnummer und Mailadresse im Impressum sind antippbar.
+- Vier Befunde aus den Rechtstexten stehen in `OFFEN.md` Abschnitt H
+  und brauchen eine Antwort von Nils: die zwoelfstellige Nummer unter
+  „Umsatzsteuer-Identifikationsnummer" (Muster einer Steuernummer, nicht
+  einer USt-IdNr.), eine Datenschutzerklaerung ueber 18 Dienste, von
+  denen keiner laeuft, vier nicht verlinkte Doppelseiten zu AGB und
+  Widerruf, und zwei Schreibweisen von „Wh2-defence" und „Wh2-Shop".
+
+### Stand der Pruefungen am 22.12.2026
+
+| Pruefung | Ergebnis |
+|---|---|
+| `npm run build` | 30 Seiten, fehlerfrei |
+| `npx html-validate "dist/**/*.html"` | 0 Fehler |
+| `werkzeuge/layout-pruefen.cjs` | 29 Seiten x 6 Breiten, 0 Befunde |
+| `werkzeuge/axe-pruefen.cjs` | 58 Laeufe, keine Verstoesse, alle Klickflaechen >= 44 px |
+| `werkzeuge/schrift-pruefen.cjs` | 688 Fliesstext-Elemente, 0 unter 16 px |
+| `werkzeuge/netz-pruefen.cjs` | keine fremden Server, keine Konsolenfehler |
+| `werkzeuge/csp-pruefen.cjs` | 29 Seiten x 2 Breiten, keine Verstoesse |
+| `werkzeuge/seo-pruefen.cjs` | 30 Seiten, keine Befunde |
+| `werkzeuge/bewegung-pruefen.cjs` | 29 Seiten, 0 Befunde |
+| `werkzeuge/links-pruefen.py` | 30 Seiten, keine Befunde |
+| `werkzeuge/text-waechter.py` | keine Befunde |
+| `werkzeuge/fakten-pruefen.py` | alle Preise belegt, 4 geduldete Widersprueche |
+| `werkzeuge/zeitleisten-pruefen.cjs` | 28 Zeitleisten, 0 eingefroren |
