@@ -83,6 +83,31 @@
   /* Runde 16 B1: eine Kante fuer alle Seiten. Der Rand waechst mit der
      Breite mit, statt bei 640 px zu springen - damit sitzt auch der
      Shop-Kopf wieder buendig zu allem anderen. */
+  /* ---------- Runde 17 E: Feinheiten -------------------------------
+     Kleinigkeiten, die einzeln niemand benennt und die zusammen den
+     Unterschied zwischen "gebaut" und "gesetzt" ausmachen. */
+
+  /* Markierter Text in der Hausfarbe statt im Browserblau. */
+  ::selection{ background:var(--copper); color:#fff; }
+  /* Der Schreibbalken im Formular ebenfalls. */
+  input, textarea, select{ caret-color:var(--copper-dim); }
+
+  /* Anfuehrungszeichen und Gedankenstriche duerfen am Zeilenanfang in
+     den Rand haengen. Dadurch steht die erste Buchstabenkante eines
+     Zitats auf derselben Linie wie der Text darueber.
+     Nur Safari kann das bisher; alle anderen ignorieren es. */
+  blockquote{ hanging-punctuation:first last; }
+
+  /* Verweise im Fliesstext: die Unterlaenge von g, j, p soll nicht
+     durchgestrichen aussehen. */
+  .prose a:not(.btn), .legal-doc a:not(.btn), .seiten-inhalt a:not(.btn),
+  .index-satz a:not(.btn), p > a:not(.btn){
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:.18em;
+    text-decoration-skip-ink:auto;
+  }
+
   .wrap{ max-width:var(--max); margin-inline:auto; padding-inline:var(--rand); }
 
   .icon{ width:1em; height:1em; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; vertical-align:-.15em; }
