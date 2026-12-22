@@ -902,3 +902,88 @@ steht als **neu** dabei.
 15. **Online-Angebote.** Welche Seminare und Online-Angebote sind 2027
     wirklich buchbar? Bei betreuten Onlinekursen bitte FernUSG und ZFU
     fachlich pruefen lassen. **neu**, teilweise E-19.
+
+---
+
+## H. Rechtstexte und Schreibweisen (Runde 17, 22.12.2026)
+
+Gefunden beim Durchgang durch Impressum, Datenschutz, AGB und
+Widerruf. Keiner dieser Punkte wurde von mir geaendert: Rechtstexte
+aendere ich nicht ohne fachliche Freigabe (Masterprompt-Regel).
+
+### H-1 Umsatzsteuer-Identifikationsnummer im Impressum — **wichtig**
+
+Im Impressum steht unter der Ueberschrift
+„Umsatzsteuer-Identifikationsnummer gemaess § 27 a Umsatzsteuergesetz“
+die Zahl **48 034 729 156**.
+
+Eine deutsche USt-IdNr. hat die Form `DE` + neun Ziffern, zum Beispiel
+`DE123456789`. Zwoelf Ziffern ohne Laenderkennzeichen sind das Muster
+einer **Steuernummer**, nicht einer USt-IdNr.
+
+Zwei Moeglichkeiten:
+
+* Es ist die Steuernummer. Dann ist die Ueberschrift falsch. Die
+  Steuernummer muss nicht ins Impressum und sollte dort aus
+  Vorsichtsgruenden auch nicht stehen.
+* Es gibt eine echte USt-IdNr. Dann gehoert sie dorthin.
+
+**Frage an Nils:** Welche der beiden Nummern ist gemeint, und soll sie
+im Impressum stehen bleiben?
+
+### H-2 Datenschutzerklaerung nennt Dienste, die es hier nicht gibt
+
+Die Erklaerung ist ein Mustertext und beschreibt unter anderem
+Mailchimp, Google Analytics, Google Maps, Google Tag Manager, Matomo,
+etracker, Help Scout, Vimeo, Pinterest, TikTok, LinkedIn, PayPal,
+Newsletter-Versand und Bonitaetspruefung.
+
+Gemessen am gebauten Stand trifft davon auf diese Seite nichts zu:
+
+* keine einzige Anfrage an einen fremden Server (`netz-pruefen.cjs`),
+* kein Cookie und kein Eintrag im Browserspeicher (nachgemessen),
+* die Inhaltssicherheitsrichtlinie laesst fremde Skripte gar nicht zu.
+
+Zu viel zu erklaeren ist rechtlich harmloser als zu wenig, aber es
+liest sich wie eine fremde Vorlage und widerspricht dem, was die Seite
+tatsaechlich tut. Der Shop auf `shop.wachstum-hoch-zwei.de` ist eine
+eigene Installation und kann andere Dienste nutzen.
+
+**Frage an Nils:** Soll die Erklaerung auf das zusammengestrichen
+werden, was wirklich laeuft? Das gehoert in fachliche Hand.
+
+### H-3 Zwei AGB-Seiten und drei Widerrufs-Seiten
+
+| Adresse | Umfang | aus der Fusszeile verlinkt |
+|---|---|---|
+| `/agb/` | rund 4.500 Zeichen | ja |
+| `/allgemeine_geschaeftsbedingungen/` | rund 20.000 Zeichen | nein |
+| `/widerruf/` | rund 20.500 Zeichen | ja |
+| `/widerruf_fuer_digitale_inhalte/` | rund 4.700 Zeichen | nein |
+| `/vertrag-widerrufen/` | rund 650 Zeichen | nein |
+| `/bestellung_bestaetigen__absenden/` | kurz | nein |
+
+Die vier nicht verlinkten Seiten stammen aus dem WooCommerce-Umfeld
+und sind nur ueber die Adresse erreichbar. Sie stehen aber in der
+Sitemap, also im Index. Fuer Suchmaschinen sind zwei AGB-Seiten
+nebeneinander ein schlechtes Signal; fuer Besucher ist unklar, welche
+gilt.
+
+Geloescht habe ich nichts: moeglicherweise verlinkt der Shop beim
+Bestellvorgang genau auf diese Adressen.
+
+**Frage an Nils:** Welche Fassung gilt? Die andere kann dann entweder
+per Weiterleitung auf die gueltige zeigen oder aus dem Index genommen
+werden (erreichbar bleibt sie in beiden Faellen).
+
+### H-4 Schreibweisen, klein
+
+* `Wh2-Defence` (2 Stellen) gegen `Wh2-defence` (18 Stellen),
+  `Wh2 Shop` (2) gegen `Wh2-Shop` (9).
+* Im Startbild steht zweimal ein Bindestrich, wo ein Gedankenstrich
+  hingehoert: „Wh2 next Level - (paedagogische) Fortbildungen“ und
+  „Wh2-defence - Selbstschutz …“. Das Startbild soll unveraendert
+  bleiben, deshalb habe ich es stehen lassen.
+
+Beides sind Kleinigkeiten, aber sie fallen auf, sobald jemand genau
+hinsieht. Sag Bescheid, dann vereinheitliche ich sie in einem Zug.
