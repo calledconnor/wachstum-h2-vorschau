@@ -632,7 +632,7 @@
      Segmente gefuellt. Es fehlt dann nichts, nur die Zuordnung.
      ================================================================== */
   .kompass{ display:grid; gap:var(--s5); margin-block-start:var(--s5); }
-  .kompass-svg{ display:block; width:100%; height:auto; }
+  .kompass-svg{ display:block; width:100%; height:auto; pointer-events:none; }
   .kompass-spur{
     fill:none; stroke:currentColor; stroke-width:20; opacity:.12;
     stroke-linecap:butt;
@@ -661,14 +661,33 @@
   .auf-dunkel .kompass-modul, .hrt-dunkel .kompass-modul{ border-color:var(--line-dark); }
   .auf-dunkel .kompass-unter, .hrt-dunkel .kompass-unter{ color:var(--copper-light); }
 
-  /* Handy: der Ring steht oben und bleibt beim Scrollen stehen, 200 px
-     breit, unter der Kopfzeile. */
+  /* Handy und Tablet: der Ring steht einmal oben und scrollt mit.
+     ----------------------------------------------------------------
+     Runde 16 hatte ihn hier angeheftet (position:sticky), damit sich
+     die Boegen beim Scrollen durch die Liste fuellen. Gemessen in
+     Runde 19 bei 390 und 768 px: an acht von acht Scrollstaenden lag
+     der Ring ueber dem Modultext - "Selbstfuehrung & Ziele" und sein
+     ganzer Absatz standen hinter einem orangefarbenen Kreis. Oberhalb
+     von 900 px passiert das nie, weil Ring und Liste dort in zwei
+     getrennten Spalten stehen.
+
+     Der Grund: In einem einspaltigen Raster hat der angeheftete Ring
+     die ganze Rasterflaeche als Spielraum, nicht nur seine eigene
+     Zeile. Er wandert also ueber die Liste, die unter ihm liegt.
+
+     Ein undurchsichtiges Band haette das verdeckt, aber 200 von 844
+     Bildpunkten Hoehe fuer eine Grafik zu belegen, waehrend man 1400
+     Bildpunkte Text liest, ist kein guter Tausch. Der Ring sagt seine
+     eine Sache - die sechs Module ergeben zusammen einen Kreis -
+     einmal am Anfang. Danach gehoert der Bildschirm dem Inhalt. */
   .kompass-bild{
-    position:sticky; top:calc(var(--kopfhoehe) + var(--s2));
-    width:200px; max-width:60%; margin-inline:auto;
-    z-index:1;
+    width:180px; max-width:55%; margin-inline:auto;
   }
   @media (min-width:900px){
+    .kompass-bild{
+      position:sticky; top:calc(var(--kopfhoehe) + var(--s2));
+      z-index:1;
+    }
     .kompass{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s6); align-items:start; }
     .kompass-bild{
       width:100%; max-width:360px; margin-inline:0;
@@ -676,8 +695,12 @@
     }
   }
 
+  /* Die Boegen fuellen sich nur dort, wo der Ring auch stehen bleibt.
+     Unter 900 px ist er beim zweiten Modul aus dem Bild - eine
+     Animation, die niemand sieht, kostet nur Rechenzeit. Dort steht
+     der Ring von Anfang an vollstaendig. */
   @supports (animation-timeline: view()) and (timeline-scope: --a){
-    @media (prefers-reduced-motion: no-preference){
+    @media (min-width:900px) and (prefers-reduced-motion: no-preference){
       html.bewegt .kompass{ timeline-scope:--kompass-0, --kompass-1, --kompass-2, --kompass-3, --kompass-4, --kompass-5; }
       html.bewegt .kompass-bogen{
         stroke-dasharray:1000;
@@ -718,7 +741,7 @@
      Gegenueber ueber die ganze Szene hinweg herein und wieder hinaus.
      ================================================================== */
   .distanzen{ display:grid; gap:var(--s5); margin-block-start:var(--s5); }
-  .distanzen-svg{ display:block; width:100%; height:auto; }
+  .distanzen-svg{ display:block; width:100%; height:auto; pointer-events:none; }
   .distanzen-ring{
     fill:none; stroke:currentColor; stroke-width:1; opacity:.28;
   }
@@ -755,20 +778,25 @@
   .auf-dunkel .distanzen-titel::before, .hrt-dunkel .distanzen-titel::before{ color:var(--copper-light); }
   .auf-dunkel .distanzen-anderer, .hrt-dunkel .distanzen-anderer{ stroke:var(--copper-light); }
 
+  /* Derselbe Befund wie beim Kompass, dieselbe Ursache: angeheftet in
+     einem einspaltigen Raster wandert die Grafik ueber die Liste, die
+     unter ihr liegt. Gemessen bei 320, 390 und 768 px - die Ringe lagen
+     ueber "Trittdistanz" und ueber dem Grundsatz. Erst ab 900 px, wo
+     Grafik und Liste getrennte Spalten haben, wird angeheftet. */
   .distanzen-bild{
-    position:sticky; top:calc(var(--kopfhoehe) + var(--s2));
-    width:220px; max-width:64%; margin-inline:auto; z-index:1;
+    width:220px; max-width:64%; margin-inline:auto;
   }
   @media (min-width:900px){
     .distanzen{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s6); align-items:start; }
     .distanzen-bild{
+      position:sticky; z-index:1;
       width:100%; max-width:380px; margin-inline:0;
       top:calc(var(--kopfhoehe) + var(--s5));
     }
   }
 
   @supports (animation-timeline: view()) and (timeline-scope: --a){
-    @media (prefers-reduced-motion: no-preference){
+    @media (min-width:900px) and (prefers-reduced-motion: no-preference){
       html.bewegt .distanzen{ timeline-scope:--distanz-0, --distanz-1, --distanz-2, --distanz-3, --distanz-4; }
       html.bewegt .distanzen-ring{
         animation-name:distanzRing;
@@ -866,7 +894,11 @@
   .haus-schnitt .hausschnitt-text{
     position:absolute; inset-block-end:-2.6em; inset-inline-start:0;
   }
-  .haus-leinwand{ display:block; }
+  /* Die Leinwand nimmt keine Eingaben an - die Zuhoerer haengen an der
+     Raumliste, nicht hier. Ohne pointer-events:none liegt ihr Kasten
+     ueber der Bildunterschrift darunter, die sich dann nicht markieren
+     und am Handy nicht antippen laesst. */
+  .haus-leinwand{ display:block; pointer-events:none; }
   /* Sobald die Szene laeuft, tritt die Zeichnung zurueck. Sie bleibt
      im Dokument: beim Drucken und fuer Vorlesegeraete ist sie der
      Inhalt. */
