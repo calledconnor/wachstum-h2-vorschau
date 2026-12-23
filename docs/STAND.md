@@ -1752,3 +1752,82 @@ wurde wieder entfernt.
 | `werkzeuge/text-waechter.py` | keine Befunde |
 | `werkzeuge/fakten-pruefen.py` | alle Preise belegt, 4 geduldete Widersprueche |
 | `werkzeuge/zeitleisten-pruefen.cjs` | 28 Zeitleisten, 0 eingefroren |
+
+---
+
+## 0n · Runde 18 vom 23.12.2026 — Bewegung und Schrift
+
+Connor: „Die Animationen sind auf dem Handy manchmal falsch,
+funktionieren gar nicht oder überlappen sich." Dazu: „Die Schrift
+sieht mir jetzt zu doll nach Word aus."
+
+### A — Hängende Einblendungen gefunden und behoben
+
+Der Fehler war nicht mit normalen Mitteln zu sehen. Er zeigt sich erst
+unter Last. Gemessen mit **vierfach gedrosselter Rechenleistung**,
+**schnellen Wischern** (vier Sprünge à 60 ms) und **160 ms
+Betrachtungszeit** — so, wie man ein Handy wirklich bedient:
+
+| Seite | Befund vorher |
+|---|---|
+| `/aktuelle-kurse/` | Listenpunkte und eine Fußspalte bei `opacity 0` im sichtbaren Bild |
+| `/nextlevel/` | eine Fußspalte bei `opacity 0` |
+| `/hrt/`, `/agb/` | Fußspalten blieben beim Durchscrollen eine Weile leer |
+
+Drei Ursachen:
+
+1. Der `IntersectionObserver` startete bei `threshold: 0.1` — zehn
+   Prozent der **eigenen** Höhe. Bei einem hohen Block kam der
+   Rückruf dadurch spät. Jetzt `threshold: 0` mit
+   `rootMargin: '0px 0px -6%'`: Start, sobald die Oberkante hereinkommt.
+2. Der Beobachter meldet nur zurück, wenn der Hauptfaden Zeit hat. Auf
+   einem beschäftigten Handy dauert das. Neu ist ein **Fangnetz**: bei
+   jedem Scrollen einmal pro Bild wird alles sofort fertig gestellt,
+   was wirklich im Fenster steht. Im Normalfall kommt der Beobachter
+   zuerst, und man sieht die Einblendung wie bisher.
+3. Der Inhalt einer Klappe stand auf `display:none`, hatte also nie im
+   Bild gestanden. Nach dem Antippen blieb er einen Moment leer. Jetzt
+   wird er beim Aufklappen sofort fertig gestellt.
+
+Nachmessung: sechs Seiten, vierfache Drosselung, schnelle Wischer —
+**kein einziges unsichtbares Element mehr im Bild**. Klappe antippen,
+60 ms später gemessen: 0 wartende Elemente. Bei
+`prefers-reduced-motion`: 0 wartende Elemente.
+
+### Was nicht bestätigt werden konnte
+
+Überlappungen. Ein Lauf über alle 29 Seiten, jeweils in Schritten
+durchgescrollt, hat keine echte Überlappung gefunden — die Treffer
+waren durchweg nebeneinanderliegende Inline-Elemente (`span`, `b`,
+`em`) auf derselben Textzeile und SVG-Gruppen, die übereinanderliegen
+sollen. Auch die Ankersprünge sind sauber: auf `/hrt/`,
+`/aktuelle-kurse/`, `/nextlevel/` und `/defence/` landet jeder Sprung
+68 bis 156 px **unterhalb** von Kopfzeile und Bereichsleiste.
+
+Was Connor als Überlappung gesehen hat, war mit großer
+Wahrscheinlichkeit das unter A beschriebene Problem: ein Block steht
+unsichtbar da, der nächste steht sichtbar daneben.
+
+### B — Schrift
+
+Literata ist raus. Es ist die Buchschrift aus Google Docs und Play
+Books; eine Serife im Fließtext liest sich am Handy wie ein Dokument.
+
+| Marke | neu | vorher (Runde 17) |
+|---|---|---|
+| `--font-display` | **Bricolage Grotesque** | Archivo |
+| `--font-ui` | Archivo | Archivo |
+| `--font-body` | **Archivo** | Literata |
+
+Beide variabel, beide lokal, beide SIL OFL, zusammen 76 KB statt 87.
+Die ungenutzten Manrope- und Literata-Dateien sind gelöscht.
+
+### C — Paket für die unabhängige Prüfung
+
+`pruefung/chatgpt/wachstum2-pruefpaket.zip` (20 MB, 275 Dateien) und
+`pruefung/chatgpt/WACHSTUM2_PRUEFPAKET.md` (alles in einer Datei).
+Inhalt: neun Dokumente (Briefing, Seitenbestand, Designsystem,
+Technik, Bewegung, Messwerte, Selbstkritik, Regeln, Fragen), 252
+Bildschirmfotos der tatsächlich gerenderten Seite bei 390, 768 und
+1440 px, elf Aufnahmen von Zuständen (Menü, Filter, Klappe, Formular,
+3D-Szene) und fünf Quelltextdateien als Beleg.
