@@ -109,11 +109,57 @@ function starte(): void {
         beobachter.unobserve(eintrag.target);
       }
     },
-    // Start, sobald zehn Prozent im Bild sind.
-    { threshold: 0.1, rootMargin: '0px 0px -5% 0px' },
+    // Runde 18: Start, sobald die Oberkante hereinkommt. Vorher stand
+    // hier threshold 0.1 - zehn Prozent der *eigenen* Hoehe. Bei einem
+    // hohen Block kam der Rueckruf dadurch spaet, und auf einem
+    // langsamen Geraet bei schnellem Wischen oft erst, nachdem man
+    // schon hingesehen hatte. Gemessen mit vierfach gedrosselter
+    // Rechenleistung: Listenpunkte und Fussspalten standen bei
+    // opacity 0 im Bild.
+    { threshold: 0, rootMargin: '0px 0px -6% 0px' },
   );
 
   for (const el of wartend) beobachter.observe(el);
+
+  /* Fangnetz. Der Beobachter liefert seine Rueckrufe nur, wenn der
+     Hauptfaden Zeit hat. Auf einem beschaeftigten Handy kann das eine
+     halbe Sekunde dauern, und so lange stuende sichtbarer Text auf
+     opacity 0. Dieses Netz laeuft bei jedem Scrollen einmal pro Bild
+     und stellt alles sofort fertig, was tatsaechlich im Fenster steht.
+     Im Normalfall kommt der Beobachter zuerst und man sieht die
+     Einblendung; nur wenn er hinterherhinkt, schaltet das Netz hart. */
+  let geplantesNetz = false;
+  const netz = () => {
+    geplantesNetz = false;
+    const unten = window.innerHeight - 8;
+    for (const el of document.querySelectorAll<HTMLElement>('[data-aus]')) {
+      const r = el.getBoundingClientRect();
+      if (r.height > 0 && r.top < unten && r.bottom > 0) sofortFertig(el);
+    }
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (document.hidden || geplantesNetz) return;
+      geplantesNetz = true;
+      requestAnimationFrame(netz);
+    },
+    { passive: true },
+  );
+
+  /* Eine Klappe, die aufgeht, zeigt ihren Inhalt sofort. Der Inhalt
+     stand vorher auf display:none, hat also nie im Bild gestanden und
+     traegt deshalb noch data-aus. Ohne diese Zeile sieht man nach dem
+     Antippen fuer einen Moment ein leeres Feld. */
+  document.addEventListener(
+    'toggle',
+    (e) => {
+      const ziel = e.target as HTMLElement;
+      if (!(ziel instanceof HTMLDetailsElement) || !ziel.open) return;
+      for (const el of ziel.querySelectorAll<HTMLElement>('[data-aus]')) sofortFertig(el);
+    },
+    true,
+  );
 
   // Im Hintergrund-Tab wird nicht beobachtet.
   document.addEventListener('visibilitychange', () => {
