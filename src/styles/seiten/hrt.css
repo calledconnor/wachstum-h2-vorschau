@@ -367,9 +367,7 @@
     border:1px solid var(--petrol); border-radius:3px;
   }
   .hrt-hell .hrt-preisbox{ background:var(--petrol); }
-  .hrt-preisbox .hrt-preis strong{ color:var(--copper-light); }
   .hrt-preisbox-titel{ margin:0 0 var(--s2); font-weight:700; font-size:1.05rem; }
-  .hrt-preisbox .hrt-preis{ padding-top:var(--s2); border-top:1px solid rgba(245,245,244,.16); }
   .hrt-preisbox ul{ list-style:none; margin:var(--s3) 0; padding:0; display:grid; gap:9px; }
   .hrt-preisbox li{ position:relative; padding-left:27px; font-size:.93rem; line-height:1.5; }
   .hrt-preisbox li::before{
@@ -395,17 +393,6 @@
   .hrt-ergebnis strong{ color:var(--ink); }
 
   /* ---------- Termine ---------- */
-  .hrt-termine{ list-style:none; margin:var(--s4) 0 0; padding:0; }
-  .hrt-termin{
-    display:grid; grid-template-columns:minmax(130px,auto) 1fr auto auto;
-    gap:var(--s2) var(--s3); align-items:center;
-    padding:var(--s3) 0; border-top:1px solid var(--line);
-  }
-  .hrt-termin:last-child{ border-bottom:1px solid var(--line); }
-  .hrt-termin time{ font-weight:700; font-variant-numeric:tabular-nums; color:var(--copper-dim); }
-  .hrt-termin strong{ display:block; }
-  .hrt-termin span{ font-size:.9rem; color:var(--ink-soft); }
-  .hrt-termin-preis{ font-weight:700; }
   /* Noch stehen keine Termine fest. Statt einer leeren Tabelle ein
      klarer Hinweis mit einem Knopf - mittig, damit er nicht wie ein
      vergessener Rest aussieht. */
@@ -528,7 +515,6 @@
 
   @media (max-width:620px){
     .hrt-ablauf li{ grid-template-columns:1fr; gap:4px; }
-    .hrt-termin{ grid-template-columns:1fr; }
     .hrt-merkmale{ gap:6px var(--s3); }
     .hrt-kompass-linie{ display:none; }
   }

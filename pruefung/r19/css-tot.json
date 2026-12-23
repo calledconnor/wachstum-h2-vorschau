@@ -1,6 +1,6 @@
 {
- "geprueft": 1687,
- "tot": 334,
+ "geprueft": 1553,
+ "tot": 198,
  "proDatei": {
   "basis.css": [
    {
@@ -61,1342 +61,727 @@
    {
     "datei": "basis.css",
     "zeile": 100,
-    "sel": ".on-dark .eyebrow"
+    "sel": ".auf-dunkel .eyebrow"
    }
   ],
   "grafik.css": [
    {
     "datei": "grafik.css",
-    "zeile": 12,
-    "sel": ".glyphe--oben"
-   },
-   {
-    "datei": "grafik.css",
-    "zeile": 13,
-    "sel": ".glyphe--unten"
-   },
-   {
-    "datei": "grafik.css",
-    "zeile": 14,
-    "sel": ".glyphe--links"
-   },
-   {
-    "datei": "grafik.css",
-    "zeile": 111,
+    "zeile": 108,
     "sel": ".auf-dunkel li.index-zeile"
    },
    {
     "datei": "grafik.css",
-    "zeile": 111,
+    "zeile": 108,
     "sel": ".hrt-dunkel li.index-zeile"
    },
    {
     "datei": "grafik.css",
-    "zeile": 112,
+    "zeile": 109,
     "sel": ".auf-dunkel .index-satz"
    },
    {
     "datei": "grafik.css",
-    "zeile": 112,
+    "zeile": 109,
     "sel": ".hrt-dunkel .index-satz"
    },
    {
     "datei": "grafik.css",
-    "zeile": 112,
+    "zeile": 109,
     "sel": ".auf-dunkel .index-wert"
    },
    {
     "datei": "grafik.css",
-    "zeile": 112,
+    "zeile": 109,
     "sel": ".hrt-dunkel .index-wert"
    },
    {
     "datei": "grafik.css",
-    "zeile": 112,
+    "zeile": 109,
     "sel": ".auf-dunkel .index-dach"
    },
    {
     "datei": "grafik.css",
-    "zeile": 112,
+    "zeile": 109,
     "sel": ".hrt-dunkel .index-dach"
    },
    {
     "datei": "grafik.css",
-    "zeile": 154,
+    "zeile": 151,
     "sel": ".auf-dunkel .kennzeile-paar"
    },
    {
     "datei": "grafik.css",
-    "zeile": 154,
+    "zeile": 151,
     "sel": ".hrt-dunkel .kennzeile-paar"
    },
    {
     "datei": "grafik.css",
-    "zeile": 155,
+    "zeile": 152,
     "sel": ".auf-dunkel .kennzeile dt"
    },
    {
     "datei": "grafik.css",
-    "zeile": 155,
+    "zeile": 152,
     "sel": ".hrt-dunkel .kennzeile dt"
    },
    {
     "datei": "grafik.css",
-    "zeile": 156,
+    "zeile": 153,
     "sel": ".auf-dunkel .kennzeile dd"
    },
    {
     "datei": "grafik.css",
-    "zeile": 156,
+    "zeile": 153,
     "sel": ".hrt-dunkel .kennzeile dd"
    },
    {
     "datei": "grafik.css",
-    "zeile": 178,
+    "zeile": 175,
     "sel": ".auf-dunkel .preisleiste-paar"
    },
    {
     "datei": "grafik.css",
-    "zeile": 178,
+    "zeile": 175,
     "sel": ".hrt-dunkel .preisleiste-paar"
    },
    {
     "datei": "grafik.css",
-    "zeile": 182,
+    "zeile": 179,
     "sel": ".auf-dunkel .preisleiste dd"
    },
    {
     "datei": "grafik.css",
-    "zeile": 182,
+    "zeile": 179,
     "sel": ".hrt-dunkel .preisleiste dd"
    },
    {
     "datei": "grafik.css",
-    "zeile": 182,
+    "zeile": 179,
     "sel": ".auf-dunkel .preisleiste-fussnote"
    },
    {
     "datei": "grafik.css",
-    "zeile": 182,
+    "zeile": 179,
     "sel": ".hrt-dunkel .preisleiste-fussnote"
    },
    {
     "datei": "grafik.css",
-    "zeile": 182,
+    "zeile": 179,
     "sel": ".hrt-preisbox .preisleiste-fussnote"
    },
    {
     "datei": "grafik.css",
-    "zeile": 295,
+    "zeile": 292,
     "sel": "html.bewegt .chronik-punkt[data-n=\"3\"] .chronik-ring"
    },
    {
     "datei": "grafik.css",
-    "zeile": 296,
+    "zeile": 293,
     "sel": "html.bewegt .chronik-punkt[data-n=\"4\"] .chronik-ring"
    },
    {
     "datei": "grafik.css",
-    "zeile": 351,
+    "zeile": 348,
     "sel": ".auf-dunkel .bereiche-zeile"
    },
    {
     "datei": "grafik.css",
-    "zeile": 351,
+    "zeile": 348,
     "sel": ".hrt-dunkel .bereiche-zeile"
    },
    {
     "datei": "grafik.css",
-    "zeile": 352,
+    "zeile": 349,
     "sel": ".auf-dunkel .bereiche-satz"
    },
    {
     "datei": "grafik.css",
-    "zeile": 352,
+    "zeile": 349,
     "sel": ".hrt-dunkel .bereiche-satz"
    },
    {
     "datei": "grafik.css",
-    "zeile": 352,
+    "zeile": 349,
     "sel": ".auf-dunkel .bereiche-mehr"
    },
    {
     "datei": "grafik.css",
-    "zeile": 352,
+    "zeile": 349,
     "sel": ".hrt-dunkel .bereiche-mehr"
    },
    {
     "datei": "grafik.css",
-    "zeile": 382,
+    "zeile": 379,
     "sel": ".abschnitte-band a[aria-current=\"true\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 413,
+    "zeile": 410,
     "sel": ".zeitbalken-strich[data-einheiten=\"1\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 414,
+    "zeile": 411,
     "sel": ".zeitbalken-strich[data-einheiten=\"2\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 417,
+    "zeile": 414,
     "sel": ".zeitbalken-strich[data-einheiten=\"5\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 418,
+    "zeile": 415,
     "sel": ".zeitbalken-strich[data-einheiten=\"6\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 419,
+    "zeile": 416,
     "sel": ".zeitbalken-strich[data-einheiten=\"7\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 421,
+    "zeile": 418,
     "sel": ".zeitbalken-strich[data-einheiten=\"9\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 422,
+    "zeile": 419,
     "sel": ".zeitbalken-strich[data-einheiten=\"10\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 423,
+    "zeile": 420,
     "sel": ".zeitbalken-strich[data-einheiten=\"11\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 424,
+    "zeile": 421,
     "sel": ".zeitbalken-strich[data-einheiten=\"12\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 425,
+    "zeile": 422,
     "sel": ".zeitbalken-strich[data-einheiten=\"13\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 426,
+    "zeile": 423,
     "sel": ".zeitbalken-strich[data-einheiten=\"14\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 427,
+    "zeile": 424,
     "sel": ".zeitbalken-strich[data-einheiten=\"15\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 428,
+    "zeile": 425,
     "sel": ".zeitbalken-strich[data-einheiten=\"16\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 429,
+    "zeile": 426,
     "sel": ".zeitbalken-strich[data-einheiten=\"17\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 431,
+    "zeile": 428,
     "sel": ".zeitbalken-strich[data-einheiten=\"19\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 432,
+    "zeile": 429,
     "sel": ".zeitbalken-strich[data-einheiten=\"20\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 433,
+    "zeile": 430,
     "sel": ".zeitbalken-strich[data-einheiten=\"21\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 434,
+    "zeile": 431,
     "sel": ".zeitbalken-strich[data-einheiten=\"22\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 435,
+    "zeile": 432,
     "sel": ".zeitbalken-strich[data-einheiten=\"23\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 436,
+    "zeile": 433,
     "sel": ".zeitbalken-strich[data-einheiten=\"24\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 437,
-    "sel": ".zeitbalken-strich--pause"
-   },
-   {
-    "datei": "grafik.css",
-    "zeile": 447,
-    "sel": ".zeitbalken-teil--pause"
-   },
-   {
-    "datei": "grafik.css",
-    "zeile": 456,
+    "zeile": 451,
     "sel": ".auf-dunkel .zeitbalken-dauer"
    },
    {
     "datei": "grafik.css",
-    "zeile": 456,
+    "zeile": 451,
     "sel": ".hrt-dunkel .zeitbalken-dauer"
    },
    {
     "datei": "grafik.css",
-    "zeile": 458,
+    "zeile": 453,
     "sel": ".auf-dunkel .zeitbalken-titel"
    },
    {
     "datei": "grafik.css",
-    "zeile": 458,
+    "zeile": 453,
     "sel": ".hrt-dunkel .zeitbalken-titel"
    },
    {
     "datei": "grafik.css",
-    "zeile": 458,
+    "zeile": 453,
     "sel": ".auf-dunkel .zeitbalken-summe"
    },
    {
     "datei": "grafik.css",
-    "zeile": 458,
+    "zeile": 453,
     "sel": ".hrt-dunkel .zeitbalken-summe"
    },
    {
     "datei": "grafik.css",
-    "zeile": 459,
+    "zeile": 454,
     "sel": ".auf-dunkel .zeitbalken-teil"
    },
    {
     "datei": "grafik.css",
-    "zeile": 459,
+    "zeile": 454,
     "sel": ".hrt-dunkel .zeitbalken-teil"
    },
    {
     "datei": "grafik.css",
-    "zeile": 492,
+    "zeile": 487,
     "sel": ".auf-dunkel .eskalation-ich"
    },
    {
     "datei": "grafik.css",
-    "zeile": 492,
+    "zeile": 487,
     "sel": ".hrt-dunkel .eskalation-ich"
    },
    {
     "datei": "grafik.css",
-    "zeile": 492,
+    "zeile": 487,
     "sel": ".auf-dunkel .eskalation-gegenueber"
    },
    {
     "datei": "grafik.css",
-    "zeile": 492,
+    "zeile": 487,
     "sel": ".hrt-dunkel .eskalation-gegenueber"
    },
    {
     "datei": "grafik.css",
-    "zeile": 493,
+    "zeile": 488,
     "sel": ".auf-dunkel .eskalation-satz[data-schritt=\"3\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 493,
+    "zeile": 488,
     "sel": ".hrt-dunkel .eskalation-satz[data-schritt=\"3\"]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 576,
+    "zeile": 571,
     "sel": ".auf-dunkel .kompass-modul"
    },
    {
     "datei": "grafik.css",
-    "zeile": 577,
+    "zeile": 572,
     "sel": ".auf-dunkel .kompass-unter"
    },
    {
     "datei": "grafik.css",
-    "zeile": 659,
+    "zeile": 654,
     "sel": ".auf-dunkel .distanzen-eintrag"
    },
    {
     "datei": "grafik.css",
-    "zeile": 659,
+    "zeile": 654,
     "sel": ".auf-dunkel .distanzen-grundsatz"
    },
    {
     "datei": "grafik.css",
-    "zeile": 660,
+    "zeile": 655,
     "sel": ".auf-dunkel .distanzen-titel::before"
    },
    {
     "datei": "grafik.css",
-    "zeile": 661,
+    "zeile": 656,
     "sel": ".auf-dunkel .distanzen-anderer"
    },
    {
     "datei": "grafik.css",
-    "zeile": 743,
+    "zeile": 738,
     "sel": ".auf-dunkel .hausschnitt-text"
    },
    {
     "datei": "grafik.css",
-    "zeile": 743,
+    "zeile": 738,
     "sel": ".hrt-dunkel .hausschnitt-text"
    },
    {
     "datei": "grafik.css",
-    "zeile": 754,
+    "zeile": 749,
     "sel": ".haus-leinwand"
    },
    {
     "datei": "grafik.css",
-    "zeile": 761,
+    "zeile": 756,
     "sel": ".haus-leinwand"
    },
    {
     "datei": "grafik.css",
-    "zeile": 763,
+    "zeile": 758,
     "sel": "[data-haus-bereit] .haus-schnitt .hausschnitt-svg"
    },
    {
     "datei": "grafik.css",
-    "zeile": 794,
+    "zeile": 789,
     "sel": ".haus-eintrag[data-aktiv] .haus-name"
    },
    {
     "datei": "grafik.css",
-    "zeile": 795,
+    "zeile": 790,
     "sel": ".haus-eintrag[data-aktiv]"
    },
    {
     "datei": "grafik.css",
-    "zeile": 796,
+    "zeile": 791,
     "sel": ".haus-eintrag[data-aktiv] + .haus-eintrag"
-   },
-   {
-    "datei": "grafik.css",
-    "zeile": 837,
-    "sel": ".jahresband-datum--rechts"
    }
   ],
   "hilfen.css": [
    {
     "datei": "hilfen.css",
-    "zeile": 28,
-    "sel": ".nur-vorlesen"
-   },
-   {
-    "datei": "hilfen.css",
-    "zeile": 38,
-    "sel": ".on-dark :focus-visible"
-   },
-   {
-    "datei": "hilfen.css",
-    "zeile": 38,
+    "zeile": 34,
     "sel": ".marken :focus-visible"
    },
    {
     "datei": "hilfen.css",
-    "zeile": 42,
+    "zeile": 38,
     "sel": ".einblenden"
    },
    {
     "datei": "hilfen.css",
-    "zeile": 59,
+    "zeile": 55,
     "sel": ".team-card ul"
    },
    {
     "datei": "hilfen.css",
-    "zeile": 59,
+    "zeile": 55,
     "sel": ".service-card p"
    }
   ],
   "komponenten.css": [
    {
     "datei": "komponenten.css",
-    "zeile": 64,
-    "sel": ".nav-pill"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 71,
-    "sel": ".nav-pill:hover"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 72,
-    "sel": ".nav-pill .dot"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 74,
-    "sel": ".mobile-menu .nav-pill"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 75,
-    "sel": ".mobile-menu > .wrap > ul > li:has(.nav-pill)"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 150,
-    "sel": ".section-head"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 151,
-    "sel": ".section-head h2"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 152,
-    "sel": ".section-head p"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 153,
-    "sel": ".section-head.on-dark p"
+    "zeile": 138,
+    "sel": ".section-head.auf-dunkel p"
    },
    {
     "datei": "komponenten.css",
     "zeile": 154,
-    "sel": ".divider"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 155,
-    "sel": ".on-dark"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 170,
     "sel": ".hero h1 .accent"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 177,
-    "sel": ".hero-ctas"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 243,
+    "zeile": 226,
     "sel": "a:hover .photo-frame img"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 243,
+    "zeile": 226,
     "sel": ".service-card:hover .photo-frame img"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 246,
-    "sel": ".ferien-banner"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 251,
-    "sel": ".ferien-banner .photo-loop"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 252,
-    "sel": ".ferien-banner-inner"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 257,
-    "sel": ".ferien-banner-tag"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 263,
-    "sel": ".ferien-banner-tag::before"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 264,
-    "sel": ".ferien-banner h2"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 265,
-    "sel": ".ferien-banner p.lead"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 266,
-    "sel": ".ferien-banner-ctas"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 267,
-    "sel": ".ferien-banner-note"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 270,
+    "zeile": 231,
     "sel": ".service-cards"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 271,
-    "sel": ".service-cards > *"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 272,
+    "zeile": 232,
     "sel": ".service-cards"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 273,
-    "sel": ".service-cards"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 274,
-    "sel": ".service-card"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 275,
-    "sel": ".service-card:hover"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 276,
-    "sel": ".service-card .photo-frame"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 277,
+    "zeile": 233,
     "sel": ".service-card-body"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 278,
-    "sel": ".service-card h4"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 279,
-    "sel": ".service-card h4 .icon"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 280,
-    "sel": ".service-card:hover h4 .icon"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 281,
-    "sel": ".service-card p"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 282,
-    "sel": ".audience-toggle-label"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 291,
+    "zeile": 242,
     "sel": ".prose strong"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 303,
+    "zeile": 254,
     "sel": ".content-grid-2"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 304,
-    "sel": ".content-grid-2 > *"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 305,
-    "sel": ".content-grid-2"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 307,
+    "zeile": 256,
     "sel": ".content-grid-3"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 308,
-    "sel": ".content-grid-3 > *"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 309,
-    "sel": ".content-grid-3"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 328,
-    "sel": ".quote-card"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 332,
-    "sel": ".quote-card p"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 333,
-    "sel": ".quote-card cite"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 336,
+    "zeile": 277,
     "sel": ".team-grid"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 337,
-    "sel": ".team-grid > *"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 338,
+    "zeile": 278,
     "sel": ".team-grid"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 339,
-    "sel": ".team-grid"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 340,
-    "sel": ".team-card"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 341,
-    "sel": ".team-card h3"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 342,
-    "sel": ".team-card .role"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 343,
-    "sel": ".team-card ul"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 344,
-    "sel": ".team-card ul li"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 345,
-    "sel": ".team-card ul li::before"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 348,
+    "zeile": 281,
     "sel": ".audience-split"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 349,
-    "sel": ".audience-split > *"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 350,
-    "sel": ".audience-split"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 351,
-    "sel": ".audience-col"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 352,
-    "sel": ".audience-col h3"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 353,
-    "sel": ".audience-col > p"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 354,
-    "sel": ".audience-links"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 355,
-    "sel": ".audience-links li"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 356,
-    "sel": ".audience-links li:last-child"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 357,
-    "sel": ".audience-links a"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 358,
-    "sel": ".audience-links a:hover"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 359,
-    "sel": ".audience-links a .icon"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 360,
-    "sel": ".audience-links a:hover .icon"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 363,
-    "sel": ".tag-list"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 364,
-    "sel": ".tag-list span"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 399,
+    "zeile": 318,
     "sel": ".shop-grid"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 400,
+    "zeile": 319,
     "sel": ".shop-grid"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 401,
+    "zeile": 320,
     "sel": ".shop-grid"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 402,
-    "sel": ".shop-grid"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 403,
-    "sel": ".shop-grid > *"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 404,
-    "sel": ".product-card"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 405,
-    "sel": ".product-card img"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 406,
-    "sel": ".product-card .product-body"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 407,
-    "sel": ".product-card h3"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 408,
-    "sel": ".product-card .price"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 413,
-    "sel": ".schedule-grid"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 414,
-    "sel": ".schedule-day h3"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 415,
-    "sel": ".schedule-list"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 416,
-    "sel": ".schedule-list li"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 417,
-    "sel": ".schedule-list li:first-child"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 418,
-    "sel": ".schedule-list .what"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 419,
-    "sel": ".schedule-list .where"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 420,
-    "sel": ".schedule-list .when"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 421,
-    "sel": ".schedule-tag"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 424,
-    "sel": ".seminar-list"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 425,
+    "zeile": 327,
     "sel": ".seminar-item"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 426,
-    "sel": ".seminar-item"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 427,
-    "sel": ".seminar-item h3"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 428,
-    "sel": ".seminar-item p"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 429,
-    "sel": ".seminar-item .date-badge"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 485,
+    "zeile": 383,
     "sel": ".breadcrumb .icon"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 557,
+    "zeile": 455,
     "sel": "input[type=radio]"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 558,
+    "zeile": 456,
     "sel": "input[type=submit]"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 561,
+    "zeile": 459,
     "sel": ".seiten-inhalt a"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 570,
+    "zeile": 468,
     "sel": ".photo-loop img[src*=\"nils-hadenfeld\"]"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 611,
+    "zeile": 509,
     "sel": ".angebot-bild figcaption"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 688,
+    "zeile": 586,
     "sel": ".video-rahmen iframe"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 758,
+    "zeile": 656,
     "sel": ".ueberuns-grid > *"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 758,
+    "zeile": 656,
     "sel": ".person > *"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 778,
-    "sel": ".bilderband--portraits img"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 781,
-    "sel": ".inhaltsbild"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 782,
-    "sel": ".inhaltsbild img"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 786,
-    "sel": ".inhaltsbild figcaption"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 813,
+    "zeile": 704,
     "sel": ".ueberuns-bild"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 928,
-    "sel": ".index-rechts"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 932,
-    "sel": ".index-rechts strong"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 947,
-    "sel": ".index-zeile:has(.index-rechts)"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 950,
-    "sel": ".index-zeile:has(.index-rechts) .index-pfeil"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 954,
-    "sel": ".index--eng .index-zeile:has(.index-rechts)"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 958,
-    "sel": ".index--eng .index-rechts"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 959,
-    "sel": ".index--eng .index-rechts strong"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 961,
-    "sel": ".index--eng .index-zeile:has(.index-rechts) .index-pfeil"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 971,
+    "zeile": 842,
     "sel": ".auf-dunkel .index"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 972,
+    "zeile": 843,
     "sel": ".auf-dunkel .index > li"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 973,
+    "zeile": 844,
     "sel": ".auf-dunkel .index-titel"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 975,
+    "zeile": 846,
     "sel": ".auf-dunkel .index-nutzen"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 975,
-    "sel": ".auf-dunkel .index-rechts"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 976,
-    "sel": ".auf-dunkel .index-rechts strong"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 977,
+    "zeile": 846,
     "sel": ".auf-dunkel .index-pfeil"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 979,
+    "zeile": 848,
     "sel": ".auf-dunkel .index-zeile:hover"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 979,
+    "zeile": 848,
     "sel": ".auf-dunkel .index-zeile:focus-visible"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 982,
-    "sel": ".fakten"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 987,
-    "sel": ".fakten > div"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 988,
-    "sel": ".fakten dt"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 995,
-    "sel": ".fakten dd"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 996,
-    "sel": ".auf-dunkel .fakten"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 997,
-    "sel": ".auf-dunkel .fakten > div"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 998,
-    "sel": ".auf-dunkel .fakten dd"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1022,
+    "zeile": 878,
     "sel": ".split--8-4"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1027,
-    "sel": ".split--8-4"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1037,
+    "zeile": 888,
     "sel": ".auf-dunkel .ringe"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1040,
-    "sel": ".ringe--dreht svg"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1048,
-    "sel": ".serie"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1052,
-    "sel": ".serie figure"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1053,
-    "sel": ".serie img"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1058,
-    "sel": ".serie figure:hover img"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1059,
-    "sel": ".serie figcaption"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1062,
+    "zeile": 898,
     "sel": ".serie--hoch img"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1063,
+    "zeile": 899,
     "sel": ".serie--breit img"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1065,
-    "sel": ".serie img"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1068,
+    "zeile": 903,
     "sel": ".serie--farbe img"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1080,
+    "zeile": 915,
     "sel": ".auf-dunkel .preis strong"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1082,
+    "zeile": 917,
     "sel": ".auf-dunkel .preis .einheit"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1082,
+    "zeile": 917,
     "sel": ".auf-dunkel .preis .ust"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1085,
-    "sel": ".leer"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1091,
-    "sel": ".leer p"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1092,
-    "sel": ".leer p:first-child"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1093,
-    "sel": ".auf-dunkel .leer"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1094,
-    "sel": ".auf-dunkel .leer p:first-child"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1101,
+    "zeile": 932,
     "sel": ".spaltenliste--3"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1108,
+    "zeile": 933,
     "sel": ".spaltenliste--3"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1109,
-    "sel": ".spaltenliste--3"
-   },
-   {
-    "datei": "komponenten.css",
-    "zeile": 1110,
+    "zeile": 934,
     "sel": ".auf-dunkel .spaltenliste li"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1120,
+    "zeile": 944,
     "sel": ".brotkrumen span[aria-hidden]"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1162,
+    "zeile": 986,
     "sel": ".auf-dunkel h3"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1164,
+    "zeile": 988,
     "sel": ".auf-dunkel .btn-outline"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1165,
+    "zeile": 989,
     "sel": ".auf-dunkel .btn-outline:hover"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1186,
+    "zeile": 1010,
     "sel": "html.bewegt .reveal[data-rev=\"links\"][data-aus]"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1187,
+    "zeile": 1011,
     "sel": "html.bewegt .reveal[data-rev=\"rechts\"][data-aus]"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1188,
+    "zeile": 1012,
     "sel": "html.bewegt .reveal[data-rev=\"ruhig\"][data-aus]"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1212,
-    "sel": ".on-dark .zahl b"
+    "zeile": 1036,
+    "sel": ".auf-dunkel .zahl b"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1212,
+    "zeile": 1036,
     "sel": ".marken .zahl b"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1213,
-    "sel": ".on-dark .zahl span"
+    "zeile": 1037,
+    "sel": ".auf-dunkel .zahl span"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1213,
+    "zeile": 1037,
     "sel": ".marken .zahl span"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1249,
+    "zeile": 1073,
     "sel": ".abschnitte a[aria-current=\"true\"]"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1270,
+    "zeile": 1094,
     "sel": ".reveal[data-rev]"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1300,
+    "zeile": 1124,
     "sel": "dialog.lupe .lupe-flaeche img"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1329,
+    "zeile": 1153,
     "sel": ".nach-oben.sichtbar"
    },
    {
     "datei": "komponenten.css",
-    "zeile": 1343,
+    "zeile": 1167,
     "sel": ".kopieren.fertig"
    }
   ],
@@ -1467,12 +852,7 @@
   "seiten/home.css": [
    {
     "datei": "seiten/home.css",
-    "zeile": 103,
-    "sel": ".hero-scroll"
-   },
-   {
-    "datei": "seiten/home.css",
-    "zeile": 118,
+    "zeile": 117,
     "sel": ".hero-home .photo-loop .hero-wechsel.sichtbar"
    }
   ],
@@ -1529,87 +909,37 @@
    },
    {
     "datei": "seiten/hrt.css",
-    "zeile": 315,
-    "sel": ".hrt-preisbox .hrt-preis strong"
-   },
-   {
-    "datei": "seiten/hrt.css",
-    "zeile": 317,
-    "sel": ".hrt-preisbox .hrt-preis"
-   },
-   {
-    "datei": "seiten/hrt.css",
-    "zeile": 318,
+    "zeile": 316,
     "sel": ".hrt-preisbox ul"
    },
    {
     "datei": "seiten/hrt.css",
-    "zeile": 319,
+    "zeile": 317,
     "sel": ".hrt-preisbox li"
    },
    {
     "datei": "seiten/hrt.css",
-    "zeile": 320,
+    "zeile": 318,
     "sel": ".hrt-preisbox li::before"
    },
    {
     "datei": "seiten/hrt.css",
-    "zeile": 337,
+    "zeile": 335,
     "sel": ".hrt-ergebnis strong"
    },
    {
     "datei": "seiten/hrt.css",
-    "zeile": 340,
-    "sel": ".hrt-termine"
-   },
-   {
-    "datei": "seiten/hrt.css",
-    "zeile": 341,
-    "sel": ".hrt-termin"
-   },
-   {
-    "datei": "seiten/hrt.css",
-    "zeile": 346,
-    "sel": ".hrt-termin:last-child"
-   },
-   {
-    "datei": "seiten/hrt.css",
-    "zeile": 347,
-    "sel": ".hrt-termin time"
-   },
-   {
-    "datei": "seiten/hrt.css",
-    "zeile": 348,
-    "sel": ".hrt-termin strong"
-   },
-   {
-    "datei": "seiten/hrt.css",
-    "zeile": 349,
-    "sel": ".hrt-termin span"
-   },
-   {
-    "datei": "seiten/hrt.css",
-    "zeile": 350,
-    "sel": ".hrt-termin-preis"
-   },
-   {
-    "datei": "seiten/hrt.css",
-    "zeile": 377,
+    "zeile": 364,
     "sel": ".hrt-leer a:not(.btn)"
    },
    {
     "datei": "seiten/hrt.css",
-    "zeile": 460,
-    "sel": ".hrt-termin"
-   },
-   {
-    "datei": "seiten/hrt.css",
-    "zeile": 507,
+    "zeile": 493,
     "sel": ".hrt-dunkel .hrt-zweispalt > div > h3"
    },
    {
     "datei": "seiten/hrt.css",
-    "zeile": 569,
+    "zeile": 555,
     "sel": ".hrt-dunkel .hrt-wegmarke"
    }
   ],
@@ -1662,16 +992,6 @@
    {
     "datei": "seiten/legal.css",
     "zeile": 31,
-    "sel": ".muster-hinweis"
-   },
-   {
-    "datei": "seiten/legal.css",
-    "zeile": 42,
-    "sel": ".muster-hinweis strong"
-   },
-   {
-    "datei": "seiten/legal.css",
-    "zeile": 43,
     "sel": ".muster-hinweis"
    }
   ],

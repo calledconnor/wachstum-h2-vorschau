@@ -123,7 +123,16 @@
         if (hinweis) hinweis.style.display = 'none';
         erfolg.style.display = 'flex';
         erfolg.classList.add('show', 'in');
-        erfolg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Runde 19, B-R19-06: kein weiches Scrollen (Verbot 13), und auch
+        // sonst kein Sprung. Die Meldung steht genau dort, wo eben noch
+        // das Formular stand - der Blick ist schon da. Nur wenn sie
+        // ausserhalb des Fensters liegt, wird hingeschoben.
+        var lage = erfolg.getBoundingClientRect();
+        if (lage.bottom < 0 || lage.top > window.innerHeight) erfolg.scrollIntoView();
+        // Vorleseprogramme lesen die Meldung ueber aria-live vor; der
+        // Fokus wandert zusaetzlich hin, damit die Tastatur dort weitergeht.
+        if (!erfolg.hasAttribute('tabindex')) erfolg.setAttribute('tabindex', '-1');
+        erfolg.focus({ preventScroll: true });
       } else if (hinweis) {
         hinweis.textContent = 'Dein Mailprogramm öffnet sich mit der fertigen Nachricht. ' +
           'Falls nicht: schreib direkt an ' + ziel + '.';

@@ -126,7 +126,6 @@
   }
   @media (prefers-reduced-motion:reduce){
     .hero-home h1, .hero-home .claim{ animation:none !important; opacity:1 !important; transform:none !important; filter:none !important; }
-    .hero-scroll{ animation:none; }
   }
 
 

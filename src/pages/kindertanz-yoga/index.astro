@@ -1,10 +1,11 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
+import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
 
-const strukturdaten = [
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Kindertanz & Kinderyoga\",\n      \"item\": \"https://wachstum-hoch-zwei.de/kindertanz-yoga/\"\n    }\n  ]\n}",
+const strukturdaten: Daten[] = [
+  GESCHAEFT,
+  brotkrumen([["Kindertanz & Kinderyoga", "/kindertanz-yoga/"]]),
 ];
 
 ---
@@ -16,10 +17,8 @@ const strukturdaten = [
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
   sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
 >
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
-  <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
-
 <main id="inhalt" tabindex="-1">
 <header class="hero hero-sub">
   <div class="photo-loop single" aria-hidden="true">

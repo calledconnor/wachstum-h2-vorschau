@@ -2,6 +2,7 @@
 /* Grundlayout.astro – Kopf, Navigation, mobiles Menü, Seitenfuß und Meta-Angaben.
    Baut die bisherige Seitenhülle eins zu eins nach (Runde 16, Paket A). */
 import Sprite from '../components/Sprite.astro';
+import type { Daten } from '../data/strukturdaten';
 import '../styles/global.css';
 
 interface Props {
@@ -20,6 +21,10 @@ interface Props {
    *  Liste aus der Seite. */
   js?: { src: string; defer?: boolean }[];
   sprite?: string[];
+  /** Strukturierte Daten (schema.org) als Objekte, nicht als Zeichenketten.
+   *  Runde 19, E17: Der Build serialisiert sie; ein Fehler darin bricht den
+   *  Build, statt still falsche Angaben auszuliefern. */
+  strukturdaten?: Daten[];
 }
 
 const {
@@ -34,6 +39,7 @@ const {
   preloadHinten,
   js = [],
   sprite = [],
+  strukturdaten = [],
 } = Astro.props;
 ---
 <!DOCTYPE html>
@@ -72,6 +78,9 @@ const {
 <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {preloadHinten && <Fragment set:html={preloadHinten} />}
+{strukturdaten.map((d) => (
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(d)} />
+))}
 <slot name="kopf" />
 <!-- Fixrunde B-009: Ohne JavaScript bleibt das Mobilmenue zu, der
      Menueknopf wuerde also ins Leere greifen. Dann wird er

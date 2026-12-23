@@ -3,6 +3,27 @@
    Tagesfilter im Trainingsplan, Bilder gross ansehen, zurueck nach oben,
    Kontaktdaten kopieren.
    ================================================================== */
+/* ---------- 0. Echte Hoehe der Kopfzeile ----------
+   Runde 19, E15: --kopfhoehe stand fest auf 76px. Die Kopfzeile ist das
+   nicht: bei grosser Schriftgroesse, bei 200 Prozent Zoom und im
+   Querformat eines kleinen Geraets wird sie hoeher oder niedriger. Alles,
+   was unter ihr einrastet - die Abschnittsleiste, der Abstand ueber einem
+   angesprungenen Anker - lag dann daneben. Hier wird einmal gemessen und
+   bei jeder Aenderung nachgemessen. Ohne JavaScript bleibt der Rueckfall
+   aus tokens.css stehen, und der stimmt im Normalfall. */
+(function () {
+  'use strict';
+  var kopf = document.querySelector('.site-header');
+  if (!kopf || typeof ResizeObserver === 'undefined') return;
+  var letzte = 0;
+  new ResizeObserver(function () {
+    var h = Math.round(kopf.getBoundingClientRect().height);
+    if (!h || h === letzte) return;
+    letzte = h;
+    document.documentElement.style.setProperty('--kopfhoehe', h + 'px');
+  }).observe(kopf);
+})();
+
 (function () {
   'use strict';
 
@@ -220,32 +241,4 @@
     a.addEventListener('focus', function () { zeige(a); });
     a.addEventListener('blur', verberge);
   });
-})();
-
-/* ------------------------------------------------------------------
-   6. Markenkarten auf dem Handy seitlich wischbar
-   Untereinander waren die vier Karten fast drei Bildschirme hoch. Auf
-   schmalen Bildschirmen liegen sie nebeneinander in einer Wischleiste.
-   Damit sie auch mit der Tastatur erreichbar bleibt, bekommt die
-   Leiste dort tabindex und eine Beschriftung — aber nur dann, sonst
-   waere es eine Fokusstation ohne Zweck.
-   ------------------------------------------------------------------ */
-(function () {
-  var leiste = document.querySelector('.marken-grid');
-  if (!leiste) return;
-  var schmal = window.matchMedia('(max-width: 720px)');
-
-  function setze() {
-    if (schmal.matches) {
-      leiste.setAttribute('tabindex', '0');
-      leiste.setAttribute('role', 'group');
-      leiste.setAttribute('aria-label', 'Unsere vier Bereiche, seitlich wischbar');
-    } else {
-      leiste.removeAttribute('tabindex');
-      leiste.removeAttribute('role');
-      leiste.removeAttribute('aria-label');
-    }
-  }
-  setze();
-  if (schmal.addEventListener) schmal.addEventListener('change', setze);
 })();

@@ -129,7 +129,7 @@
     color:var(--copper-dim);
     margin-bottom:2px;
   }
-  .on-dark .eyebrow{ color:var(--copper-light); }
+  .auf-dunkel .eyebrow{ color:var(--copper-light); }
   /* Auf dem Foto-Hero ist die Eyebrow hell statt kupfern: copper-dim erreichte
      dort nur 2,6:1, copper-light je nach Foto 3,1-3,9:1 - beides zu wenig fuer
      11px-Text. Weiss kommt auf ueber 7:1. Der kupferne Strich davor bleibt als

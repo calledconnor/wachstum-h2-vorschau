@@ -6,8 +6,9 @@
 # Damit entfallen die ueblichen Einfallstore. Was bleibt, sind Angriffe
 # ueber den Browser des Besuchers — dagegen stehen diese Regeln.
 #
-# Geprueft: alle 26 Seiten wurden mit genau dieser CSP geladen und
+# Geprueft: alle 29 Seiten wurden mit genau dieser CSP geladen und
 # bedient (Formulare, Lupe, Video, Filter, Menue) — keine Verstoesse.
+# Siehe werkzeuge/csp-pruefen.cjs.
 # ===================================================================
 
 # Vorschau-Deployments (*.pages.dev) duerfen nicht in den Index.
@@ -18,7 +19,16 @@ https://:project.pages.dev/*
 /*
   # Woher Inhalte kommen duerfen. 'self' heisst: nur von dieser Domain.
   # Keine fremden Skripte, keine fremden Schriften, kein fremdes
-  # Nachladen — damit ist auch ein Lieferketten-Angriff ausgeschlossen.
+  # Nachladen.
+  #
+  # Runde 19, E02: Hier stand, damit sei "auch ein Lieferketten-Angriff
+  # ausgeschlossen". Das ist falsch und wird korrigiert. Diese Regel
+  # schuetzt davor, dass der Browser des Besuchers Code von einem
+  # fremden Host holt. Sie schuetzt nicht davor, dass ein verseuchtes
+  # npm-Paket beim Bauen Code in unsere eigenen Dateien schreibt - der
+  # laeuft dann unter 'self' und die CSP sieht nichts. Dagegen helfen
+  # das Lockfile, wenige Abhaengigkeiten (astro, sitemap, gsap, three)
+  # und npm audit, nicht diese Zeile.
   # script-src kommt ohne 'unsafe-inline' aus: es gibt kein einziges
   # Inline-Skript mehr, nur noch ausgelagerte Dateien.
   # style-src kommt seit Runde 17 ebenfalls ohne 'unsafe-inline' aus:
@@ -34,6 +44,13 @@ https://:project.pages.dev/*
   # Beim Wechsel auf eine fremde Seite wird nur die Domain uebergeben,
   # nicht die genaue Adresse.
   Referrer-Policy: strict-origin-when-cross-origin
+
+  # Grundregel fuer alles, was keine der spezifischeren Regeln weiter
+  # unten trifft - vor allem die Verzeichnis-URLs der 29 Seiten
+  # (/hrt/, /kontakt/). Sie stehen hier ganz oben, damit die Regeln fuer
+  # Schriften, Bilder und gebaute Dateien sie ueberschreiben: in einer
+  # _headers-Datei gewinnt die spaetere und die spezifischere Regel.
+  Cache-Control: public, max-age=300, must-revalidate
 
   # Die Seite darf nicht in einen fremden Rahmen gesetzt werden
   # (Clickjacking). frame-ancestors oben ist die moderne Fassung,
@@ -59,11 +76,18 @@ https://:project.pages.dev/*
 # CSS und JS aendern sich beim Umbau, deshalb eine Woche mit
 # stale-while-revalidate: der Besucher bekommt sofort die alte Fassung
 # und im Hintergrund wird die neue geholt.
+# Runde 19, E03: Die Schriftdateien heissen nach ihrer Familie, nicht
+# nach ihrem Inhalt (archivo-latin-wght-normal.woff2). "immutable" hiesse:
+# ein Wiederkehrer holt sie ein Jahr lang nicht neu, auch wenn wir sie
+# austauschen. Eine Woche mit Hintergrund-Aktualisierung ist lange genug,
+# damit sie praktisch nie im Ladeweg stehen, und kurz genug, dass ein
+# Austausch ankommt. Bekommen die Dateien einen Inhalts-Hash im Namen,
+# darf immutable zurueck.
 /fonts/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
 /css/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
@@ -78,6 +102,12 @@ https://:project.pages.dev/*
 
 # HTML nur kurz, sonst sehen Besucher nach einer Aenderung tagelang die
 # alte Seite.
+# Runde 19, E04: /*.html traf keine einzige echte Seite. Die Seite
+# liefert Verzeichnis-URLs aus (/hrt/, /kontakt/), und die enden nicht
+# auf .html - sie bekamen deshalb ueberhaupt keine Cache-Control-Zeile
+# und landeten bei Cloudflares Voreinstellung. Die Regel /* unten faengt
+# jetzt alles ab, was keine der spezifischeren Regeln trifft; /*.html
+# bleibt fuer direkte Dateiaufrufe stehen.
 /*.html
   Cache-Control: public, max-age=300, must-revalidate
 

@@ -11,6 +11,7 @@ import HrtKompass from '../../components/grafik/HrtKompass.astro';
 import Distanzringe from '../../components/grafik/Distanzringe.astro';
 import kontakt from '../../data/kontakt.json';
 import termineDaten from '../../data/hrt-termine.json';
+import { Daten } from '../../data/strukturdaten';
 
 /* Offene Seminare stehen in src/data/hrt-termine.json (siehe
    docs/HRT-PFLEGE.md). Sichtbare Liste und Event-Daten fuer Google
@@ -63,12 +64,141 @@ const terminDaten: string[] = termine.map((t) =>
   ),
 );
 
-const strukturdaten = [
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Course\",\n  \"name\": \"HRT-Videokurs\",\n  \"description\": \"Alle sechs HRT-Module als Videokurs, je rund 20 Minuten, als Teamlizenz.\",\n  \"url\": \"https://wachstum-hoch-zwei.de/hrt/#online\",\n  \"inLanguage\": \"de\",\n  \"provider\": {\n    \"@id\": \"https://wachstum-hoch-zwei.de/#business\"\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": \"590\",\n    \"priceCurrency\": \"EUR\",\n    \"category\": \"Teamlizenz\",\n    \"url\": \"https://wachstum-hoch-zwei.de/hrt/#online\"\n  },\n  \"hasCourseInstance\": {\n    \"@type\": \"CourseInstance\",\n    \"courseMode\": \"online\",\n    \"courseWorkload\": \"PT2H\"\n  }\n}",
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"HRT-Tagesseminar für Teams\",\n  \"serviceType\": \"Fortbildung\",\n  \"url\": \"https://wachstum-hoch-zwei.de/hrt/#tagesseminar\",\n  \"provider\": {\n    \"@id\": \"https://wachstum-hoch-zwei.de/#business\"\n  },\n  \"areaServed\": \"Schleswig-Holstein\",\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": \"1800\",\n    \"priceCurrency\": \"EUR\",\n    \"description\": \"pro Seminartag für Teams bis rund 20 Personen\"\n  }\n}",
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"HRT-Vertiefungsmodul\",\n  \"serviceType\": \"Fortbildung\",\n  \"url\": \"https://wachstum-hoch-zwei.de/hrt/#schwerpunkte\",\n  \"provider\": {\n    \"@id\": \"https://wachstum-hoch-zwei.de/#business\"\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": \"990\",\n    \"priceCurrency\": \"EUR\",\n    \"description\": \"pro Vertiefungsmodul, 3 Stunden\"\n  }\n}",
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Brauche ich Vorkenntnisse?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Nein. Für alle Angebote sind keine sportlichen Vorkenntnisse nötig. Die Übungen richten sich nach den persönlichen Voraussetzungen.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Wo findet das Training statt?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Den Videokurs schaut Ihr Team, wann und wo es passt. Vor Ort kommen wir zu Ihnen ins Haus, oder Sie kommen in unseren Schulungsraum in der Fehmarnstraße 16 in Büdelsdorf.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Womit fangen wir am besten an?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Teams starten am einfachsten mit dem HRT-Videokurs. Wer danach mehr will, bucht das Tagesseminar oder einzelne Vertiefungsmodule vor Ort.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Was ist der Unterschied zwischen Tagesseminar und Vertiefungsmodul?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Im Tagesseminar lernt Ihr Team an einem Tag alle sechs Module kennen. Ein Vertiefungsmodul greift danach ein einzelnes Modul heraus und geht drei Stunden lang in die Tiefe.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Wie viele Personen können teilnehmen?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Vor Ort bei Ihnen oder in Büdelsdorf: Teams bis rund 20 Personen. In den offenen Seminaren: bis zu 12 Personen. Der Videokurs gilt für Ihr ganzes Team. Für größere Teams planen wir mehrere Termine.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Wie läuft die Anfrage ab?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Sie schreiben uns eine kurze Mail oder rufen an. Wir klären Termin, Ort und Teamgröße und schicken Ihnen ein Angebot.\"\n      }\n    }\n  ]\n}",
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Startseite\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Leistungen\",\n      \"item\": \"https://wachstum-hoch-zwei.de/#leistungen\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"HRT\",\n      \"item\": \"https://wachstum-hoch-zwei.de/hrt/\"\n    }\n  ]\n}",
+const strukturdaten: Daten[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: "HRT-Videokurs",
+    description: "Alle sechs HRT-Module als Videokurs, je rund 20 Minuten, als Teamlizenz.",
+    url: "https://wachstum-hoch-zwei.de/hrt/#online",
+    inLanguage: "de",
+    provider: {
+      "@id": "https://wachstum-hoch-zwei.de/#business",
+    },
+    offers: {
+      "@type": "Offer",
+      price: "590",
+      priceCurrency: "EUR",
+      category: "Teamlizenz",
+      url: "https://wachstum-hoch-zwei.de/hrt/#online",
+    },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "online",
+      courseWorkload: "PT2H",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "HRT-Tagesseminar für Teams",
+    serviceType: "Fortbildung",
+    url: "https://wachstum-hoch-zwei.de/hrt/#tagesseminar",
+    provider: {
+      "@id": "https://wachstum-hoch-zwei.de/#business",
+    },
+    areaServed: "Schleswig-Holstein",
+    offers: {
+      "@type": "Offer",
+      price: "1800",
+      priceCurrency: "EUR",
+      description: "pro Seminartag für Teams bis rund 20 Personen",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "HRT-Vertiefungsmodul",
+    serviceType: "Fortbildung",
+    url: "https://wachstum-hoch-zwei.de/hrt/#schwerpunkte",
+    provider: {
+      "@id": "https://wachstum-hoch-zwei.de/#business",
+    },
+    offers: {
+      "@type": "Offer",
+      price: "990",
+      priceCurrency: "EUR",
+      description: "pro Vertiefungsmodul, 3 Stunden",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Brauche ich Vorkenntnisse?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Nein. Für alle Angebote sind keine sportlichen Vorkenntnisse nötig. Die Übungen richten sich nach den persönlichen Voraussetzungen.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Wo findet das Training statt?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Den Videokurs schaut Ihr Team, wann und wo es passt. Vor Ort kommen wir zu Ihnen ins Haus, oder Sie kommen in unseren Schulungsraum in der Fehmarnstraße 16 in Büdelsdorf.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Womit fangen wir am besten an?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Teams starten am einfachsten mit dem HRT-Videokurs. Wer danach mehr will, bucht das Tagesseminar oder einzelne Vertiefungsmodule vor Ort.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Was ist der Unterschied zwischen Tagesseminar und Vertiefungsmodul?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Im Tagesseminar lernt Ihr Team an einem Tag alle sechs Module kennen. Ein Vertiefungsmodul greift danach ein einzelnes Modul heraus und geht drei Stunden lang in die Tiefe.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Wie viele Personen können teilnehmen?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Vor Ort bei Ihnen oder in Büdelsdorf: Teams bis rund 20 Personen. In den offenen Seminaren: bis zu 12 Personen. Der Videokurs gilt für Ihr ganzes Team. Für größere Teams planen wir mehrere Termine.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Wie läuft die Anfrage ab?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Sie schreiben uns eine kurze Mail oder rufen an. Wir klären Termin, Ort und Teamgröße und schicken Ihnen ein Angebot.",
+        },
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Startseite",
+        item: "https://wachstum-hoch-zwei.de/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Leistungen",
+        item: "https://wachstum-hoch-zwei.de/#leistungen",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "HRT",
+        item: "https://wachstum-hoch-zwei.de/hrt/",
+      },
+    ],
+  },
 ];
 
 ---
@@ -81,12 +211,8 @@ const strukturdaten = [
   preloadHinten={"<link rel=\"preload\" as=\"image\" href=\"/assets/hrt/marke-poster.webp\" fetchpriority=\"high\">"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/hrt.js", "defer": true}, {"src": "/js/interaktiv.js", "defer": false}]}
   sprite={["i-arrow", "i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
 >
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[2]} />
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[3]} />
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[4]} />
   {terminDaten.map((daten) => (
     <script slot="kopf" type="application/ld+json" is:inline set:html={daten} />
   ))}

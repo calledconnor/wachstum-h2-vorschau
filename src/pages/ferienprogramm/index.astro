@@ -5,6 +5,7 @@ import Jahresband from '../../components/grafik/Jahresband.astro';
 import Kennzeile from '../../components/grafik/Kennzeile.astro';
 import daten from '../../data/ferien.json';
 import fakten from '../../data/fakten.json';
+import { Daten } from '../../data/strukturdaten';
 
 const foto = daten.fotos[0];
 
@@ -15,10 +16,262 @@ const gruppen = daten.gruppen.map((g) => ({
   angebote: daten.angebote.filter((a) => a.gruppe === g.id),
 }));
 
-const strukturdaten = [
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Start\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Ferienprogramm\",\n      \"item\": \"https://wachstum-hoch-zwei.de/ferienprogramm/\"\n    }\n  ]\n}",
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ItemList\",\n  \"name\": \"Ferienprogramm der Wachstum²-Akademie\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"item\": {\n        \"@type\": \"Course\",\n        \"name\": \"KiYo: Kindertanz und Yoga\",\n        \"description\": \"Bewegung, Freude und Fantasie: kreativer Kindertanz und Yoga-Elemente für Körpergefühl, Konzentration und Ausgeglichenheit, behutsam angeleitet und ohne Leistungsdruck.\",\n        \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-kiyo\",\n        \"provider\": {\n          \"@type\": \"Organization\",\n          \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\"\n        },\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"35\",\n          \"priceCurrency\": \"EUR\",\n          \"category\": \"pro Monat\",\n          \"availability\": \"https://schema.org/InStock\",\n          \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"item\": {\n        \"@type\": \"Course\",\n        \"name\": \"Mitschnacken durch Fremde\",\n        \"description\": \"Was tun, wenn Fremde ansprechen? Altersgerechtes Präventionstraining, das Kindern echte Handlungssicherheit gibt, ohne Angst zu erzeugen.\",\n        \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-mitschnacken\",\n        \"provider\": {\n          \"@type\": \"Organization\",\n          \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\"\n        },\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"9\",\n          \"priceCurrency\": \"EUR\",\n          \"category\": \"pro Person\",\n          \"availability\": \"https://schema.org/InStock\",\n          \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"item\": {\n        \"@type\": \"Course\",\n        \"name\": \"Muay Thai\",\n        \"description\": \"Thai-Boxen für Einsteiger: Technik, Kondition und Disziplin unter Anleitung erfahrener Trainer.\",\n        \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-muaythai\",\n        \"provider\": {\n          \"@type\": \"Organization\",\n          \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\"\n        },\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"10\",\n          \"priceCurrency\": \"EUR\",\n          \"category\": \"je Termin\",\n          \"availability\": \"https://schema.org/InStock\",\n          \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 4,\n      \"item\": {\n        \"@type\": \"Course\",\n        \"name\": \"Selbstschutz für Frauen und Mädchen\",\n        \"description\": \"Klare Handlungsstrategien für den Ernstfall, vermittelt in ruhiger Atmosphäre. Keine Kampfsport-Erfahrung nötig, jede kann in ihrem eigenen Tempo einsteigen.\",\n        \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-selbstschutz-frauen\",\n        \"provider\": {\n          \"@type\": \"Organization\",\n          \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\"\n        },\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"49\",\n          \"priceCurrency\": \"EUR\",\n          \"category\": \"pro Teilnehmerin\",\n          \"availability\": \"https://schema.org/InStock\",\n          \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 5,\n      \"item\": {\n        \"@type\": \"Course\",\n        \"name\": \"Klangschalen\",\n        \"description\": \"Entspannung durch Klang: eine ruhige Auszeit für Körper und Geist während der hektischen Ferienzeit.\",\n        \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-klangschalen\",\n        \"provider\": {\n          \"@type\": \"Organization\",\n          \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\"\n        },\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"15\",\n          \"priceCurrency\": \"EUR\",\n          \"category\": \"pro Teilnehmer\",\n          \"availability\": \"https://schema.org/InStock\",\n          \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 6,\n      \"item\": {\n        \"@type\": \"Course\",\n        \"name\": \"Selbstschutz für Senioren\",\n        \"description\": \"Sicherheit im Alltag: einfache, wirkungsvolle Techniken für ein gutes Gefühl unterwegs. Keine Eile, keine Vorführung, jeder übt so oft er mag.\",\n        \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-selbstschutz-senioren\",\n        \"provider\": {\n          \"@type\": \"Organization\",\n          \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\"\n        },\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"49\",\n          \"priceCurrency\": \"EUR\",\n          \"category\": \"pro Person\",\n          \"availability\": \"https://schema.org/InStock\",\n          \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 7,\n      \"item\": {\n        \"@type\": \"Course\",\n        \"name\": \"Elternworkshops\",\n        \"description\": \"Drei Workshops rund um Erziehung, Grenzen und Selbstbehauptung, im Austausch mit unseren Pädagogen.\",\n        \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-elternworkshops\",\n        \"provider\": {\n          \"@type\": \"Organization\",\n          \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\"\n        },\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"25\",\n          \"priceCurrency\": \"EUR\",\n          \"category\": \"pro Person\",\n          \"availability\": \"https://schema.org/InStock\",\n          \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 8,\n      \"item\": {\n        \"@type\": \"Course\",\n        \"name\": \"Waldbaden\",\n        \"description\": \"Bewusstes Innehalten im Wald: Achtsamkeit und Naturerlebnis als Ausgleich zum Alltag.\",\n        \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-waldbaden\",\n        \"provider\": {\n          \"@type\": \"Organization\",\n          \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\"\n        },\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"49\",\n          \"priceCurrency\": \"EUR\",\n          \"category\": \"pro Person\",\n          \"availability\": \"https://schema.org/InStock\",\n          \"url\": \"https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung\"\n        }\n      }\n    }\n  ]\n}",
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Wer betreut die Angebote?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alle Kurse werden von erfahrenen Wachstum²-Trainern geleitet, die mit der jeweiligen Altersgruppe vertraut sind, unter anderem Tina Witt, Michèle Morell, Barbara Nissen und Henrik Bornhöft.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Wie läuft die Betreuung ab?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"In kleinen Gruppen, mit klarer Struktur und viel individueller Aufmerksamkeit. Kein Kind wird zum Mitmachen gedrängt, jedes bestimmt sein Tempo selbst.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Welche Kleidung braucht mein Kind?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Bequeme Sportkleidung reicht in der Regel aus. Was ein einzelnes Angebot darüber hinaus braucht, sagen wir dir bei der Bestätigung.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Was muss mein Kind mitbringen?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Bequeme Kleidung und etwas zu trinken.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Was passiert bei Krankheit oder Verhinderung?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Melde dich einfach kurz unter info@wachstum-h2.de oder telefonisch, wir finden gemeinsam eine Lösung.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Wie erfahre ich, ob noch Plätze frei sind?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Nach dem Absenden der Anmeldung meldet sich das Team direkt bei dir — mit einer Bestätigung oder dem Hinweis, dass ein Angebot schon voll ist.\"\n      }\n    }\n  ]\n}",
+const strukturdaten: Daten[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Start",
+        item: "https://wachstum-hoch-zwei.de/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Ferienprogramm",
+        item: "https://wachstum-hoch-zwei.de/ferienprogramm/",
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Ferienprogramm der Wachstum²-Akademie",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        item: {
+          "@type": "Course",
+          name: "KiYo: Kindertanz und Yoga",
+          description: "Bewegung, Freude und Fantasie: kreativer Kindertanz und Yoga-Elemente für Körpergefühl, Konzentration und Ausgeglichenheit, behutsam angeleitet und ohne Leistungsdruck.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-kiyo",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "35",
+            priceCurrency: "EUR",
+            category: "pro Monat",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        item: {
+          "@type": "Course",
+          name: "Mitschnacken durch Fremde",
+          description: "Was tun, wenn Fremde ansprechen? Altersgerechtes Präventionstraining, das Kindern echte Handlungssicherheit gibt, ohne Angst zu erzeugen.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-mitschnacken",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "9",
+            priceCurrency: "EUR",
+            category: "pro Person",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        item: {
+          "@type": "Course",
+          name: "Muay Thai",
+          description: "Thai-Boxen für Einsteiger: Technik, Kondition und Disziplin unter Anleitung erfahrener Trainer.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-muaythai",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "10",
+            priceCurrency: "EUR",
+            category: "je Termin",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        item: {
+          "@type": "Course",
+          name: "Selbstschutz für Frauen und Mädchen",
+          description: "Klare Handlungsstrategien für den Ernstfall, vermittelt in ruhiger Atmosphäre. Keine Kampfsport-Erfahrung nötig, jede kann in ihrem eigenen Tempo einsteigen.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-selbstschutz-frauen",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "49",
+            priceCurrency: "EUR",
+            category: "pro Teilnehmerin",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 5,
+        item: {
+          "@type": "Course",
+          name: "Klangschalen",
+          description: "Entspannung durch Klang: eine ruhige Auszeit für Körper und Geist während der hektischen Ferienzeit.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-klangschalen",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "15",
+            priceCurrency: "EUR",
+            category: "pro Teilnehmer",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 6,
+        item: {
+          "@type": "Course",
+          name: "Selbstschutz für Senioren",
+          description: "Sicherheit im Alltag: einfache, wirkungsvolle Techniken für ein gutes Gefühl unterwegs. Keine Eile, keine Vorführung, jeder übt so oft er mag.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-selbstschutz-senioren",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "49",
+            priceCurrency: "EUR",
+            category: "pro Person",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 7,
+        item: {
+          "@type": "Course",
+          name: "Elternworkshops",
+          description: "Drei Workshops rund um Erziehung, Grenzen und Selbstbehauptung, im Austausch mit unseren Pädagogen.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-elternworkshops",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "25",
+            priceCurrency: "EUR",
+            category: "pro Person",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 8,
+        item: {
+          "@type": "Course",
+          name: "Waldbaden",
+          description: "Bewusstes Innehalten im Wald: Achtsamkeit und Naturerlebnis als Ausgleich zum Alltag.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-waldbaden",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "49",
+            priceCurrency: "EUR",
+            category: "pro Person",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Wer betreut die Angebote?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Alle Kurse werden von erfahrenen Wachstum²-Trainern geleitet, die mit der jeweiligen Altersgruppe vertraut sind, unter anderem Tina Witt, Michèle Morell, Barbara Nissen und Henrik Bornhöft.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Wie läuft die Betreuung ab?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "In kleinen Gruppen, mit klarer Struktur und viel individueller Aufmerksamkeit. Kein Kind wird zum Mitmachen gedrängt, jedes bestimmt sein Tempo selbst.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Welche Kleidung braucht mein Kind?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Bequeme Sportkleidung reicht in der Regel aus. Was ein einzelnes Angebot darüber hinaus braucht, sagen wir dir bei der Bestätigung.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Was muss mein Kind mitbringen?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Bequeme Kleidung und etwas zu trinken.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Was passiert bei Krankheit oder Verhinderung?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Melde dich einfach kurz unter info@wachstum-h2.de oder telefonisch, wir finden gemeinsam eine Lösung.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Wie erfahre ich, ob noch Plätze frei sind?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Nach dem Absenden der Anmeldung meldet sich das Team direkt bei dir — mit einer Bestätigung oder dem Hinweis, dass ein Angebot schon voll ist.",
+        },
+      },
+    ],
+  },
 ];
 
 ---
@@ -30,11 +283,8 @@ const strukturdaten = [
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}, {"src": "/js/formular.js", "defer": true}, {"src": "/js/ferienprogramm.js", "defer": true}]}
   sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
 >
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[2]} />
-
 <main id="inhalt" tabindex="-1">
 
 <section class="seiten-kopf ferien-kopf">

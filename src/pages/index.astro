@@ -5,9 +5,10 @@ import Chronik from '../components/grafik/Chronik.astro';
 import Index from '../components/grafik/Index.astro';
 import Bereiche from '../components/grafik/Bereiche.astro';
 import fakten from '../data/fakten.json';
+import { Daten, GESCHAEFT } from '../data/strukturdaten';
 
-const strukturdaten = [
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
+const strukturdaten: Daten[] = [
+  GESCHAEFT,
 ];
 
 ---
@@ -20,11 +21,9 @@ const strukturdaten = [
   preloadVorn={"<link rel=\"preload\" as=\"image\" href=\"/assets/bilder/hero-startseite-800.webp\"\n      imagesrcset=\"/assets/bilder/hero-startseite-480.webp 480w, /assets/bilder/hero-startseite-800.webp 800w, /assets/bilder/hero-startseite-1200.webp 1200w, /assets/bilder/hero-startseite.webp 1536w\"\n      imagesizes=\"100vw\" fetchpriority=\"high\">"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
   sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart", "i-chevrons"]}
+  strukturdaten={strukturdaten}
 >
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
-
 <main id="inhalt" tabindex="-1">
-
 <header class="hero hero-home" id="top">
   <div class="photo-loop single" aria-hidden="true">
     <img class="hero-wechsel" alt="" width="1536" height="1024" decoding="async" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">

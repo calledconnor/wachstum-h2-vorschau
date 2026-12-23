@@ -1,50 +1,119 @@
-/* Farben, Abstandsleiter, Schrift. Aus public/css/styles.css. */
+/* Farben, Abstandsleiter, Schrift. */
 @layer tokens {
-  /* ============================================================
-     DESIGN TOKENS — Wachstum² CI (identisch zur Ferienprogramm-Seite)
-     8pt-Raster, Hairlines statt Schatten, scharfe Kanten statt Bento.
-     ============================================================ */
   :root{
-    --kopfhoehe:76px;   /* Hoehe des festen Seitenkopfs, fuer sticky-Elemente */
-    --ink:        #141414;
-    --ink-soft:   #1F1F1F;
-    --ink-deep:   #0A0A0A;
+    /* ----------------------------------------------------------------
+       KOPFZEILE
+       Der feste Seitenkopf ist 76 px hoch. Dieser Wert ist der Rueckfall;
+       `public/js/interaktiv.js` misst die echte Hoehe und schreibt sie
+       hierher. Das ist noetig, weil der Kopf bei grosser Schriftgroesse,
+       bei 200 % Zoom und im Querformat eines kleinen Geraets nicht 76 px
+       hoch bleibt - und alles, was unter ihm einrastet (Abschnittsleiste,
+       scroll-margin der Anker), sonst daneben liegt (Runde 19, E15).
+       ---------------------------------------------------------------- */
+    --kopfhoehe:76px;
+
+    /* ----------------------------------------------------------------
+       TINTE UND PAPIER
+       ---------------------------------------------------------------- */
+    --ink:        #141414;   /* 16,9:1 auf Papier - Ueberschriften, Fliesstext */
+    --ink-deep:   #0A0A0A;   /* dunkle Flaechen */
     --paper:      #F5F5F4;
     --paper-soft: #EDEDEB;
-    --copper:     #E8631F;
+
+    /* Runde 19, E14: Hier stand --ink-soft #1F1F1F. Das sind elf
+       Helligkeitsstufen neben --ink: ein Unterschied, den niemand sieht.
+       Eine zweite Textfarbe, die nicht als zweite Farbe erkennbar ist,
+       macht keine Hierarchie, sondern nur drei Namen fuer dasselbe
+       Schwarz. Jetzt drei Stufen mit messbarem Abstand:
+
+         --ink        16,9:1   traegt den Gedanken
+         --ink-soft    7,9:1   begleitet ihn (Vorspann, Nebensatz)
+         --ink-mute    6,1:1   ordnet ein (Bildunterschrift, Dachzeile)
+
+       Alle drei liegen ueber 4,5:1 und damit ueber WCAG AA, auch auf
+       --paper-soft (7,3:1 und 5,6:1). --ink-mute ist die unterste Stufe,
+       die wir vergeben; darunter faengt Blindtextgrau an. */
+    --ink-soft:   #4D4C47;
+    --ink-mute:   #5E5D56;
+
+    /* Dieselbe Leiter auf dunklem Grund. Auf --ink-deep gemessen. */
+    --paper-soft-on-dark: #C9C8C2;  /* 11,8:1 */
+    --paper-mute:         #A3A29A;  /*  7,7:1 */
+
+    /* ----------------------------------------------------------------
+       HAUSFARBE
+       Drei Abstufungen mit drei klar getrennten Aufgaben. Vorher trug
+       --copper alles: Flaeche, Text, Linie, Fokus. Das war der Grund,
+       warum nichts davon besonders wirkte.
+       ---------------------------------------------------------------- */
+    /* --copper ist eine FLAECHENfarbe. Auf Papier traegt sie keinen Text:
+       #E8631F auf #F5F5F4 sind nur 3,0:1. */
+    --copper:      #E8631F;
+    /* --copper-dim ist die TEXTfarbe auf hellem Grund: 5,5:1 auf Papier,
+       5,1:1 auf paper-soft, und weiss darauf ebenfalls 6,0:1. */
+    --copper-dim:  #A84413;
+    /* --copper-light ist die TEXT- und FOKUSfarbe auf dunklem Grund:
+       7,7:1 auf --ink-deep. (--copper-dim kaeme dort auf 3,3:1 - genau
+       das war der stille Fehler hinter .on-dark, siehe B-R19-01.) */
     --copper-light:#F0854A;
-    /* #A84413 statt #B84E17: auf der grauen Flaeche (paper-soft) erreichte
-       der alte Ton nur 4,33:1. Jetzt 5,12:1 dort, 6,00:1 auf Weiss, und
-       weisse Schrift auf dem Button ebenfalls 6,00:1. */
-    --copper-dim: #A84413;
 
     --line:      rgba(20,20,20,.12);
     --line-2:    rgba(20,20,20,.08);
     --line-dark: rgba(245,245,244,.16);
     --line-dark-2: rgba(245,245,244,.1);
 
-    /* Runde 17 D - zwei Schriften statt einer.
-       Anzeige und Bedienung in Archivo, Fliesstext in Literata.
-       Beide variabel und lokal, siehe public/css/fonts.css. */
-    /* Runde 18: Bricolage Grotesque ueber dem Text, Archivo im Text.
-       Die Leseschrift Literata ist raus - sie ist die Buchschrift aus
-       Google Docs und sah nach Textverarbeitung aus. */
+    /* ----------------------------------------------------------------
+       SCHRIFT
+       Bricolage Grotesque ueber dem Text, Archivo im Text. Beide variabel
+       und lokal, siehe public/css/fonts.css.
+
+       Bricolage ist eine Anzeigeschrift: eng, mit kurzen Innenraeumen.
+       Unter 20 px wirkt sie gedrungen statt praegnant. Deshalb die
+       Faustregel --font-display erst ab --h3 (Runde 19, B-R19-12).
+       ---------------------------------------------------------------- */
     --font-display:'Bricolage Grotesque', 'Archivo', ui-sans-serif, system-ui, sans-serif;
     --font-ui:'Archivo', ui-sans-serif, system-ui, sans-serif;
     --font-body:'Archivo', ui-sans-serif, system-ui, sans-serif;
 
+    /* ----------------------------------------------------------------
+       ABSTANDSLEITER
+       --s1 bis --s9 sind feste Schritte auf dem 8-px-Raster; sie bleiben
+       fuer Abstaende innerhalb eines Bausteins.
+       ---------------------------------------------------------------- */
     --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px; --s9:160px;
+
+    /* Runde 19, B-R19-11: Fuer die Luft ZWISCHEN Abschnitten gab es nur
+       einen Wert, und jeder Abschnitt bekam ihn. Dadurch stand alles im
+       gleichen Takt, egal ob es ein Nebensatz oder der Hauptmoment der
+       Seite war. Jetzt vier Stufen - ein Abschnitt waehlt die, die zu
+       seinem Gewicht passt:
+
+         --luft-eng    Fortsetzung desselben Gedankens
+         --luft        Normalfall
+         --luft-weit   neues Kapitel
+         --luft-zaesur vor und nach dem einen grossen Moment
+
+       Die Werte folgen dem Masterprompt: am Handy 40-64 px im Normalfall,
+       am Schreibtisch 64-112 px. */
+    --luft-eng:   clamp(24px, 4vw, 40px);
+    --luft:       clamp(40px, 6vw, 72px);
+    --luft-weit:  clamp(56px, 8vw, 104px);
+    --luft-zaesur:clamp(72px, 11vw, 152px);
 
     --radius:2px;
     --max:1200px;
 
-    /* Runde 16 B1 - ein Rand fuer alle Seiten, waechst mit der Breite mit.
+    /* Ein Rand fuer alle Seiten, waechst mit der Breite mit.
        Bei 375 px sind das 20 px, ab 1280 px die vollen 64 px. */
     --rand:clamp(20px, 5vw, 64px);
     /* Spaltenabstand im Raster. */
     --spalte:var(--s3);
 
-    /* Runde 16 B2 - Schriftgroessen. Die Werte stehen so im Masterprompt. */
+    /* ----------------------------------------------------------------
+       SCHRIFTGROESSEN
+       Am Handy: H1 40 px, H2 28, H3 20, Text 17, Zeilenhoehe 1,6.
+       Am Schreibtisch: H1 76, H2 44, H3 24.
+       ---------------------------------------------------------------- */
     --h1:clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
     --h2:clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
     --h3:clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
@@ -52,7 +121,14 @@
     --zeile-text:1.6;
     --zeile-eng:1.1;
 
-    /* Runde 16 B3 - Bewegung. Ein Satz Werte fuer alles. */
+    /* Runde 19: Eine Zeile Fliesstext hoert bei 68 Zeichen auf. Eine
+       Zeile Vorspann darf kuerzer sein - sie wird langsamer gelesen. */
+    --mass:68ch;
+    --mass-eng:52ch;
+
+    /* ----------------------------------------------------------------
+       BEWEGUNG
+       ---------------------------------------------------------------- */
     --bew-dauer:320ms;
     --bew-weg:12px;
     --bew-kurve:cubic-bezier(.2,.7,.2,1);

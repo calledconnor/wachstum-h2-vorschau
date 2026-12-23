@@ -17,9 +17,6 @@
     /* Sitzt auf der Grundlinie des Textes, nicht darunter. */
     vertical-align:-0.125em;
   }
-  .glyphe--oben{ transform:rotate(-90deg); }
-  .glyphe--unten{ transform:rotate(90deg); }
-  .glyphe--links{ transform:rotate(180deg); }
 
   /* Im Brotkrumenpfad trennt der Pfeil zwei Stationen; er ist dort
      kleiner als die Schrift und blasser. Bis Runde 15 stand an dieser
@@ -505,7 +502,6 @@
   .zeitbalken-strich[data-einheiten="22"]{ flex-grow:22; }
   .zeitbalken-strich[data-einheiten="23"]{ flex-grow:23; }
   .zeitbalken-strich[data-einheiten="24"]{ flex-grow:24; }
-  .zeitbalken-strich--pause{ background:none; }
   .zeitbalken{
     list-style:none; margin:var(--s3) 0 0; padding:0;
   }
@@ -515,7 +511,6 @@
     padding-block:10px; border-block-start:1px solid var(--line);
   }
   .zeitbalken-teil:first-child{ border-block-start:0; }
-  .zeitbalken-teil--pause{ color:var(--ink-soft); }
   .zeitbalken-dauer{
     font-size:.86rem; font-weight:700; font-variant-numeric:tabular-nums;
     color:var(--ink);
@@ -960,7 +955,6 @@
     fill:var(--ink); font-size:17px; font-weight:700;
     font-variant-numeric:tabular-nums; text-anchor:start;
   }
-  .jahresband-datum--rechts{ text-anchor:end; }
   .jahresband-datum--hoch{ font-size:19px; text-anchor:start; }
   .jahresband-balken{ fill:var(--copper); }
   .jahresband-heute{ stroke:var(--ink); stroke-width:1; }

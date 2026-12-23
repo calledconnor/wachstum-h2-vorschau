@@ -123,7 +123,10 @@
     line-height:1.25; letter-spacing:-.025em; font-weight:800;
     text-wrap:balance;
   }
-  .raeume-schritt-trenn{ color:var(--copper); font-weight:400; }
+  /* Runde 19: --copper ist eine Flaechenfarbe und traegt auf Papier nur
+     3,0:1. Der Trennstrich stand damit unter WCAG AA. --copper-dim ist
+     die Textfarbe auf hellem Grund: 5,5:1. */
+  .raeume-schritt-trenn{ color:var(--copper-dim); font-weight:400; }
   .raeume-schritte{
     list-style:none; margin:var(--s4) 0 0; padding:0;
     display:grid; gap:0;

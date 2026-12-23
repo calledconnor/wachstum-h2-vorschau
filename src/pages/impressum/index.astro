@@ -1,9 +1,10 @@
 ---
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
+import { Daten, brotkrumen } from '../../data/strukturdaten';
 
-const strukturdaten = [
-  "{\n \"@context\": \"https://schema.org\",\n \"@type\": \"BreadcrumbList\",\n \"itemListElement\": [\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 1,\n   \"name\": \"Home\",\n   \"item\": \"https://wachstum-hoch-zwei.de/\"\n  },\n  {\n   \"@type\": \"ListItem\",\n   \"position\": 2,\n   \"name\": \"Impressum\",\n   \"item\": \"https://wachstum-hoch-zwei.de/impressum/\"\n  }\n ]\n}",
+const strukturdaten: Daten[] = [
+  brotkrumen([["Impressum", "/impressum/"]]),
 ];
 
 ---
@@ -14,9 +15,8 @@ const strukturdaten = [
   ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
   sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
 >
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
-
 <main id="inhalt" tabindex="-1">
 <header class="hero hero-legal">
   <div class="wrap hero-inner">

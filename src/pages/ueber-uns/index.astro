@@ -4,10 +4,80 @@ import Glyphe from '../../components/grafik/Glyphe.astro';
 import Chronik from '../../components/grafik/Chronik.astro';
 import Index from '../../components/grafik/Index.astro';
 import fakten from '../../data/fakten.json';
+import { Daten } from '../../data/strukturdaten';
 
-const strukturdaten = [
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"AboutPage\",\n  \"name\": \"Über uns – Wachstum²\",\n  \"url\": \"https://wachstum-hoch-zwei.de/ueber-uns/\",\n  \"mainEntity\": {\n    \"@type\": \"Organization\",\n    \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\",\n    \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n    \"url\": \"https://wachstum-hoch-zwei.de/\",\n    \"email\": \"info@wachstum-h2.de\",\n    \"telephone\": \"+4943311340064\",\n    \"foundingDate\": \"2023\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"streetAddress\": \"Fehmarnstraße 16\",\n      \"postalCode\": \"24782\",\n      \"addressLocality\": \"Büdelsdorf\",\n      \"addressCountry\": \"DE\"\n    },\n    \"founder\": {\n      \"@type\": \"Person\",\n      \"name\": \"Nils Hadenfeld\"\n    },\n    \"member\": [\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Nils Hadenfeld\",\n        \"jobTitle\": \"Inhaber & Fachbereichsleitung Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Henrik Bornhöft\",\n        \"jobTitle\": \"Fachbereichsleitung Wh2-next level\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Barbara Nissen\",\n        \"jobTitle\": \"Controlling & Wh2-selfness\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Kim Schulz\",\n        \"jobTitle\": \"Wh2-defence\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"name\": \"Michèle Morell\",\n        \"jobTitle\": \"Wh2-defence\"\n      }\n    ]\n  }\n}",
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Start\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Über uns\",\n      \"item\": \"https://wachstum-hoch-zwei.de/ueber-uns/\"\n    }\n  ]\n}",
+const strukturdaten: Daten[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "Über uns – Wachstum²",
+    url: "https://wachstum-hoch-zwei.de/ueber-uns/",
+    mainEntity: {
+      "@type": "Organization",
+      "@id": "https://wachstum-hoch-zwei.de/#organisation",
+      name: "Wachstum² – Akademie für Selbstbehauptung",
+      url: "https://wachstum-hoch-zwei.de/",
+      email: "info@wachstum-h2.de",
+      telephone: "+4943311340064",
+      foundingDate: "2023",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Fehmarnstraße 16",
+        postalCode: "24782",
+        addressLocality: "Büdelsdorf",
+        addressCountry: "DE",
+      },
+      founder: {
+        "@type": "Person",
+        name: "Nils Hadenfeld",
+      },
+      member: [
+        {
+          "@type": "Person",
+          name: "Nils Hadenfeld",
+          jobTitle: "Inhaber & Fachbereichsleitung Wh2-defence",
+        },
+        {
+          "@type": "Person",
+          name: "Henrik Bornhöft",
+          jobTitle: "Fachbereichsleitung Wh2-next level",
+        },
+        {
+          "@type": "Person",
+          name: "Barbara Nissen",
+          jobTitle: "Controlling & Wh2-selfness",
+        },
+        {
+          "@type": "Person",
+          name: "Kim Schulz",
+          jobTitle: "Wh2-defence",
+        },
+        {
+          "@type": "Person",
+          name: "Michèle Morell",
+          jobTitle: "Wh2-defence",
+        },
+      ],
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Start",
+        item: "https://wachstum-hoch-zwei.de/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Über uns",
+        item: "https://wachstum-hoch-zwei.de/ueber-uns/",
+      },
+    ],
+  },
 ];
 
 ---
@@ -19,10 +89,8 @@ const strukturdaten = [
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
   sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
 >
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
-
 <main id="inhalt" tabindex="-1">
   <header class="seiten-kopf">
     <div class="wrap">

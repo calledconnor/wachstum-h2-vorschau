@@ -8,6 +8,7 @@ import Kennzeile from '../../components/grafik/Kennzeile.astro';
 import Preisleiste from '../../components/grafik/Preisleiste.astro';
 import daten from '../../data/raeume.json';
 import fakten from '../../data/fakten.json';
+import { Daten } from '../../data/strukturdaten';
 
 const haupt = daten.hauptraum;
 
@@ -79,9 +80,187 @@ const alleNamen = [
   ...daten.stellplaetze.liste.map((r) => r.name),
 ];
 
-const strukturdaten = [
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Start\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Räume mieten\",\n      \"item\": \"https://wachstum-hoch-zwei.de/raeume/\"\n    }\n  ]\n}",
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#organisation\",\n  \"makesOffer\": [\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Großer Kurs- und Bewegungsraum\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#grosser-kursraum\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"39\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"60 Minuten\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Kleiner Kursraum\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#kleiner-kursraum\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"25\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"60 Minuten\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Konferenzraum\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#konferenzraum\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"45\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"120 Minuten\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Coachingraum\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#coachingraum\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"50\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"halber Tag\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Das „Baumhaus“ unterm Dach\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#baumhaus\",\n      \"availability\": \"https://schema.org/PreOrder\"\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Lagerraum\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#lagerraum\",\n      \"availability\": \"https://schema.org/PreOrder\"\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Küche im Obergeschoss\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#kueche\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"50\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"halber Tag\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Event-Areal – das ganze Obergeschoss\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#event-areal\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"390\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"halber Tag\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Sonderveranstaltung\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#sonderveranstaltung\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"100\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"pauschal\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Carport-Stellplatz\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#carport\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"70\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"pro Monat\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Stellplatz auf dem Hof\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#hof\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"19\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"pro Tag\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Motorrad in der Garage\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#motorrad-garage\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"35\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"pro Monat\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"name\": \"Motorrad im Carport\",\n      \"url\": \"https://wachstum-hoch-zwei.de/raeume/#motorrad-carport\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"priceCurrency\": \"EUR\",\n      \"priceSpecification\": {\n        \"@type\": \"UnitPriceSpecification\",\n        \"price\": \"25\",\n        \"priceCurrency\": \"EUR\",\n        \"unitText\": \"pro Monat\"\n      }\n    }\n  ]\n}",
+const strukturdaten: Daten[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Start",
+        item: "https://wachstum-hoch-zwei.de/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Räume mieten",
+        item: "https://wachstum-hoch-zwei.de/raeume/",
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://wachstum-hoch-zwei.de/#organisation",
+    makesOffer: [
+      {
+        "@type": "Offer",
+        name: "Großer Kurs- und Bewegungsraum",
+        url: "https://wachstum-hoch-zwei.de/raeume/#grosser-kursraum",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "39",
+          priceCurrency: "EUR",
+          unitText: "60 Minuten",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Kleiner Kursraum",
+        url: "https://wachstum-hoch-zwei.de/raeume/#kleiner-kursraum",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "25",
+          priceCurrency: "EUR",
+          unitText: "60 Minuten",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Konferenzraum",
+        url: "https://wachstum-hoch-zwei.de/raeume/#konferenzraum",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "45",
+          priceCurrency: "EUR",
+          unitText: "120 Minuten",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Coachingraum",
+        url: "https://wachstum-hoch-zwei.de/raeume/#coachingraum",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "50",
+          priceCurrency: "EUR",
+          unitText: "halber Tag",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Das „Baumhaus“ unterm Dach",
+        url: "https://wachstum-hoch-zwei.de/raeume/#baumhaus",
+        availability: "https://schema.org/PreOrder",
+      },
+      {
+        "@type": "Offer",
+        name: "Lagerraum",
+        url: "https://wachstum-hoch-zwei.de/raeume/#lagerraum",
+        availability: "https://schema.org/PreOrder",
+      },
+      {
+        "@type": "Offer",
+        name: "Küche im Obergeschoss",
+        url: "https://wachstum-hoch-zwei.de/raeume/#kueche",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "50",
+          priceCurrency: "EUR",
+          unitText: "halber Tag",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Event-Areal – das ganze Obergeschoss",
+        url: "https://wachstum-hoch-zwei.de/raeume/#event-areal",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "390",
+          priceCurrency: "EUR",
+          unitText: "halber Tag",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Sonderveranstaltung",
+        url: "https://wachstum-hoch-zwei.de/raeume/#sonderveranstaltung",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "100",
+          priceCurrency: "EUR",
+          unitText: "pauschal",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Carport-Stellplatz",
+        url: "https://wachstum-hoch-zwei.de/raeume/#carport",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "70",
+          priceCurrency: "EUR",
+          unitText: "pro Monat",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Stellplatz auf dem Hof",
+        url: "https://wachstum-hoch-zwei.de/raeume/#hof",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "19",
+          priceCurrency: "EUR",
+          unitText: "pro Tag",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Motorrad in der Garage",
+        url: "https://wachstum-hoch-zwei.de/raeume/#motorrad-garage",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "35",
+          priceCurrency: "EUR",
+          unitText: "pro Monat",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Motorrad im Carport",
+        url: "https://wachstum-hoch-zwei.de/raeume/#motorrad-carport",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "25",
+          priceCurrency: "EUR",
+          unitText: "pro Monat",
+        },
+      },
+    ],
+  },
 ];
 
 ---
@@ -93,10 +272,8 @@ const strukturdaten = [
   twitterBild={"https://wachstum-hoch-zwei.de/assets/raeume/kursraum-leer-800.webp"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}, {"src": "/js/formular.js", "defer": true}]}
   sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
 >
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
-
 <main id="inhalt" tabindex="-1">
 
 <section class="seiten-kopf raeume-kopf">

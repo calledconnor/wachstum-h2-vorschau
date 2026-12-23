@@ -74,21 +74,8 @@
   .site-nav{ display:flex; align-items:center; gap:var(--s4); }
   .site-nav > ul{ display:flex; align-items:center; gap:var(--s3); list-style:none; margin:0; padding:0; }
   .site-nav > ul > li{ position:relative; }
-  .site-nav a{ font-size:.88rem; font-weight:600; color:var(--ink-soft); transition:color .2s ease; white-space:nowrap; }
-  .site-nav a:hover{ color:var(--copper); }
-  .nav-pill{
-    display:inline-flex !important; align-items:center; gap:6px;
-    /* --copper (#E8631F) traegt hellen Text nur mit 3,08:1. --copper-dim
-       (#A84413) kommt auf 6,0:1 und erfuellt damit WCAG AA. */
-    background:var(--copper-dim); color:var(--paper) !important;
-    padding:.4em .85em; border-radius:var(--radius); font-size:.78rem !important;
-    transition:background .2s ease, transform .2s ease;
-  }
-  .nav-pill:hover{ background:#8C360D; color:var(--paper) !important; transform:translateY(-1px); }
-  .nav-pill .dot{ width:6px; height:6px; border-radius:50%; background:var(--paper); flex:none; animation:pillPulse 1.8s ease-in-out infinite; }
-  @keyframes pillPulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
-  .mobile-menu .nav-pill{ background:var(--copper-dim); border-radius:var(--radius); padding:.7em 1.2em !important; font-size:1rem !important; margin:var(--s2) 0; justify-content:center; }
-  .mobile-menu > .wrap > ul > li:has(.nav-pill){ border-top:0; }
+  .site-nav a{ font-size:.88rem; font-weight:600; color:var(--ink); transition:color .2s ease; white-space:nowrap; }
+  .site-nav a:hover{ color:var(--copper-dim); }
   .site-nav .has-sub > a{ display:flex; align-items:center; gap:5px; }
   .site-nav .has-sub > a .icon{ width:.8em; height:.8em; transition:transform .2s ease; }
   .site-nav .has-sub:hover > a .icon{ transform:rotate(180deg); }
@@ -105,7 +92,7 @@
   .sub-menu-group .sub-menu-titel{ font-size:.78rem; letter-spacing:0; color:var(--ink-soft); margin-bottom:var(--s2); font-family:var(--font-ui); font-weight:700; }
   .sub-menu-group ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
   .sub-menu-group a{ display:block; padding:6px 0; font-weight:500; color:var(--ink); }
-  .sub-menu-group a:hover{ color:var(--copper); }
+  .sub-menu-group a:hover{ color:var(--copper-dim); }
 
   .header-cta{ display:flex; align-items:center; gap:var(--s3); }
   /* Runde 16 B4: Der Knopf bricht nie um. Wird es eng, verkuerzt sich
@@ -175,12 +162,8 @@
      Jetzt mitwachsend zwischen 44 und 80px. */
   section{ padding:clamp(44px,5.5vw,80px) 0; }
   @media (max-width:640px){ section{ padding:clamp(36px,8vw,52px) 0; } }
-  .section-head{ display:grid; gap:var(--s1); max-width:640px; margin-bottom:var(--s4); }
-  .section-head h2{ font-size:clamp(1.7rem,6.5vw,3.1rem); letter-spacing:-.02em; }
-  .section-head p{ color:var(--ink-soft); font-size:1rem; max-width:52ch; }
-  .section-head.on-dark p{ color:rgba(245,245,244,.62); }
-  .divider{ height:1px; background:var(--line); border:0; margin:0; }
-  .on-dark{ color:var(--paper); }
+  .section-head.auf-dunkel p{ color:rgba(245,245,244,.62); }
+  .auf-dunkel{ color:var(--paper); }
 
   /* Das Einblenden steht weiter unten in einem Stueck (Runde 16 B3).
      Die zweite, aeltere Fassung an dieser Stelle ist entfallen. */
@@ -206,7 +189,6 @@
     max-width:52ch; line-height:1.6;
     padding-left:var(--s3); border-left:1px solid var(--line-dark);
   }
-  .hero-ctas{ display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s1); }
 
   /* Kompakter Hero für Unterseiten (Leistungen) */
   .hero-sub{ padding:clamp(56px,8vw,88px) 0; }
@@ -289,51 +271,24 @@
      und im Footer verlinkt, bewusst anders gestaltet als die
      Leistungsseiten-Kacheln, damit klar ist: das ist eine separate Seite.
      ============================================================ */
-  .ferien-banner{
-    position:relative; overflow:clip;
-    background:var(--ink-deep); color:var(--paper);
-    border:1px solid var(--line);
-  }
-  .ferien-banner .photo-loop{ z-index:0; }
-  .ferien-banner-inner{
-    position:relative; z-index:2;
-    padding:var(--s7) var(--s4);
-    display:grid; gap:var(--s3); max-width:600px;
-  }
-  .ferien-banner-tag{
-    display:inline-flex; align-items:center; gap:8px; align-self:start;
-    border:1px solid var(--line-dark); border-radius:var(--radius); padding:.45em 1.1em;
-    font-size:.8rem; font-weight:600; letter-spacing:0;
-    color:rgba(245,245,244,.86);
-  }
-  .ferien-banner-tag::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--copper-light); flex:none; }
-  .ferien-banner h2{ font-size:clamp(1.8rem,4.6vw,2.7rem); color:var(--paper); }
-  .ferien-banner p.lead{ color:rgba(245,245,244,.72); max-width:46ch; font-size:1rem; }
-  .ferien-banner-ctas{ display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s1); align-items:center; }
-  .ferien-banner-note{ font-size:.78rem; color:rgba(245,245,244,.5); }
 
   /* ============================================================
      SERVICE-KACHELN — Foto-Karten für die Startseiten-Navigation
      (ersetzt reine Text-Links, damit Unterseiten besser sichtbar sind)
      ============================================================ */
-  .service-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-  .service-cards > *{ min-width:0; }
   @media (max-width:900px){ .service-cards{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:560px){ .service-cards{ grid-template-columns:1fr; } }
-  .service-card{ background:var(--paper); display:grid; grid-template-rows:auto 1fr; transition:background .2s ease; }
-  .service-card:hover{ background:#fff; }
-  .service-card .photo-frame{ aspect-ratio:4/3; }
   .service-card-body{ padding:var(--s3); display:grid; gap:6px; align-content:start; }
-  .service-card h4{ font-size:.96rem; display:flex; align-items:center; justify-content:space-between; gap:var(--s2); }
-  .service-card h4 .icon{ opacity:.4; transition:transform .2s ease, opacity .2s ease; flex:none; }
-  .service-card:hover h4 .icon{ opacity:1; transform:translate(3px,-3px); }
-  .service-card p{ font-size:.82rem; color:var(--ink-soft); }
-  .audience-toggle-label{ font-size:.82rem; letter-spacing:0; color:var(--copper-dim); font-weight:600; margin-bottom:var(--s2); display:block; }
 
   /* ============================================================
      CONTENT BLOCKS — für Fließtext auf Leistungsseiten
      ============================================================ */
-  .prose{ display:grid; gap:var(--s3); max-width:70ch; font-size:1rem; color:var(--ink-soft); line-height:1.75; }
+  /* Runde 19, E14: Der Fliesstext stand auf --ink-soft. Mit der neuen,
+     echten zweiten Textfarbe waere das graue Lesetext geworden - das
+     deutlichste Merkmal einer Seite, die niemand gestaltet hat. Der
+     Fliesstext steht auf --ink; den Einstieg markiert der erste Absatz
+     weiter unten durch Groesse, nicht durch Blaesse. */
+  .prose{ display:grid; gap:var(--s3); max-width:var(--mass); font-size:1rem; color:var(--ink); line-height:1.7; }
   /* Runde 17 E: Der erste Absatz traegt den Abschnitt.
      Vorher standen vier, fuenf gleich grosse Absaetze untereinander -
      am Handy eine Textwand ohne Anfang. Jetzt ist der erste Absatz
@@ -357,12 +312,8 @@
   .content-grid > *{ min-width:0; }
   @media (max-width:900px){ .content-grid{ grid-template-columns:1fr; gap:var(--s5); } }
 
-  .content-grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s4); align-items:start; }
-  .content-grid-2 > *{ min-width:0; }
   @media (max-width:700px){ .content-grid-2{ grid-template-columns:1fr; } }
 
-  .content-grid-3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--s3); align-items:start; }
-  .content-grid-3 > *{ min-width:0; }
   @media (max-width:900px){ .content-grid-3{ grid-template-columns:1fr; } }
 
   /* Runde 16 P7: kein umrandeter Kasten mehr. Die Haarlinien der
@@ -372,7 +323,7 @@
   /* Markup und CSS waren auseinandergelaufen: in den Karten steht ein h2,
      die Regel galt nur fuer h3. Bisher fiel das nicht auf, weil es gar
      keine Groesse fuer h2 gab; seit der Typo-Leiter aus B2 schon. */
-  .info-card :is(h2,h3){ font-size:.82rem; letter-spacing:0; font-weight:600; color:var(--ink-soft); }
+  .info-card :is(h2,h3){ font-size:.82rem; letter-spacing:0; font-weight:600; color:var(--ink-mute); }
   .info-card dl{ display:grid; gap:var(--s2); margin:0; }
   /* Zwei Spalten statt Flex mit space-between: sonst schrumpfte die
      linke Spalte so weit, dass "Zielgruppe" mitten im Wort brach. */
@@ -388,49 +339,21 @@
   /* ---------- Testimonial-Zitat (aus echten Kundenstimmen) ---------- */
   /* Runde 16 P7, Verbot 6: kein farbiger Seitenstrich am Zitat. Die
      Schriftgroesse traegt es, eine Haarlinie trennt es vom Text. */
-  .quote-card{
-    display:grid; gap:var(--s2);
-    padding-top:var(--s3); border-top:1px solid var(--line);
-  }
-  .quote-card p{ font-family:var(--font-display); font-weight:500; font-size:1.05rem; line-height:1.5; color:var(--ink); }
-  .quote-card cite{ font-style:normal; font-size:.82rem; color:var(--ink-soft); }
 
   /* ============================================================
      TEAM — Über-uns-Sektion
      ============================================================ */
-  .team-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-  .team-grid > *{ min-width:0; }
   @media (max-width:900px){ .team-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:600px){ .team-grid{ grid-template-columns:1fr; } }
-  .team-card{ background:var(--paper); padding:var(--s4); display:grid; gap:var(--s2); }
-  .team-card h3{ font-size:1.02rem; }
-  .team-card .role{ font-size:.82rem; color:var(--copper-dim); font-weight:600; letter-spacing:0; }
-  .team-card ul{ list-style:none; margin:0; padding:0; display:grid; gap:4px; font-size:.82rem; color:var(--ink-soft); }
-  .team-card ul li{ padding-left:1em; position:relative; }
-  .team-card ul li::before{ content:"–"; position:absolute; left:0; color:var(--copper); }
 
   /* ============================================================
      KACHEL-LINKS (Geschäftskunden / Privatkunden Übersicht)
      ============================================================ */
-  .audience-split{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
-  .audience-split > *{ min-width:0; }
   @media (max-width:820px){ .audience-split{ grid-template-columns:1fr; } }
-  .audience-col{ background:var(--paper); padding:var(--s5) var(--s4); display:grid; gap:var(--s3); align-content:start; }
-  .audience-col h3{ font-size:1.3rem; }
-  .audience-col > p{ color:var(--ink-soft); font-size:.94rem; }
-  .audience-links{ list-style:none; margin:0; padding:0; display:grid; }
-  .audience-links li{ border-top:1px solid var(--line); }
-  .audience-links li:last-child{ border-bottom:1px solid var(--line); }
-  .audience-links a{ display:flex; align-items:center; justify-content:space-between; padding:var(--s2) 2px; font-weight:600; font-size:.94rem; transition:color .2s ease, gap .2s ease; gap:var(--s2); }
-  .audience-links a:hover{ color:var(--copper); gap:calc(var(--s2) + 6px); }
-  .audience-links a .icon{ flex:none; opacity:.5; }
-  .audience-links a:hover .icon{ opacity:1; }
 
   /* ============================================================
      NETZWERK-LISTE (Über uns)
      ============================================================ */
-  .tag-list{ display:flex; flex-wrap:wrap; gap:var(--s2); }
-  .tag-list span{ border:1px solid var(--line); padding:.5em 1em; font-size:.84rem; font-weight:600; color:var(--ink-soft); }
 
   /* ============================================================
      CTA-BAND (vor dem Footer, Kontakt-Aufforderung)
@@ -475,39 +398,18 @@
   /* ============================================================
      SHOP — Produktraster (Optik, keine Kauf-Funktion in Stufe 1)
      ============================================================ */
-  .shop-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s3); }
   @media (max-width:980px){ .shop-grid{ grid-template-columns:repeat(3,1fr); } }
   @media (max-width:700px){ .shop-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:440px){ .shop-grid{ grid-template-columns:1fr; } }
-  .shop-grid > *{ min-width:0; }
-  .product-card{ border:1px solid var(--line); background:#fff; display:grid; }
-  .product-card img{ aspect-ratio:1/1; object-fit:cover; width:100%; border-bottom:1px solid var(--line); }
-  .product-card .product-body{ padding:var(--s3); display:grid; gap:6px; }
-  .product-card h3{ font-size:.9rem; letter-spacing:-.005em; }
-  .product-card .price{ font-family:var(--font-ui); font-variant-numeric:tabular-nums; font-weight:600; color:var(--copper); font-size:.92rem; }
   .shop-note{ border:1px solid var(--line); background:var(--paper-soft); padding:var(--s3) var(--s4); font-size:.86rem; color:var(--ink-soft); display:flex; align-items:flex-start; gap:var(--s2); }
   .shop-note .icon{ color:var(--copper); flex:none; margin-top:.2em; }
 
   /* ============================================================
      TRAININGSPLAN — wöchentlicher Stundenplan
      ============================================================ */
-  .schedule-grid{ display:grid; gap:var(--s4); }
-  .schedule-day h3{ font-size:1rem; padding-bottom:var(--s2); border-bottom:1px solid var(--line); margin-bottom:var(--s2); }
-  .schedule-list{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
-  .schedule-list li{ display:grid; grid-template-columns:1fr auto; gap:var(--s2); padding:var(--s2) 0; border-top:1px solid var(--line-2); align-items:baseline; }
-  .schedule-list li:first-child{ border-top:0; }
-  .schedule-list .what{ font-weight:600; font-size:.9rem; }
-  .schedule-list .where{ font-size:.78rem; color:var(--ink-soft); display:block; }
-  .schedule-list .when{ font-family:var(--font-ui); font-variant-numeric:tabular-nums; font-size:.84rem; color:var(--copper-dim); font-weight:600; white-space:nowrap; text-align:right; }
-  .schedule-tag{ display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:0; background:var(--copper-dim); color:#fff; padding:1px 6px; border-radius:3px; margin-left:6px; vertical-align:2px; }
 
   /* ---------- Seminar-Karten (Fortbildungen mit Termin) ---------- */
-  .seminar-list{ display:grid; gap:1px; background:var(--line); border:1px solid var(--line); }
-  .seminar-item{ background:var(--paper); padding:var(--s4); display:grid; grid-template-columns:1fr auto; gap:var(--s3); align-items:center; }
   @media (max-width:600px){ .seminar-item{ grid-template-columns:1fr; } }
-  .seminar-item h3{ font-size:1.02rem; margin-bottom:4px; }
-  .seminar-item p{ font-size:.86rem; color:var(--ink-soft); }
-  .seminar-item .date-badge{ font-family:var(--font-ui); font-variant-numeric:tabular-nums; font-size:.8rem; font-weight:600; color:var(--copper-dim); border:1px solid var(--line); padding:.5em 1em; white-space:nowrap; }
 
   /* ============================================================
      KONTAKTSEITE
@@ -518,7 +420,7 @@
   .contact-info{ display:grid; gap:var(--s4); }
   .contact-info-item{ display:flex; gap:var(--s3); align-items:flex-start; }
   .contact-info-item .icon{ color:var(--copper); flex:none; margin-top:.15em; width:1.3em; height:1.3em; }
-  .contact-info-item :is(h2,h3){ font-size:.82rem; font-weight:600; letter-spacing:0; color:var(--ink-soft); margin-bottom:4px; }
+  .contact-info-item :is(h2,h3){ font-size:.82rem; font-weight:600; letter-spacing:0; color:var(--ink-mute); margin-bottom:4px; }
   .contact-info-item p, .contact-info-item a{ font-size:.96rem; color:var(--ink); }
   .field-group{ display:grid; gap:6px; }
   /* Runde 17 E: 14 px statt 12,5 px und in Tintenfarbe. Eine
@@ -547,7 +449,7 @@
   .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
   .field-row > *{ min-width:0; }
   @media (max-width:520px){ .field-row{ grid-template-columns:1fr; } }
-  .form-note{ font-size:.8rem; color:var(--ink-soft); margin-top:var(--s2); }
+  .form-note{ font-size:.8rem; color:var(--ink-mute); margin-top:var(--s2); }
   /* Mailadresse und Rufnummer im Hinweis duerfen nicht umbrechen: der
      Bindestrich in wachstum-h2 saehe sonst wie eine Worttrennung aus. */
   .form-note a{ hyphens:none; white-space:nowrap; }
@@ -555,7 +457,7 @@
   /* Warenkorb – fuehrt direkt in den WooCommerce-Warenkorb, ohne Zaehler.
      btn-ghost ist fuer dunkle Flaechen gedacht, im hellen Kopf braucht es Tintenfarbe. */
   .header-cart{ padding-inline:11px; color:var(--ink); border:1px solid var(--line); }
-  .header-cart:hover{ color:var(--copper); border-color:var(--copper); }
+  .header-cart:hover{ color:var(--copper-dim); border-color:var(--copper-dim); }
   .header-cart .icon{ width:19px; height:19px; }
   .mobile-cart{ display:flex; align-items:center; gap:10px; }
   .mobile-cart .icon{ width:20px; height:20px; color:var(--copper); flex:none; }
@@ -735,7 +637,7 @@
     width:100%; height:auto; max-height:340px; object-fit:cover;
     display:block; border:1px solid var(--line);
   }
-  .angebot-bild figcaption{ margin-top:var(--s1); font-size:.8rem; color:var(--ink-soft); }
+  .angebot-bild figcaption{ margin-top:var(--s1); font-size:.8rem; color:var(--ink-mute); }
 
 
   /* ---------- Hinweiszeile ---------- */
@@ -913,22 +815,15 @@
     width:100%; height:100%; display:block;
     aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line);
   }
-  .bilderband figcaption{ margin-top:6px; font-size:.78rem; color:var(--ink-soft); line-height:1.45; }
+  .bilderband figcaption{ margin-top:6px; font-size:.78rem; color:var(--ink-mute); line-height:1.45; }
   /* Einzelbild-Band: bewusst flach, damit es auf kurzen Seiten nicht
      die halbe Seitenhoehe frisst. */
   .bilderband--breit{ grid-template-columns:1fr; }
   /* Feste Hoehe statt aspect-ratio: zusammen mit height:100% aus der
      Grundregel kam sonst die volle Bildhoehe heraus (1113px statt 300px). */
   .bilderband--breit img{ aspect-ratio:auto; height:clamp(200px,24vw,300px); object-fit:cover; }
-  .bilderband--portraits img{ aspect-ratio:3/4; }
 
   /* Inhaltsbild im Fliesstext */
-  .inhaltsbild{ margin:var(--s4) 0 0; overflow:hidden; }
-  .inhaltsbild img{
-    width:100%; height:auto; max-height:420px; object-fit:cover;
-    display:block; border:1px solid var(--line);
-  }
-  .inhaltsbild figcaption{ margin-top:6px; font-size:.78rem; color:var(--ink-soft); }
 
   /* ==================================================================
      Wachstums-Szene
@@ -1139,14 +1034,6 @@
     letter-spacing:-.02em; line-height:1.2; color:var(--ink);
   }
   .index-nutzen{ font-size:.92rem; line-height:1.5; color:var(--ink-soft); }
-  .index-rechts{
-    justify-self:end; text-align:right;
-    font-size:.86rem; color:var(--ink-soft); white-space:nowrap;
-  }
-  .index-rechts strong{
-    display:block; margin-top:2px; color:var(--ink); font-weight:700;
-    font-variant-numeric:tabular-nums lining-nums;
-  }
   .index-pfeil{
     grid-column:3; justify-self:end; align-self:center;
     width:18px; height:18px; flex:none;
@@ -1158,24 +1045,12 @@
   .index-zeile:hover .index-pfeil,
   .index-zeile:focus-visible .index-pfeil{ transform:translateX(6px); }
   /* Variante mit Einordnung UND Pfeil: vier Spalten */
-  .index-zeile:has(.index-rechts){
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,120px) 18px;
-  }
-  .index-zeile:has(.index-rechts) .index-pfeil{ grid-column:4; }
 
   /* .index--eng: fuer schmale Spalten (zwei Listen nebeneinander). Titel,
      Nutzen und Einordnung stehen untereinander, der Pfeil oben rechts.   */
   .index--eng .index-zeile,
-  .index--eng .index-zeile:has(.index-rechts){
-    grid-template-columns:minmax(0,1fr) 18px; row-gap:6px;
-  }
   .index--eng .index-nutzen{ grid-column:1; }
-  .index--eng .index-rechts{ grid-column:1; justify-self:start; text-align:left; font-size:.82rem; }
-  .index--eng .index-rechts strong{ display:inline; margin:0; }
   .index--eng .index-pfeil,
-  .index--eng .index-zeile:has(.index-rechts) .index-pfeil{
-    grid-column:2; grid-row:1; align-self:start; margin-top:4px;
-  }
   .index--eng .index-titel{ font-size:clamp(1.05rem,1.5vw,1.3rem); }
 
   @media (prefers-reduced-motion:reduce){
@@ -1187,30 +1062,11 @@
   .auf-dunkel .index > li{ border-bottom-color:var(--line-dark); }
   .auf-dunkel .index-titel{ color:var(--paper); }
   .auf-dunkel .index-nutzen,
-  .auf-dunkel .index-rechts{ color:rgba(245,245,244,.72); }
-  .auf-dunkel .index-rechts strong{ color:var(--paper); }
   .auf-dunkel .index-pfeil{ color:var(--copper-light); }
   .auf-dunkel .index-zeile:hover,
   .auf-dunkel .index-zeile:focus-visible{ background:rgba(245,245,244,.06); }
 
   /* ---------- .fakten · 2 bis 4 echte Zahlen ---------------------- */
-  .fakten{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-    gap:1px; margin:0; padding:0;
-    background:var(--line); border:1px solid var(--line);
-  }
-  .fakten > div{ background:var(--paper); padding:clamp(18px,2.2vw,26px); }
-  .fakten dt{
-    font-size:clamp(1.5rem,3vw,2.2rem); font-weight:800;
-    letter-spacing:-.03em; line-height:1;
-    font-variant-numeric:tabular-nums lining-nums;
-    /* Lange Woerter wie „Fußbodenheizung" sonst ueber die Kante hinaus. */
-    hyphens:auto; overflow-wrap:break-word;
-  }
-  .fakten dd{ margin:8px 0 0; font-size:.88rem; line-height:1.45; color:var(--ink-soft); }
-  .auf-dunkel .fakten{ background:var(--line-dark); border-color:var(--line-dark); }
-  .auf-dunkel .fakten > div{ background:var(--ink-deep); }
-  .auf-dunkel .fakten dd{ color:rgba(245,245,244,.72); }
 
   /* ---------- .stimme · Grosszitat, ohne Seitenstrich ------------- */
   .stimme{ margin:0; max-width:46rem; }
@@ -1234,7 +1090,6 @@
   .split{ display:grid; gap:clamp(24px,4vw,64px); align-items:center; }
   .split--7-5{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
   .split--5-7{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); }
-  .split--8-4{ grid-template-columns:minmax(0,8fr) minmax(0,4fr); }
   .split--oben{ align-items:start; }
   .split > figure{ margin:0; }
   .split img{ display:block; width:100%; height:auto; }
@@ -1252,7 +1107,6 @@
   .auf-dunkel .ringe{ color:var(--line-dark); }
   /* Sehr langsame Drehung, nur am Schreibtisch und nur ohne reduzierte Bewegung. */
   @media (min-width:1025px) and (prefers-reduced-motion:no-preference){
-    .ringe--dreht svg{ animation:ringeDreht 60s linear infinite; transform-origin:50% 50%; }
   }
   @keyframes ringeDreht{ to{ transform:rotate(360deg); } }
   /* Abschnitt, der ein Ringmotiv traegt */
@@ -1260,24 +1114,9 @@
   .mit-ringen > .wrap{ position:relative; z-index:1; }
 
   /* ---------- .serie · Bildserie mit Akten-Unterschrift ----------- */
-  .serie{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
-    gap:clamp(12px,1.6vw,20px); margin:0; padding:0; list-style:none;
-  }
-  .serie figure{ margin:0; display:grid; grid-template-rows:auto auto; }
-  .serie img{
-    display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover;
-    filter:grayscale(1) contrast(1.05);
-    transition:filter .3s var(--ease);
-  }
-  .serie figure:hover img{ filter:none; }
-  .serie figcaption{
-    padding-top:10px; font-size:.78rem; line-height:1.45; color:var(--ink-soft);
-  }
   .serie--hoch img{ aspect-ratio:4/5; }
   .serie--breit img{ aspect-ratio:16/9; }
   @media (prefers-reduced-motion:reduce){
-    .serie img{ transition:none; }
   }
   /* Farbe behalten, wo das Bild selbst der Inhalt ist (Produktfotos). */
   .serie--farbe img{ filter:none; }
@@ -1297,16 +1136,6 @@
   .auf-dunkel .preis .ust{ color:rgba(245,245,244,.72); }
 
   /* ---------- .leer · sauberer Leerzustand ------------------------ */
-  .leer{
-    display:grid; justify-items:center; gap:var(--s3); text-align:center;
-    padding:clamp(28px,4vw,52px) var(--s3);
-    border:1px dashed var(--copper-dim); border-radius:var(--radius);
-    color:var(--ink-soft);
-  }
-  .leer p{ margin:0; max-width:46ch; line-height:1.6; }
-  .leer p:first-child{ color:var(--ink); font-size:1.02rem; }
-  .auf-dunkel .leer{ border-color:var(--copper-light); color:rgba(245,245,244,.78); }
-  .auf-dunkel .leer p:first-child{ color:var(--paper); }
 
   /* ---------- .spaltenliste · lange Inhaltslisten ohne Icons ------
      Loest die Haekchenlisten ab. Feine Linien statt Symbolen.        */
@@ -1314,7 +1143,6 @@
     list-style:none; margin:0; padding:0;
     columns:2; column-gap:clamp(24px,3.4vw,56px);
   }
-  .spaltenliste--3{ columns:3; }
   .spaltenliste li{
     break-inside:avoid;
     padding:9px 0; border-top:1px solid var(--line-2);
@@ -1449,8 +1277,8 @@
     font-variant-numeric:tabular-nums; letter-spacing:-.03em; color:var(--ink);
   }
   .zahl span{ display:block; margin-top:6px; font-size:.9rem; color:var(--ink-soft); line-height:1.45; }
-  .on-dark .zahl b, .marken .zahl b{ color:var(--paper); }
-  .on-dark .zahl span, .marken .zahl span{ color:rgba(245,245,244,.75); }
+  .auf-dunkel .zahl b, .marken .zahl b{ color:var(--paper); }
+  .auf-dunkel .zahl span, .marken .zahl span{ color:rgba(245,245,244,.75); }
 
   /* ---------- Lesefortschritt ---------- */
   .fortschritt{

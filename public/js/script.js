@@ -70,15 +70,17 @@
     });
   }
 
-  /* Scroll-Reveal liegt jetzt in js/bewegung.js */
+  /* Scroll-Reveal liegt in src/scripts/bewegung.ts. */
 
 
   /* ---------- Tracking-Stub ----------
-     Platzhalter fuer GA4 (oder Matomo), analog zur Ferienprogramm-Seite. */
+     Platzhalter fuer GA4 (oder Matomo), analog zur Ferienprogramm-Seite.
+     Runde 19, B-R19-05: Ohne eingebundenes Analysewerkzeug schrieb dieser
+     Stub bei jedem Klick in die Konsole des Besuchers. Es ist derzeit
+     keins eingebunden, also schrieb er immer. Jetzt tut er schlicht
+     nichts, bis es eines gibt. */
   function trackEvent(name, params){
-    params = params || {};
-    if (window.gtag) { window.gtag('event', name, params); }
-    else { console.log('[track]', name, params); }
+    if (window.gtag) { window.gtag('event', name, params || {}); }
   }
   document.querySelectorAll('[data-track]').forEach(function(el){
     el.addEventListener('click', function(){
@@ -96,6 +98,10 @@
     if (!knopf) return;
     knopf.addEventListener('click', function(){
       var id = rahmen.getAttribute('data-video');
+      // Nur die elf Zeichen, die YouTube fuer eine Video-Kennung vergibt.
+      // Der Wert kommt aus unserem eigenen Markup; die Pruefung kostet
+      // nichts und schliesst aus, dass er je woanders landet.
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id || '')) return;
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
       f.title = rahmen.getAttribute('data-titel') || 'Video';

@@ -5,6 +5,7 @@ import Index from '../../components/grafik/Index.astro';
 import Kennzeile from '../../components/grafik/Kennzeile.astro';
 import fakten from '../../data/fakten.json';
 import shop from '../../data/shop.json';
+import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
 
 /* Die beiden Artikel ohne Produktfoto stehen nicht mehr als Karte mit
    grauer Flaeche „Produktfoto folgt" im Raster (Verbot 3.11), sondern
@@ -43,10 +44,126 @@ const angekuendigt = ['schutz', 'geraete', 'selbstschutz'].map((g) => ({
     })),
 })).filter((g) => g.stuecke.length > 0);
 
-const strukturdaten = [
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"@id\": \"https://wachstum-hoch-zwei.de/#business\",\n  \"name\": \"Wachstum² – Akademie für Selbstbehauptung\",\n  \"image\": \"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg\",\n  \"logo\": \"https://wachstum-hoch-zwei.de/assets/logo/logo-wachstum-h2.png\",\n  \"url\": \"https://wachstum-hoch-zwei.de/\",\n  \"telephone\": \"+49 4331 1340064\",\n  \"email\": \"info@wachstum-h2.de\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Fehmarnstraße 16\",\n    \"postalCode\": \"24782\",\n    \"addressLocality\": \"Büdelsdorf\",\n    \"addressRegion\": \"Schleswig-Holstein\",\n    \"addressCountry\": \"DE\"\n  },\n  \"sameAs\": [\n    \"https://www.facebook.com/profile.php?id=100090748542231\",\n    \"https://www.instagram.com/wachstumhoch2/\",\n    \"https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q\"\n  ],\n  \"foundingDate\": \"2023\",\n  \"description\": \"Akademie für Selbstbehauptung: Kampfkunst & Selbstverteidigung, Gewaltprävention, Coaching und Fortbildungen für Kinder, Jugendliche, Familien und Fachkräfte in Büdelsdorf und Umgebung.\"\n}",
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://wachstum-hoch-zwei.de/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Shop\",\n      \"item\": \"https://wachstum-hoch-zwei.de/shop/\"\n    }\n  ]\n}",
-  "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ItemList\",\n  \"name\": \"Artikel im Wh2-Shop\",\n  \"itemListOrder\": \"https://schema.org/ItemListUnordered\",\n  \"numberOfItems\": 18,\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Hoodie „DEFENCE“ Grau\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/hoodie-defence-grau/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Hoodie „DEFENCE“ Kids Grau\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/hoodie-defence-kids-grau/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"Zipper-Hoodie „DEFENCE“ Grau\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/zipper-hoodie-defence-grau/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 4,\n      \"name\": \"Result-Steppweste recycelt\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/result-steppweste-recycelt/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 5,\n      \"name\": \"T-Shirt „DEFENCE“ – Erwachsene blau\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-blau/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 6,\n      \"name\": \"T-Shirt „DEFENCE“ – Erwachsene schwarz\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-schwarz/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 7,\n      \"name\": \"T-Shirt „DEFENCE“ – Erwachsene weiß\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-weiss/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 8,\n      \"name\": \"T-Shirt „Techniker“ – Erwachsene Weinrot\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-techniker-erwachsene-weinrot/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 9,\n      \"name\": \"T-Shirt „DEFENCE“ Kids weiß (Schülergrad 1-4)\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-weiss-schuelergrad-1-4/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 10,\n      \"name\": \"T-Shirt „DEFENCE“ Kids blau (Schülergrad 5-8)\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-blau-schuelergrad-5-8/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 11,\n      \"name\": \"T-Shirt „DEFENCE“ Kids Schwarz (Schülergrad 9-10)\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-schwarz-schuelergrad-9-10/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 12,\n      \"name\": \"T-Shirt „Glück gestalten“ Kids Schwarz\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/t-shirt-glueck-gestalten-kids-schwarz/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 13,\n      \"name\": \"Trainingshose mit Bündchen\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/trainingshose-mit-buendchen/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 14,\n      \"name\": \"Trainingshose ohne Bündchen\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/trainingshose-ohne-buendchen/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 15,\n      \"name\": \"WH²-Sport Shorts „DEFENCE“\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/wh%c2%b2-sport-shorts-defence/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 16,\n      \"name\": \"Wh2-Faustschoner (Lat Sao)\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/wh2-faustschoner-lat-sao/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 17,\n      \"name\": \"Becher WACHSTUM-DEFENCE\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/becher-wachstum-defence/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 18,\n      \"name\": \"Schlüsselband Wachstum\",\n      \"url\": \"https://shop.wachstum-hoch-zwei.de/product/schluesselband-wachstum/\"\n    }\n  ]\n}",
+const strukturdaten: Daten[] = [
+  GESCHAEFT,
+  brotkrumen([["Shop", "/shop/"]]),
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Artikel im Wh2-Shop",
+    itemListOrder: "https://schema.org/ItemListUnordered",
+    numberOfItems: 18,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Hoodie „DEFENCE“ Grau",
+        url: "https://shop.wachstum-hoch-zwei.de/product/hoodie-defence-grau/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Hoodie „DEFENCE“ Kids Grau",
+        url: "https://shop.wachstum-hoch-zwei.de/product/hoodie-defence-kids-grau/",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Zipper-Hoodie „DEFENCE“ Grau",
+        url: "https://shop.wachstum-hoch-zwei.de/product/zipper-hoodie-defence-grau/",
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: "Result-Steppweste recycelt",
+        url: "https://shop.wachstum-hoch-zwei.de/product/result-steppweste-recycelt/",
+      },
+      {
+        "@type": "ListItem",
+        position: 5,
+        name: "T-Shirt „DEFENCE“ – Erwachsene blau",
+        url: "https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-blau/",
+      },
+      {
+        "@type": "ListItem",
+        position: 6,
+        name: "T-Shirt „DEFENCE“ – Erwachsene schwarz",
+        url: "https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-schwarz/",
+      },
+      {
+        "@type": "ListItem",
+        position: 7,
+        name: "T-Shirt „DEFENCE“ – Erwachsene weiß",
+        url: "https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-erwachsene-weiss/",
+      },
+      {
+        "@type": "ListItem",
+        position: 8,
+        name: "T-Shirt „Techniker“ – Erwachsene Weinrot",
+        url: "https://shop.wachstum-hoch-zwei.de/product/t-shirt-techniker-erwachsene-weinrot/",
+      },
+      {
+        "@type": "ListItem",
+        position: 9,
+        name: "T-Shirt „DEFENCE“ Kids weiß (Schülergrad 1-4)",
+        url: "https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-weiss-schuelergrad-1-4/",
+      },
+      {
+        "@type": "ListItem",
+        position: 10,
+        name: "T-Shirt „DEFENCE“ Kids blau (Schülergrad 5-8)",
+        url: "https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-blau-schuelergrad-5-8/",
+      },
+      {
+        "@type": "ListItem",
+        position: 11,
+        name: "T-Shirt „DEFENCE“ Kids Schwarz (Schülergrad 9-10)",
+        url: "https://shop.wachstum-hoch-zwei.de/product/t-shirt-defence-kids-schwarz-schuelergrad-9-10/",
+      },
+      {
+        "@type": "ListItem",
+        position: 12,
+        name: "T-Shirt „Glück gestalten“ Kids Schwarz",
+        url: "https://shop.wachstum-hoch-zwei.de/product/t-shirt-glueck-gestalten-kids-schwarz/",
+      },
+      {
+        "@type": "ListItem",
+        position: 13,
+        name: "Trainingshose mit Bündchen",
+        url: "https://shop.wachstum-hoch-zwei.de/product/trainingshose-mit-buendchen/",
+      },
+      {
+        "@type": "ListItem",
+        position: 14,
+        name: "Trainingshose ohne Bündchen",
+        url: "https://shop.wachstum-hoch-zwei.de/product/trainingshose-ohne-buendchen/",
+      },
+      {
+        "@type": "ListItem",
+        position: 15,
+        name: "WH²-Sport Shorts „DEFENCE“",
+        url: "https://shop.wachstum-hoch-zwei.de/product/wh%c2%b2-sport-shorts-defence/",
+      },
+      {
+        "@type": "ListItem",
+        position: 16,
+        name: "Wh2-Faustschoner (Lat Sao)",
+        url: "https://shop.wachstum-hoch-zwei.de/product/wh2-faustschoner-lat-sao/",
+      },
+      {
+        "@type": "ListItem",
+        position: 17,
+        name: "Becher WACHSTUM-DEFENCE",
+        url: "https://shop.wachstum-hoch-zwei.de/product/becher-wachstum-defence/",
+      },
+      {
+        "@type": "ListItem",
+        position: 18,
+        name: "Schlüsselband Wachstum",
+        url: "https://shop.wachstum-hoch-zwei.de/product/schluesselband-wachstum/",
+      },
+    ],
+  },
 ];
 
 ---
@@ -58,11 +175,8 @@ const strukturdaten = [
   twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
   js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}, {"src": "/js/shop.js", "defer": true}]}
   sprite={["i-arrow", "i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
 >
-  <script slot="kopf" type="application/ld+json" is:inline set:html={strukturdaten[0]} />
-  <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[1]} />
-  <script slot="fuss" type="application/ld+json" is:inline set:html={strukturdaten[2]} />
-
 <main id="inhalt" tabindex="-1">
 <header class="hero hero-sub">
   <div class="photo-loop single" aria-hidden="true">
