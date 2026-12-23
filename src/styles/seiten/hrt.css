@@ -602,13 +602,76 @@
     border-collapse:collapse; text-align:left;
   }
 
-  /* Fixrunde B-020: Wie im Shop bleibt die erste Spalte beim Wischen
-     stehen. Der Hintergrund ist der des Abschnitts (.hrt-hell). */
+  /* Am Handy keine Tabelle mehr.
+     ----------------------------------------------------------------
+     Die Fixrunde hatte die erste Spalte beim Wischen stehen lassen -
+     "Ort", "Umfang", "Preis" blieben sichtbar. Das war besser als
+     nichts, loeste aber das eigentliche Problem nicht: Die
+     Spaltenkoepfe stehen oben und sind weggescrollt, sobald man bei
+     der vierten Zeile angekommen ist. Dort steht dann "1.800 €", und
+     zu welchem der drei Wege das gehoert, weiss niemand mehr. Beim
+     Preis ist das die schlechteste Stelle, an der man raten soll.
+
+     Unter 760 px wird aus jeder Tabellenzeile deshalb ein kleiner
+     Abschnitt: oben das Merkmal, darunter die drei Wege, jeder mit
+     Namen. Dieselbe Reihenfolge wie in der Tabelle, derselbe Inhalt,
+     nichts doppelt im Markup - die Wegnamen kommen aus data-weg.
+
+     Was display:block kostet: Eine Tabelle verliert damit fuer
+     Screenreader ihre Zeilen-und-Spalten-Bedeutung. Mit ARIA-Rollen
+     liesse sie sich zurueckholen, aber html-validate weist sie im
+     statischen Markup zu Recht als ueberfluessig zurueck - es sieht
+     die CSS-Regel nicht, die sie noetig macht.
+
+     Hier ist der Verlust vertretbar: Gestapelt ist der Inhalt eine
+     Liste, und als Liste liest er sich vollstaendig vor - "Preis, Weg
+     1 online, 590 Euro pro Team, Weg 2 vor Ort, 1.800 Euro pro Tag".
+     Die Wegnamen aus data-weg stehen im Barrierebaum, weil erzeugte
+     Inhalte dort landen. Die urspruengliche Kopfzeile wird am Handy
+     ausgeblendet, damit die drei Namen nicht zusaetzlich als loser
+     Dreizeiler davorstehen. */
   @media (max-width:760px){
-    .hrt-vergleich tbody th{
-      position:sticky; left:0; z-index:1;
-      background:var(--paper-soft); box-shadow:1px 0 0 var(--line);
+    .hrt-vergleich{
+      overflow-x:visible; contain:none;
+      mask-image:none;
+      margin-right:0; padding-right:0;
     }
+    .hrt-vergleich table{ min-width:0; }
+    .hrt-vergleich table,
+    .hrt-vergleich thead,
+    .hrt-vergleich tbody,
+    .hrt-vergleich tr,
+    .hrt-vergleich th,
+    .hrt-vergleich td{
+      display:block; width:auto;
+    }
+    /* Die Kopfzeile steht jetzt bei jedem Wert, nicht mehr oben. */
+    .hrt-vergleich thead{ display:none; }
+    .hrt-vergleich tbody tr{
+      border-top:1px solid var(--line);
+      padding:var(--s3) 0 var(--s2);
+    }
+    .hrt-vergleich tbody tr:first-child{ border-top:2px solid var(--ink); }
+    .hrt-vergleich tbody th{
+      position:static; background:none; box-shadow:none;
+      padding:0 0 var(--s2);
+      border:0;
+      font-family:var(--font-display);
+      font-size:1.05rem; font-weight:700; color:var(--ink);
+      letter-spacing:-.01em;
+    }
+    .hrt-vergleich tbody td{
+      padding:0 0 var(--s2);
+      border:0;
+    }
+    .hrt-vergleich tbody td:last-child{ padding-bottom:0; }
+    .hrt-vergleich tbody td::before{
+      content:attr(data-weg);
+      display:block; margin-bottom:2px;
+      font-size:.78rem; font-weight:600; color:var(--copper-dim);
+    }
+    .hrt-vergleich tbody td:empty{ display:none; }
+    .hrt-vergleich .btn{ white-space:normal; }
   }
   .hrt-vergleich th, .hrt-vergleich td{
     padding:var(--s3) var(--s3) var(--s3) 0;
