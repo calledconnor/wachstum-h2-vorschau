@@ -702,7 +702,10 @@
   /* ---------- Orte als Aufzählung ---------- */
   /* Runde 16 P7, Verbot 4: keine Plaketten. Die Orte stehen als Zeile
      mit Trennpunkten. */
-  .orte{ list-style:none; margin:var(--s2) 0 0; padding:0; display:flex; flex-wrap:wrap; gap:0 var(--s2); }
+  /* Runde 19: Zeilenabstand 0 und ein knapper Spaltenabstand liessen
+     die acht Orte am Handy als eine einzige lange Textzeile lesen, in
+     zwei Reihen ohne Luft dazwischen. Jetzt steht jeder Name fuer sich. */
+  .orte{ list-style:none; margin:var(--s2) 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px var(--s3); }
   .orte li{
     font-size:.9rem; color:var(--ink-soft);
   }

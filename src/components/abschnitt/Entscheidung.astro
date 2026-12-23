@@ -1,0 +1,69 @@
+---
+/* Abschnittstyp 2 von 4: Entscheidung.
+   ---------------------------------------------------------------
+   Beantwortet die Frage, die ein Besucher wirklich hat: Welches von
+   diesen Angeboten ist meins?
+
+   Auf /defence/ standen fuenf Angebote gleichwertig untereinander. Wer
+   ein neunjaehriges Kind hat, musste fuenf lange Texte lesen, um zu
+   erfahren, dass vier davon nicht gemeint sind. Dieser Abschnitt stellt
+   die Unterscheidung an den Anfang: fuer wen, wann, was es kostet, und
+   ein Weg zum Einzelheiten-Abschnitt.
+
+   Bewusst keine Karten und kein Raster (Verbote 1 und 10). Es ist eine
+   Beschreibungsliste: links die Entscheidung, rechts die Begruendung.
+   Am Handy stehen sie untereinander, mit einer Linie zwischen den
+   Eintraegen statt eines Kastens um jeden.
+*/
+interface Wahl {
+  /** Der Name des Angebots, so wie er auch in der Ueberschrift weiter
+      unten steht. */
+  titel: string;
+  /** Fuer wen. Der wichtigste Satz; er steht zuerst und am groessten. */
+  fuer: string;
+  /** Wann, kurz: "Donnerstag 17:30-19:00". Weglassen, wenn es mehrere
+      Zeiten gibt - dann steht der Weg zum Plan. */
+  wann?: string;
+  /** Preis als fertiger Text, genau wie in data/*.json belegt. */
+  preis?: string;
+  /** Sprungmarke zum ausfuehrlichen Abschnitt auf derselben Seite. */
+  weg?: string;
+}
+interface Props {
+  dach?: string;
+  titel: string;
+  /** Ein Satz, der die Frage stellt, die der Abschnitt beantwortet. */
+  frage?: string;
+  wahlen: Wahl[];
+  id?: string;
+  klasse?: string;
+}
+const { dach, titel, frage, wahlen, id, klasse = '' } = Astro.props as Props;
+---
+<section class:list={['entscheidung', klasse]} id={id}>
+  <div class="wrap">
+    {dach && <p class="entscheidung-dach">{dach}</p>}
+    <h2>{titel}</h2>
+    {frage && <p class="entscheidung-frage">{frage}</p>}
+
+    <dl class="entscheidung-liste staffel">
+      {wahlen.map((w) => (
+        <div class="entscheidung-zeile">
+          <dt>
+            {w.weg ? <a href={w.weg}>{w.titel}</a> : w.titel}
+          </dt>
+          <dd>
+            <p class="entscheidung-fuer">{w.fuer}</p>
+            {(w.wann || w.preis) && (
+              <p class="entscheidung-fakten">
+                {w.wann && <span class="entscheidung-wann">{w.wann}</span>}
+                {w.preis && <span class="entscheidung-preis">{w.preis}</span>}
+              </p>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <slot />
+  </div>
+</section>

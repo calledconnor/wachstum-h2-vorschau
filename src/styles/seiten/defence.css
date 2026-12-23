@@ -1,0 +1,184 @@
+/* Wh2-defence
+   =================================================================
+   Nur was diese Seite allein braucht. Alles andere kommt aus
+   abschnitte.css.
+*/
+
+@layer seiten {
+
+  .entscheidung-nachsatz{
+    margin:var(--s3) 0 0;
+    max-width:var(--mass);
+    font-size:.95rem; line-height:1.55;
+    color:var(--ink-mute);
+  }
+
+
+  /* ----------------------------------------------------------------
+     Altersleiter
+     ----------------------------------------------------------------
+     Das Erklaerbild zur Frage, die jeder Elternteil zuerst hat: In
+     welche Gruppe gehoert mein Kind?
+
+     Warum kein SVG. Eine Zeichnung mit Beschriftung skaliert mit ihrer
+     Breite: bei 720 Einheiten viewBox und 320 px Bildschirm wird aus
+     14 px Schrift 6 px. Das waere unlesbar, und ein zweites SVG nur
+     fuers Handy waere dieselbe Grafik zweimal gepflegt. Hier tragen
+     Position und Laenge die Aussage, nicht die Form - das kann CSS
+     genauso, und die Schrift bleibt echte Schrift in echter Groesse.
+
+     Die Achse laeuft von 6 bis 20 Jahren. Jede Bahn bekommt --von und
+     --bis als Prozentwert auf dieser Achse; die Zahlen stehen im
+     Markup, weil sie zum Inhalt gehoeren und nicht zum Stil.
+
+     aria-hidden, weil direkt darunter derselbe Inhalt als Satz steht.
+  */
+
+  /* Am Handy senkrecht: eine Leiter von oben nach unten, links eine
+     durchgehende Linie, daran die drei Gruppen. Waagerecht waere bei
+     390 px je Bahn ein Zentimeter Platz. */
+  /* Die Achse laeuft von 6 bis 20 Jahren, also 14 Jahre auf 100 %.
+     Jede Bahn bekommt daraus ihren Anfang und ihr Ende:
+       6 Jahre =   0 %     14 Jahre = 57,1 %
+      10 Jahre = 28,6 %    18 Jahre = 85,7 %
+     Die Werte stehen hier und nicht im Markup, weil die
+     Inhaltssicherheitsregel der Seite keine style-Attribute zulaesst. */
+  .altersleiter-bahn--minis     { --von:0%;    --bis:28.6%; }
+  .altersleiter-bahn--maxis     { --von:28.6%; --bis:85.7%; }
+  .altersleiter-bahn--erwachsene{ --von:85.7%; --bis:100%;  }
+  .altersleiter-bei-6 { --bei:0%;    }
+  .altersleiter-bei-10{ --bei:28.6%; }
+  .altersleiter-bei-14{ --bei:57.1%; }
+  .altersleiter-bei-18{ --bei:85.7%; }
+
+  .altersleiter-bahnen{
+    display:grid;
+    gap:var(--s2);
+    border-left:2px solid var(--line-stark);
+    padding-left:var(--s3);
+  }
+  .altersleiter-bahn{
+    position:relative;
+    display:grid; gap:2px;
+    padding-bottom:var(--s2);
+  }
+  .altersleiter-bahn::before{
+    /* Der Anschluss an die senkrechte Linie. */
+    content:'';
+    position:absolute; left:calc(var(--s3) * -1 - 2px); top:.6em;
+    width:var(--s3); height:2px;
+    background:var(--copper);
+  }
+  .altersleiter-name{
+    font-family:var(--font-display);
+    font-size:1.15rem; font-weight:700; letter-spacing:-.01em;
+  }
+  .altersleiter-spanne{
+    font-size:.95rem; color:var(--ink-soft);
+  }
+  .altersleiter-achse{
+    display:none;
+  }
+
+  @media (min-width:720px){
+    /* Ab Tablet waagerecht. Jetzt tragen Laenge und Lage der Striche die
+       Information: man sieht, dass die Maxis den groessten Bereich
+       abdecken und die Erwachsenengruppe nach oben offen ist.
+
+       Jede Bahn ist ein Strich mit zwei Endmarken, nicht ein Kasten.
+       Der erste Versuch hatte senkrechte Linien ueber die volle
+       Bahnhoehe - das sah aus wie drei leere Rahmen, in denen zufaellig
+       Text stand. Eine Spanne auf einer Achse ist ein Strich. */
+    .altersleiter{
+      padding-top:var(--s2);
+    }
+    .altersleiter-bahnen{
+      position:relative;
+      display:block;
+      border-left:0; padding-left:0;
+      height:11rem;
+    }
+    .altersleiter-bahn{
+      position:absolute;
+      left:var(--von); width:calc(var(--bis) - var(--von));
+      display:block;
+      padding:18px 0 0 10px;
+      border:0;
+    }
+    /* Der Strich selbst.
+       width:auto ist noetig, nicht Zierde: die Handy-Regel weiter oben
+       setzt width:var(--s3) fuer den kurzen Anschlussstrich. Eine
+       gesetzte Breite schlaegt left:0 und right:0, also blieb der
+       Strich hier 24 px kurz, egal wie breit die Bahn war. */
+    .altersleiter-bahn::before{
+      content:'';
+      position:absolute; left:0; right:0; top:0;
+      width:auto; height:3px;
+      background:var(--copper);
+    }
+    /* Die beiden Endmarken, kurz statt ueber die ganze Hoehe. */
+    .altersleiter-bahn::after{
+      content:'';
+      position:absolute; left:0; right:0; top:0; height:11px;
+      border-left:1px solid var(--line-stark);
+      border-right:1px solid var(--line-stark);
+    }
+    .altersleiter-bahn:nth-child(1){ top:0; }
+    .altersleiter-bahn:nth-child(2){ top:3.6rem; }
+    .altersleiter-bahn:nth-child(3){ top:7.2rem; }
+
+    /* Nach oben offen: kein rechtes Ende, der Strich laeuft aus.
+       Der Verlauf liegt auf dem Strich, nicht auf der ganzen Bahn -
+       sonst blendet er die Beschriftung gleich mit aus. Genau das war
+       beim ersten Versuch zu sehen: "Erwachsene" verschwand nach dem
+       dritten Buchstaben. */
+    .altersleiter-bahn--offen::before{
+      background:linear-gradient(to right, var(--copper) 45%, rgba(232,99,31,0) 100%);
+    }
+    .altersleiter-bahn--offen::after{ border-right:0; }
+
+    .altersleiter-name,
+    .altersleiter-spanne{
+      display:block;
+      white-space:nowrap;
+    }
+    .altersleiter-name{ font-size:1.2rem; }
+
+    .altersleiter-achse{
+      position:relative;
+      display:block;
+      height:2.2rem;
+      border-top:1px solid var(--line);
+    }
+    .altersleiter-achse > span{
+      position:absolute; left:var(--bei); top:0;
+      padding-top:12px;
+      font-size:.88rem; color:var(--ink-mute);
+      font-variant-numeric:lining-nums tabular-nums;
+    }
+    .altersleiter-achse > span::before{
+      content:'';
+      position:absolute; left:0; top:0;
+      width:1px; height:7px;
+      background:var(--line-stark);
+    }
+    .altersleiter-einheit{
+      left:auto !important; right:0;
+    }
+    .altersleiter-einheit::before{ content:none !important; }
+  }
+
+  @media (min-width:1060px){
+    .altersleiter-name{ font-size:1.3rem; }
+    .altersleiter-bahnen{ height:12rem; }
+    .altersleiter-bahn:nth-child(2){ top:3.9rem; }
+    .altersleiter-bahn:nth-child(3){ top:7.8rem; }
+  }
+
+  /* Wer hohen Kontrast eingestellt hat, braucht eine harte Kante statt
+     eines auslaufenden Strichs. */
+  @media (prefers-contrast:more){
+    .altersleiter-bahn--offen::before{ background:var(--copper); }
+  }
+
+}

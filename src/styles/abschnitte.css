@@ -1,0 +1,417 @@
+/* Die vier Abschnittstypen
+   =================================================================
+   Masterprompt Runde 19, Abschnitt 4.1. Eine Seite, die aus lauter
+   gleichen Bloecken besteht, hat keinen Rhythmus: alles ist gleich
+   wichtig, also ist nichts wichtig. /defence/ war dafuer das Beispiel -
+   fuenf baugleiche Angebotsbloecke, Text links, Bild rechts, fuenfmal
+   hintereinander.
+
+   Die vier Typen sind nicht vier Verzierungen, sondern vier Aufgaben:
+
+     Reportage    zeigt eine Sache dort, wo sie stattfindet
+     Entscheidung hilft bei der Wahl zwischen mehreren Angeboten
+     Beleg        macht eine Behauptung nachpruefbar
+     Erklaerbild  zeigt, was in Worten umstaendlich waere
+
+   Keiner von ihnen ist eine Karte. Keiner hat einen Rahmen, einen
+   Schatten oder eine getoente Flaeche um sich. Was sie voneinander
+   trennt, ist Luft und hoechstens eine Haarlinie.
+
+   Abstaende nach Abschnitt 4.2: am Handy 40 bis 64 px zwischen
+   Abschnitten, am Schreibtisch 64 bis 112. Das sind --luft und
+   --luft-weit aus tokens.css.
+*/
+
+@layer komponenten {
+
+  /* Kein scroll-margin-top an dieser Stelle: grafik.css setzt bereits
+     html:has(.abschnitte){ scroll-padding-top: --kopfhoehe + 76px }.
+     Beides zusammen addiert sich, und der Anker landete 158 px unter
+     der Leiste statt direkt darunter. Gemessen, nicht vermutet. */
+
+  /* Zwischen zwei Abschnitten steht einmal Luft, nicht zweimal.
+     Jeder Typ bringt oben und unten --luft mit; stossen zwei
+     aneinander, waeren das bis zu 144 px - mehr als Abschnitt 4.2
+     erlaubt (am Schreibtisch 64 bis 112). Der zweite verzichtet
+     deshalb auf seine obere Luft.
+
+     Der dunkle Beleg ist ausgenommen: seine Flaeche braucht den
+     Innenabstand, sonst klebt die Schrift an der Kante. Nach ihm
+     faengt der naechste Abschnitt entsprechend mit mehr Luft an -
+     eine Zaesur darf atmen. */
+  :is(.reportage, .entscheidung, .erklaerbild, .beleg)
+  + :is(.reportage, .entscheidung, .erklaerbild, .beleg:not(.beleg--dunkel)){
+    padding-top:0;
+  }
+
+
+  /* ================================================================
+     1. Reportage
+     ================================================================ */
+
+  .reportage{
+    padding-block:var(--luft);
+  }
+
+  .reportage-innen{
+    display:grid;
+    gap:var(--luft-eng);
+  }
+
+  /* Am Handy laeuft das Foto bis an den Bildschirmrand. Ein Foto mit
+     16 px Luft links und rechts sieht aus wie ein Bild in einem
+     Dokument; eines, das den Rand beruehrt, sieht aus wie eine Seite,
+     die jemand gestaltet hat. */
+  .reportage-bild{
+    margin:0;
+    margin-inline:calc(var(--rand) * -1);
+  }
+  .reportage-bild img{
+    display:block; width:100%; height:auto;
+    aspect-ratio:3 / 2; object-fit:cover;
+    filter:saturate(.94) contrast(1.06);
+  }
+  .reportage-bild figcaption{
+    margin:10px var(--rand) 0;
+    font-size:.86rem; line-height:1.45;
+    color:var(--ink-mute);
+    max-width:46ch;
+  }
+
+  .reportage-dach{
+    margin:0 0 8px;
+    font-size:.86rem; font-weight:700; letter-spacing:.02em;
+    color:var(--copper-dim);
+  }
+  .reportage-text > h2{
+    font-size:clamp(1.75rem, 1.35rem + 1.7vw, 2.15rem);   /* 28 - 34 px */
+    line-height:1.15;
+    margin:0 0 var(--s2);
+  }
+  .reportage-text > :is(p, ul, ol){
+    max-width:var(--mass);
+    line-height:1.6;
+  }
+  .reportage-text > h3{
+    font-size:clamp(1.15rem, 1.05rem + .45vw, 1.35rem);   /* 20 - 24 px */
+    margin:var(--luft-eng) 0 8px;
+  }
+
+  @media (min-width:820px){
+    .reportage-innen{
+      grid-template-columns:minmax(0, 1.05fr) minmax(0, .95fr);
+      gap:clamp(40px, 5vw, 72px);
+      align-items:start;
+    }
+    .reportage-bild{ margin-inline:0; }
+    .reportage-bild img{ aspect-ratio:4 / 3; }
+    .reportage-bild figcaption{ margin-inline:0; }
+    /* Das Bild steht oben buendig mit der Dachzeile, nicht mittig:
+       bei kurzem Text schwimmt ein mittig gesetztes Bild sonst. */
+    .reportage--links .reportage-bild{ grid-column:1; grid-row:1; }
+    .reportage--links .reportage-text{ grid-column:2; grid-row:1; }
+    .reportage--rechts .reportage-bild{ grid-column:2; grid-row:1; }
+    .reportage--rechts .reportage-text{ grid-column:1; grid-row:1; }
+
+    /* Die grosse Fassung: das Foto bekommt deutlich mehr Flaeche, die
+       Ueberschrift mehr Groesse. Fuer das eine Angebot, das die Seite
+       traegt - nicht fuer alle. */
+    .reportage--gross .reportage-innen{
+      grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+    .reportage--gross .reportage-bild img{ aspect-ratio:5 / 4; }
+
+    /* Der tragende Abschnitt hat deutlich mehr Text als Bildhoehe.
+       Ohne Gegenmassnahme steht rechts neben den unteren zwei Dritteln
+       des Textes nichts - gemessen rund 450 leere Bildpunkte auf
+       1440 px Breite.
+
+       Das Foto bleibt deshalb stehen, waehrend der Text daran
+       vorbeilaeuft. Das ist keine Scroll-Uebernahme: die Seite scrollt
+       normal weiter, nur dieses eine Element haelt in seiner Spalte.
+       Es bewegt sich dabei nichts, was bei reduzierter Bewegung
+       abgeschaltet werden muesste.
+
+       Erst ab 1060 px. Darunter ist die Spalte zu schmal, als dass es
+       sich lohnte, und am Handy stehen Bild und Text ohnehin
+       untereinander. */
+    .reportage--gross .reportage-bild{
+      position:sticky;
+      top:calc(var(--kopfhoehe, 76px) + 92px);
+    }
+    .reportage--gross .reportage-text > h2{
+      font-size:clamp(2.1rem, 1.3rem + 2.4vw, 2.9rem);
+    }
+  }
+
+
+  /* ================================================================
+     2. Entscheidung
+     ================================================================ */
+
+  .entscheidung{
+    padding-block:var(--luft);
+  }
+  .entscheidung-dach{
+    margin:0 0 8px;
+    font-size:.86rem; font-weight:700; letter-spacing:.02em;
+    color:var(--copper-dim);
+  }
+  .entscheidung > .wrap > h2{
+    font-size:clamp(1.75rem, 1.35rem + 1.7vw, 2.15rem);
+    line-height:1.15;
+    margin:0 0 var(--s2);
+    max-width:20ch;
+  }
+  .entscheidung-frage{
+    margin:0 0 var(--luft-eng);
+    max-width:var(--mass);
+    font-size:1.05rem; line-height:1.6;
+    color:var(--ink-soft);
+  }
+
+  .entscheidung-liste{
+    margin:0; padding:0;
+    border-top:1px solid var(--line);
+  }
+  .entscheidung-zeile{
+    position:relative;
+    display:grid;
+    gap:4px;
+    padding:var(--s3) 0;
+    border-bottom:1px solid var(--line);
+  }
+  /* Die ganze Zeile ist der Link, nicht nur die Ueberschrift. Wer auf
+     dem Handy den Preis antippt, meint den Eintrag - nicht den Preis.
+     Nebenbei ist die Trefferflaeche damit immer gross genug. */
+  .entscheidung-zeile dt a::after{
+    content:'';
+    position:absolute; inset:0;
+  }
+  .entscheidung-zeile:hover dt a{ color:var(--copper-dim); }
+  .entscheidung-zeile dt{
+    font-family:var(--font-display);
+    font-size:clamp(1.1rem, 1rem + .5vw, 1.3rem);
+    font-weight:700; letter-spacing:-.01em; line-height:1.25;
+  }
+  .entscheidung-zeile dt a{
+    color:var(--ink);
+    /* Ohne Grundstrich. Fuenf unterstrichene Ueberschriften
+       untereinander sehen aus wie eine Linkliste aus dem Jahr 2003;
+       hier ist jede Zeile ohnehin ein Weg, das muss nicht fuenfmal
+       angesagt werden. Beim Zeigen und beim Tastaturfokus kommt der
+       Strich zurueck. */
+    text-decoration:none;
+  }
+  .entscheidung-zeile dt a:hover,
+  .entscheidung-zeile dt a:focus-visible{
+    color:var(--copper-dim);
+    text-decoration:underline;
+    text-decoration-color:var(--copper-dim);
+    text-underline-offset:.22em;
+    text-decoration-thickness:1px;
+  }
+  .entscheidung-zeile dd{
+    margin:0;
+  }
+  .entscheidung-fuer{
+    margin:0;
+    line-height:1.55;
+    max-width:54ch;
+  }
+  .entscheidung-fakten{
+    display:flex; flex-wrap:wrap; align-items:baseline;
+    gap:0 var(--s2);
+    margin:6px 0 0;
+    font-size:.92rem;
+    color:var(--ink-mute);
+  }
+  /* Trennung zwischen Zeit und Preis als Linie, nicht als Zeichen.
+     Ein Mittelpunkt oder ein Strich aus der Schriftart waere ein
+     Symbol als Grafik (Verbot 3). */
+  .entscheidung-preis{
+    padding-left:var(--s2);
+    border-left:1px solid var(--line-stark);
+  }
+  .entscheidung-wann:empty + .entscheidung-preis,
+  .entscheidung-fakten > .entscheidung-preis:first-child{
+    padding-left:0; border-left:0;
+  }
+
+  @media (min-width:720px){
+    .entscheidung-zeile{
+      grid-template-columns:minmax(0, 15rem) minmax(0, 1fr);
+      gap:var(--s2) clamp(24px, 3vw, 48px);
+      align-items:baseline;
+      padding:var(--s3) 0;
+    }
+    .entscheidung-fakten{
+      /* Zeit und Preis rutschen in eine eigene Spalte ganz rechts,
+         damit man die Preise untereinander vergleichen kann - das ist
+         der eigentliche Zweck des Abschnitts. */
+      margin-top:4px;
+    }
+  }
+  @media (min-width:1060px){
+    .entscheidung-zeile{
+      grid-template-columns:minmax(0, 17rem) minmax(0, 1fr) minmax(0, 15rem);
+    }
+    .entscheidung-zeile dd{ display:contents; }
+    .entscheidung-fuer{ grid-column:2; }
+    .entscheidung-fakten{
+      grid-column:3;
+      margin:0;
+      flex-direction:column;
+      gap:2px;
+      /* Linksbuendig, nicht rechts. Rechtsbuendiger Flattersatz ist bei
+         "Donnerstag, 15 bis 16 und 16 bis 17 Uhr" ueber drei Zeilen
+         muehsam zu lesen; die Preise stehen auch linksbuendig
+         untereinander und lassen sich vergleichen. */
+      align-items:flex-start;
+    }
+    .entscheidung-preis{
+      padding-left:0; border-left:0;
+      color:var(--ink);
+      font-weight:600;
+    }
+  }
+
+
+  /* ================================================================
+     3. Beleg
+     ================================================================ */
+
+  .beleg{
+    padding-block:var(--luft);
+  }
+  .beleg--dunkel{
+    background:var(--ink-deep);
+    color:var(--paper);
+    padding-block:var(--luft-weit);
+  }
+  .beleg-dach{
+    margin:0 0 8px;
+    font-size:.86rem; font-weight:700; letter-spacing:.02em;
+    color:var(--copper-dim);
+  }
+  .beleg--dunkel .beleg-dach{ color:var(--copper-light); }
+  .beleg > .wrap > h2{
+    font-size:clamp(1.6rem, 1.3rem + 1.3vw, 2rem);
+    line-height:1.2;
+    margin:0 0 var(--luft-eng);
+    max-width:24ch;
+  }
+
+  .beleg-zahlen{
+    display:grid;
+    gap:0;
+  }
+  .beleg-zahl{
+    display:flex; align-items:baseline; gap:var(--s2);
+    margin:0;
+    padding:var(--s2) 0;
+    border-top:1px solid var(--line);
+  }
+  .beleg-zahl:last-child{ border-bottom:1px solid var(--line); }
+  .beleg--dunkel .beleg-zahl{ border-color:var(--line-dark); }
+  .beleg-zahl b{
+    font-family:var(--font-display);
+    font-size:clamp(2rem, 1.4rem + 2.6vw, 3rem);
+    font-weight:700; letter-spacing:-.03em; line-height:1;
+    font-variant-numeric:lining-nums tabular-nums;
+    min-width:3.2ch;
+  }
+  .beleg-zahl span{
+    font-size:.98rem; line-height:1.4;
+    color:var(--ink-soft);
+    max-width:28ch;
+  }
+  .beleg--dunkel .beleg-zahl span{ color:var(--paper-soft-on-dark); }
+
+  @media (min-width:720px){
+    .beleg-zahlen{
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:0 clamp(24px, 4vw, 64px);
+    }
+    .beleg-zahl{
+      flex-direction:column; gap:6px;
+      border-top:0;
+      border-left:1px solid var(--line);
+      padding:0 0 0 clamp(16px, 2vw, 28px);
+    }
+    .beleg-zahl:last-child{ border-bottom:0; }
+    .beleg--dunkel .beleg-zahl{ border-color:var(--line-dark); }
+    .beleg-zahl:first-child{ border-left:0; padding-left:0; }
+  }
+
+  .beleg-zitat{
+    margin:var(--luft) 0 0;
+    max-width:34ch;
+  }
+  .beleg-zitat blockquote{
+    margin:0; padding:0; border:0;
+  }
+  .beleg-zitat blockquote p{
+    margin:0;
+    font-family:var(--font-display);
+    font-size:clamp(1.3rem, 1.05rem + 1.1vw, 1.75rem);
+    line-height:1.3; letter-spacing:-.015em;
+    text-wrap:balance;
+  }
+  .beleg-zitat figcaption{
+    margin-top:var(--s2);
+    font-size:.92rem; line-height:1.4;
+  }
+  .beleg-wer{ display:block; font-weight:600; }
+  .beleg-rolle{ display:block; color:var(--ink-mute); }
+  .beleg--dunkel .beleg-rolle{ color:var(--paper-mute); }
+
+  @media (min-width:900px){
+    .beleg-zitat{ max-width:40ch; }
+  }
+
+
+  /* ================================================================
+     4. Erklaerbild
+     ================================================================ */
+
+  .erklaerbild{
+    padding-block:var(--luft);
+  }
+  .erklaerbild-dach{
+    margin:0 0 8px;
+    font-size:.86rem; font-weight:700; letter-spacing:.02em;
+    color:var(--copper-dim);
+  }
+  .erklaerbild-kopf > h2{
+    font-size:clamp(1.6rem, 1.3rem + 1.3vw, 2rem);
+    line-height:1.2;
+    margin:0 0 var(--s2);
+    max-width:22ch;
+  }
+  .erklaerbild-satz{
+    margin:0;
+    max-width:var(--mass);
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+  .erklaerbild-flaeche{
+    margin-top:var(--luft-eng);
+  }
+  .erklaerbild-flaeche svg{
+    display:block; width:100%; height:auto;
+  }
+  .erklaerbild--breit .erklaerbild-flaeche{
+    margin-inline:calc(var(--rand) * -1);
+  }
+  .erklaerbild-text{
+    margin-top:var(--luft-eng);
+    max-width:var(--mass);
+  }
+  .erklaerbild-text > :is(p, ul, ol):first-child{ margin-top:0; }
+
+  @media (min-width:980px){
+    .erklaerbild--breit .erklaerbild-flaeche{ margin-inline:0; }
+  }
+
+}

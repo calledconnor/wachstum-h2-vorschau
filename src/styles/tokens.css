@@ -59,6 +59,10 @@
 
     --line:      rgba(20,20,20,.12);
     --line-2:    rgba(20,20,20,.08);
+    /* Runde 19: Eine Haarlinie unter einem Link muss kraeftiger sein als
+       eine Trennlinie zwischen Abschnitten, sonst sieht der Link aus
+       wie gewoehnlicher Text. */
+    --line-stark: rgba(20,20,20,.32);
     --line-dark: rgba(245,245,244,.16);
     --line-dark-2: rgba(245,245,244,.1);
 

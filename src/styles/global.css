@@ -11,12 +11,14 @@
 @import './basis.css';
 @import './komponenten.css';
 @import './seitenkopf.css';
+@import './abschnitte.css';
 @import './raster.css';
 @import './grafik.css';
 @import './seiten/home.css';
 @import './seiten/ueber-uns.css';
 @import './seiten/raeume.css';
 @import './seiten/hrt.css';
+@import './seiten/defence.css';
 @import './seiten/ferien.css';
 @import './seiten/shop.css';
 @import './seiten/legal.css';
