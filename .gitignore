@@ -13,5 +13,14 @@ node_modules/
 dist/
 .astro/
 
-# Bildschirmfotos der Sichtpruefung (Runde 16) bleiben lokal.
-pruefung/
+# Bildschirmfotos der Sichtpruefung bleiben lokal, die Pruefdokumente
+# gehoeren ins Repo: ein Audit, das nur im Container liegt, ist keins.
+pruefung/*
+!pruefung/r19/
+pruefung/r19/bilder/
+pruefung/r19/vorher-nachher/
+pruefung/r19/chatgpt/
+pruefung/r19/*.png
+pruefung/r19/*.jpg
+pruefung/r19/*.zip
+
