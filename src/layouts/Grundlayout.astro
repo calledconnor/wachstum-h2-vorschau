@@ -131,7 +131,6 @@ const {
     </nav>
     <div class="header-cta">
       <a href="https://shop.wachstum-hoch-zwei.de/cart/" class="btn btn-ghost btn-sm header-cart" aria-label="Warenkorb im Shop öffnen" title="Warenkorb"><svg class="icon"><use href="#i-cart"/></svg></a>
-      <a href="/kontakt/" class="btn btn-outline btn-sm">Kontakt</a>
       <a href="/kontakt/?thema=probetraining" class="btn btn-primary btn-sm" data-track="cta_header_probetraining" aria-label="Kostenloses Probetraining vereinbaren"><span class="cta-text"><span class="cta-lang">Kostenloses </span>Probetraining</span></a>
     </div>
     <button type="button" class="nav-toggle" aria-label="Menü öffnen"><svg class="icon"><use href="#i-menu"/></svg></button>
@@ -148,9 +147,28 @@ const {
       <li><a href="/">Home</a></li>
       <li><a href="/ueber-uns/">Über uns</a></li>
       <li><a href="/raeume/">Räume mieten</a></li>
+      {/* Runde 19: zwei Gruppen statt einer Liste aus elf Punkten.
+          Am Schreibtisch sind die Leistungen seit jeher nach
+          Zielgruppe getrennt; am Handy standen sie alle untereinander.
+          Ein Elternteil, das ein Angebot fuer sein Kind sucht, musste
+          erst an sechs Fortbildungen fuer Einrichtungen vorbei.
+          Privatpersonen stehen zuerst, weil die meisten, die am Handy
+          hierherkommen, fuer sich oder ihr Kind suchen. */}
       <li>
         <details class="mobile-menu-cat">
-          <summary>Leistungen <svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <summary>Für Privatpersonen <svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <ul>
+            <li><a href="/defence/">Wh2-defence Selbstverteidigung</a></li>
+            <li><a href="/selfness/">Wh2-selfness</a></li>
+            <li><a href="/kindertanz-yoga/">Wh2-Kindertanz &amp; Kinderyoga</a></li>
+            <li><a href="/coaching/">Wh2-coaching &amp; Beratung</a></li>
+            <li><a href="/ferienprogramm/">Ferienprogramm</a></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details class="mobile-menu-cat">
+          <summary>Für Einrichtungen &amp; Unternehmen <svg class="icon"><use href="#i-chevron"/></svg></summary>
           <ul>
             <li><a href="/nextlevel/">Wh2-next Level Fortbildung</a></li>
             <li><a href="/gewaltpraevention/">Wh2-Gewaltprävention</a></li>
@@ -158,11 +176,6 @@ const {
             <li><a href="/deeskalation-amt/">Deeskalation im Amt</a></li>
             <li><a href="/teamberatung/">Systemische Teamberatung</a></li>
             <li><a href="/hrt/">HRT – Handlungsorientiertes Ressourcentraining</a></li>
-            <li><a href="/defence/">Wh2-defence Selbstverteidigung</a></li>
-            <li><a href="/selfness/">Wh2-selfness</a></li>
-            <li><a href="/kindertanz-yoga/">Wh2-Kindertanz &amp; Kinderyoga</a></li>
-            <li><a href="/coaching/">Wh2-coaching &amp; Beratung</a></li>
-            <li><a href="/ferienprogramm/">Ferienprogramm</a></li>
           </ul>
         </details>
       </li>
@@ -228,7 +241,10 @@ const {
       </div>
     </div>
     <div class="foot-bottom">
-      <span>Fehmarnstraße 16, 24782 Büdelsdorf · info@wachstum-h2.de · 04331 / 13 400 64</span>
+      {/* Runde 19: Mail und Telefon waren hier nur Text. Am Handy ist
+          der Anruf der kuerzeste Weg zu einer Anfrage - die
+          Kontaktseite verlinkt beides seit jeher, die Fusszeile nicht. */}
+      <span class="foot-kontakt">Fehmarnstraße 16, 24782 Büdelsdorf<span aria-hidden="true"> · </span><a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a><span aria-hidden="true"> · </span><a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a></span>
       <a class="foot-oben" href="#oben">Nach oben</a>
       <div class="foot-social-row">
         <a href="https://www.facebook.com/profile.php?id=100090748542231" class="foot-social" aria-label="Facebook" target="_blank" rel="noopener"><svg class="icon"><use href="#i-facebook"/></svg></a>

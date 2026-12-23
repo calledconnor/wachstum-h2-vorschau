@@ -138,6 +138,14 @@
   }
   .mobile-menu.open{ transform:translateX(0); visibility:visible; transition:transform .35s var(--ease), visibility 0s; }
   .mobile-menu-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--s5); }
+  /* Der Schliessknopf war 29 x 19 px - der meistbenutzte Knopf des
+     Menues und der kleinste der Seite. Die Pruefung mass das Menue
+     geschlossen und sah ihn nie. Der negative Rand haelt das Logo
+     dabei auf seiner Hoehe. */
+  .mobile-menu-close{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:44px; height:44px; margin:-12px -10px -12px 0;
+  }
   .mobile-menu-head img{ height:30px; width:auto; }
   .mobile-menu ul{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
   .mobile-menu > .wrap > ul > li{ border-top:1px solid var(--line-dark); }
@@ -146,12 +154,25 @@
   /* Runde 17 E: Der Warenkorb hat ein Zeichen VOR dem Wort, keinen
      Pfeil dahinter. Mit space-between klebte das Zeichen links am Rand
      und der Text rechts - dazwischen lag die halbe Bildschirmbreite. */
-  .mobile-menu .mobile-cart{ justify-content:flex-start; gap:12px; }
+  /* Diese Regel verlor bis Runde 19 gegen die allgemeine Menuezeile
+     darueber: .mobile-menu .mobile-cart ist (0,2,0),
+     .mobile-menu > .wrap > ul > li > a ist (0,2,3). Also blieb
+     justify-content:space-between stehen, und im Menue stand das
+     Wagensymbol ganz links und "Warenkorb im Shop" ganz rechts, mit
+     einer Luecke dazwischen. Mit a.mobile-cart gewinnt sie. */
+  .mobile-menu > .wrap > ul > li > a.mobile-cart{ justify-content:flex-start; gap:12px; }
   .mobile-menu-cat[open] summary .icon{ transform:rotate(180deg); }
   .mobile-menu-cat summary{ cursor:pointer; list-style:none; }
   .mobile-menu-cat summary::-webkit-details-marker{ display:none; }
   .mobile-menu-cat ul{ padding-bottom:var(--s2); }
-  .mobile-menu-cat li a{ padding:var(--s1) 0; font-size:.94rem; font-weight:500; color:rgba(245,245,244,.7); }
+  /* 44 px Trefferflaeche auch im aufgeklappten Untermenue. Bis Runde
+     19 waren es 32 px: die Pruefung misst das Menue im geschlossenen
+     Zustand und sah diese elf Links nie. Gemessen am offenen Menue. */
+  .mobile-menu-cat li a{
+    display:flex; align-items:center; min-height:44px;
+    padding:2px 0; font-size:.94rem; font-weight:500; color:rgba(245,245,244,.7);
+  }
+  .mobile-menu-cat li a:hover, .mobile-menu-cat li a:focus-visible{ color:var(--paper); }
   .mobile-menu .btn{ margin-top:var(--s4); }
 
   /* ============================================================
@@ -423,8 +444,18 @@
     border-top:1px solid rgba(245,245,244,.14);
   }
   .footer-grid{ display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:var(--s4); padding-bottom:clamp(28px,3.4vw,44px); }
-  @media (max-width:900px){ .footer-grid{ grid-template-columns:1fr 1fr; gap:var(--s5); } }
-  @media (max-width:560px){ .footer-grid{ grid-template-columns:1fr; } }
+  @media (max-width:900px){ .footer-grid{ grid-template-columns:1fr 1fr; gap:var(--s5) var(--s4); } }
+  /* Bis Runde 19 fiel die Fusszeile unter 560 px auf eine Spalte
+     zurueck. Mit 26 Links zu je 44 Bildpunkten Trefferflaeche wurde
+     sie dort 1829 Bildpunkte hoch - gut zwei Handybildschirme, die
+     man nach jeder Seite durchscrollt. Die Beschriftungen sind kurz
+     genug fuer zwei Spalten; die Trefferflaechen bleiben bei 44 px.
+     Nur der Markenblock nimmt die ganze Breite. */
+  @media (max-width:560px){
+    .footer-grid{ grid-template-columns:1fr 1fr; gap:var(--s4) var(--s3); }
+    .footer-brand{ grid-column:1 / -1; }
+    .footer-col a{ font-size:.82rem; }
+  }
   .footer-brand img{ height:32px; width:auto; margin-bottom:var(--s2); }
   .footer-brand p{ font-size:.86rem; max-width:32ch; }
   .footer-col h2{ font-size:.86rem; line-height:1.3; letter-spacing:0; color:rgba(245,245,244,.78); margin-bottom:var(--s2); font-family:var(--font-ui); font-weight:700; }
@@ -435,6 +466,16 @@
   footer[aria-label="Seitenfuß"] .foot-social{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line-dark); border-radius:var(--radius); color:rgba(245,245,244,.82); transition:border-color .2s ease, color .2s ease; }
   footer[aria-label="Seitenfuß"] .foot-social:hover{ border-color:var(--copper-light); color:var(--copper-light); }
   .foot-social-row{ display:flex; gap:var(--s2); }
+  /* Mail und Telefon in der Fusszeile: Trefferflaeche 44 px, ohne
+     dass die Anschriftzeile auseinanderfaellt. */
+  .foot-kontakt a{
+    display:inline-flex; align-items:center; min-height:44px;
+    color:rgba(245,245,244,.82); text-decoration:underline;
+    text-decoration-color:rgba(245,245,244,.32); text-underline-offset:3px;
+  }
+  .foot-kontakt a:hover, .foot-kontakt a:focus-visible{
+    color:var(--copper-light); text-decoration-color:currentColor;
+  }
   /* Der Weg nach oben fuer Handy und Tablet, wo der schwebende Knopf
      ueber dem Text laege. Ab 1120 px uebernimmt wieder .nach-oben. */
   footer[aria-label="Seitenfuß"] .foot-oben{ display:inline-flex; align-items:center; min-height:44px; color:rgba(245,245,244,.82); }

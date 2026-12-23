@@ -41,6 +41,7 @@ function seiten() {
     for (const pfad of seiten()) {
       const p = await ctx.newPage();
       await p.goto(basis + pfad, { waitUntil: 'networkidle' });
+
       await p.addScriptTag({ content: quelle });
       const e = await p.evaluate(async () =>
         // Nur echte Verstoesse, keine unvollstaendigen Pruefungen.
@@ -140,6 +141,45 @@ function seiten() {
         return raus;
       });
       for (const k of new Set(zuKlein)) klein.push(`${pfad} @${breite}: ${k}`);
+
+      /* Zweiter Durchgang: das offene Mobilmenue.
+         Bis Runde 19 wurde nur die geschlossene Seite gemessen. Darum
+         blieben elf Untermenue-Links mit 32 px und der Schliessknopf
+         des Menues mit 29 x 19 px unentdeckt - der meistbenutzte Knopf
+         des Menues und der kleinste der ganzen Seite.
+
+         Das muss ein eigener Durchgang sein: Das offene Menue deckt
+         die Seite zu, und der Durchgang oben wuerde dann jedes
+         Element darunter als unerreichbar melden. Hier zaehlt deshalb
+         nur, was im Menue selbst steht.
+
+         Die Grenze ist 1100 px, dort schaltet komponenten.css von der
+         Hauptnavigation auf den Menueknopf um. */
+      if (breite < 1100) {
+        const knopf = await p.$('.nav-toggle');
+        if (knopf) {
+          await knopf.click();
+          await p.waitForTimeout(450);
+          await p.evaluate(() => document.querySelectorAll('.mobile-menu-cat').forEach((d) => { d.open = true; }));
+          await p.waitForTimeout(250);
+          const imMenue = await p.evaluate((MASS) => {
+            const raus = [];
+            const ziele = document.querySelectorAll('.mobile-menu a[href], .mobile-menu button, .mobile-menu summary');
+            for (const el of ziele) {
+              const r = el.getBoundingClientRect();
+              if (r.width === 0 || r.height === 0) continue;
+              if (r.width >= MASS && r.height >= MASS) continue;
+              raus.push(`${el.tagName.toLowerCase()}.${(el.className || '').toString().slice(0, 24)} `
+                + `"${(el.getAttribute('aria-label') || el.textContent.trim()).slice(0, 22)}" `
+                + `${Math.round(r.width)}x${Math.round(r.height)}`);
+            }
+            return raus;
+          }, 44);
+          for (const k of new Set(imMenue)) klein.push(`${pfad} @${breite} (Menue offen): ${k}`);
+          laeufe++;
+        }
+      }
+
       await p.close();
     }
     await ctx.close();
