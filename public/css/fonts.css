@@ -1,20 +1,36 @@
 /* Zwei Schriften, beide lokal ausgeliefert, kein Google-Fonts-Aufruf
    (DSGVO). Beide als variable Schnitte: eine Datei deckt alle
-   Strichstaerken ab, zusammen 87 KB statt 70 KB fuer die fuenf festen
-   Manrope-Schnitte vorher.
+   Strichstaerken ab, zusammen 76 KB.
+
+   Bricolage Grotesque (SIL OFL 1.1, /fonts/LICENSE-Bricolage.txt)
+     Ueberschriften und Schlagzeilen. Eine Grotesk mit eigenen
+     Formen - schmale Rundungen, abgeschnittene Endungen, ein
+     einstoeckiges g. In grossen Graden sieht man sofort, dass hier
+     jemand eine Schrift gewaehlt hat; in kleinen waere sie zu laut,
+     deshalb steht sie nur ueber dem Text.
 
    Archivo (SIL OFL 1.1, /fonts/LICENSE-Archivo.txt)
-     Ueberschriften, Knoepfe, Navigation, Beschriftungen. Eine
+     Fliesstext, Knoepfe, Navigation, Beschriftungen, Preise. Eine
      Grotesk in der Linie amerikanischer Zeitungsschriften: etwas
-     enger und kantiger als Manrope. Dadurch passen lange deutsche
-     Woerter wie "Ferienprogramm" oder "Gewaltpraevention" am Handy
-     in eine Zeile, statt umzubrechen.
+     enger und kantiger als uebliche Baukastenschriften. Dadurch
+     passen lange deutsche Woerter wie "Ferienprogramm" oder
+     "Gewaltpraevention" am Handy in eine Zeile.
 
-   Literata (SIL OFL 1.1, /fonts/LICENSE-Literata.txt)
-     Fliesstext. Eine Leseschrift mit grosser x-Hoehe, fuer Bildschirme
-     gezeichnet. Die Seite besteht groesstenteils aus erklaerendem Text
-     - der liest sich in einer Leseschrift ruhiger als in derselben
-     Grotesk, in der auch die Knoepfe stehen. */
+   Runde 17 stand hier Literata als Leseschrift. Connor: "Die Schrift
+   sieht mir jetzt zu doll nach Word aus." Trifft zu - Literata ist
+   die Buchschrift aus Google Docs und Play Books. Die Serife ist
+   raus; der Unterschied zwischen Schlagzeile und Text kommt jetzt
+   ueber zwei verschiedene Grotesken statt ueber Serife gegen
+   Grotesk. */
+
+@font-face{
+  font-family:'Bricolage Grotesque';
+  font-style:normal;
+  font-weight:200 800;
+  font-display:swap;
+  src:url('/fonts/bricolage-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 
 @font-face{
   font-family:'Archivo';
@@ -22,14 +38,5 @@
   font-weight:100 900;
   font-display:swap;
   src:url('/fonts/archivo-latin-wght-normal.woff2') format('woff2-variations');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-
-@font-face{
-  font-family:'Literata';
-  font-style:normal;
-  font-weight:200 900;
-  font-display:swap;
-  src:url('/fonts/literata-latin-wght-normal.woff2') format('woff2-variations');
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }

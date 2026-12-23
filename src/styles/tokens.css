@@ -26,9 +26,12 @@
     /* Runde 17 D - zwei Schriften statt einer.
        Anzeige und Bedienung in Archivo, Fliesstext in Literata.
        Beide variabel und lokal, siehe public/css/fonts.css. */
-    --font-display:'Archivo', ui-sans-serif, system-ui, sans-serif;
+    /* Runde 18: Bricolage Grotesque ueber dem Text, Archivo im Text.
+       Die Leseschrift Literata ist raus - sie ist die Buchschrift aus
+       Google Docs und sah nach Textverarbeitung aus. */
+    --font-display:'Bricolage Grotesque', 'Archivo', ui-sans-serif, system-ui, sans-serif;
     --font-ui:'Archivo', ui-sans-serif, system-ui, sans-serif;
-    --font-body:'Literata', Georgia, 'Times New Roman', serif;
+    --font-body:'Archivo', ui-sans-serif, system-ui, sans-serif;
 
     --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px; --s9:160px;
 
