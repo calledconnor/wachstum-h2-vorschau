@@ -69,7 +69,7 @@
   .raum-bild img{
     display:block; width:100%; height:auto;
     max-height:60svh; object-fit:cover; aspect-ratio:4/5;
-    filter:grayscale(1) contrast(1.05);
+    filter:saturate(.94) contrast(1.06);
     transition:filter .3s var(--ease);
   }
   .raum-bild:hover img{ filter:none; }
@@ -100,7 +100,7 @@
   }
   .raeume-bild img{
     display:block; width:100%; height:auto;
-    filter:grayscale(1) contrast(1.05);
+    filter:saturate(.94) contrast(1.06);
     transition:filter .3s var(--ease);
   }
   .raeume-bild:hover img{ filter:none; }

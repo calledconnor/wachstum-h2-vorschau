@@ -8,6 +8,7 @@ import Glyphe from '../../components/grafik/Glyphe.astro';
 // empfaengt, muss Nils bestaetigen (FRAGEN-AN-NILS, B-004).
 import kontakt from '../../data/kontakt.json';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -26,17 +27,13 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-sub">
-  <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/fortbildung-seminarraum.webp" alt="" width="1600" height="1163" decoding="async" fetchpriority="high" srcset="/assets/bilder/fortbildung-seminarraum-480.webp 480w, /assets/bilder/fortbildung-seminarraum-800.webp 800w, /assets/bilder/fortbildung-seminarraum-1200.webp 1200w, /assets/bilder/fortbildung-seminarraum.webp 1600w" sizes="100vw">
-  </div>
-  <div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Aktuelle Seminare</span></nav>
-    <span class="eyebrow">Trainingsplan &amp; Fortbildungen</span>
-    <h1>Wann und wo trainieren wir?</h1>
-    <p class="slogan">Der wöchentliche Trainingsplan an allen Standorten, plus aktuelle Fortbildungen und Sonderseminare.</p>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Trainingsplan & Fortbildungen"}
+  titel={"Wann und wo trainieren wir?"}
+  satz={"Der wöchentliche Trainingsplan an allen Standorten, plus aktuelle Fortbildungen und Sonderseminare."}
+  pfad={[["Aktuelle Seminare", "/aktuelle-kurse/"]]}
+  bilder={[{ src: "/assets/bilder/fortbildung-seminarraum.webp", breite: 1600, hoehe: 1163, srcset: "/assets/bilder/fortbildung-seminarraum-480.webp 480w, /assets/bilder/fortbildung-seminarraum-800.webp 800w, /assets/bilder/fortbildung-seminarraum-1200.webp 1200w, /assets/bilder/fortbildung-seminarraum.webp 1600w", sizes: "100vw" }]}
+/>
   <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
     <div class="wrap">
       <ul>

@@ -22,7 +22,7 @@
   .ferien-kopf-bild img{
     display:block; width:100%; height:auto;
     aspect-ratio:4/5; object-fit:cover;
-    filter:grayscale(1) contrast(1.05);
+    filter:saturate(.94) contrast(1.06);
   }
   .ferien-kennzeile{ margin-top:48px; }
 
@@ -117,7 +117,7 @@
   .ferien-bild{ margin:0; }
   .ferien-bild img{
     display:block; width:100%; height:auto;
-    filter:grayscale(1) contrast(1.05);
+    filter:saturate(.94) contrast(1.06);
     transition:filter .3s var(--ease);
   }
   .ferien-bild:hover img{ filter:none; }

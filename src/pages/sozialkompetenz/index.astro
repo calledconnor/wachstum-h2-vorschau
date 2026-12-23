@@ -2,6 +2,7 @@
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -20,17 +21,13 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-sub">
-  <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/kinder-ausgrenzung.webp" alt="" width="1600" height="1066" decoding="async" fetchpriority="high" srcset="/assets/bilder/kinder-ausgrenzung-480.webp 480w, /assets/bilder/kinder-ausgrenzung-800.webp 800w, /assets/bilder/kinder-ausgrenzung-1200.webp 1200w, /assets/bilder/kinder-ausgrenzung.webp 1600w" sizes="100vw">
-  </div>
-<div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Sozialkompetenz-Training</span></nav>
-    <span class="eyebrow">Für Einrichtungen</span>
-    <h1>Sozialkompetenz-Training</h1>
-    <p class="slogan">Für Einrichtungen der Jugend- und Eingliederungshilfe, mit Fokus auf der Selbstwertstärkung der Klient*innen.</p>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Für Einrichtungen"}
+  titel={"Sozialkompetenz-Training"}
+  satz={"Für Einrichtungen der Jugend- und Eingliederungshilfe, mit Fokus auf der Selbstwertstärkung der Klient*innen."}
+  pfad={[["Sozialkompetenz-Training", "/sozialkompetenz/"]]}
+  bilder={[{ src: "/assets/bilder/kinder-ausgrenzung.webp", breite: 1600, hoehe: 1066, srcset: "/assets/bilder/kinder-ausgrenzung-480.webp 480w, /assets/bilder/kinder-ausgrenzung-800.webp 800w, /assets/bilder/kinder-ausgrenzung-1200.webp 1200w, /assets/bilder/kinder-ausgrenzung.webp 1600w", sizes: "100vw" }]}
+/>
   <section>
     <div class="wrap">
       <article class="angebot reveal">

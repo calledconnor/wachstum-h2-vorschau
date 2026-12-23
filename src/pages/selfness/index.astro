@@ -2,6 +2,7 @@
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -20,18 +21,16 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-sub">
-  <div class="photo-loop two" aria-hidden="true">
-    <img src="/assets/bilder/yoga-gruppe-inklusiv.webp" alt="" width="709" height="531" decoding="async" fetchpriority="high">
-    <img src="/assets/bilder/klangschalen-anwendung.webp" alt="" width="631" height="742" decoding="async" fetchpriority="high">
-  </div>
-<div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Wh2-selfness</span></nav>
-    <span class="eyebrow">Für Privatpersonen</span>
-    <h1>Gesund bleiben</h1>
-    <p class="slogan">Die WHO hat Stress im Beruf zu einer der größten Gefahren des 21. Jahrhunderts erklärt. Bei Selfness geht es uns darum, dich zu stärken.</p>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Für Privatpersonen"}
+  titel={"Gesund bleiben"}
+  satz={"Die WHO hat Stress im Beruf zu einer der größten Gefahren des 21. Jahrhunderts erklärt. Bei Selfness geht es uns darum, dich zu stärken."}
+  pfad={[["Wh2-selfness", "/selfness/"]]}
+  bilder={[
+    { src: "/assets/bilder/yoga-gruppe-inklusiv.webp", breite: 709, hoehe: 531 },
+    { src: "/assets/bilder/klangschalen-anwendung.webp", breite: 631, hoehe: 742 },
+  ]}
+/>
   <section>
     <div class="wrap">
       <article class="angebot reveal">

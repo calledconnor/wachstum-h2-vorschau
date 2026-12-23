@@ -30,6 +30,26 @@
     background:var(--ink-deep); color:var(--paper);
     overflow:clip; text-align:center;
   }
+  /* Runde 19: Der Startseiten-Hero traegt Text ueber der ganzen Flaeche -
+     Titel, Claim und zwei Spalten Leistungen. Er ist damit der einzige
+     Ort der Seite, an dem ein Schleier ueber dem ganzen Bild berechtigt
+     ist; ueberall sonst deckt der Verlauf nur noch die Textseite ab.
+
+     Die Staerke ist nicht geschaetzt. werkzeuge/kontrast-foto.cjs liest
+     die echten Bildpunkte unter jeder Zeile aus. Ohne diesen Schleier
+     kam der Claim auf 2,28:1 und die Dachzeile der Privatkunden-Spalte
+     auf 1,61:1 - beides schon vor dieser Runde, nur hatte es niemand
+     gemessen: axe-core meldet Text vor einem Foto nicht als Verstoss,
+     sondern als "nicht pruefbar". */
+  .hero-home .photo-loop::before{
+    background:linear-gradient(180deg,
+      rgba(8,8,8,.62) 0%, rgba(8,8,8,.58) 28%,
+      rgba(8,8,8,.58) 58%, rgba(8,8,8,.72) 100%);
+  }
+  /* Der seitliche Verlauf der Unterseiten gilt hier nicht: der Text
+     steht mittig, nicht links. */
+  .hero-home .photo-loop::after{ content:none; }
+
   .hero-home .hero-inner{
     position:relative; z-index:2;
     max-width:900px; margin-inline:auto; gap:var(--s2); justify-items:center;
@@ -38,18 +58,20 @@
   /* Die aufgehellte Flaeche ab der Claim-Zeile, wie live */
   .hero-kunden{
     position:relative; z-index:2;
-    background:rgba(245,245,244,.07);
-    border-top:1px solid rgba(245,245,244,.1);
-    /* Runde 17 E: Am Handy liegt dieser Block genau auf dem Gesicht im
-       Foto. Die aufgehellte Flaeche machte es dort noch schlimmer -
-       Schrift auf Brille. Unter 760 px wird daraus eine abdunkelnde
-       Flaeche; der Aufbau bleibt gleich, der Text steht wieder auf
-       ruhigem Grund. */
+    /* Runde 17 E hatte das fuer Handys schon erkannt und dort auf eine
+       abdunkelnde Flaeche umgestellt. Runde 19 zieht nach: eine
+       aufhellende Flaeche ueber einem Foto, auf der Text steht, ist auch
+       am grossen Bildschirm falsch herum. Gemessen trug sie dazu bei,
+       dass die Dachzeile auf 1,61:1 kam. Die Flaeche bleibt als eigener
+       Bereich sichtbar - sie setzt sich jetzt nach unten statt nach oben
+       vom Bild ab. */
+    background:rgba(8,8,8,.56);
+    border-top:1px solid rgba(245,245,244,.14);
     padding:clamp(12px,1.9vh,28px) 0 clamp(14px,2.1vh,30px);
     text-align:left;
   }
   @media (max-width:760px){
-    .hero-kunden{ background:rgba(8,8,8,.62); }
+    .hero-kunden{ background:rgba(8,8,8,.66); }
   }
   .hero-home h1{
     font-size:clamp(2.2rem,min(7vw,8vh),4.1rem);
@@ -72,7 +94,19 @@
     display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
     gap:var(--s2);
     font-size:clamp(.92rem,1.6vw,1.12rem);
-    color:var(--copper-light); font-weight:600;
+    /* Runde 19: Die Zeile stand in --copper-light. Ueber dem hellsten
+       Teil des Fotos ergab das 2,61:1 - gemessen an den Bildpunkten,
+       nicht gerechnet. Kupfer hat auf schwarzem Grund 7,7:1, auf einem
+       hellen Foto aber zu wenig: der Ton ist dunkel (Helligkeit 0,30),
+       und ein Foto ist nicht schwarz. Um ihn tragfaehig zu machen,
+       haette der Schleier ueber dem Bild auf 82 Prozent gemusst - dann
+       waere vom Foto nichts mehr zu sehen.
+
+       Die Zeile steht deshalb in Papierweiss. Kupfer bleibt im Hero
+       dort, wo der Grund gesetzt ist statt fotografiert: in den
+       Dachzeilen der beiden Kundenspalten. */
+    color:var(--paper); font-weight:600;
+    letter-spacing:.01em;
   }
 
   @media (prefers-reduced-motion:no-preference){
@@ -147,8 +181,13 @@
        sind unterschiedlich hell, der weisse Text darueber muss bei jedem
        lesbar bleiben. brightness(.38) deckelt den hellsten moeglichen
        Bildpunkt auf 255 x 0,38 = 97, das sind 6,1:1 gegen Weiss — also
-       ueber der AA-Schwelle, unabhaengig vom Motiv. */
-    filter:grayscale(1) contrast(1.05) brightness(.38);
+       ueber der AA-Schwelle, unabhaengig vom Motiv.
+
+       Runde 19: grayscale(1) ist raus, brightness(.38) bleibt - der
+       Kontrastnachweis oben haengt allein an der Helligkeit, nicht an
+       der Saettigung. Bei 38 Prozent Helligkeit ist von der Farbe ohnehin
+       nur eine Ahnung uebrig; genau die fehlte vorher. */
+    filter:saturate(.85) contrast(1.05) brightness(.38);
     transition:opacity .55s var(--ease), transform 1.2s var(--ease);
     pointer-events:none;
   }

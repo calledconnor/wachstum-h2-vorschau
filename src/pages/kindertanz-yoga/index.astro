@@ -2,6 +2,7 @@
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -20,17 +21,13 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-sub">
-  <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/b2b-team.webp" alt="" width="480" height="427" decoding="async" fetchpriority="high" srcset="/assets/bilder/b2b-team.webp 480w" sizes="100vw">
-  </div>
-  <div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Kindertanz &amp; Kinderyoga</span></nav>
-    <span class="eyebrow">Für Privatpersonen</span>
-    <h1>Kreativer Kindertanz, Kinderyoga</h1>
-    <p class="slogan">Freude an Bewegung, Fantasie und das eigene Erleben stehen im Mittelpunkt, mit Tina in der Wh2-Akademie in Büdelsdorf.</p>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Für Privatpersonen"}
+  titel={"Kreativer Kindertanz, Kinderyoga"}
+  satz={"Freude an Bewegung, Fantasie und das eigene Erleben stehen im Mittelpunkt, mit Tina in der Wh2-Akademie in Büdelsdorf."}
+  pfad={[["Kindertanz & Kinderyoga", "/kindertanz-yoga/"]]}
+  bilder={[{ src: "/assets/bilder/b2b-team.webp", breite: 480, hoehe: 427, srcset: "/assets/bilder/b2b-team.webp 480w", sizes: "100vw" }]}
+/>
   <section>
     <div class="wrap content-grid">
       <div class="prose reveal">

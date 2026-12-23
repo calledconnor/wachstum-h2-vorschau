@@ -2,6 +2,7 @@
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 const strukturdaten: Daten[] = [
   brotkrumen([["Allgemeine Geschäftsbedingungen", "/allgemeine_geschaeftsbedingungen/"]]),
@@ -18,13 +19,11 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-legal">
-  <div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Allgemeine Geschäftsbedingungen</span></nav>
-    <span class="eyebrow">Rechtliches</span>
-    <h1>Allgemeine Geschäftsbedingungen</h1>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Rechtliches"}
+  titel={"Allgemeine Geschäftsbedingungen"}
+  pfad={[["Allgemeine Geschäftsbedingungen", "/allgemeine_geschaeftsbedingungen/"]]}
+/>
   <section>
     <div class="wrap">
       <div class="legal-doc">

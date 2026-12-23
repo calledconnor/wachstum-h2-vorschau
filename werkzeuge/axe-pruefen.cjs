@@ -83,11 +83,21 @@ function seiten() {
           }
           return minus + plus;
         };
-        return Array.from(document.querySelectorAll('a[href], button, [role="button"], input, select, summary'))
+        /* Runde 19: Vorher wurde nur geprueft, was gerade im Fenster
+           stand, und dort an der Stelle, an der es gerade stand. Ein
+           Knopf, der genau auf der unteren Bildschirmkante lag, hatte
+           seinen Mittelpunkt ausserhalb - document.elementFromPoint gab
+           dort null zurueck und das Werkzeug meldete "treffbar 0x0",
+           obwohl mit dem Knopf alles in Ordnung war. Genau das passierte
+           auf /kontakt/, nachdem der Brotkrumenpfad die Seite um 45 px
+           nach unten geschoben hatte.
+
+           Jetzt wird jeder Knopf erst in die Mitte gescrollt und dann
+           gemessen. Das prueft ihn so, wie man ihn antippt. */
+        const kandidaten = Array.from(document.querySelectorAll('a[href], button, [role="button"], input, select, summary'))
           .filter((el) => {
             const r = el.getBoundingClientRect();
             if (r.width === 0 || r.height === 0) return false;
-            if (r.bottom < 0 || r.top > innerHeight) return false;
             const cs = getComputedStyle(el);
             if (cs.visibility === 'hidden' || cs.display === 'none') return false;
             // Was gerade nicht anklickbar ist, hat auch keine Klickflaeche:
@@ -95,13 +105,39 @@ function seiten() {
             if (cs.pointerEvents === 'none' || Number(cs.opacity) === 0) return false;
             // Links im Fliesstext und in Tabellenzellen sind ausgenommen.
             if (el.tagName === 'A' && el.closest('p, li, figcaption, dd, dt, blockquote, td, th')) return false;
-            if (r.width >= MASS && r.height >= MASS) return false;
-            return weite(el, r, 'x') < MASS || weite(el, r, 'y') < MASS;
-          })
-          .map((el) => {
-            const r = el.getBoundingClientRect();
-            return `${el.tagName.toLowerCase()}.${(el.className || '').toString().slice(0, 24)} ${Math.round(r.width)}x${Math.round(r.height)} (treffbar ${weite(el, r, 'x')}x${weite(el, r, 'y')})`;
+            /* Rechtstexte: Die Cookie-Tabelle hat ueber sechzig Zeilen und
+               kommt 1:1 von der Live-Seite. 44 px je Zeile waeren dort
+               acht Bildschirme Luft. Diese Links halten die Schwelle aus
+               WCAG 2.5.8 (24 px) ein - das ist eine bewusste Entscheidung
+               aus Runde 17 und steht so in komponenten.css. Geprueft wird
+               sie weiter unten trotzdem, nur gegen 24 statt gegen 44. */
+            if (el.closest('.legal-doc')) {
+              const rr = el.getBoundingClientRect();
+              if (rr.height >= 24 && rr.width >= 24) return false;
+            }
+            return true;
           });
+        const raus = [];
+        for (const el of kandidaten) {
+          let r = el.getBoundingClientRect();
+          if (r.width >= MASS && r.height >= MASS) continue;
+          if (r.top < MASS || r.bottom > innerHeight - MASS) {
+            /* Nur das Fenster bewegen, nicht die Vorfahren:
+               el.scrollIntoView() scrollt auch Wischleisten mit und
+               verschiebt damit die noch nicht geprueften Knoepfe. */
+            window.scrollTo(0, Math.max(0, window.scrollY + r.top + r.height / 2 - innerHeight / 2));
+            r = el.getBoundingClientRect();
+          }
+          // Ist er immer noch nicht im Fenster, steht er in einer
+          // Wischleiste ausserhalb - der faellt in die Layoutpruefung.
+          if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+          if (r.width === 0 || r.height === 0) continue;
+          const wx = weite(el, r, 'x'), wy = weite(el, r, 'y');
+          if (wx >= MASS && wy >= MASS) continue;
+          raus.push(`${el.tagName.toLowerCase()}.${(el.className || '').toString().slice(0, 24)} ${Math.round(r.width)}x${Math.round(r.height)} (treffbar ${wx}x${wy})`);
+        }
+        window.scrollTo(0, 0);
+        return raus;
       });
       for (const k of new Set(zuKlein)) klein.push(`${pfad} @${breite}: ${k}`);
       await p.close();

@@ -2,6 +2,7 @@
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -20,17 +21,13 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-sub">
-  <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/akademie-halle.webp" alt="" width="1024" height="683" decoding="async" fetchpriority="high" srcset="/assets/bilder/akademie-halle-480.webp 480w, /assets/bilder/akademie-halle-800.webp 800w, /assets/bilder/akademie-halle.webp 1024w" sizes="100vw">
-  </div>
-  <div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Kontakt</span></nav>
-    <span class="eyebrow">Wir sind für dich da</span>
-    <h1>Kontakt</h1>
-    <p class="slogan">Ob Probetraining, Beratungsanfrage oder Fortbildungskonzept: schreib uns kurz, wir melden uns.</p>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Wir sind für dich da"}
+  titel={"Kontakt"}
+  satz={"Ob Probetraining, Beratungsanfrage oder Fortbildungskonzept: schreib uns kurz, wir melden uns."}
+  pfad={[["Kontakt", "/kontakt/"]]}
+  bilder={[{ src: "/assets/bilder/akademie-halle.webp", breite: 1024, hoehe: 683, srcset: "/assets/bilder/akademie-halle-480.webp 480w, /assets/bilder/akademie-halle-800.webp 800w, /assets/bilder/akademie-halle.webp 1024w", sizes: "100vw" }]}
+/>
   <section>
     <div class="wrap contact-grid">
       <div class="contact-info reveal">

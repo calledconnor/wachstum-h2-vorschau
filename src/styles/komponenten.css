@@ -205,9 +205,27 @@
   .breadcrumb a:hover{ color:var(--copper-light); }
 
   /* ============================================================
-     FOTO-LOOP — wiederverwendbare Duoton-Bildschicht (gleiche Optik wie
-     der Hero der Ferienprogramm-Seite), für Leistungsseiten-Heros,
-     das Ferienprogramm-Banner und Foto-Kacheln auf der Startseite.
+     FOTOSCHICHT — Hero-Bilder auf Leistungsseiten und der Startseite.
+
+     Runde 19, B-R19-09. Hier stand eine Duoton-Schicht: jedes Foto lief
+     durch grayscale(1), darueber eine Flaeche in Kupfer mit
+     mix-blend-mode:color. Das Ergebnis war auf jeder Seite dasselbe
+     braune Bild. Die Menschen darauf hatten alle denselben Hautton, und
+     woran man eine Trainingshalle von einem Seminarraum erkennt - Licht,
+     Holz, Mattenfarbe, die roten Shirts der Trainer - war weg.
+
+     Das war die staerkste einzelne Ursache dafuer, dass die Seite nach
+     Baukasten aussah: eine Filterschicht ueber allem sieht immer nach
+     Filterschicht aus, nie nach Fotografie.
+
+     Jetzt behalten die Fotos ihre Farbe. Die Behandlung ist eine
+     Abstimmung, keine Verkleidung:
+       saturate(.94)   nimmt den Fotos das Grelle, nicht die Farbe
+       contrast(1.06)  gibt ihnen Tiefe
+     Was Text lesbar macht, ist kein Filter ueber dem ganzen Bild,
+     sondern ein Verlauf genau dort, wo der Text steht (.foto-schleier).
+     Gemessen wird nicht gegen den Verlauf, sondern gegen die
+     tatsaechlichen Bildpunkte - siehe werkzeuge/kontrast-pruefen.cjs.
      ============================================================ */
   @keyframes photoLoop{
     0%   { opacity:1; transform:scale(1.02); }
@@ -217,11 +235,11 @@
   }
   @keyframes kenBurns{ 0%{ transform:scale(1); } 100%{ transform:scale(1.08); } }
 
-  .photo-loop{ position:absolute; inset:0; z-index:0; }
+  .photo-loop{ position:absolute; inset:0; z-index:0; background:var(--ink-deep); }
   .photo-loop img{
     position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
     opacity:0; transform:scale(1.02);
-    filter:grayscale(1) contrast(1.15) brightness(.8);
+    filter:saturate(.94) contrast(1.06);
     animation:photoLoop 32s infinite;
   }
   .photo-loop img:nth-child(1){ animation-delay:0s; }
@@ -230,38 +248,66 @@
   .photo-loop img:nth-child(4){ animation-delay:-24s; }
   .photo-loop.two img{ animation-duration:16s; }
   .photo-loop.two img:nth-child(2){ animation-delay:-8s; }
-  .photo-loop.single img{ opacity:1; animation:kenBurns 26s ease-in-out infinite alternate; filter:grayscale(1) contrast(1.12) brightness(.74); }
-  /* Der eine Bewegungsmoment der Seite: das Hero-Foto atmet langsam.
-     Sonst bewegt sich nichts ausser dem dezenten Scroll-Reveal. */
-  .photo-loop::after{
-    content:""; position:absolute; inset:0;
-    background:linear-gradient(165deg, var(--ink-deep) 0%, var(--copper-dim) 100%);
-    mix-blend-mode:color;
-    /* Nicht volle Staerke: so bleibt etwas Eigenfarbe im Foto und es wirkt
-       wie ein Foto, nicht wie ein Filter. */
-    opacity:.62;
+  .photo-loop.single img{ opacity:1; filter:saturate(.94) contrast(1.06); }
+
+  /* Runde 19, B-R19-10: Das Standbild lief mit kenBurns 26s unendlich.
+     Ein unbegrenzt laufender Zoom auf einem bildschirmfuellenden Foto
+     haelt die Grafikeinheit des Handys dauerhaft beschaeftigt, und
+     niemand sieht ihm zu. Die Dauerschleife bleibt nur dort, wo
+     tatsaechlich mehrere Fotos wechseln (.photo-loop ohne .single).
+
+     Der eine Bewegungsmoment einer Leistungsseite ist jetzt ein
+     einmaliges, langsames Heranfahren beim ersten Erscheinen. Es laeuft
+     drei Sekunden und hoert dann auf. */
+  @keyframes heranfahren{
+    from{ transform:scale(1.045); }
+    to  { transform:scale(1); }
   }
+  .photo-loop.single img{
+    animation:heranfahren 3s var(--ease) both;
+  }
+
+  /* Der Schleier liegt NUR dort, wo Text steht, und laeuft zur
+     Gegenseite hin auf null. Vorher deckte ein Verlauf die ganze Flaeche
+     mit 46 bis 100 Prozent Schwarz ab - das Foto war dann Dekoration
+     hinter Milchglas. Jetzt bleiben drei Viertel des Bildes unberuehrt.
+
+     Die Werte sind nicht geschaetzt: werkzeuge/kontrast-pruefen.cjs
+     liest die wirklichen Bildpunkte unter jeder Textzeile aus und
+     rechnet den schlechtesten Fall. */
   .photo-loop::before{
     content:""; position:absolute; inset:0; z-index:1;
-    background:linear-gradient(180deg, rgba(10,10,10,.46) 0%, rgba(10,10,10,.56) 55%, var(--ink-deep) 100%);
+    background:
+      linear-gradient(to top,
+        rgba(8,8,8,.92) 0%, rgba(8,8,8,.86) 22%,
+        rgba(8,8,8,.55) 52%, rgba(8,8,8,.24) 76%, rgba(8,8,8,.14) 100%);
+  }
+  /* Ab Tablet steht der Text links. Dort kommt ein zweiter, seitlicher
+     Verlauf dazu, damit die rechte Bildhaelfte frei bleibt - das ist der
+     Teil, auf dem man noch sieht, was fotografiert wurde. */
+  @media (min-width:720px){
+    .photo-loop::after{
+      content:""; position:absolute; inset:0; z-index:1;
+      background:linear-gradient(to right,
+        rgba(8,8,8,.78) 0%, rgba(8,8,8,.62) 32%,
+        rgba(8,8,8,.22) 62%, rgba(8,8,8,0) 88%);
+    }
   }
   @media (prefers-reduced-motion:reduce){
     .photo-loop img{ animation:none !important; opacity:0; transform:none; }
     .photo-loop img:first-child{ opacity:1; }
-    .photo-loop.single img{ opacity:1; }
+    .photo-loop.single img{ opacity:1; animation:none; }
   }
 
-  /* Statisches Duoton-Foto (Inhaltsbilder, Karten-Thumbnails) */
-  .photo-frame{ position:relative; overflow:hidden; background:var(--ink-deep); }
+  /* Inhaltsbild. Runde 19: ohne Duoton-Schicht. Ein Foto im Text hat
+     keinen Text darauf und braucht deshalb gar keine Abdeckung - nur
+     dieselbe leise Abstimmung wie die Hero-Bilder, damit alle Fotos der
+     Seite aus einer Kamera zu kommen scheinen. */
+  .photo-frame{ position:relative; overflow:hidden; background:var(--paper-soft); }
   .photo-frame img{
     display:block; width:100%; height:100%; object-fit:cover;
-    filter:grayscale(1) contrast(1.1) brightness(.92);
+    filter:saturate(.94) contrast(1.06);
     transition:transform .7s var(--ease);
-  }
-  .photo-frame::after{
-    content:""; position:absolute; inset:0;
-    background:linear-gradient(165deg, var(--ink-deep) 0%, var(--copper-dim) 100%);
-    mix-blend-mode:color; opacity:.6;
   }
   .content-photo{ aspect-ratio:4/3; border:1px solid var(--line); }
   a:hover .photo-frame img, .service-card:hover .photo-frame img{ transform:scale(1.07); }

@@ -31,7 +31,7 @@
   .person-foto img{
     display:block; width:100%; height:auto;
     aspect-ratio:4/5; object-fit:cover;
-    filter:grayscale(1) contrast(1.05);
+    filter:saturate(.94) contrast(1.06);
   }
   .person-akte h3{
     margin:0;

@@ -6,6 +6,7 @@ import Kennzeile from '../../components/grafik/Kennzeile.astro';
 import fakten from '../../data/fakten.json';
 import shop from '../../data/shop.json';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 /* Die beiden Artikel ohne Produktfoto stehen nicht mehr als Karte mit
    grauer Flaeche „Produktfoto folgt" im Raster (Verbot 3.11), sondern
@@ -178,22 +179,13 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-sub">
-  <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/defence-training-echt.webp" alt="" width="709" height="531" decoding="async" fetchpriority="high">
-  </div>
-  <div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier">
-      <a href="/">Start</a>
-      <Glyphe art="pfeil" klasse="brot-pfeil" />
-      <span aria-current="page">Shop</span>
-    </nav>
-    <span class="eyebrow">Ausrüstung</span>
-    <h1>Wh2-Shop</h1>
-    <p class="slogan">Bekleidung, Ausrüstung und Starterpakete für dein Training –
-      vom ersten Shirt bis zum Schutzzeug.</p>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Ausrüstung"}
+  titel={"Wh2-Shop"}
+  satz={"Bekleidung, Ausrüstung und Starterpakete für dein Training – vom ersten Shirt bis zum Schutzzeug."}
+  pfad={[["Shop", "/shop/"]]}
+  bilder={[{ src: "/assets/bilder/defence-training-echt.webp", breite: 709, hoehe: 531 }]}
+/>
 <section class="shop-ueberblick">
   <div class="wrap">
     <p class="shop-lead">Du bist hier im Schaufenster. Größe aussuchen, bestellen

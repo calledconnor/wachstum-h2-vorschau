@@ -1,0 +1,90 @@
+---
+/* Seitenkopf. Runde 19.
+ *
+ * Bis hierher stand der Kopf auf 24 Seiten als Markup in der Seite -
+ * jedes Mal dieselben sechs Zeilen, jedes Mal eine Stelle, an der etwas
+ * auseinanderlaufen kann. Er ist jetzt eine Komponente.
+ *
+ * Zwei Fassungen:
+ *   art="foto"  ein Bild traegt den Kopf (Leistungsseiten)
+ *   art="ruhig" kein Bild (Rechtstexte, Hinweisseiten)
+ *
+ * Der Brotkrumenpfad steht ueber dem Bild, nicht darauf. Vorher lag er
+ * im hellsten Teil des Fotos; gemessen an den echten Bildpunkten kam
+ * "Start" auf /gewaltpraevention/ auf 1,52:1. Man konnte ihn schlicht
+ * nicht lesen. Ihn dunkler zu hinterlegen haette geheissen, das Foto
+ * noch einmal abzudecken - stattdessen steht er jetzt dort, wo er
+ * hingehoert: in einer eigenen schmalen Zeile auf Papier, direkt unter
+ * der Kopfzeile. Das ist auch die Stelle, an der ihn jeder sucht.
+ */
+import Glyphe from './grafik/Glyphe.astro';
+
+export interface Bild {
+  src: string;
+  alt?: string;
+  breite: number;
+  hoehe: number;
+  srcset?: string;
+  sizes?: string;
+}
+
+interface Props {
+  /** Dachzeile ueber dem Titel, z. B. "Für Privatpersonen". */
+  dach?: string;
+  titel: string;
+  /** Ein Satz unter dem Titel. Hoechstens zwei Zeilen am Schreibtisch. */
+  satz?: string;
+  /** Stationen nach der Startseite: [Beschriftung, Adresse]. Die letzte
+   *  ist die aktuelle Seite und wird nicht verlinkt. */
+  pfad: [name: string, weg: string][];
+  /** Ein Bild oder mehrere, die langsam wechseln. Leer = ruhige Fassung. */
+  bilder?: Bild[];
+  /** Zusaetzliche Klasse am Kopf, fuer seiteneigene Feinheiten. */
+  klasse?: string;
+}
+
+const { dach, titel, satz, pfad, bilder = [], klasse = '' } = Astro.props;
+const mitFoto = bilder.length > 0;
+const letzte = pfad.length - 1;
+---
+<nav class="pfadleiste" aria-label="Sie sind hier">
+  <div class="wrap">
+    <ol>
+      <li><a href="/">Start</a></li>
+      {pfad.map(([name, weg], i) => (
+        <li>
+          <Glyphe art="pfeil" klasse="pfad-pfeil" />
+          {i === letzte
+            ? <span aria-current="page">{name}</span>
+            : <a href={weg}>{name}</a>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</nav>
+
+<header class:list={['seitenkopf', mitFoto ? 'seitenkopf--foto' : 'seitenkopf--ruhig', klasse]}>
+  {mitFoto && (
+    <div class={'photo-loop' + (bilder.length === 1 ? ' single' : bilder.length === 2 ? ' two' : '')} aria-hidden="true">
+      {bilder.map((b, i) => (
+        <img
+          src={b.src}
+          alt=""
+          width={b.breite}
+          height={b.hoehe}
+          srcset={b.srcset}
+          sizes={b.sizes}
+          decoding="async"
+          loading={i === 0 ? undefined : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : undefined}
+        />
+      ))}
+    </div>
+  )}
+  <div class="wrap seitenkopf-satz">
+    {dach && <span class="eyebrow">{dach}</span>}
+    <h1>{titel}</h1>
+    {satz && <p class="seitenkopf-lead">{satz}</p>}
+    <slot />
+  </div>
+</header>

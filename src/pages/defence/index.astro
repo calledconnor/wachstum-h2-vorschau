@@ -2,6 +2,7 @@
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -20,17 +21,13 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-sub">
-  <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/defence-training-echt.webp" alt="" width="709" height="531" decoding="async" fetchpriority="high">
-  </div>
-<div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Wh2-defence</span></nav>
-    <span class="eyebrow">Für Privatpersonen</span>
-    <h1>Selbstverteidigung &amp; Kampfkunst</h1>
-    <p class="slogan">Realistisches Training für Kinder, Jugendliche und Erwachsene, druckfrei und in kleinen Gruppen, an mehreren Standorten rund um Büdelsdorf.</p>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Für Privatpersonen"}
+  titel={"Selbstverteidigung & Kampfkunst"}
+  satz={"Realistisches Training für Kinder, Jugendliche und Erwachsene, druckfrei und in kleinen Gruppen, an mehreren Standorten rund um Büdelsdorf."}
+  pfad={[["Wh2-defence", "/defence/"]]}
+  bilder={[{ src: "/assets/bilder/defence-training-echt.webp", breite: 709, hoehe: 531 }]}
+/>
   <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
     <div class="wrap">
       <ul>

@@ -2,6 +2,7 @@
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -20,17 +21,13 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-sub">
-  <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/systemische-arbeit-figuren.webp" alt="" width="850" height="478" decoding="async" fetchpriority="high">
-  </div>
-<div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Wh2-coaching</span></nav>
-    <span class="eyebrow">Für Privatpersonen</span>
-    <h1>Systemisch-lösungsorientierte Beratung</h1>
-    <p class="slogan">Wir bieten systemische Beratungen im 1:1-Setting oder für Paare und Familien an, mit Schwerpunkt auf Konfliktberatung.</p>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Für Privatpersonen"}
+  titel={"Systemisch-lösungsorientierte Beratung"}
+  satz={"Wir bieten systemische Beratungen im 1:1-Setting oder für Paare und Familien an, mit Schwerpunkt auf Konfliktberatung."}
+  pfad={[["Wh2-coaching", "/coaching/"]]}
+  bilder={[{ src: "/assets/bilder/systemische-arbeit-figuren.webp", breite: 850, hoehe: 478 }]}
+/>
   <section>
     <div class="wrap">
       <article class="angebot reveal">

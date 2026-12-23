@@ -2,6 +2,7 @@
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -20,17 +21,13 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-sub">
-  <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/team-besprechung.webp" alt="" width="1181" height="788" decoding="async" fetchpriority="high" srcset="/assets/bilder/team-besprechung-480.webp 480w, /assets/bilder/team-besprechung-800.webp 800w, /assets/bilder/team-besprechung.webp 1181w" sizes="100vw">
-  </div>
-<div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Systemische Teamberatung</span></nav>
-    <span class="eyebrow">Für Einrichtungen &amp; Unternehmen</span>
-    <h1>Systemische Teamberatung</h1>
-    <p class="slogan">Konflikte im Team können Prozesse verlangsamen oder zum Stillstand bringen. Wir suchen gemeinsam nach lösungsorientierten Ideen.</p>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Für Einrichtungen & Unternehmen"}
+  titel={"Systemische Teamberatung"}
+  satz={"Konflikte im Team können Prozesse verlangsamen oder zum Stillstand bringen. Wir suchen gemeinsam nach lösungsorientierten Ideen."}
+  pfad={[["Systemische Teamberatung", "/teamberatung/"]]}
+  bilder={[{ src: "/assets/bilder/team-besprechung.webp", breite: 1181, hoehe: 788, srcset: "/assets/bilder/team-besprechung-480.webp 480w, /assets/bilder/team-besprechung-800.webp 800w, /assets/bilder/team-besprechung.webp 1181w", sizes: "100vw" }]}
+/>
   <section>
     <div class="wrap content-grid">
       <div class="prose reveal">

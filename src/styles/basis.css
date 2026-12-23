@@ -37,11 +37,31 @@
     letter-spacing:-.01em;
     overflow-wrap:break-word;
   }
-  /* Grosse Ueberschriften brechen ausgeglichen und werden nicht
-     getrennt - ein Trennstrich in der Schlagzeile faellt auf.
-     Ab h3 darf getrennt werden, dort ist der Platz knapp. */
-  h1,h2{ font-family:var(--font-display); letter-spacing:-.02em; text-wrap:balance; hyphens:manual; }
-  h3,h4{ font-family:var(--font-display); font-weight:700; letter-spacing:-.01em; line-height:1.2; hyphens:auto; }
+  /* Ueberschriften brechen ausgeglichen.
+     Runde 19: Hier stand hyphens:manual - ein Trennstrich in der
+     Schlagzeile sollte vermieden werden. Das Ergebnis war schlimmer als
+     das Problem. Deutsche Komposita sind laenger als jede Spalte:
+     "Selbstverteidigung" braucht bei 68 px 603 Pixel. Ohne Trennung
+     griff das vom Fliesstext geerbte overflow-wrap:break-word und
+     machte daraus "Selbstverteidigun / g" - gemessen auf /defence/,
+     /coaching/ und /sozialkompetenz/ bei 320, 768, 1024, 1440 und 1920
+     Pixeln (werkzeuge/wortbruch.cjs).
+
+     Jetzt gilt die umgekehrte Regel: brechen ja, aber nur mit
+     Trennstrich und nur bei wirklich langen Woertern. Ab vierzehn
+     Zeichen, nie naeher als sechs Zeichen am Anfang und fuenf am Ende.
+     "Selbstver-teidigung" ist richtiges Deutsch; "Kampfkunst" wird
+     nicht angeruehrt. overflow-wrap:normal verbietet den Bruch ohne
+     Strich ausdruecklich. */
+  h1,h2,h3,h4{
+    font-family:var(--font-display); letter-spacing:-.02em; text-wrap:balance;
+    hyphens:auto;
+    hyphenate-limit-chars:14 6 5;
+    -webkit-hyphenate-limit-before:6;
+    -webkit-hyphenate-limit-after:5;
+    overflow-wrap:normal;
+  }
+  h3,h4{ font-weight:700; letter-spacing:-.01em; line-height:1.2; hyphenate-limit-chars:11 5 4; }
 
   /* Die Groessen sind Vorgaben. Jede Komponente und jede Seite darf sie
      ueberschreiben; sie liegen in frueheren Schichten als "komponenten"

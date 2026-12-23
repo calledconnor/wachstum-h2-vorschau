@@ -2,6 +2,7 @@
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 const strukturdaten: Daten[] = [
   brotkrumen([["Wh2-selfness B2B", "/wh2-selfness-b2b/"]]),
@@ -18,16 +19,12 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-sub">
-  <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/yoga-gruppe-inklusiv.webp" alt="" width="709" height="531" decoding="async" fetchpriority="high">
-  </div>
-  <div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Wh2-selfness B2B</span></nav>
-    <span class="eyebrow">Für Unternehmen</span>
-    <h1>Wh2-selfness B2B</h1>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Für Unternehmen"}
+  titel={"Wh2-selfness B2B"}
+  pfad={[["Wh2-selfness B2B", "/wh2-selfness-b2b/"]]}
+  bilder={[{ src: "/assets/bilder/yoga-gruppe-inklusiv.webp", breite: 709, hoehe: 531 }]}
+/>
   <section>
     <div class="wrap">
       <div class="legal-doc">

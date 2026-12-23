@@ -2,6 +2,7 @@
 import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -20,17 +21,13 @@ const strukturdaten: Daten[] = [
   strukturdaten={strukturdaten}
 >
 <main id="inhalt" tabindex="-1">
-<header class="hero hero-sub">
-  <div class="photo-loop single" aria-hidden="true">
-    <img src="/assets/bilder/kind-superheld.webp" alt="" width="1600" height="1067" decoding="async" fetchpriority="high" srcset="/assets/bilder/kind-superheld-480.webp 480w, /assets/bilder/kind-superheld-800.webp 800w, /assets/bilder/kind-superheld-1200.webp 1200w, /assets/bilder/kind-superheld.webp 1600w" sizes="100vw">
-  </div>
-<div class="wrap hero-inner">
-    <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Wh2-Gewaltprävention</span></nav>
-    <span class="eyebrow">Für Einrichtungen &amp; Schulen</span>
-    <h1>Gewaltprävention</h1>
-    <p class="slogan">Niedrigschwellig, altersgerecht: Wir erreichen Kinder und Jugendliche jeden Alters in Kitas, Grundschulen und weiterführenden Schulen.</p>
-  </div>
-</header>
+<SeitenKopf
+  dach={"Für Einrichtungen & Schulen"}
+  titel={"Gewaltprävention"}
+  satz={"Niedrigschwellig, altersgerecht: Wir erreichen Kinder und Jugendliche jeden Alters in Kitas, Grundschulen und weiterführenden Schulen."}
+  pfad={[["Wh2-Gewaltprävention", "/gewaltpraevention/"]]}
+  bilder={[{ src: "/assets/bilder/kind-superheld.webp", breite: 1600, hoehe: 1067, srcset: "/assets/bilder/kind-superheld-480.webp 480w, /assets/bilder/kind-superheld-800.webp 800w, /assets/bilder/kind-superheld-1200.webp 1200w, /assets/bilder/kind-superheld.webp 1600w", sizes: "100vw" }]}
+/>
   <section>
     <div class="wrap content-grid">
       <div class="prose reveal">
