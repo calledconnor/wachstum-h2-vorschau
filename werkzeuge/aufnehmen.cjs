@@ -2,6 +2,7 @@
    Aufruf: node werkzeuge/aufnehmen.cjs <port> <zielordner> <route…>
    Ohne Routen: die drei Proben der Phase B. */
 const { chromium } = require('./playwright-finden.cjs');
+const { browserOptionen } = require('./pfade-finden.cjs');
 const fs = require('fs');
 const path = require('path');
 
@@ -12,7 +13,7 @@ const LISTE = routen.length ? routen : ['/hrt/', '/defence/', '/kontakt/'];
 
 (async () => {
   fs.mkdirSync(ziel, { recursive: true });
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch(browserOptionen());
   for (const [name, breite, hoehe] of [['mobil', 390, 844], ['breit', 1440, 900]]) {
     const seite = await browser.newPage({ viewport: { width: breite, height: hoehe }, deviceScaleFactor: 1 });
     for (const route of LISTE) {

@@ -55,7 +55,7 @@ jobs:
       # Lockdatei, und ins ausgelieferte dist/ kommt davon nichts.
       - name: Playwright und Chromium holen
         run: |
-          npm i --no-save playwright@1.63.0
+          npm i --no-save playwright@1.63.0 axe-core
           npx playwright install --with-deps chromium
 
       - name: Abnahmelauf ohne Browsermatrix
@@ -90,7 +90,7 @@ jobs:
 
       - name: Playwright und alle drei Engines holen
         run: |
-          npm i --no-save playwright@1.63.0
+          npm i --no-save playwright@1.63.0 axe-core
           npx playwright install --with-deps chromium firefox webkit
 
       - name: Messserver starten

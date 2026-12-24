@@ -22,6 +22,7 @@
  * Aufruf: node werkzeuge/kontrast-foto.cjs 8097
  */
 const { chromium } = require('./playwright-finden.cjs');
+const { browserOptionen } = require('./pfade-finden.cjs');
 const fs = require('fs');
 const zlib = require('zlib');
 
@@ -116,7 +117,7 @@ const SUCHE = `(() => {
 })()`;
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch(browserOptionen());
   const befunde = [];
   let geprueft = 0;
   for (const breite of [390, 1440]) {

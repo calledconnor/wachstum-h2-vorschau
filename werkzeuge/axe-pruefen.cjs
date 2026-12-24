@@ -13,11 +13,19 @@
 const { chromium } = require('./playwright-finden.cjs');
 const fs = require('fs');
 const path = require('path');
+const { browserOptionen, axeDatei } = require('./pfade-finden.cjs');
 
 const port = process.argv[2] || '8097';
 const basis = `http://127.0.0.1:${port}`;
-const AXE = process.env.AXE_PFAD ||
-  '/tmp/claude-0/-home-user-wachstum-h2-vorschau/b119f435-1a56-521d-95ba-73cd5a16c167/scratchpad/pruefwerkzeug/node_modules/axe-core/axe.min.js';
+/* Abschlusspruefung: Hier stand ein Pfad in den Scratchpad EINER
+   Sitzung. Der verschwindet mit der Sitzung, und auf einem
+   GitHub-Runner gab es ihn nie - der CI-Durchgang scheiterte daran,
+   obwohl mit der Seite nichts war. axeDatei() sucht die Datei jetzt der
+   Reihe nach und bricht mit einer brauchbaren Meldung ab, wenn sie
+   nirgends liegt. Stillschweigend ohne axe weiterlaufen waere
+   schlimmer: dann waeren 87 Laeufe "ohne Verstoesse", weil gar nichts
+   geprueft wurde. */
+const AXE = process.env.AXE_PFAD || axeDatei();
 const BREITEN = [390, 1280];
 
 function seiten() {
@@ -31,7 +39,7 @@ function seiten() {
 (async () => {
   if (!fs.existsSync(AXE)) { console.error('axe-core nicht gefunden:', AXE); process.exit(2); }
   const quelle = fs.readFileSync(AXE, 'utf8');
-  const b = await chromium.launch({ args: ['--no-sandbox'] });
+  const b = await chromium.launch(browserOptionen());
   const befunde = [];
   const klein = [];
   let laeufe = 0;

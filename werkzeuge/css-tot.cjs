@@ -10,6 +10,7 @@
  * sich nicht abfragen, die Grundform schon.
  */
 const { chromium } = require('./playwright-finden.cjs');
+const { browserOptionen } = require('./pfade-finden.cjs');
 const fs = require('fs');
 
 const BASIS = `http://127.0.0.1:${process.argv[2] || 8097}`;
@@ -68,7 +69,7 @@ function abfragbar(sel) {
 (async () => {
   const alle = selektoren();
   const liste = [...new Set(alle.map((a) => a.sel))];
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch(browserOptionen());
   const seite = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const getroffen = new Set();
 

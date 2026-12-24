@@ -83,6 +83,21 @@ async function einLauf(browser, weg, profil) {
   const ladezeit = Date.now() - t0;
   await seite.waitForTimeout(2500);
 
+  /* LCP wird HIER abgelesen, vor dem Scrollen.
+     Erster Anlauf las es am Ende, nach dem Durchscrollen - und bekam auf
+     /hrt/ 6200 statt 2102 ms. Der Grund ist kein Seitenfehler, sondern
+     ein Fehler meiner Messung: Ein Browser hoert mit dem Melden von
+     LCP-Eintraegen erst beim ersten echten Nutzereingriff auf.
+     window.scrollTo() aus einem Skript ist keiner. Also meldete jedes
+     grosse Bild, das beim Durchscrollen neu ins Bild kam, einen neuen
+     LCP-Eintrag - und gemessen wurde am Ende die groesste Grafik der
+     ganzen Seite statt der des ersten Bildschirms. Lighthouse, das
+     dasselbe ohne Scrollen misst, kam zeitgleich auf 2102 ms.
+     CLS dagegen darf und soll weiterlaufen: Verschiebungen beim
+     Scrollen sind echte Verschiebungen. Es wird darum zweimal
+     abgelesen. */
+  const lcpVorScroll = await seite.evaluate(() => Math.round(window.__mw.lcp));
+
   // Einmal durchscrollen: so entstehen Layoutverschiebungen und
   // Scroll-Animationen ueberhaupt erst.
   await seite.evaluate(async () => {
@@ -120,7 +135,7 @@ async function einLauf(browser, weg, profil) {
 
   await ctx.close();
   return {
-    lcp: Math.round(mw.lcp), fcp: Math.round(mw.fcp),
+    lcp: lcpVorScroll, lcpNachScroll: Math.round(mw.lcp), fcp: Math.round(mw.fcp),
     cls: Math.round(mw.cls * 1000) / 1000,
     tbt, langeAufgaben: mw.lang.length, laengste: Math.max(0, ...mw.lang),
     ladezeit, fps, ueberlauf, speicher, knoten,
@@ -145,7 +160,9 @@ async function einLauf(browser, weg, profil) {
       const gut = laeufe.filter((l) => !l.fehlgeschlagen);
       const m = {
         laeufe: laeufe.length, gelungen: gut.length,
-        lcp: median(gut.map((l) => l.lcp)), fcp: median(gut.map((l) => l.fcp)),
+        lcp: median(gut.map((l) => l.lcp)),
+        lcpNachScroll: median(gut.map((l) => l.lcpNachScroll)),
+        fcp: median(gut.map((l) => l.fcp)),
         cls: median(gut.map((l) => l.cls)), tbt: median(gut.map((l) => l.tbt)),
         fps: median(gut.map((l) => l.fps)),
         ladezeit: median(gut.map((l) => l.ladezeit)),
@@ -161,6 +178,7 @@ async function einLauf(browser, weg, profil) {
       };
       alles[pname][weg] = m;
       console.log(`  ${weg.padEnd(18)} LCP ${String(m.lcp).padStart(5)} ms  ` +
+        `(nach Scroll ${String(m.lcpNachScroll).padStart(5)})  ` +
         `CLS ${String(m.cls).padStart(5)}  TBT ${String(m.tbt).padStart(4)} ms  ` +
         `fps ${String(m.fps).padStart(3)}  Ueberlauf ${m.ueberlauf}  ` +
         `Fehler ${m.jsFehler + m.konsolenfehler}`);

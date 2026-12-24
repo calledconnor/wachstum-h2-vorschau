@@ -108,6 +108,14 @@
      Steht unter dem Film auf dem dunklen Grund des Aufmachers. Eckig,
      Text statt Sinnbild, Trefferflaeche mindestens 44 px hoch. Er wird
      von public/js/hrt.js eingefuegt, nur wenn der Film auch laeuft. */
+  /* Abschlusspruefung: visibility statt display, damit der Knopf
+     seinen Platz schon belegt, bevor das Skript ihn verdrahtet hat.
+     visibility:hidden nimmt ihn ausserdem aus der Tabkette - ein
+     Knopf, der noch nichts tut, soll auch nicht erreichbar sein. */
+  .film-halt.noch-nicht{ visibility:hidden; }
+  /* Im Heldenbereich ist der Knopf ein Rasterkind und wurde auf 95 px
+     gestreckt. Er soll so hoch sein wie sein Text, mindestens 44 px. */
+  .film-halt{ align-self:start; justify-self:start; }
   .film-halt{
     display:block; margin:var(--s2) auto 0; min-height:44px; padding:10px 18px;
     background:transparent; border:1px solid rgba(252,251,249,.5);

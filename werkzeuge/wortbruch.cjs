@@ -17,6 +17,7 @@
  * Aufruf: node werkzeuge/wortbruch.cjs 8097
  */
 const { chromium } = require('./playwright-finden.cjs');
+const { browserOptionen } = require('./pfade-finden.cjs');
 const fs = require('fs');
 const BASIS = `http://127.0.0.1:${process.argv[2] || 8097}`;
 const routen = fs.readFileSync(__dirname + '/../pruefung/r19/routen.txt', 'utf8').trim().split('\n');
@@ -58,7 +59,7 @@ const MESS = `(() => {
 })()`;
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch(browserOptionen());
   const seite = await browser.newPage();
   const befunde = [];
   for (const breite of [320, 390, 768, 1024, 1440, 1920]) {

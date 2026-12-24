@@ -32,6 +32,7 @@
  * Aufruf:  node werkzeuge/ueberdeckung.cjs [port]
  */
 const { chromium } = require('./playwright-finden.cjs');
+const { browserOptionen } = require('./pfade-finden.cjs');
 const fs = require('fs');
 const path = require('path');
 
@@ -140,8 +141,7 @@ const MESSUNG = (erlaubt) => {
 };
 
 (async () => {
-  const browser = await chromium.launch({
-    executablePath: '/opt/pw-browsers/chromium',
+  const browser = await chromium.launch(browserOptionen({
     args: ['--no-sandbox'],
   });
   const befunde = [];

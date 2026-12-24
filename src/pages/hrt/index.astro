@@ -269,6 +269,22 @@ const strukturdaten: Daten[] = [
       <source src="/assets/hrt/marke.mp4" type="video/mp4">
     </video>
   </div>
+  <!-- Abschlusspruefung: Der Haltknopf stand hier nicht im Markup, das
+       Skript fuegte ihn nach dem Laden ein. Gemessen: rasterTop sprang
+       bei 118 ms von 163 auf 219 px, und die einzige Layoutverschiebung
+       der ganzen Website entstand genau dadurch - CLS 0,0223 am
+       Schreibtisch, 0,067 am Handy. Ohne hrt.js war sie 0,0000.
+
+       Der Knopf steht jetzt von Anfang an da und belegt seinen Platz.
+       Er traegt .noch-nicht, was ihn unsichtbar macht UND aus der
+       Tabkette nimmt, bis hrt.js seine Zuhoerer angehaengt hat und die
+       Klasse entfernt. Dadurch verschiebt sich nichts mehr, und ohne
+       JavaScript bleibt kein Knopf stehen, der nichts tut.
+
+       Ausserhalb des aria-hidden-Behaelters: ein fokussierbarer Knopf
+       darin ist ein Verstoss (axe: aria-hidden-focus, schwerwiegend) -
+       gemessen, nachdem er zuerst dort sass. -->
+  <button type="button" class="film-halt noch-nicht">Film anhalten</button>
   <div class="wrap hrt-hero-raster">
     <div class="hrt-hero-text">
       <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">HRT</span></nav>

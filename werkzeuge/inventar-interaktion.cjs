@@ -21,6 +21,7 @@
  * Ergebnis: pruefung/final-qa/INTERAKTIONS-INVENTAR.json
  */
 const fs = require('fs');
+const { browserOptionen } = require('./pfade-finden.cjs');
 const path = require('path');
 const { chromium } = require('./playwright-finden.cjs');
 
@@ -46,8 +47,7 @@ function routen() {
 const kennung = (pfad) => (pfad === '/' ? 'start' : pfad.replace(/^\/|\/$/g, '').replace(/\//g, '-'));
 
 (async () => {
-  const browser = await chromium.launch({
-    executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',
+  const browser = await chromium.launch(browserOptionen({
     args: ['--no-sandbox'],
   });
 

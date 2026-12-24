@@ -83,10 +83,15 @@
        laeuft der Film gar nicht, dann waere er ein Knopf ohne Aufgabe.
        Schlicht und eckig, Text statt Sinnbild - wie die uebrigen
        Schaltflaechen der Seite. */
-    var halt = document.createElement('button');
-    halt.type = 'button';
-    halt.className = 'film-halt';
-    halt.textContent = 'Film anhalten';
+    /* Abschlusspruefung: Hier wurde der Knopf erzeugt und nach dem
+       Laden eingehaengt. Das war die einzige Layoutverschiebung der
+       ganzen Website - gemessen sprang das Heldenraster bei 118 ms um
+       56 px nach unten, CLS 0,0223 am Schreibtisch und 0,067 am Handy;
+       ohne diese Datei 0,0000. Der Knopf steht jetzt im Markup und
+       belegt seinen Platz von Anfang an. Hier wird er nur noch
+       gefunden, verdrahtet und sichtbar gemacht. */
+    var halt = document.querySelector('.film-halt');
+    if (!halt) return;
     var stand = function () {
       var laeuft = !film.paused && !film.ended;
       halt.textContent = laeuft ? 'Film anhalten' : 'Film abspielen';
@@ -98,13 +103,8 @@
     film.addEventListener('play', stand);
     film.addEventListener('pause', stand);
     film.addEventListener('ended', stand);
-    /* Nicht in den Film-Behaelter: der traegt aria-hidden="true", weil
-       der Film nur den Schriftzug zeigt, der als Text daneben steht. Ein
-       fokussierbarer Knopf darin ist ein Verstoss (axe: aria-hidden-focus,
-       schwerwiegend) - gemessen, nachdem der Knopf zuerst dort sass.
-       Er kommt deshalb direkt dahinter, als Geschwister. */
-    var behaelter = film.closest('[aria-hidden]') || film;
-    if (behaelter.parentNode) behaelter.parentNode.insertBefore(halt, behaelter.nextSibling);
+    halt.classList.remove('noch-nicht');
+
 
     /* Erst jetzt starten, wenn Knopf und Zuhoerer stehen. Vorher lief
        ab() noch vor ihnen, das play-Ereignis kam also an keinem Ohr an
