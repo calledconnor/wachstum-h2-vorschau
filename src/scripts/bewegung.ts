@@ -382,7 +382,23 @@ function abschnittsleiste(): void {
    ohne JavaScript gibt es weder `.bewegt` noch `.im-bild`. Dann sitzen
    die Falter still an ihrem Platz und die Zeichnung ist vollstaendig. */
 function szenenSichtbarkeit(): void {
-  const szenen = Array.from(document.querySelectorAll<HTMLElement>('.szene-wachstum'));
+  /* Abschlusspruefung, A-005 und A-009: Beobachtet wird jetzt auch die
+     Fotoschleife. Der Zoom des Startbilds (kenBurns, 30 s, unendlich)
+     lief gemessen weiter, wenn die Seite ganz nach unten gescrollt war
+     und sogar im versteckten Tab - animationPlayState blieb beide Male
+     "running". Ein bildschirmfuellendes Foto, das dauernd
+     weitertransformiert wird, haelt die Grafikeinheit beschaeftigt,
+     und niemand sieht ihm zu. Passend dazu fiel die Startseite bei
+     1440 px unter vierfacher CPU-Drosselung auf ein 5-%-Perzentil von
+     30 fps, waehrend /ueber-uns/ und /kontakt/ ohne Dauerschleife bei
+     60 blieben.
+
+     Wie das Startbild aussieht, solange man es sieht, bleibt
+     unveraendert - es ist eine geschuetzte Gestaltungsentscheidung.
+     Angehalten wird nur, was gerade niemand sieht. */
+  const szenen = Array.from(
+    document.querySelectorAll<HTMLElement>('.szene-wachstum, .photo-loop'),
+  );
   if (!szenen.length) return;
 
   const beobachter = new IntersectionObserver(
@@ -396,10 +412,27 @@ function szenenSichtbarkeit(): void {
   );
   for (const szene of szenen) beobachter.observe(szene);
 
-  // Im Hintergrund-Tab fliegt nichts.
+  /* Im Hintergrund-Tab fliegt nichts.
+
+     Abschlusspruefung, A-006: Hier stand nur die Haelfte. Beim Verstecken
+     fiel `.im-bild` weg, beim Zurueckkommen setzte es niemand wieder - und
+     der IntersectionObserver meldete sich nicht, weil sich am
+     Schnittzustand nichts geaendert hatte. Also standen die zwanzig Falter
+     der Wachstums-Szene nach einem Tabwechsel dauerhaft still und flogen
+     erst wieder, wenn man die Szene einmal ganz aus dem Bild und zurueck
+     scrollte. In allen drei Engines, fuenf von fuenf Laeufen.
+
+     Beim Zurueckkommen wird darum neu beobachtet: `observe` auf ein
+     Element, das schon beobachtet wird, liefert dessen Schnittzustand
+     erneut aus, und der Rueckruf oben setzt `.im-bild` wieder richtig -
+     auch fuer Szenen, die inzwischen aus dem Bild gescrollt sind. Dasselbe
+     Mittel benutzt `beiSichtbarkeit` weiter oben in dieser Datei. */
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) return;
-    for (const szene of szenen) szene.classList.remove('im-bild');
+    if (document.hidden) {
+      for (const szene of szenen) szene.classList.remove('im-bild');
+      return;
+    }
+    for (const szene of szenen) beobachter.observe(szene);
   });
 }
 

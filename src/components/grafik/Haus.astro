@@ -96,8 +96,18 @@ const daten = JSON.stringify(
      gibt es nur in Chromium. Auf jedem iPhone und in Firefox blieben
      beide Pruefungen wirkungslos - genau die Geraete, die sie schuetzen
      sollen, hat sie nie erreicht. hardwareConcurrency gibt es in allen
-     drei Engines und auf iOS seit Jahren; vier Kerne oder weniger ist
-     ein brauchbarer Hinweis auf ein Geraet, dem die Szene wehtut. */
+     Browsern und ist der verlaesslichere Hinweis.
+
+     NACHTRAG, selber Tag: Ich hatte die Schwelle zuerst auf 4 Kerne
+     gesetzt. Das war falsch und der Animations-Agent hat es mit
+     Netzwerkmitschnitt belegt: In diesem Container mit 4 Kernen startete
+     die Szene gar nicht mehr - three.module, gsap und haus.js wurden nie
+     angefordert. Vier Kerne melden aber auch voellig normale aeltere
+     Notebooks, und Safari deckelt den Wert aus Datenschutzgruenden. Die
+     Schwelle haette die Szene fuer einen grossen Teil echter Besucher
+     abgeschaltet, nicht nur fuer schwache Geraete. Jetzt 2 Kerne: das
+     ist ein echtes Unterklasse-Signal. deviceMemory < 4 und saveData
+     bleiben als zweites und drittes Signal. */
   const wurzel = document.querySelector<HTMLElement>('[data-haus]');
   if (wurzel) {
     const nav = navigator as Navigator & {
@@ -117,7 +127,7 @@ const daten = JSON.stringify(
       (typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4) ||
       (typeof navigator.hardwareConcurrency === 'number' &&
         navigator.hardwareConcurrency > 0 &&
-        navigator.hardwareConcurrency <= 4);
+        navigator.hardwareConcurrency <= 2);
     const sparsam = nav.connection?.saveData === true;
 
     if (kannWebGL2 && !ruhig && !schmal && !wenigSpeicher && !sparsam) {

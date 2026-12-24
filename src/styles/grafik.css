@@ -338,6 +338,23 @@
         animation-timeline:view();
         animation-range:entry 10% cover 40%;
       }
+      /* Abschlusspruefung, A-001: Im breiten Satz liegt die Chronik-Linie
+         waagerecht - 1 px hoch, ein paar hundert breit. Dafuer setzt der
+         @container-Block weiter oben chronikLinieQuer (scaleX). Dieser
+         Block hier kam danach, mit derselben Spezifitaet, und ueberschrieb
+         ihn mit chronikLinieHoch (scaleY). Dokumentreihenfolge gewinnt.
+         scaleY auf einer Haarlinie bewirkt nichts Sichtbares: die Linie
+         zeichnete sich nicht, sie erschien schlagartig. Gemessen in
+         Chromium und WebKit ab etwa 1024 px. Darum hier noch einmal die
+         richtige Richtung, in derselben Verschachtelung wie oben. */
+      @container chronik (min-width:640px){
+        html.bewegt .chronik-punkt::before{ animation-name:chronikLinieQuer; }
+      }
+      @supports not (container-type: inline-size){
+        @media (min-width:720px){
+          html.bewegt .chronik-punkt::before{ animation-name:chronikLinieQuer; }
+        }
+      }
       html.bewegt .chronik-ring{
         opacity:0;
         animation-name:chronikRing;

@@ -153,18 +153,19 @@
       if (ziel) ziel.focus({ preventScroll: true });
     });
 
-    var fussDa = false;
-    var fuss = document.querySelector('footer');
-    if (fuss && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        fussDa = es[0].isIntersecting;
-        pruefe();
-      }, { rootMargin: '0px 0px -8% 0px' }).observe(fuss);
-    }
+    /* Abschlusspruefung, I-010: Hier wurde der Knopf ausgeblendet, sobald
+       der Seitenfuss ins Bild kam. Der Gedanke dahinter: im Fuss steht ja
+       der Textlink "Nach oben". Der ist ab 1120 px aber auf display:none -
+       und der schwebende Knopf gibt es erst ab 1120 px. Also war am
+       Seitenende, wo man ihn am noetigsten braucht, gar nichts da. Auf
+       allen 30 Seiten, in allen drei Engines.
 
+       Der Knopf sitzt ohnehin ausserhalb der Inhaltsspalte
+       (inset-inline-end rechnet (100vw - --max) / 2 - 56px) und liegt
+       damit auch ueber dem Fuss ueber nichts. Er bleibt jetzt stehen. */
     var an = false;
     function pruefe() {
-      var soll = window.scrollY > window.innerHeight * 2 && !fussDa;
+      var soll = window.scrollY > window.innerHeight * 2;
       if (soll !== an) { an = soll; hoch.classList.toggle('sichtbar', soll); }
     }
     window.addEventListener('scroll', pruefe, { passive: true });
@@ -186,13 +187,43 @@
     b.setAttribute('aria-label', wert + ' kopieren');
     b.textContent = 'kopieren';
     a.insertAdjacentElement('afterend', b);
+    /* Abschlusspruefung, I-007: Hier fehlte das .catch(). Scheitert
+       writeText - kein sicherer Kontext, Berechtigung verweigert,
+       Zwischenablage vom System belegt -, blieb die Beschriftung auf
+       "kopieren" stehen. Der Besucher hielt die Adresse fuer kopiert,
+       fuegte ein und bekam etwas anderes oder nichts. Dazu blieb ein
+       unbehandelter Fehler zurueck: ueber alle 29 Seiten gezaehlt 78
+       Stueck, auf /raeume/ bis zu 21 in einem einzigen Seitenbesuch.
+       Gemessen in allen drei Engines.
+
+       Jetzt sagt der Knopf, was wirklich war. Klappt es nicht, markiert
+       er die Adresse im Text, damit man sie von Hand kopieren kann -
+       das ist der Weg, der ohne Zwischenablage-Berechtigung immer
+       funktioniert. */
+    function zurueck() {
+      setTimeout(function () {
+        b.textContent = 'kopieren';
+        b.classList.remove('fertig', 'misslungen');
+      }, 2600);
+    }
     b.addEventListener('click', function () {
-      if (!navigator.clipboard) return;
+      function vonHand() {
+        b.textContent = 'bitte selbst kopieren';
+        b.classList.add('misslungen');
+        try {
+          var r = document.createRange();
+          r.selectNodeContents(a);
+          var aus = window.getSelection();
+          if (aus) { aus.removeAllRanges(); aus.addRange(r); }
+        } catch (e) { /* Auswaehlen ist die Zugabe, nicht die Aussage. */ }
+        zurueck();
+      }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { vonHand(); return; }
       navigator.clipboard.writeText(wert).then(function () {
         b.textContent = 'kopiert';
         b.classList.add('fertig');
-        setTimeout(function () { b.textContent = 'kopieren'; b.classList.remove('fertig'); }, 1800);
-      });
+        zurueck();
+      }, vonHand);
     });
   });
 })();

@@ -316,6 +316,7 @@
   .photo-loop.two img:nth-child(2){ animation-delay:-8s; }
   .photo-loop.single img{ opacity:1; filter:saturate(.94) contrast(1.06); }
 
+
   /* Runde 19, B-R19-10: Das Standbild lief mit kenBurns 26s unendlich.
      Ein unbegrenzt laufender Zoom auf einem bildschirmfuellenden Foto
      haelt die Grafikeinheit des Handys dauerhaft beschaeftigt, und
@@ -1562,6 +1563,11 @@
   }
   .kopieren:hover{ border-color:var(--ink); color:var(--ink); }
   .kopieren.fertig{ border-color:var(--copper); color:var(--copper-dim); }
+  /* Abschlusspruefung, I-007: Klappt das Kopieren nicht, sagt der Knopf
+     das auch. Kein Rot, kein Warnzeichen - es ist kein Fehler des
+     Besuchers, sondern ein Hinweis. Die Adresse daneben wird markiert,
+     damit er sie von Hand nehmen kann. */
+  .kopieren.misslungen{ border-color:var(--ink-soft); color:var(--ink); }
 
   @media (prefers-reduced-motion:reduce){
     .nach-oben{ transition:none; }

@@ -1,11 +1,12 @@
 # Befunde · Interaktion, Navigation, Formulare
 
 Prüfer: QA-Agent „Interaktion". Abschnitte 6, 7 und 15 des Auftrags.
-Stand: 24.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · Commit `293e559`
+Stand: 24.12.2026 · Zweig `claude/relaxed-euler-00lcsx`
+Prüfung begann auf Commit `293e559`; alle Nachkontrollen gegen `304bc65` (Build 11:13 Uhr)
 Grundlage: `pruefung/final-qa/INTERAKTIONS-INVENTAR.json` (29 Routen, 3063 Elemente)
 Engines: Chromium 158.0.8127.36 · Firefox 155.0 · WebKit 26.6 (Safari-Engine)
-Testserver: `http://127.0.0.1:8097` (`werkzeuge/mess-server.py`), Vergleichsserver ohne
-`Cache-Control: no-store` auf Port 8211.
+Testserver: `http://127.0.0.1:8097` (`werkzeuge/mess-server.py`); zum Gegenbeweis für I-009
+zeitweise ein zweiter Server ohne `Cache-Control: no-store` auf Port 8211, inzwischen beendet.
 Prüfskripte: `/tmp/qa-interaktion/`, Rohergebnisse `/tmp/qa-interaktion/ergebnisse/`
 
 > **Wichtig zum Stand.** Während meiner Läufe hat die Hauptsitzung das Projekt
@@ -33,7 +34,17 @@ SMTP-Verkehr. Keine Anfrage an `shop.wachstum-hoch-zwei.de`.
 | Komponente | `src/styles/komponenten.css:91` · `src/layouts/Grundlayout.astro:97–122` |
 | Browser | Chromium, Firefox, WebKit — alle drei |
 | Bildschirm | 1440 × 900 |
-| Status | FEHLGESCHLAGEN |
+| Status | **BEHOBEN** — nachkontrolliert gegen den Build von 11:13 Uhr |
+
+> **Nachkontrolle (24.12., Build 11:13): bestanden, 12 von 12 Prüfungen in allen
+> drei Engines.** Das Stilblatt enthält jetzt `:focus-within`. Gemessen:
+> Der Punkt „Leistungen" ist nach sechs Tabulatorschritten erreicht; das
+> Untermenü steht danach auf `opacity: 1`, `visibility: visible`,
+> `pointer-events: auto`; **alle 11 Unterlinks liegen im Tabulatorweg und sind
+> dabei sichtbar**; Escape schließt das Untermenü (`visibility: hidden`,
+> `opacity: 0`) und setzt den Fokus auf den nächsten Punkt („Shop").
+> Ein erster Nachlauf meldete hier noch `opacity: 0,40` — das war die laufende
+> Einblendung nach 90 ms, nicht der Endzustand.
 
 **Schritte zum Nachstellen**
 1. `/` am Schreibtisch öffnen (1440 × 900).
@@ -719,7 +730,7 @@ inzwischen gemessen:
 
 | Priorität | Zahl | Befunde |
 |---|---|---|
-| **P1 hoch** | 2 offen, 1 behoben | I-001 (Untermenü ohne Tastatur), I-010 (kein Weg zurück nach oben) · behoben: I-002 |
+| **P1 hoch** | 1 offen, 2 behoben | offen: I-010 (kein Weg zurück nach oben) · behoben: I-001, I-002 |
 | **P2 mittel** | 7 | I-003, I-004, I-005, I-006, I-007, I-013, I-014 |
 | **P3 klein** | 3 | I-008, I-011, I-012 |
 | Messhinweis, kein Befund | 1 | I-009 |
@@ -732,15 +743,23 @@ Ausnahme der WCAG.
 **Fremde Netzwerk-Requests: 0. Echte Formularabsendungen: 0. Anfragen an den
 Shop: 0.**
 
-Die drei schwersten Punkte in je einem Satz:
+Stand der Behebung: Die Hauptsitzung hat während dieser Prüfung **I-001 und
+I-002 behoben**; beides habe ich gegen den jeweils frischen Build nachkontrolliert
+und bestätigt. **I-003, I-004, I-005 und I-010 sind gegen den Build von 11:13 Uhr
+weiterhin offen** (nachgesehen: kein `data-slug="selbstverteidigungskurs"` im
+Markup von `/kontakt/`, vier Anker auf die alte Domain, `.foot-oben` zeigt
+unverändert auf `#oben`).
+
+Die drei schwersten noch offenen Punkte in je einem Satz:
 
 1. **I-010** — Von keinem Seitenende aus führt ein Weg zurück nach oben: unter
    1120 px zeigt der einzige Knopf auf die klebende Kopfzeile und scrollt deshalb
    weiter nach unten, ab 1120 px blendet sich der schwebende Knopf aus, sobald die
    Fußzeile ins Bild kommt, und die Fußzeilenfassung ist bei dieser Breite
    abgeschaltet.
-2. **I-001** — Das Untermenü „Leistungen" mit seinen elf Links lässt sich nur mit
-   der Maus öffnen; mit der Tastatur ist es in allen drei Engines unerreichbar.
+2. **I-007** — Scheitert das Kopieren der Kontaktdaten, erfährt der Besucher in
+   keiner der drei Engines etwas davon, und es bleibt ein unbehandelter Fehler
+   zurück — über alle 29 Seiten summiert 78 Stück.
 3. **I-013 / I-014** — Dieselbe Brotkrume existiert unter drei Klassennamen mit
    drei verschiedenen Trefferflächen (27 von 28 Seiten unter 44 px), und
    Verzeichnislisten, Sprunglisten und die anklickbaren Kontaktdaten liegen mit

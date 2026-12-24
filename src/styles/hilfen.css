@@ -2,6 +2,47 @@
    Diese Schicht liegt ganz hinten und gewinnt deshalb immer. Hier steht
    nur, was ueberall gelten soll - keine Gestaltung einzelner Seiten. */
 @layer hilfen {
+
+  /* Die Marke am Seitenanfang, Sprungziel von "Nach oben". Ein Block mit
+     einem Bildpunkt Hoehe und negativem Rand darunter: er nimmt keinen
+     Platz weg, ist aber ein Kasten, zu dem auch WebKit scrollt. Ein
+     inline-Element ohne Ausdehnung tat das gemessen nicht. */
+  .seitenanfang{ display:block; height:1px; margin-block-end:-1px; }
+
+
+  /* ==================================================================
+     Abschlusspruefung, A-005 und A-009: Dauerschleifen anhalten, wenn
+     sie niemand sieht.
+
+     Gemessen auf der Startseite: Der Zoom des Heldenfotos (kenBurns,
+     30 s, unendlich alternierend) lief weiter, wenn die Seite ganz nach
+     unten gescrollt war, und sogar im versteckten Tab -
+     animationPlayState blieb beide Male "running". Ein
+     bildschirmfuellendes Foto, das dauernd weitertransformiert wird,
+     haelt die Grafikeinheit beschaeftigt, und niemand sieht ihm zu.
+     Passend dazu fiel / bei 1440 px unter vierfacher CPU-Drosselung auf
+     ein 5-%-Perzentil von 30,0 fps mit 30 gedoppelten Bildern von 238,
+     waehrend /ueber-uns/ und /kontakt/ ohne Dauerschleife bei 60 bzw.
+     59,9 blieben.
+
+     Warum die Regel hier in `hilfen` steht und nicht bei den
+     Bausteinen: Ich hatte sie zuerst in `komponenten` geschrieben und
+     gemessen, dass sie nichts bewirkt. `seiten/home.css` setzt
+     `animation:kenBurns 30s ease-in-out infinite alternate` - eine
+     Kurzschreibweise, die `animation-play-state` auf den Anfangswert
+     `running` zuruecksetzt. Die Schicht `seiten` kommt nach
+     `komponenten`, also gewann das Zuruecksetzen. `hilfen` ist die
+     letzte Schicht.
+
+     `.im-bild` setzt derselbe Beobachter, der auch die Falter steuert
+     (src/scripts/bewegung.ts). Die Regel haengt an `html.bewegt`, also
+     daran, dass das Skript ueberhaupt gelaufen ist: faellt es aus, gibt
+     es keine Pause und das Foto bewegt sich wie zuvor, statt
+     stillschweigend einzufrieren. Wie das Startbild aussieht, solange
+     man es sieht, bleibt unveraendert.
+     ================================================================== */
+  html.bewegt .photo-loop:not(.im-bild) img{ animation-play-state:paused; }
+
   /* --- Abstand nach einer Knopfreihe ---------------------------------
      Auf /raeume/ und /ferienprogramm/ klebte der naechste Block direkt
      unter den Knoepfen. Mindestens 48 px, mehr geht ueber

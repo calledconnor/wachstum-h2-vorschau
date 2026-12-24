@@ -90,7 +90,24 @@ const {
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 <Sprite ids={sprite} />
-<header class="site-header" id="oben" aria-label="Seitenkopf">
+<!-- Abschlusspruefung, I-010: Hier trug die klebende Kopfzeile die Kennung
+     "oben". Ein Sprung auf ein Element, das ohnehin immer oben im Fenster
+     klebt, bringt den Besucher nirgendwohin - zusammen mit
+     scroll-padding-top scrollte er gemessen sogar WEITER nach unten
+     (6000 auf 6916 px). Der Link "Nach oben" im Seitenfuss, unter 1120 px
+     der einzige Weg zurueck, fuehrte damit in die falsche Richtung - auf
+     allen 30 Seiten, in allen drei Engines. Die Kennung sitzt jetzt auf
+     einer Marke am echten Seitenanfang, die nichts darstellt und nichts
+     verschiebt.
+
+     NACHTRAG: Erst war es ein <span>. In Chromium und Firefox stimmte der
+     Sprung damit, in WebKit nicht - gemessen scrollte location.hash von
+     6000 nur auf 5808 und scrollIntoView() auf 5904, also kaum vom Fleck.
+     WebKit springt nicht zu einem inline-Element ohne Ausdehnung. Jetzt
+     ein Block mit einem Bildpunkt Hoehe: unsichtbar, verschiebt nichts,
+     aber ein Kasten, zu dem jede Engine scrollt. -->
+<div id="oben" aria-hidden="true" class="seitenanfang"></div>
+<header class="site-header" aria-label="Seitenkopf">
   <div class="wrap">
     <a href="/" class="brand"><img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung" width="943" height="181"></a>
     <nav class="site-nav" aria-label="Hauptnavigation">

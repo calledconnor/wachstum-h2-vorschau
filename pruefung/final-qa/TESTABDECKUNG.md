@@ -333,12 +333,12 @@ ladenden Browsern. Beide betroffenen Adressen existieren nachweislich.
 
 | | |
 |---|---|
-| Prüfungen insgesamt | **26 671** |
-| bestanden | **23 303** |
+| Prüfungen insgesamt | **26 683** |
+| bestanden | **23 315** |
 | fehlgeschlagen | **2363** |
 | nicht geprüft | **34** |
 | fällt unter eine WCAG-Ausnahme | **971** (763 Link im Fließtext, 208 genug Abstand) |
-| Befunde daraus | **14** — P1: 2 offen + 1 behoben, P2: 7, P3: 3, dazu 1 reiner Messhinweis |
+| Befunde daraus | **14** — P1: 1 offen + 2 behoben, P2: 7, P3: 3, dazu 1 reiner Messhinweis |
 
 Aufteilung nach Lauf:
 
@@ -359,6 +359,7 @@ Aufteilung nach Lauf:
 | 13 Film und SVG | 33 | 33 | 0 | 0 |
 | 14 3-D-Szene und `three.js` | 18 | 18 | 0 | 0 |
 | 15 Nachkontrolle gegen den Build von 11:02 | 84 | 51 | 21 | 12 |
+| 20 Untermenü per Tastatur, Build 11:13 | 12 | 12 | 0 | 0 |
 
 Von den 2363 Fehlschlägen sind **1699 nachweislich Messartefakte meiner eigenen
 Skripte** (339 Scroll-Einblendung, 207 Enter nach Klick, 24 falscher Feldtyp,
@@ -373,8 +374,8 @@ Jede dieser Gruppen ist in Abschnitt 5 einzeln nachgemessen und aufgelöst.
 ### Hinweis zum Stand
 
 Die Hauptsitzung hat während meiner Läufe neu gebaut (`dist/` um 11:02 Uhr) und
-dabei I-002 behoben. Läufe 15 bis 19 prüfen gegen den frischen Stand; die Läufe
-01 bis 14 gegen den Stand davor. Wo das einen Unterschied macht, steht es am
+dabei I-002 behoben, und um 11:13 Uhr noch einmal, mit I-001. Die Läufe 15 bis 20
+prüfen gegen diese frischen Stände, die Läufe 01 bis 14 gegen den Stand davor. Wo das einen Unterschied macht, steht es am
 Befund. Die Brotkrumen-Maße aus Lauf 07 habe ich gegen den frischen Stand über
 alle 29 Routen nachgemessen — sie sind unverändert.
 
