@@ -1,0 +1,1274 @@
+{
+ "chromium": {
+  "390 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-44"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @35"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @113"
+    }
+   ]
+  },
+  "390 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "350x46 @-60",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x46 @19",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x69 @97",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "390 /ueber-uns/ .jahresband-balken": {
+   "fehlt": true
+  },
+  "390 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @-24"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "8x65 @13"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @82"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @82"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "8x65 @13"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @-24"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "none",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "390x205 @-110"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "-50% -39.4233%",
+     "opacity": "0.415394",
+     "transform": "none",
+     "__box": "374x374 @-228"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -16.5096px",
+     "opacity": "0.690445",
+     "transform": "none",
+     "__box": "350x599 @-417"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "326x185 @-100"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "147x147 @-114"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "187x187 @-134"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "232x232 @-156"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "285x285 @-183"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "342x342 @-211"
+    }
+   ]
+  },
+  "390 /defence/ .eskalation-satz": {
+   "fehlt": true
+  },
+  "390 /defence/ .eskalation-gegenueber": {
+   "fehlt": true
+  },
+  "390 /defence/ .eskalation-linie": {
+   "fehlt": true
+  },
+  "390 /defence/ .distanzen-ring": {
+   "fehlt": true
+  },
+  "390 /defence/ .distanzen-anderer": {
+   "fehlt": true
+  },
+  "390 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "390x44 @87"
+    }
+   ]
+  },
+  "390 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "190x33 @-409"
+    }
+   ]
+  },
+  "390 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "283x27 @-359"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .jahresband-balken": {
+   "fehlt": true
+  },
+  "1440 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @167"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "16x130 @240"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @378"
+    },
+    {
+     "stroke-dashoffset": "278.774px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @378"
+    },
+    {
+     "stroke-dashoffset": "975.736px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "16x130 @240"
+    },
+    {
+     "stroke-dashoffset": "1000px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @167"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -20.0723%",
+     "opacity": "0.168675",
+     "transform": "none",
+     "__box": "580x328 @-197"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -28.5382%",
+     "opacity": "0.105756",
+     "transform": "none",
+     "__box": "828x828 @-415"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -32.2892px",
+     "opacity": "0.394578",
+     "transform": "none",
+     "__box": "544x534 @-409"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "580x328 @-182"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "326x326 @-161"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "414x414 @-205"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "513x513 @-254"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "629x629 @-312"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "756x756 @-376"
+    }
+   ]
+  },
+  "1440 /defence/ .eskalation-satz": {
+   "fehlt": true
+  },
+  "1440 /defence/ .eskalation-gegenueber": {
+   "fehlt": true
+  },
+  "1440 /defence/ .eskalation-linie": {
+   "fehlt": true
+  },
+  "1440 /defence/ .distanzen-ring": {
+   "fehlt": true
+  },
+  "1440 /defence/ .distanzen-anderer": {
+   "fehlt": true
+  },
+  "1440 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "1200x44 @87"
+    }
+   ]
+  },
+  "1440 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "354x62 @-441"
+    }
+   ]
+  },
+  "1440 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "298x29 @-363"
+    }
+   ]
+  }
+ },
+ "firefox": {
+  "390 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-44"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @34"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @112"
+    }
+   ]
+  },
+  "390 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "350x46 @-59",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x46 @19",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x69 @97",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "390 /ueber-uns/ .jahresband-balken": {
+   "fehlt": true
+  },
+  "390 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "63x44 @-30"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "22x72 @11"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "63x44 @79"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "63x44 @79"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "22x72 @11"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "63x44 @-30"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "none",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "390x205 @-110"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "-50% -50%",
+     "opacity": "0.8",
+     "transform": "none",
+     "__box": "374x374 @-221"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "none",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "350x599 @-400"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "326x185 @-100"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "148x148 @-108"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "188x188 @-128"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "233x233 @-150"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "286x286 @-177"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "343x343 @-205"
+    }
+   ]
+  },
+  "390 /defence/ .eskalation-satz": {
+   "fehlt": true
+  },
+  "390 /defence/ .eskalation-gegenueber": {
+   "fehlt": true
+  },
+  "390 /defence/ .eskalation-linie": {
+   "fehlt": true
+  },
+  "390 /defence/ .distanzen-ring": {
+   "fehlt": true
+  },
+  "390 /defence/ .distanzen-anderer": {
+   "fehlt": true
+  },
+  "390 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "390x44 @87"
+    }
+   ]
+  },
+  "390 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "190x33 @-409"
+    }
+   ]
+  },
+  "390 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "283x27 @-359"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .jahresband-balken": {
+   "fehlt": true
+  },
+  "1440 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "126x88 @152"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "44x144 @233"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "126x88 @370"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "126x88 @370"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "44x144 @233"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "126x88 @152"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -50%",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "580x328 @-278"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -50%",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "828x828 @-527"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "none",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "544x534 @-377"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "580x328 @-278"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "327x327 @-277"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "415x415 @-321"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "514x514 @-371"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "630x630 @-429"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "757x757 @-492"
+    }
+   ]
+  },
+  "1440 /defence/ .eskalation-satz": {
+   "fehlt": true
+  },
+  "1440 /defence/ .eskalation-gegenueber": {
+   "fehlt": true
+  },
+  "1440 /defence/ .eskalation-linie": {
+   "fehlt": true
+  },
+  "1440 /defence/ .distanzen-ring": {
+   "fehlt": true
+  },
+  "1440 /defence/ .distanzen-anderer": {
+   "fehlt": true
+  },
+  "1440 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "1200x44 @87"
+    }
+   ]
+  },
+  "1440 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "355x62 @-441"
+    }
+   ]
+  },
+  "1440 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "299x29 @-363"
+    }
+   ]
+  }
+ },
+ "webkit": {
+  "390 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-45"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @34"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @112"
+    }
+   ]
+  },
+  "390 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "350x46 @-60",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x46 @19",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x69 @97",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "390 /ueber-uns/ .jahresband-balken": {
+   "fehlt": true
+  },
+  "390 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @-23"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "8x65 @14"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @83"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @83"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "8x65 @14"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @-23"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "none",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "390x205 @-110"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "-50% -39.385536%",
+     "opacity": "0.414019",
+     "transform": "none",
+     "__box": "374x374 @-229"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -16.520437px",
+     "opacity": "0.690242",
+     "transform": "none",
+     "__box": "350x599 @-417"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "326x185 @-100"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "147x147 @-115"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "187x187 @-135"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "232x232 @-157"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "285x285 @-183"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "342x342 @-212"
+    }
+   ]
+  },
+  "390 /defence/ .eskalation-satz": {
+   "fehlt": true
+  },
+  "390 /defence/ .eskalation-gegenueber": {
+   "fehlt": true
+  },
+  "390 /defence/ .eskalation-linie": {
+   "fehlt": true
+  },
+  "390 /defence/ .distanzen-ring": {
+   "fehlt": true
+  },
+  "390 /defence/ .distanzen-anderer": {
+   "fehlt": true
+  },
+  "390 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "390x44 @87"
+    }
+   ]
+  },
+  "390 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "190x33 @-409"
+    }
+   ]
+  },
+  "390 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "283x27 @-359"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-51"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-51"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-51"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .jahresband-balken": {
+   "fehlt": true
+  },
+  "1440 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @167"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "16x130 @240"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @378"
+    },
+    {
+     "stroke-dashoffset": "279.566162px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @378"
+    },
+    {
+     "stroke-dashoffset": "976.572937px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "16x130 @240"
+    },
+    {
+     "stroke-dashoffset": "1000px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @167"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -20.024096%",
+     "opacity": "0.167336",
+     "transform": "none",
+     "__box": "580x328 @-198"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -28.506025%",
+     "opacity": "0.104418",
+     "transform": "none",
+     "__box": "828x828 @-415"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -32.289158px",
+     "opacity": "0.394578",
+     "transform": "none",
+     "__box": "544x534 @-409"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "580x328 @-182"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "326x326 @-161"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "414x414 @-205"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "513x513 @-254"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "629x629 @-312"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "756x756 @-376"
+    }
+   ]
+  },
+  "1440 /defence/ .eskalation-satz": {
+   "fehlt": true
+  },
+  "1440 /defence/ .eskalation-gegenueber": {
+   "fehlt": true
+  },
+  "1440 /defence/ .eskalation-linie": {
+   "fehlt": true
+  },
+  "1440 /defence/ .distanzen-ring": {
+   "fehlt": true
+  },
+  "1440 /defence/ .distanzen-anderer": {
+   "fehlt": true
+  },
+  "1440 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "1200x44 @87"
+    }
+   ]
+  },
+  "1440 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "354x62 @-441"
+    }
+   ]
+  },
+  "1440 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "298x29 @-363"
+    }
+   ]
+  }
+ }
+}

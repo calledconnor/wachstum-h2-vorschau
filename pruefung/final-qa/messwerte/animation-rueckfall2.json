@@ -1,0 +1,2334 @@
+{
+ "chromium": {
+  "390 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-44"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @35"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @113"
+    }
+   ]
+  },
+  "390 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "350x46 @-60",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x46 @19",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x69 @97",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "390 /ferienprogramm/ .jahresband-balken": {
+   "anzahl": 4,
+   "werte": [
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 0, 0, 0)",
+     "opacity": "1",
+     "__box": "13x0 @1024"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 0, 0, 0)",
+     "opacity": "1",
+     "__box": "13x0 @1195"
+    }
+   ]
+  },
+  "390 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @-24"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "8x65 @13"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @82"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @82"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "8x65 @13"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @-24"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "none",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "390x205 @-110"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "-50% -39.4233%",
+     "opacity": "0.415394",
+     "transform": "none",
+     "__box": "374x374 @-228"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -16.5096px",
+     "opacity": "0.690445",
+     "transform": "none",
+     "__box": "350x599 @-417"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "326x185 @-100"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "147x147 @-114"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "187x187 @-134"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "232x232 @-156"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "285x285 @-183"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "342x342 @-211"
+    }
+   ]
+  },
+  "390 /hrt/ .eskalation-satz": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "350x30 @-31"
+    },
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "350x30 @15"
+    },
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "350x60 @61"
+    }
+   ]
+  },
+  "390 /hrt/ .eskalation-gegenueber": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, -150, 0)",
+     "__box": "35x97 @-57"
+    }
+   ]
+  },
+  "390 /hrt/ .eskalation-linie": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(0.34, 0, 0, 1, 0, 0)",
+     "stroke": "rgb(232, 99, 31)",
+     "__box": "85x0 @-8"
+    }
+   ]
+  },
+  "390 /hrt/ .distanzen-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "196x196 @-106"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "158x158 @-87"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "120x120 @-68"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "82x82 @-49"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "46x46 @-31"
+    }
+   ]
+  },
+  "390 /hrt/ .distanzen-anderer": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 150, 0)",
+     "__box": "14x36 @-25"
+    }
+   ]
+  },
+  "390 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "390x44 @87"
+    }
+   ]
+  },
+  "390 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "190x33 @-409"
+    }
+   ]
+  },
+  "390 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "283x27 @-359"
+    }
+   ]
+  },
+  "390 / .falter-flug": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 14.8776, -28.6108)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "28x26 @-92"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 44.1328, -65.4873)",
+     "opacity": "0.758371",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "29x22 @-122"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 21.1656, -56.7623)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "36x28 @-84"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 65.7167, -97.6363)",
+     "opacity": "0.161025",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "25x24 @-153"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 44.4407, -68.2482)",
+     "opacity": "0.543202",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "37x23 @-146"
+    }
+   ]
+  },
+  "390 / .fluegel": {
+   "anzahl": 10,
+   "werte": [
+    {
+     "transform": "matrix(0.996266, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "31x28 @-57"
+    },
+    {
+     "transform": "matrix(0.996266, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "31x28 @-65"
+    },
+    {
+     "transform": "matrix(0.447032, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "13x19 @-87"
+    },
+    {
+     "transform": "matrix(0.447032, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "13x19 @-85"
+    },
+    {
+     "transform": "matrix(0.641812, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "23x26 @-52"
+    },
+    {
+     "transform": "matrix(0.641812, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "23x26 @-55"
+    }
+   ]
+  },
+  "390 /raeume/ .haus-leinwand": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "350x438 @-255"
+    }
+   ]
+  },
+  "390 /raeume/ .haus-zeichnung, [data-haus] svg": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "350x438 @-255"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "1440 /ferienprogramm/ .jahresband-balken": {
+   "anzahl": 4,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "opacity": "1",
+     "__box": "29x11 @-47"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "opacity": "1",
+     "__box": "123x11 @-47"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    }
+   ]
+  },
+  "1440 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @167"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "16x130 @240"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @378"
+    },
+    {
+     "stroke-dashoffset": "278.774px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @378"
+    },
+    {
+     "stroke-dashoffset": "975.736px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "16x130 @240"
+    },
+    {
+     "stroke-dashoffset": "1000px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @167"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -20.0723%",
+     "opacity": "0.168675",
+     "transform": "none",
+     "__box": "580x328 @-197"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -28.5382%",
+     "opacity": "0.105756",
+     "transform": "none",
+     "__box": "828x828 @-415"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -32.2892px",
+     "opacity": "0.394578",
+     "transform": "none",
+     "__box": "544x534 @-409"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "580x328 @-182"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "326x326 @-161"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "414x414 @-205"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "513x513 @-254"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "629x629 @-312"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "756x756 @-376"
+    }
+   ]
+  },
+  "1440 /hrt/ .eskalation-satz": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "1072x51 @-47"
+    },
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "1072x51 @20"
+    },
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "1072x51 @87"
+    }
+   ]
+  },
+  "1440 /hrt/ .eskalation-gegenueber": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, -150, 0)",
+     "__box": "52x145 @-86"
+    }
+   ]
+  },
+  "1440 /hrt/ .eskalation-linie": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(0.34, 0, 0, 1, 0, 0)",
+     "stroke": "rgb(232, 99, 31)",
+     "__box": "126x0 @-14"
+    }
+   ]
+  },
+  "1440 /hrt/ .distanzen-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "1",
+     "stroke-width": "2px",
+     "__box": "339x339 @146"
+    },
+    {
+     "opacity": "1",
+     "stroke-width": "2px",
+     "__box": "273x273 @179"
+    },
+    {
+     "opacity": "1",
+     "stroke-width": "2px",
+     "__box": "207x207 @211"
+    },
+    {
+     "opacity": "1",
+     "stroke-width": "2px",
+     "__box": "142x142 @244"
+    },
+    {
+     "opacity": "1",
+     "stroke-width": "2px",
+     "__box": "79x79 @275"
+    }
+   ]
+  },
+  "1440 /hrt/ .distanzen-anderer": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 200, 0)",
+     "__box": "24x61 @-12"
+    }
+   ]
+  },
+  "1440 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "1200x44 @87"
+    }
+   ]
+  },
+  "1440 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "354x62 @-441"
+    }
+   ]
+  },
+  "1440 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "298x29 @-363"
+    }
+   ]
+  },
+  "1440 / .falter-flug": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 24.6953, -48.2419)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "33x32 @-132"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 74.1452, -108.366)",
+     "opacity": "0.755436",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "37x27 @-177"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 34.702, -94.4667)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "42x33 @-148"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 110.9, -163.53)",
+     "opacity": "0.158345",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "31x29 @-258"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 73.1534, -112.911)",
+     "opacity": "0.539092",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "45x27 @-213"
+    }
+   ]
+  },
+  "1440 / .fluegel": {
+   "anzahl": 10,
+   "werte": [
+    {
+     "transform": "matrix(0.990846, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "38x33 @-75"
+    },
+    {
+     "transform": "matrix(0.990846, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "38x33 @-85"
+    },
+    {
+     "transform": "matrix(0.435504, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "16x22 @-117"
+    },
+    {
+     "transform": "matrix(0.435504, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "16x22 @-115"
+    },
+    {
+     "transform": "matrix(0.669846, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "28x31 @-96"
+    },
+    {
+     "transform": "matrix(0.669846, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "28x31 @-100"
+    }
+   ]
+  },
+  "1440 /raeume/ .haus-leinwand": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "420x525 @125"
+    }
+   ]
+  },
+  "1440 /raeume/ .haus-zeichnung, [data-haus] svg": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "420x525 @-181"
+    }
+   ]
+  }
+ },
+ "firefox": {
+  "390 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-44"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @34"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @112"
+    }
+   ]
+  },
+  "390 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "350x46 @-59",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x46 @19",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x69 @97",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "390 /ferienprogramm/ .jahresband-balken": {
+   "anzahl": 4,
+   "werte": [
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "13x18 @1024"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "13x76 @1195"
+    }
+   ]
+  },
+  "390 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "63x44 @-30"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "22x72 @11"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "63x44 @79"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "63x44 @79"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "22x72 @11"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "63x44 @-30"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "none",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "390x205 @-110"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "-50% -50%",
+     "opacity": "0.8",
+     "transform": "none",
+     "__box": "374x374 @-221"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "none",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "350x599 @-400"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "326x185 @-100"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "148x148 @-108"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "188x188 @-128"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "233x233 @-150"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "286x286 @-177"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "343x343 @-205"
+    }
+   ]
+  },
+  "390 /hrt/ .eskalation-satz": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "350x30 @-23"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "350x30 @24"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "350x60 @70"
+    }
+   ]
+  },
+  "390 /hrt/ .eskalation-gegenueber": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, -150, 0)",
+     "__box": "37x100 @88"
+    }
+   ]
+  },
+  "390 /hrt/ .eskalation-linie": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(0.34, 0, 0, 1, 0, 0)",
+     "stroke": "rgb(232, 99, 31)",
+     "__box": "86x2 @-9"
+    }
+   ]
+  },
+  "390 /hrt/ .distanzen-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "197x197 @-105"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "159x159 @-86"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "121x121 @-67"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "83x83 @-48"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "47x47 @-30"
+    }
+   ]
+  },
+  "390 /hrt/ .distanzen-anderer": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 150, 0)",
+     "__box": "15x37 @91"
+    }
+   ]
+  },
+  "390 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "390x44 @87"
+    }
+   ]
+  },
+  "390 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "190x33 @-409"
+    }
+   ]
+  },
+  "390 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "283x27 @-359"
+    }
+   ]
+  },
+  "390 / .falter-flug": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 14.9313, -28.7141)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "19x22 @-93"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 44.201, -65.5887)",
+     "opacity": "0.755473",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "19x19 @-121"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 21.2063, -56.8714)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "18x25 @-85"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 65.7871, -97.7409)",
+     "opacity": "0.158379",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "17x19 @-154"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 44.527, -68.3808)",
+     "opacity": "0.539144",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "33x19 @-147"
+    }
+   ]
+  },
+  "390 / .fluegel": {
+   "anzahl": 10,
+   "werte": [
+    {
+     "transform": "matrix(0.972624, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "27x20 @-52"
+    },
+    {
+     "transform": "matrix(0.972624, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "25x22 @-63"
+    },
+    {
+     "transform": "matrix(0.422187, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "9x17 @-86"
+    },
+    {
+     "transform": "matrix(0.422187, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "11x16 @-84"
+    },
+    {
+     "transform": "matrix(0.726632, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "23x23 @-50"
+    },
+    {
+     "transform": "matrix(0.726632, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "22x24 @-54"
+    }
+   ]
+  },
+  "390 /raeume/ .haus-leinwand": {
+   "fehlt": true
+  },
+  "390 /raeume/ .haus-zeichnung, [data-haus] svg": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "350x438 @-255"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-50"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "1440 /ferienprogramm/ .jahresband-balken": {
+   "anzahl": 4,
+   "werte": [
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "29x11 @-47"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "123x11 @-47"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    }
+   ]
+  },
+  "1440 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "126x88 @152"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "44x144 @233"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "126x88 @370"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "126x88 @370"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "44x144 @233"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "126x88 @152"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -50%",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "580x328 @-278"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -50%",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "828x828 @-527"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "none",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "544x534 @-377"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "580x328 @-278"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "327x327 @-277"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "415x415 @-321"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "514x514 @-371"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "630x630 @-429"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "757x757 @-492"
+    }
+   ]
+  },
+  "1440 /hrt/ .eskalation-satz": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "1072x51 @-38"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "1072x51 @28"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "1072x51 @95"
+    }
+   ]
+  },
+  "1440 /hrt/ .eskalation-gegenueber": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, -150, 0)",
+     "__box": "55x148 @93"
+    }
+   ]
+  },
+  "1440 /hrt/ .eskalation-linie": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(0.34, 0, 0, 1, 0, 0)",
+     "stroke": "rgb(232, 99, 31)",
+     "__box": "127x3 @-15"
+    }
+   ]
+  },
+  "1440 /hrt/ .distanzen-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "339x339 @145"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "274x274 @178"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "208x208 @211"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "143x143 @244"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "80x80 @275"
+    }
+   ]
+  },
+  "1440 /hrt/ .distanzen-anderer": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 150, 0)",
+     "__box": "26x63 @111"
+    }
+   ]
+  },
+  "1440 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "1200x44 @87"
+    }
+   ]
+  },
+  "1440 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "355x62 @-441"
+    }
+   ]
+  },
+  "1440 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "299x29 @-363"
+    }
+   ]
+  },
+  "1440 / .falter-flug": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 24.6952, -48.2418)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "23x26 @-132"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 74.1451, -108.366)",
+     "opacity": "0.755438",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "23x22 @-175"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 34.702, -94.4666)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "22x29 @-148"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 110.9, -163.53)",
+     "opacity": "0.158347",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "20x23 @-258"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 73.1533, -112.91)",
+     "opacity": "0.539095",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "40x23 @-213"
+    }
+   ]
+  },
+  "1440 / .fluegel": {
+   "anzahl": 10,
+   "werte": [
+    {
+     "transform": "matrix(0.983092, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "33x23 @-70"
+    },
+    {
+     "transform": "matrix(0.983092, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "30x27 @-83"
+    },
+    {
+     "transform": "matrix(0.427358, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "11x21 @-117"
+    },
+    {
+     "transform": "matrix(0.427358, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "13x20 @-114"
+    },
+    {
+     "transform": "matrix(0.697872, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "27x27 @-95"
+    },
+    {
+     "transform": "matrix(0.697872, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "25x28 @-99"
+    }
+   ]
+  },
+  "1440 /raeume/ .haus-leinwand": {
+   "fehlt": true
+  },
+  "1440 /raeume/ .haus-zeichnung, [data-haus] svg": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "420x525 @125"
+    }
+   ]
+  }
+ },
+ "webkit": {
+  "390 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-45"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @34"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @112"
+    }
+   ]
+  },
+  "390 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "350x46 @-60",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x46 @19",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "350x69 @97",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "390 /ferienprogramm/ .jahresband-balken": {
+   "anzahl": 4,
+   "werte": [
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 0, 0, 0)",
+     "opacity": "1",
+     "__box": "13x0 @1024"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 0, 0, 0)",
+     "opacity": "1",
+     "__box": "13x0 @1195"
+    }
+   ]
+  },
+  "390 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @-23"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "8x65 @14"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @83"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @83"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "8x65 @14"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "none",
+     "opacity": "1",
+     "__box": "56x32 @-23"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "none",
+     "opacity": "1",
+     "transform": "none",
+     "__box": "390x205 @-110"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "-50% -39.385536%",
+     "opacity": "0.414019",
+     "transform": "none",
+     "__box": "374x374 @-229"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -16.520437px",
+     "opacity": "0.690242",
+     "transform": "none",
+     "__box": "350x599 @-417"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "326x185 @-100"
+    }
+   ]
+  },
+  "390 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "147x147 @-115"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "187x187 @-135"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "232x232 @-157"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "285x285 @-183"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "342x342 @-212"
+    }
+   ]
+  },
+  "390 /hrt/ .eskalation-satz": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "350x30 @-31"
+    },
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "350x30 @15"
+    },
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "350x60 @61"
+    }
+   ]
+  },
+  "390 /hrt/ .eskalation-gegenueber": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, -150, 0)",
+     "__box": "35x97 @-57"
+    }
+   ]
+  },
+  "390 /hrt/ .eskalation-linie": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(0.34, 0, 0, 1, 0, 0)",
+     "stroke": "rgb(232, 99, 31)",
+     "__box": "85x0 @-8"
+    }
+   ]
+  },
+  "390 /hrt/ .distanzen-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "196x196 @-106"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "158x158 @-87"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "120x120 @-68"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "82x82 @-49"
+    },
+    {
+     "opacity": "0.28",
+     "stroke-width": "1px",
+     "__box": "46x46 @-31"
+    }
+   ]
+  },
+  "390 /hrt/ .distanzen-anderer": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 150, 0)",
+     "__box": "14x36 @-26"
+    }
+   ]
+  },
+  "390 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "390x44 @87"
+    }
+   ]
+  },
+  "390 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "190x33 @-409"
+    }
+   ]
+  },
+  "390 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "283x27 @-359"
+    }
+   ]
+  },
+  "390 / .falter-flug": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 14.867676, -28.591684)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "28x26 @-93"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 44.120163, -65.468628)",
+     "opacity": "0.758907",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "29x22 @-123"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 21.158091, -56.742157)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "37x28 @-84"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 65.703735, -97.616982)",
+     "opacity": "0.161514",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "25x24 @-154"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 44.424732, -68.223694)",
+     "opacity": "0.543951",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "36x22 @-146"
+    }
+   ]
+  },
+  "390 / .fluegel": {
+   "anzahl": 10,
+   "werte": [
+    {
+     "transform": "matrix(0.980799, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "31x27 @-58"
+    },
+    {
+     "transform": "matrix(0.980799, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "31x27 @-66"
+    },
+    {
+     "transform": "matrix(0.42582, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "13x19 @-88"
+    },
+    {
+     "transform": "matrix(0.42582, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "13x19 @-86"
+    },
+    {
+     "transform": "matrix(0.704828, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "24x26 @-53"
+    },
+    {
+     "transform": "matrix(0.704828, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "24x26 @-56"
+    }
+   ]
+  },
+  "390 /raeume/ .haus-leinwand": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "350x438 @-255"
+    }
+   ]
+  },
+  "390 /raeume/ .haus-zeichnung, [data-haus] svg": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "350x438 @19"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-ring": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-51"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-51"
+    },
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "16x16 @-51"
+    }
+   ]
+  },
+  "1440 /ueber-uns/ .chronik-punkt": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "0.3"
+     }
+    },
+    {
+     "opacity": "1",
+     "__box": "341x91 @-88",
+     "__pseudo": {
+      "transform": "none",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "1440 /ferienprogramm/ .jahresband-balken": {
+   "anzahl": 4,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "opacity": "1",
+     "__box": "29x11 @-48"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "opacity": "1",
+     "__box": "123x11 @-48"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    },
+    {
+     "transform": "none",
+     "opacity": "1",
+     "__box": "0x0 @0"
+    }
+   ]
+  },
+  "1440 /hrt/ .kompass-bogen": {
+   "anzahl": 6,
+   "werte": [
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @167"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "16x130 @240"
+    },
+    {
+     "stroke-dashoffset": "0px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @378"
+    },
+    {
+     "stroke-dashoffset": "279.566162px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @378"
+    },
+    {
+     "stroke-dashoffset": "976.572937px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "16x130 @240"
+    },
+    {
+     "stroke-dashoffset": "1000px",
+     "stroke-dasharray": "1000px",
+     "opacity": "1",
+     "__box": "112x65 @167"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -20.024096%",
+     "opacity": "0.167336",
+     "transform": "none",
+     "__box": "580x328 @-198"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-grund": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -28.506025%",
+     "opacity": "0.104418",
+     "transform": "none",
+     "__box": "828x828 @-415"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-hero-text": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "translate": "0px -32.289158px",
+     "opacity": "0.394578",
+     "transform": "none",
+     "__box": "544x534 @-409"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-film": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "clip-path": "inset(0%)",
+     "__box": "580x328 @-182"
+    }
+   ]
+  },
+  "1440 /hrt/ .hrt-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "326x326 @-161"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "414x414 @-205"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "513x513 @-254"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "629x629 @-312"
+    },
+    {
+     "opacity": "0.25",
+     "stroke-dashoffset": "0px",
+     "__box": "756x756 @-376"
+    }
+   ]
+  },
+  "1440 /hrt/ .eskalation-satz": {
+   "anzahl": 3,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "1072x51 @-47"
+    },
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "1072x51 @20"
+    },
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "1072x51 @87"
+    }
+   ]
+  },
+  "1440 /hrt/ .eskalation-gegenueber": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, -150, 0)",
+     "__box": "52x145 @-86"
+    }
+   ]
+  },
+  "1440 /hrt/ .eskalation-linie": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(0.34, 0, 0, 1, 0, 0)",
+     "stroke": "rgb(232, 99, 31)",
+     "__box": "126x0 @-15"
+    }
+   ]
+  },
+  "1440 /hrt/ .distanzen-ring": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "opacity": "1",
+     "stroke-width": "2px",
+     "__box": "339x339 @146"
+    },
+    {
+     "opacity": "1",
+     "stroke-width": "2px",
+     "__box": "273x273 @179"
+    },
+    {
+     "opacity": "1",
+     "stroke-width": "2px",
+     "__box": "207x207 @211"
+    },
+    {
+     "opacity": "1",
+     "stroke-width": "2px",
+     "__box": "142x142 @244"
+    },
+    {
+     "opacity": "1",
+     "stroke-width": "2px",
+     "__box": "79x79 @275"
+    }
+   ]
+  },
+  "1440 /hrt/ .distanzen-anderer": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 173.184189, 0)",
+     "__box": "24x61 @-14"
+    }
+   ]
+  },
+  "1440 /hrt/ .abschnitte-band": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "mask-image": "linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 44px), rgba(0, 0, 0, 0) 100%)",
+     "__box": "1200x44 @87"
+    }
+   ]
+  },
+  "1440 / .hero-home h1": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "filter": "blur(0px)",
+     "__box": "354x62 @-441"
+    }
+   ]
+  },
+  "1440 / .hero-home .claim": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "__box": "298x29 @-363"
+    }
+   ]
+  },
+  "1440 / .falter-flug": {
+   "anzahl": 5,
+   "werte": [
+    {
+     "transform": "matrix(1, 0, 0, 1, 24.664557, -48.181923)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "33x32 @-132"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 74.105598, -108.308174)",
+     "opacity": "0.756437",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "36x27 @-177"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 34.679043, -94.404053)",
+     "opacity": "1",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "43x33 @-148"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 110.858818, -163.469772)",
+     "opacity": "0.159259",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "31x29 @-258"
+    },
+    {
+     "transform": "matrix(1, 0, 0, 1, 73.10434, -112.834953)",
+     "opacity": "0.540494",
+     "animation-name": "falterZug",
+     "animation-play-state": "running",
+     "__box": "45x27 @-213"
+    }
+   ]
+  },
+  "1440 / .fluegel": {
+   "anzahl": 10,
+   "werte": [
+    {
+     "transform": "matrix(0.988108, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "38x33 @-76"
+    },
+    {
+     "transform": "matrix(0.988108, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "38x33 @-86"
+    },
+    {
+     "transform": "matrix(0.431952, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "16x22 @-118"
+    },
+    {
+     "transform": "matrix(0.431952, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "16x22 @-115"
+    },
+    {
+     "transform": "matrix(0.680754, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "28x31 @-97"
+    },
+    {
+     "transform": "matrix(0.680754, 0, 0, 1, 0, 0)",
+     "animation-name": "falterSchlag",
+     "__box": "28x31 @-100"
+    }
+   ]
+  },
+  "1440 /raeume/ .haus-leinwand": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "transform": "none",
+     "__box": "420x525 @125"
+    }
+   ]
+  },
+  "1440 /raeume/ .haus-zeichnung, [data-haus] svg": {
+   "anzahl": 1,
+   "werte": [
+    {
+     "opacity": "1",
+     "__box": "420x525 @125"
+    }
+   ]
+  }
+ }
+}

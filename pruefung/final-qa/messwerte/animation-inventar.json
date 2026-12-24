@@ -1,0 +1,1978 @@
+{
+ "chromium": {
+  "/": {
+   "animationen": [
+    {
+     "name": "kenBurns",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 30000,
+     "fill": "none",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    },
+    {
+     "name": "heroTitel",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 1100,
+     "fill": "both",
+     "ziel": "h1",
+     "eigenschaften": "transform+filter+opacity → transform+filter+opacity",
+     "anzahl": 1,
+     "ziele": [
+      "h1"
+     ]
+    },
+    {
+     "name": "claimZeile",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 400,
+     "fill": "both",
+     "ziel": "p.claim",
+     "eigenschaften": "transform+opacity → transform+opacity",
+     "anzahl": 1,
+     "ziele": [
+      "p.claim"
+     ]
+    },
+    {
+     "name": "chronikLinieHoch",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "li.chronik-punkt",
+     "eigenschaften": "transform → transform",
+     "anzahl": 2,
+     "ziele": [
+      "li.chronik-punkt",
+      "li.chronik-punkt.chronik-punkt--betont"
+     ]
+    },
+    {
+     "name": "chronikRing",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "svg",
+     "eigenschaften": "opacity → opacity → opacity",
+     "anzahl": 3,
+     "ziele": [
+      "svg"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/hrt/": {
+   "animationen": [
+    {
+     "name": "hrtGrundWeg",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": "auto",
+     "fill": "both",
+     "ziel": "div.hrt-hero-grund",
+     "eigenschaften": "translate+opacity → translate+opacity",
+     "anzahl": 1,
+     "ziele": [
+      "div.hrt-hero-grund"
+     ]
+    },
+    {
+     "name": "hrtRingZeichnen",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 1100,
+     "fill": "both",
+     "ziel": "circle",
+     "eigenschaften": "strokeDashoffset+opacity → strokeDashoffset+opacity",
+     "anzahl": 5,
+     "ziele": [
+      "circle"
+     ]
+    },
+    {
+     "name": "hrtFilmWeg",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": "auto",
+     "fill": "both",
+     "ziel": "div.hrt-hero-film",
+     "eigenschaften": "translate+opacity → translate+opacity",
+     "anzahl": 1,
+     "ziele": [
+      "div.hrt-hero-film"
+     ]
+    },
+    {
+     "name": "hrtFilmAuf",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 1000,
+     "fill": "both",
+     "ziel": "video.hrt-film",
+     "eigenschaften": "clipPath+opacity → clipPath+opacity",
+     "anzahl": 1,
+     "ziele": [
+      "video.hrt-film"
+     ]
+    },
+    {
+     "name": "hrtTextWeg",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": "auto",
+     "fill": "both",
+     "ziel": "div.hrt-hero-text",
+     "eigenschaften": "translate+opacity → translate+opacity",
+     "anzahl": 1,
+     "ziele": [
+      "div.hrt-hero-text"
+     ]
+    },
+    {
+     "name": "bandRand",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ScrollTimeline",
+     "status": "running",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "ul.abschnitte-band",
+     "eigenschaften": "maskImage → maskImage",
+     "anzahl": 1,
+     "ziele": [
+      "ul.abschnitte-band"
+     ]
+    },
+    {
+     "name": "eskalationSatz",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "li.eskalation-satz",
+     "eigenschaften": "transform+opacity → transform+opacity",
+     "anzahl": 3,
+     "ziele": [
+      "li.eskalation-satz"
+     ]
+    },
+    {
+     "name": "eskalationLinie",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "line",
+     "eigenschaften": "transform+stroke → transform+stroke",
+     "anzahl": 1,
+     "ziele": [
+      "line"
+     ]
+    },
+    {
+     "name": "eskalationNaeher",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "g",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "g"
+     ]
+    },
+    {
+     "name": "kompassFuellen",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "path",
+     "eigenschaften": "strokeDashoffset → strokeDashoffset",
+     "anzahl": 6,
+     "ziele": [
+      "path"
+     ]
+    },
+    {
+     "name": "distanzRing",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "circle",
+     "eigenschaften": "opacity+strokeWidth → opacity+strokeWidth",
+     "anzahl": 5,
+     "ziele": [
+      "circle"
+     ]
+    },
+    {
+     "name": "distanzWeg",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "g",
+     "eigenschaften": "transform → transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "g"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/raeume/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/ferienprogramm/": {
+   "animationen": [
+    {
+     "name": "bandAuf",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "rect",
+     "eigenschaften": "transform → transform",
+     "anzahl": 2,
+     "ziele": [
+      "rect"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/defence/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/ueber-uns/": {
+   "animationen": [
+    {
+     "name": "chronikLinieHoch",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "li.chronik-punkt",
+     "eigenschaften": "transform → transform",
+     "anzahl": 2,
+     "ziele": [
+      "li.chronik-punkt",
+      "li.chronik-punkt.chronik-punkt--betont"
+     ]
+    },
+    {
+     "name": "chronikRing",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "svg",
+     "eigenschaften": "opacity → opacity → opacity",
+     "anzahl": 3,
+     "ziele": [
+      "svg"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/shop/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/kontakt/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/coaching/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/nextlevel/": {
+   "animationen": [
+    {
+     "name": "photoLoop",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 32000,
+     "fill": "none",
+     "ziel": "img",
+     "eigenschaften": "transform+opacity → opacity → opacity → transform+opacity",
+     "anzahl": 4,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/selfness/": {
+   "animationen": [
+    {
+     "name": "photoLoop",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 16000,
+     "fill": "none",
+     "ziel": "img",
+     "eigenschaften": "transform+opacity → opacity → opacity → transform+opacity",
+     "anzahl": 2,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/gewaltpraevention/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/sozialkompetenz/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/teamberatung/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/deeskalation-amt/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/kindertanz-yoga/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/aktuelle-kurse/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    },
+    {
+     "name": "falterZug",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 17000,
+     "fill": "none",
+     "ziel": "g",
+     "eigenschaften": "transform+opacity → transform+opacity → transform+opacity → transform+opacity → transform+opacity",
+     "anzahl": 5,
+     "ziele": [
+      "g"
+     ]
+    },
+    {
+     "name": "falterPendel",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 4300,
+     "fill": "none",
+     "ziel": "g",
+     "eigenschaften": "transform → transform",
+     "anzahl": 5,
+     "ziele": [
+      "g"
+     ]
+    },
+    {
+     "name": "falterSchlag",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 520,
+     "fill": "none",
+     "ziel": "path",
+     "eigenschaften": "transform → transform",
+     "anzahl": 10,
+     "ziele": [
+      "path"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/wh2-selfness-b2b/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/impressum/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/datenschutz/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  }
+ },
+ "firefox": {
+  "/": {
+   "animationen": [
+    {
+     "name": "kenBurns",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 30000,
+     "fill": "none",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    },
+    {
+     "name": "heroTitel",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 1100,
+     "fill": "both",
+     "ziel": "h1",
+     "eigenschaften": "transform+filter+opacity → transform+filter+opacity",
+     "anzahl": 1,
+     "ziele": [
+      "h1"
+     ]
+    },
+    {
+     "name": "claimZeile",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 400,
+     "fill": "both",
+     "ziel": "p.claim",
+     "eigenschaften": "transform+opacity → transform+opacity",
+     "anzahl": 1,
+     "ziele": [
+      "p.claim"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/hrt/": {
+   "animationen": [
+    {
+     "name": "hrtRingZeichnen",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 1100,
+     "fill": "both",
+     "ziel": "circle",
+     "eigenschaften": "opacity+strokeDashoffset → strokeDashoffset+opacity",
+     "anzahl": 5,
+     "ziele": [
+      "circle"
+     ]
+    },
+    {
+     "name": "hrtFilmAuf",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 1000,
+     "fill": "both",
+     "ziel": "video.hrt-film",
+     "eigenschaften": "opacity+clipPath → opacity+clipPath",
+     "anzahl": 1,
+     "ziele": [
+      "video.hrt-film"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/raeume/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/ferienprogramm/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/defence/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/ueber-uns/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/shop/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/kontakt/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/coaching/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/nextlevel/": {
+   "animationen": [
+    {
+     "name": "photoLoop",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 32000,
+     "fill": "none",
+     "ziel": "img",
+     "eigenschaften": "transform+opacity → opacity → opacity → transform+opacity",
+     "anzahl": 4,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/selfness/": {
+   "animationen": [
+    {
+     "name": "photoLoop",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 16000,
+     "fill": "none",
+     "ziel": "img",
+     "eigenschaften": "transform+opacity → opacity → opacity → transform+opacity",
+     "anzahl": 2,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/gewaltpraevention/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/sozialkompetenz/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/teamberatung/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/deeskalation-amt/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/kindertanz-yoga/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/aktuelle-kurse/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    },
+    {
+     "name": "falterZug",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 17000,
+     "fill": "none",
+     "ziel": "g",
+     "eigenschaften": "transform+opacity → opacity+transform → opacity+transform → transform+opacity → transform+opacity",
+     "anzahl": 5,
+     "ziele": [
+      "g"
+     ]
+    },
+    {
+     "name": "falterPendel",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 4300,
+     "fill": "none",
+     "ziel": "g",
+     "eigenschaften": "transform → transform",
+     "anzahl": 5,
+     "ziele": [
+      "g"
+     ]
+    },
+    {
+     "name": "falterSchlag",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 520,
+     "fill": "none",
+     "ziel": "path",
+     "eigenschaften": "transform → transform",
+     "anzahl": 10,
+     "ziele": [
+      "path"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/wh2-selfness-b2b/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/impressum/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/datenschutz/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": false,
+    "scrollSelfInline": false,
+    "timelineScope": false,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  }
+ },
+ "webkit": {
+  "/": {
+   "animationen": [
+    {
+     "name": "kenBurns",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 30000,
+     "fill": "none",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    },
+    {
+     "name": "heroTitel",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 1100,
+     "fill": "both",
+     "ziel": "h1",
+     "eigenschaften": "filter+opacity+transform → filter+opacity+transform",
+     "anzahl": 1,
+     "ziele": [
+      "h1"
+     ]
+    },
+    {
+     "name": "claimZeile",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 400,
+     "fill": "both",
+     "ziel": "p.claim",
+     "eigenschaften": "opacity+transform → opacity+transform",
+     "anzahl": 1,
+     "ziele": [
+      "p.claim"
+     ]
+    },
+    {
+     "name": "chronikLinieHoch",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "li.chronik-punkt",
+     "eigenschaften": "transform → transform",
+     "anzahl": 3,
+     "ziele": [
+      "li.chronik-punkt",
+      "li.chronik-punkt.chronik-punkt--betont"
+     ]
+    },
+    {
+     "name": "chronikRing",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "svg",
+     "eigenschaften": "opacity → opacity → opacity",
+     "anzahl": 3,
+     "ziele": [
+      "svg"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/hrt/": {
+   "animationen": [
+    {
+     "name": "hrtGrundWeg",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": "auto",
+     "fill": "both",
+     "ziel": "div.hrt-hero-grund",
+     "eigenschaften": "opacity+translate → opacity+translate",
+     "anzahl": 1,
+     "ziele": [
+      "div.hrt-hero-grund"
+     ]
+    },
+    {
+     "name": "hrtRingZeichnen",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 1100,
+     "fill": "both",
+     "ziel": "circle",
+     "eigenschaften": "strokeDashoffset+opacity → strokeDashoffset+opacity",
+     "anzahl": 5,
+     "ziele": [
+      "circle"
+     ]
+    },
+    {
+     "name": "hrtFilmWeg",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": "auto",
+     "fill": "both",
+     "ziel": "div.hrt-hero-film",
+     "eigenschaften": "opacity+translate → opacity+translate",
+     "anzahl": 1,
+     "ziele": [
+      "div.hrt-hero-film"
+     ]
+    },
+    {
+     "name": "hrtFilmAuf",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 1000,
+     "fill": "both",
+     "ziel": "video.hrt-film",
+     "eigenschaften": "clipPath+opacity → clipPath+opacity",
+     "anzahl": 1,
+     "ziele": [
+      "video.hrt-film"
+     ]
+    },
+    {
+     "name": "hrtTextWeg",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": "auto",
+     "fill": "both",
+     "ziel": "div.hrt-hero-text",
+     "eigenschaften": "opacity+translate → opacity+translate",
+     "anzahl": 1,
+     "ziele": [
+      "div.hrt-hero-text"
+     ]
+    },
+    {
+     "name": "bandRand",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ScrollTimeline",
+     "status": "running",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "ul.abschnitte-band",
+     "eigenschaften": "maskImage → maskImage",
+     "anzahl": 1,
+     "ziele": [
+      "ul.abschnitte-band"
+     ]
+    },
+    {
+     "name": "eskalationSatz",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "li.eskalation-satz",
+     "eigenschaften": "opacity+transform → opacity+transform",
+     "anzahl": 3,
+     "ziele": [
+      "li.eskalation-satz"
+     ]
+    },
+    {
+     "name": "eskalationLinie",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "line",
+     "eigenschaften": "transform+stroke → transform+stroke",
+     "anzahl": 1,
+     "ziele": [
+      "line"
+     ]
+    },
+    {
+     "name": "eskalationNaeher",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "g",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "g"
+     ]
+    },
+    {
+     "name": "kompassFuellen",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "path",
+     "eigenschaften": "strokeDashoffset → strokeDashoffset",
+     "anzahl": 6,
+     "ziele": [
+      "path"
+     ]
+    },
+    {
+     "name": "distanzRing",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "circle",
+     "eigenschaften": "strokeWidth+opacity → strokeWidth+opacity",
+     "anzahl": 5,
+     "ziele": [
+      "circle"
+     ]
+    },
+    {
+     "name": "distanzWeg",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "g",
+     "eigenschaften": "transform → transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "g"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/raeume/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/ferienprogramm/": {
+   "animationen": [
+    {
+     "name": "bandAuf",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "rect",
+     "eigenschaften": "transform → transform",
+     "anzahl": 2,
+     "ziele": [
+      "rect"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/defence/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/ueber-uns/": {
+   "animationen": [
+    {
+     "name": "chronikLinieHoch",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "li.chronik-punkt",
+     "eigenschaften": "transform → transform",
+     "anzahl": 3,
+     "ziele": [
+      "li.chronik-punkt",
+      "li.chronik-punkt.chronik-punkt--betont"
+     ]
+    },
+    {
+     "name": "chronikRing",
+     "typ": "CSSAnimation",
+     "zeitleiste": "ViewTimeline",
+     "status": "finished",
+     "dauer": 1,
+     "fill": "both",
+     "ziel": "svg",
+     "eigenschaften": "opacity → opacity → opacity",
+     "anzahl": 3,
+     "ziele": [
+      "svg"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/shop/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/kontakt/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/coaching/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/nextlevel/": {
+   "animationen": [
+    {
+     "name": "photoLoop",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 32000,
+     "fill": "none",
+     "ziel": "img",
+     "eigenschaften": "opacity+transform → opacity → opacity → opacity+transform",
+     "anzahl": 4,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/selfness/": {
+   "animationen": [
+    {
+     "name": "photoLoop",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 16000,
+     "fill": "none",
+     "ziel": "img",
+     "eigenschaften": "opacity+transform → opacity → opacity → opacity+transform",
+     "anzahl": 2,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/gewaltpraevention/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/sozialkompetenz/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/teamberatung/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/deeskalation-amt/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/kindertanz-yoga/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/aktuelle-kurse/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "finished",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    },
+    {
+     "name": "falterZug",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 17000,
+     "fill": "none",
+     "ziel": "g",
+     "eigenschaften": "opacity+transform → opacity+transform → opacity+transform → opacity+transform → opacity+transform",
+     "anzahl": 5,
+     "ziele": [
+      "g"
+     ]
+    },
+    {
+     "name": "falterPendel",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 4300,
+     "fill": "none",
+     "ziel": "g",
+     "eigenschaften": "transform → transform",
+     "anzahl": 5,
+     "ziele": [
+      "g"
+     ]
+    },
+    {
+     "name": "falterSchlag",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 520,
+     "fill": "none",
+     "ziel": "path",
+     "eigenschaften": "transform → transform",
+     "anzahl": 10,
+     "ziele": [
+      "path"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/wh2-selfness-b2b/": {
+   "animationen": [
+    {
+     "name": "heranfahren",
+     "typ": "CSSAnimation",
+     "zeitleiste": "DocumentTimeline",
+     "status": "running",
+     "dauer": 3000,
+     "fill": "both",
+     "ziel": "img",
+     "eigenschaften": "transform → transform",
+     "anzahl": 1,
+     "ziele": [
+      "img"
+     ]
+    }
+   ],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/impressum/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  },
+  "/datenschutz/": {
+   "animationen": [],
+   "unterstuetzung": {
+    "viewTimeline": true,
+    "scrollSelfInline": true,
+    "timelineScope": true,
+    "viewTransition": true,
+    "bewegt": true
+   },
+   "fehler": []
+  }
+ }
+}
