@@ -1,0 +1,366 @@
+{
+  "laeufe": [
+    {
+      "n": "desktop 1440, 1x",
+      "w": 1440,
+      "h": 900,
+      "dpr": 1,
+      "cpu": 1,
+      "fcp": 384,
+      "lcp": 384,
+      "cls": 0,
+      "domInteractive": 426.6,
+      "loadEnd": 448.6,
+      "dateien": [
+        {
+          "d": "haus.BgUsLueW.js",
+          "start": 458.9,
+          "ende": 474.7
+        },
+        {
+          "d": "three.module.DL7lddbi.js",
+          "start": 490,
+          "ende": 640.7
+        },
+        {
+          "d": "gsap.BB-jB0zI.js",
+          "start": 731.9,
+          "ende": 750.9
+        },
+        {
+          "d": "ScrollTrigger.CJwmeukk.js",
+          "start": 769.5,
+          "ende": 828.9
+        }
+      ],
+      "ersteRenders": [
+        [
+          917.5,
+          80.2
+        ],
+        [
+          1606.8,
+          1.4
+        ],
+        [
+          2139.5,
+          1.7
+        ],
+        [
+          2163.3,
+          1.1
+        ],
+        [
+          2196.5,
+          16.7
+        ],
+        [
+          2250.8,
+          1.6
+        ]
+      ],
+      "rendersGesamt": 14,
+      "langeAufgaben": [
+        [
+          278.3,
+          61
+        ],
+        [
+          833.9,
+          73
+        ],
+        [
+          907.5,
+          93
+        ],
+        [
+          1379.5,
+          215
+        ]
+      ],
+      "langeAufgabenGesamtMs": 442,
+      "langsteAufgabeMs": 215,
+      "glKontexte": 2,
+      "getContext": [
+        {
+          "type": "webgl2",
+          "ok": true,
+          "t": 439
+        },
+        {
+          "type": "webgl2",
+          "ok": true,
+          "t": 857.1000000000931
+        },
+        {
+          "type": "webgl2",
+          "ok": true,
+          "t": 3380.3000000000466
+        }
+      ],
+      "shaderKompilierungen": 4,
+      "programme": 2,
+      "parallelErweiterung": false
+    },
+    {
+      "n": "handy 390, 4x CPU",
+      "w": 390,
+      "h": 844,
+      "dpr": 3,
+      "cpu": 4,
+      "fcp": 572,
+      "lcp": 572,
+      "cls": 0,
+      "domInteractive": 747.2,
+      "loadEnd": 849.9,
+      "dateien": [
+        {
+          "d": "haus.BgUsLueW.js",
+          "start": 929.7,
+          "ende": 938
+        },
+        {
+          "d": "three.module.DL7lddbi.js",
+          "start": 951.2,
+          "ende": 997.3
+        },
+        {
+          "d": "gsap.BB-jB0zI.js",
+          "start": 1072,
+          "ende": 1093.2
+        },
+        {
+          "d": "ScrollTrigger.CJwmeukk.js",
+          "start": 1130.4,
+          "ende": 1141.8
+        }
+      ],
+      "ersteRenders": [
+        [
+          1306.1,
+          135.9
+        ],
+        [
+          1778.6,
+          3
+        ],
+        [
+          2664.6,
+          23.4
+        ],
+        [
+          2740.6,
+          36.1
+        ],
+        [
+          2826,
+          54.9
+        ],
+        [
+          2941.5,
+          36.4
+        ]
+      ],
+      "rendersGesamt": 7,
+      "langeAufgaben": [
+        [
+          464.5,
+          100
+        ],
+        [
+          567.5,
+          69
+        ],
+        [
+          637.9,
+          89
+        ],
+        [
+          1017.1,
+          55
+        ],
+        [
+          1154.5,
+          141
+        ],
+        [
+          1296,
+          315
+        ],
+        [
+          2650,
+          75
+        ],
+        [
+          2739.5,
+          75
+        ],
+        [
+          2825,
+          112
+        ],
+        [
+          2941.2,
+          101
+        ]
+      ],
+      "langeAufgabenGesamtMs": 1132,
+      "langsteAufgabeMs": 315,
+      "glKontexte": 2,
+      "getContext": [
+        {
+          "type": "webgl2",
+          "ok": true,
+          "t": 785.5999999998603
+        },
+        {
+          "type": "webgl2",
+          "ok": true,
+          "t": 1198.8999999999069
+        },
+        {
+          "type": "webgl2",
+          "ok": true,
+          "t": 3983.399999999907
+        }
+      ],
+      "shaderKompilierungen": 4,
+      "programme": 2,
+      "parallelErweiterung": false
+    },
+    {
+      "n": "handy 390, 6x CPU",
+      "w": 390,
+      "h": 844,
+      "dpr": 3,
+      "cpu": 6,
+      "fcp": 536,
+      "lcp": 536,
+      "cls": 0,
+      "domInteractive": 528.6,
+      "loadEnd": 724.8,
+      "dateien": [
+        {
+          "d": "haus.BgUsLueW.js",
+          "start": 747.1,
+          "ende": 760.4
+        },
+        {
+          "d": "three.module.DL7lddbi.js",
+          "start": 887.1,
+          "ende": 984.9
+        },
+        {
+          "d": "gsap.BB-jB0zI.js",
+          "start": 1056.9,
+          "ende": 1077.3
+        },
+        {
+          "d": "ScrollTrigger.CJwmeukk.js",
+          "start": 1144,
+          "ende": 1157.4
+        }
+      ],
+      "ersteRenders": [
+        [
+          1371.5,
+          210.9
+        ],
+        [
+          2151.8,
+          6.5
+        ],
+        [
+          2940.3,
+          49.1
+        ],
+        [
+          3064.1,
+          16.3
+        ],
+        [
+          3133.8,
+          31
+        ],
+        [
+          3217.2,
+          10
+        ]
+      ],
+      "rendersGesamt": 9,
+      "langeAufgaben": [
+        [
+          305.6,
+          216
+        ],
+        [
+          528.6,
+          56
+        ],
+        [
+          600.3,
+          50
+        ],
+        [
+          650.9,
+          55
+        ],
+        [
+          1164.8,
+          193
+        ],
+        [
+          1358.3,
+          534
+        ],
+        [
+          2930.1,
+          108
+        ],
+        [
+          3064.1,
+          51
+        ],
+        [
+          3132.3,
+          62
+        ],
+        [
+          3259.4,
+          62
+        ],
+        [
+          3326.9,
+          69
+        ],
+        [
+          3399.4,
+          85
+        ]
+      ],
+      "langeAufgabenGesamtMs": 1541,
+      "langsteAufgabeMs": 534,
+      "glKontexte": 2,
+      "getContext": [
+        {
+          "type": "webgl2",
+          "ok": true,
+          "t": 584.1999999999534
+        },
+        {
+          "type": "webgl2",
+          "ok": true,
+          "t": 1212.1999999999534
+        },
+        {
+          "type": "webgl2",
+          "ok": true,
+          "t": 4333.899999999907
+        }
+      ],
+      "shaderKompilierungen": 4,
+      "programme": 2,
+      "parallelErweiterung": false
+    }
+  ]
+}

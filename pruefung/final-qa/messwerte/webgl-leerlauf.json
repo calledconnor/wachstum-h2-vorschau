@@ -1,0 +1,45 @@
+{
+  "hinweis": "5 s ohne jede Eingabe. rAF-Aufrufe und CPU-Zeit je Sekunde.",
+  "ergebnis": {
+    "raeume-szene-im-bild": {
+      "seite": "/raeume/",
+      "fensterS": 5,
+      "rafProSekunde": 64,
+      "rendersProSekunde": 0,
+      "drawCallsProSekunde": 0,
+      "skriptzeitProSekundeMs": 2.7,
+      "layoutzeitProSekundeMs": 0,
+      "aufgabenzeitProSekundeMs": 17.7
+    },
+    "raeume-szene-weit-weg": {
+      "seite": "/raeume/",
+      "fensterS": 5,
+      "rafProSekunde": 64.2,
+      "rendersProSekunde": 0,
+      "drawCallsProSekunde": 0,
+      "skriptzeitProSekundeMs": 3.6,
+      "layoutzeitProSekundeMs": 0,
+      "aufgabenzeitProSekundeMs": 18
+    },
+    "kontakt-ohne-gsap": {
+      "seite": "/kontakt/",
+      "fensterS": 5,
+      "rafProSekunde": 0,
+      "rendersProSekunde": 0,
+      "drawCallsProSekunde": 0,
+      "skriptzeitProSekundeMs": 0,
+      "layoutzeitProSekundeMs": 0,
+      "aufgabenzeitProSekundeMs": 0.7
+    },
+    "hrt-mit-css-animationen": {
+      "seite": "/hrt/",
+      "fensterS": 5,
+      "rafProSekunde": 0,
+      "rendersProSekunde": 0,
+      "drawCallsProSekunde": 0,
+      "skriptzeitProSekundeMs": 0,
+      "layoutzeitProSekundeMs": 0,
+      "aufgabenzeitProSekundeMs": 3.1
+    }
+  }
+}
