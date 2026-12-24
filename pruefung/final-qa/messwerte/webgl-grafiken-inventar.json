@@ -1,0 +1,391 @@
+[
+  {
+    "seite": "/hrt/",
+    "sel": ".kompass-svg",
+    "name": "HrtKompass",
+    "gefunden": true,
+    "svgs": 1,
+    "bytes": 1824,
+    "path": 17,
+    "line": 0,
+    "rect": 1,
+    "circle": 2,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 0,
+    "g": 2,
+    "use": 0,
+    "knotenGesamt": 22,
+    "groesse": {
+      "w": 360,
+      "h": 360
+    },
+    "titel": [],
+    "rolle": [
+      null
+    ],
+    "ariaHidden": [
+      "true"
+    ],
+    "animationen": [
+      "kompassFuellen @--kompass-0",
+      "kompassFuellen @--kompass-1",
+      "kompassFuellen @--kompass-2",
+      "kompassFuellen @--kompass-3",
+      "kompassFuellen @--kompass-4",
+      "kompassFuellen @--kompass-5"
+    ]
+  },
+  {
+    "seite": "/hrt/",
+    "sel": ".distanzen-svg",
+    "name": "Distanzringe",
+    "gefunden": true,
+    "svgs": 1,
+    "bytes": 966,
+    "path": 2,
+    "line": 0,
+    "rect": 0,
+    "circle": 7,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 0,
+    "g": 2,
+    "use": 0,
+    "knotenGesamt": 11,
+    "groesse": {
+      "w": 380,
+      "h": 380
+    },
+    "titel": [],
+    "rolle": [
+      null
+    ],
+    "ariaHidden": [
+      "true"
+    ],
+    "animationen": [
+      "distanzRing @--distanz-0",
+      "distanzRing @--distanz-1",
+      "distanzRing @--distanz-2",
+      "distanzRing @--distanz-3",
+      "distanzRing @--distanz-4",
+      "distanzWeg @view()"
+    ]
+  },
+  {
+    "seite": "/hrt/",
+    "sel": ".zeitbalken",
+    "name": "Zeitbalken",
+    "gefunden": true,
+    "svgs": 0,
+    "bytes": 0,
+    "path": 0,
+    "line": 0,
+    "rect": 0,
+    "circle": 0,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 0,
+    "g": 0,
+    "use": 0,
+    "knotenGesamt": 0,
+    "groesse": {
+      "w": 507,
+      "h": 219
+    },
+    "titel": [],
+    "rolle": [],
+    "ariaHidden": [],
+    "animationen": []
+  },
+  {
+    "seite": "/hrt/",
+    "sel": ".abschnitte-band",
+    "name": "Abschnittsnavigation",
+    "gefunden": true,
+    "svgs": 0,
+    "bytes": 0,
+    "path": 0,
+    "line": 0,
+    "rect": 0,
+    "circle": 0,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 0,
+    "g": 0,
+    "use": 0,
+    "knotenGesamt": 0,
+    "groesse": {
+      "w": 1200,
+      "h": 44
+    },
+    "titel": [],
+    "rolle": [],
+    "ariaHidden": [],
+    "animationen": [
+      "bandRand @scroll(self inline)",
+      "transition:color, border-color"
+    ]
+  },
+  {
+    "seite": "/hrt/",
+    "sel": ".eskalation-bild",
+    "name": "Eskalation",
+    "gefunden": true,
+    "svgs": 1,
+    "bytes": 637,
+    "path": 2,
+    "line": 1,
+    "rect": 0,
+    "circle": 2,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 0,
+    "g": 2,
+    "use": 0,
+    "knotenGesamt": 7,
+    "groesse": {
+      "w": 520,
+      "h": 195
+    },
+    "titel": [],
+    "rolle": [
+      null
+    ],
+    "ariaHidden": [
+      null
+    ],
+    "animationen": [
+      "eskalationLinie @view()",
+      "eskalationNaeher @view()"
+    ]
+  },
+  {
+    "seite": "/",
+    "sel": ".index-zeile, .index",
+    "name": "Index",
+    "gefunden": true,
+    "svgs": 3,
+    "bytes": 747,
+    "path": 3,
+    "line": 0,
+    "rect": 0,
+    "circle": 0,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 0,
+    "g": 0,
+    "use": 0,
+    "knotenGesamt": 3,
+    "groesse": {
+      "w": 1072,
+      "h": 405
+    },
+    "titel": [],
+    "rolle": [
+      null,
+      null,
+      null
+    ],
+    "ariaHidden": [
+      "true",
+      "true",
+      "true"
+    ],
+    "animationen": [
+      "transition:background-color",
+      "transition:transform, color"
+    ]
+  },
+  {
+    "seite": "/",
+    "sel": ".bereiche-zeile, .bereiche",
+    "name": "Bereiche",
+    "gefunden": true,
+    "svgs": 4,
+    "bytes": 1008,
+    "path": 4,
+    "line": 0,
+    "rect": 0,
+    "circle": 0,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 0,
+    "g": 0,
+    "use": 0,
+    "knotenGesamt": 4,
+    "groesse": {
+      "w": 1072,
+      "h": 822
+    },
+    "titel": [],
+    "rolle": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "ariaHidden": [
+      "true",
+      "true",
+      "true",
+      "true"
+    ],
+    "animationen": [
+      "transition:transform, color"
+    ]
+  },
+  {
+    "seite": "/",
+    "sel": ".chronik",
+    "name": "Chronik",
+    "gefunden": true,
+    "svgs": 3,
+    "bytes": 549,
+    "path": 0,
+    "line": 0,
+    "rect": 0,
+    "circle": 3,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 0,
+    "g": 0,
+    "use": 0,
+    "knotenGesamt": 3,
+    "groesse": {
+      "w": 1072,
+      "h": 123
+    },
+    "titel": [],
+    "rolle": [
+      null,
+      null,
+      null
+    ],
+    "ariaHidden": [
+      "true",
+      "true",
+      "true"
+    ],
+    "animationen": [
+      "chronikRing @view()"
+    ]
+  },
+  {
+    "seite": "/ferienprogramm/",
+    "sel": ".jahresband-svg--quer",
+    "name": "Jahresband (quer)",
+    "gefunden": true,
+    "svgs": 1,
+    "bytes": 2429,
+    "path": 0,
+    "line": 14,
+    "rect": 2,
+    "circle": 0,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 15,
+    "g": 14,
+    "use": 0,
+    "knotenGesamt": 45,
+    "groesse": {
+      "w": 1072,
+      "h": 86
+    },
+    "titel": [],
+    "rolle": [
+      null
+    ],
+    "ariaHidden": [
+      "true"
+    ],
+    "animationen": [
+      "bandAuf @view()"
+    ]
+  },
+  {
+    "seite": "/raeume/",
+    "sel": ".kennzeile",
+    "name": "Kennzeile",
+    "gefunden": true,
+    "svgs": 0,
+    "bytes": 0,
+    "path": 0,
+    "line": 0,
+    "rect": 0,
+    "circle": 0,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 0,
+    "g": 0,
+    "use": 0,
+    "knotenGesamt": 0,
+    "groesse": {
+      "w": 1072,
+      "h": 53
+    },
+    "titel": [],
+    "rolle": [],
+    "ariaHidden": [],
+    "animationen": []
+  },
+  {
+    "seite": "/raeume/",
+    "sel": ".preisleiste",
+    "name": "Preisleiste",
+    "gefunden": true,
+    "svgs": 0,
+    "bytes": 0,
+    "path": 0,
+    "line": 0,
+    "rect": 0,
+    "circle": 0,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 0,
+    "g": 0,
+    "use": 0,
+    "knotenGesamt": 0,
+    "groesse": {
+      "w": 1072,
+      "h": 60
+    },
+    "titel": [],
+    "rolle": [],
+    "ariaHidden": [],
+    "animationen": []
+  },
+  {
+    "seite": "/raeume/",
+    "sel": ".hausschnitt-svg",
+    "name": "HausSchnitt (SVG)",
+    "gefunden": true,
+    "svgs": 1,
+    "bytes": 4351,
+    "path": 30,
+    "line": 0,
+    "rect": 0,
+    "circle": 0,
+    "polygon": 0,
+    "polyline": 0,
+    "text": 3,
+    "g": 10,
+    "use": 0,
+    "knotenGesamt": 45,
+    "groesse": {
+      "w": 420,
+      "h": 300
+    },
+    "titel": [
+      "Das Haus in der Fehmarnstraße 16, auseinandergezogen"
+    ],
+    "rolle": [
+      "img"
+    ],
+    "ariaHidden": [
+      null
+    ],
+    "animationen": []
+  }
+]

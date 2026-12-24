@@ -1,0 +1,47 @@
+---
+/**
+ * Kennzeile — eine Zeile Kennzahlen, kein Kastenraster.
+ *
+ * Masterprompt Runde 16, C2. Ersetzt das Vier-Kasten-Raster, das auf
+ * Startseite, Raeume, Ferienprogramm und Shop gleich aussah: vier
+ * umrandete Kaesten mit grosser Zahl oben und Text darunter. Genau das
+ * ist Verbot 3.1.
+ *
+ * Jetzt: eine Zeile, Werte durch senkrechte Haarlinien getrennt, kein
+ * Rahmen aussen. Am Handy wird daraus eine Liste mit Haarlinie oben.
+ *
+ * Keine Bewegung. Eine Kennzahl, die sich einblendet, ist eine
+ * Kennzahl, die man zweimal liest.
+ *
+ * Die Werte stehen in src/data/fakten.json unter "kennzeilen".
+ */
+export interface Kennwert {
+  /** Die Angabe selbst: „66 m²“, „ab 4 Jahren“, „ca. 10 Werktage“. */
+  wert: string;
+  /** Was sie bedeutet, kurz: „großer Kursraum“. */
+  text: string;
+}
+
+interface Props {
+  werte: Kennwert[];
+  /** Beschriftung fuer Vorlesegeraete. */
+  beschriftung?: string;
+  klasse?: string;
+}
+
+const { werte, beschriftung = 'Die Akademie in Zahlen', klasse = '' } = Astro.props;
+---
+
+{/* Die Huelle traegt die Container-Abfrage: ein Element kann sich
+    nicht nach seiner eigenen Breite richten, nur seine Kinder koennen
+    das. */}
+<div class={['kennzeile-feld', klasse].filter(Boolean).join(' ')} role="group" aria-label={beschriftung}>
+  <dl class="kennzeile">
+    {werte.map((w) => (
+      <div class="kennzeile-paar">
+        <dt>{w.wert}</dt>
+        <dd>{w.text}</dd>
+      </div>
+    ))}
+  </dl>
+</div>

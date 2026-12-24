@@ -1,0 +1,84 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import { Daten, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+
+const strukturdaten: Daten[] = [
+  brotkrumen([["Vertrag widerrufen", "/vertrag-widerrufen/"]]),
+];
+
+---
+<Grundlayout
+  titel={"Vertrag widerrufen · Wachstum²"}
+  beschreibung={"Vertrag bei Wachstum² widerrufen: Formular, Fristen und alle Angaben, die wir für die Rückabwicklung Ihrer Bestellung benötigen."}
+  canonical={"https://wachstum-hoch-zwei.de/vertrag-widerrufen/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}, {"src": "/js/formular.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+<SeitenKopf
+  dach={"Rechtliches"}
+  titel={"Vertrag widerrufen"}
+  pfad={[["Vertrag widerrufen", "/vertrag-widerrufen/"]]}
+/>
+  <section>
+    <div class="wrap">
+      <div class="legal-doc">
+<!-- Abschlusspruefung, R1-004.
+     Hier stand das rohe Formular des WordPress-Plugins German Market:
+     <form method="post"> ohne action, dazu ein WordPress-Nonce
+     ("7a78242f56"), ein _wp_http_referer, ein festgeschriebener
+     Zeitstempel (1796046615) und ein sichtbares Pseudo-Pflichtfeld
+     "Page URI *erforderlich". Auf einer statischen Seite schickt das
+     nichts ab: der Besucher fuellt aus, klickt "Widerruf bestaetigen" -
+     und nichts geschieht. Das ist ein gesetzlich vorgesehener
+     Widerrufsweg, der still versagt.
+
+     Jetzt derselbe Mechanismus wie bei den drei anderen Formularen der
+     Seite: der Knopf bereitet eine Mail vor, das Formular bleibt mit
+     allen Eingaben stehen, und der Ausweichweg steht darunter. Die
+     Felder und ihre Beschriftungen sind unveraendert uebernommen, nur
+     mit den Klassen des Projekts versehen - vorher waren sie ungestaltet
+     (M-013). Der Verweis auf die Datenschutzerklaerung zeigt auf die
+     eigene Seite statt in einem neuen Fenster auf die Live-Domain. -->
+<form data-formular="mailto" data-ziel="info@wachstum-h2.de" data-betreff="Widerruf eines Vertrags">
+          <div class="field-row abstand-unten-3">
+            <div class="field-group">
+              <label for="w-bestellnummer">Bestellnummer</label>
+              <input class="field-input" type="text" id="w-bestellnummer" name="Bestellnummer" autocomplete="off" maxlength="60" required>
+            </div>
+            <div class="field-group">
+              <label for="w-email">E-Mail</label>
+              <input class="field-input" type="email" id="w-email" name="E-Mail" autocomplete="email" maxlength="120" required>
+            </div>
+          </div>
+          <div class="field-row abstand-unten-3">
+            <div class="field-group">
+              <label for="w-vorname">Vorname</label>
+              <input class="field-input" type="text" id="w-vorname" name="Vorname" autocomplete="given-name" maxlength="80">
+            </div>
+            <div class="field-group">
+              <label for="w-nachname">Nachname</label>
+              <input class="field-input" type="text" id="w-nachname" name="Nachname" autocomplete="family-name" maxlength="80" required>
+            </div>
+          </div>
+          <div class="field-group abstand-unten-3">
+            <label for="w-kommentar">Deine Kommentare</label>
+            <textarea class="field-input" id="w-kommentar" name="Kommentar" rows="5" maxlength="2000"></textarea>
+          </div>
+          <p class="feld-falle" aria-hidden="true">
+            <label for="w-ort">Ort (bitte frei lassen)</label>
+            <input type="text" id="w-ort" name="ort" tabindex="-1" autocomplete="off"></p>
+          <button type="submit" class="btn btn-primary btn-block">Widerruf bestätigen <Glyphe art="pfeil" klasse="btn-pfeil" /></button>
+          <p class="form-note">Der Knopf öffnet dein Mailprogramm mit der fertigen Erklärung. Öffnet sich nichts, schreib direkt an <a href="mailto:info@wachstum-h2.de" data-kopieren="nein">info@wachstum-h2.de</a> oder ruf an: <a href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>.</p>
+          <p class="form-note">Wie wir mit deinen Angaben umgehen, steht in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

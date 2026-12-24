@@ -1,0 +1,53 @@
+/* Alle Stile der Seite, in einer festen Reihenfolge.
+   Runde 16, Paket B. Frueher lagen sie in public/css/ und wurden je
+   Seite unterschiedlich eingebunden - mal bausteine.css vor
+   bewegung.css, mal dahinter, auf /kontakt/ und den Rechtsseiten gar
+   nicht. Dadurch war nie sicher, was gewinnt. Jetzt entscheidet die
+   Schicht, nicht die Reihenfolge der <link>-Zeilen. */
+@layer reset, tokens, basis, komponenten, seiten, hilfen;
+
+@import './reset.css';
+@import './tokens.css';
+@import './basis.css';
+@import './komponenten.css';
+@import './seitenkopf.css';
+@import './abschnitte.css';
+@import './raster.css';
+@import './grafik.css';
+@import './seiten/home.css';
+@import './seiten/ueber-uns.css';
+@import './seiten/raeume.css';
+@import './seiten/hrt.css';
+@import './seiten/defence.css';
+@import './seiten/ferien.css';
+@import './seiten/shop.css';
+@import './seiten/legal.css';
+@import './hilfen.css';
+
+/* Seitenwechsel ohne Ueberblendung.
+   Runde 16 B3 hatte hier @view-transition{navigation:auto} gesetzt,
+   damit der Browser zwischen zwei Seiten kurz ueberblendet.
+
+   Abschlusspruefung, J-012: Diese Ueberblendung kam nie zustande, und
+   jeder Versuch warf in Chromium einen unbehandelten Fehler -
+   "InvalidStateError: Transition was aborted because of invalid state.
+   ViewTransition opt-in disabled", vier Stueck auf sieben internen
+   Seitenwechseln. Gemessen am pagereveal-Ereignis: viewTransition war
+   bei jedem einzelnen Wechsel false, in Chromium wie in Firefox und
+   WebKit. Null Wirkung, ein Fehler je Klick, im meistgenutzten Browser.
+
+   Der Grund ist ein Widerspruch zu einer anderen, bewussten
+   Entscheidung dieses Projekts: Chromium verlangt die Zustimmung in
+   beiden Dokumenten, sobald der Wechsel ansteht. Sie steht hier in
+   einem externen Stilblatt, weil astro.config.mjs mit
+   build.inlineStylesheets:'never' arbeitet und die CSP seit Runde 17
+   mit style-src 'self' auskommt, also kein <style>-Element im Dokument
+   erlaubt. Beides zusammen schliesst die Ueberblendung aus.
+
+   Darum fliegt sie raus, statt den Fehler abzufangen - abfangen waere
+   das Symptom. Wer sie zurueckholen will, braucht dafuer einen
+   CSP-Hash fuer ein winziges <style>-Element im Seitenkopf; das waere
+   eine Aenderung an public/_headers und an Grundlayout.astro.
+
+   Die Abschaltung bei reduzierter Bewegung faellt mit weg: es gibt
+   nichts mehr abzuschalten. */

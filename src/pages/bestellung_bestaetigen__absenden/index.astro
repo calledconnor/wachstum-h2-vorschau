@@ -1,0 +1,41 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import { Daten, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+
+const strukturdaten: Daten[] = [
+  brotkrumen([["Bestellung bestätigen & absenden", "/bestellung_bestaetigen__absenden/"]]),
+];
+
+---
+<Grundlayout
+  titel={"Bestellung bestätigen & absenden · Wachstum²"}
+  beschreibung={"Der letzte Schritt Ihrer Bestellung im Wh2-Shop: Angaben prüfen, Zahlungsart bestätigen und die Bestellung verbindlich absenden."}
+  canonical={"https://wachstum-hoch-zwei.de/bestellung_bestaetigen__absenden/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+<SeitenKopf
+  dach={"Shop-Infos"}
+  titel={"Bestellung bestätigen & absenden"}
+  pfad={[["Bestellung bestätigen & absenden", "/bestellung_bestaetigen__absenden/"]]}
+/>
+  <section>
+    <div class="wrap">
+      <div class="legal-doc">
+<div role="alert">
+<ul>
+			<li>
+			<p>Deine Bestellung scheint keine Produkte zu enthalten. Bitte überprüfe deinen <a href="https://shop.wachstum-hoch-zwei.de/cart/">Warenkorb</a>.</p>		</li>
+	</ul>
+</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

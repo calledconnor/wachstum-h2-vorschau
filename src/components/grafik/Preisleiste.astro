@@ -1,0 +1,47 @@
+---
+/**
+ * Preisleiste — Preise nebeneinander statt untereinander.
+ *
+ * Masterprompt Runde 16, C5. Auf /raeume/ standen die Preise als lange
+ * Liste; wer vergleichen wollte, musste scrollen. Jetzt steht der Betrag
+ * gross, die Einheit klein darunter, getrennt durch Haarlinien:
+ *
+ *   39 €          60 €           85 €           212 €
+ *   60 Minuten  | 120 Minuten  | 180 Minuten  | Tag, 8–18 Uhr
+ *
+ * Am Handy zweispaltig. Zusaetze stehen als Fussnote darunter, nicht als
+ * Sternchen am Preis.
+ *
+ * Betraege bekommen Tabellenziffern, damit die Zahlen untereinander
+ * dieselbe Breite haben.
+ */
+export interface Preis {
+  /** Der Betrag: „39 €“. */
+  wert: string;
+  /** Wofuer: „60 Minuten“. */
+  einheit: string;
+}
+
+interface Props {
+  preise: Preis[];
+  /** Fussnote, etwa „Zwei Tage 180 €“. */
+  fussnote?: string;
+  /** Beschriftung fuer Vorlesegeraete. */
+  beschriftung?: string;
+  klasse?: string;
+}
+
+const { preise, fussnote, beschriftung = 'Preise', klasse = '' } = Astro.props;
+---
+
+<div class={['preisleiste-block', klasse].filter(Boolean).join(' ')} role="group" aria-label={beschriftung}>
+  <dl class="preisleiste">
+    {preise.map((p) => (
+      <div class="preisleiste-paar">
+        <dt>{p.wert}</dt>
+        <dd>{p.einheit}</dd>
+      </div>
+    ))}
+  </dl>
+  {fussnote && <p class="preisleiste-fussnote">{fussnote}</p>}
+</div>

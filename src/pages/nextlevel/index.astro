@@ -1,0 +1,228 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+
+const strukturdaten: Daten[] = [
+  GESCHAEFT,
+  brotkrumen([["Wh2-next Level", "/nextlevel/"]]),
+];
+
+---
+<Grundlayout
+  titel={"Wh2-next Level Fortbildung · Wachstum²"}
+  beschreibung={"Wh2-next Level: Fortbildungen zu systemischer Gewaltprävention, Deeskalation und Teamberatung für pädagogische Fachkräfte und Einrichtungen."}
+  canonical={"https://wachstum-hoch-zwei.de/nextlevel/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+<SeitenKopf
+  dach={"Für Einrichtungen & Unternehmen"}
+  titel={"Wh2-Fachkraft Weiterbildung"}
+  satz={"Systemische Gewaltprävention, Deeskalationstrainings und Teamberatung: Gewaltdynamik verstehen, Prävention und Intervention."}
+  pfad={[["Wh2-next Level", "/nextlevel/"]]}
+  bilder={[
+    { src: "/assets/bilder/fortbildung-seminarraum.webp", breite: 1600, hoehe: 1163, srcset: "/assets/bilder/fortbildung-seminarraum-480.webp 480w, /assets/bilder/fortbildung-seminarraum-800.webp 800w, /assets/bilder/fortbildung-seminarraum-1200.webp 1200w, /assets/bilder/fortbildung-seminarraum.webp 1600w", sizes: "100vw" },
+    { src: "/assets/bilder/fortbildung-wh2-weste.webp", breite: 850, hoehe: 479 },
+    { src: "/assets/bilder/fortbildung-gruppe.webp", breite: 1500, hoehe: 1000, srcset: "/assets/bilder/fortbildung-gruppe-480.webp 480w, /assets/bilder/fortbildung-gruppe-800.webp 800w, /assets/bilder/fortbildung-gruppe-1200.webp 1200w, /assets/bilder/fortbildung-gruppe.webp 1500w", sizes: "100vw" },
+    { src: "/assets/bilder/team-besprechung.webp", breite: 1181, hoehe: 788, srcset: "/assets/bilder/team-besprechung-480.webp 480w, /assets/bilder/team-besprechung-800.webp 800w, /assets/bilder/team-besprechung.webp 1181w", sizes: "100vw" },
+  ]}
+/>
+  <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
+    <div class="wrap">
+      <ul>
+        <li><a href="#angebot">Angebot</a></li>
+        <li><a href="#stimmen">Stimmen</a></li>
+        <li><a href="#gewaltdynamik">Gewaltdynamik</a></li>
+        <li><a href="#sdk">SDK</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section id="angebot">
+    <div class="wrap">
+      <article class="angebot reveal">
+        <div>
+          <span class="eyebrow">Wh2-Fachkraft Weiterbildung</span>
+          <h2>Wir bieten</h2>
+          <p>…pädagogischen Fachkräften in Kitas, Schulen, Einrichtungen der Eingliederungshilfe und der Jugendhilfe sowie Fachkräften in Behörden und Ämtern in Schleswig-Holstein und darüber hinaus regelmäßige Fortbildungen im Online- und Präsenzformat oder als Inhouse-Fortbildung an.</p>
+          <h3>Unser Fortbildungsangebot</h3>
+          <ul class="leistungen staffel">
+            <li>Systemische Gewaltprävention</li>
+            <li>Mobbingprävention &amp; Mobbingintervention</li>
+            <li>Umgang mit herausforderndem Verhalten</li>
+            <li>Kommunikative Deeskalation &amp; Selbstschutz</li>
+            <li>Konfliktmanagement</li>
+            <li>Teambuilding</li>
+            <li>Stressmanagement</li>
+            <li>Traumasensibles Arbeiten u.v.m.</li>
+          </ul>
+        </div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/fortbildung-wh2-weste.webp" alt="Teilnehmende einer Wachstum²-Fortbildung" width="850" height="479" loading="lazy" decoding="async"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec-grau">
+    <div class="wrap">
+      <h2>Unsere Schwerpunkte</h2>
+      <div class="themen reveal abstand-4">
+        <article class="thema reveal">
+          <h3>Systemische Gewaltprävention</h3>
+          <p>Gewaltdynamik verstehen, Prävention &amp; Intervention</p>
+          <a class="btn btn-outline btn-sm" href="#gewaltdynamik">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        </article>
+        <article class="thema reveal">
+          <h3>Deeskalationstrainings</h3>
+          <p>Deeskalation &amp; Selbstschutz</p>
+          <a class="btn btn-outline btn-sm" href="#sdk">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        </article>
+        <article class="thema reveal">
+          <h3>Gewaltprävention</h3>
+          <p>Die Gewaltprävention in Kitas und Schulen setzt niedrigschwellig an, um bereits Kinder ab sechs Jahren zu erreichen.</p>
+          <a class="btn btn-outline btn-sm" href="/gewaltpraevention/">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        </article>
+        <article class="thema reveal">
+          <h3>Deeskalation im Amt</h3>
+          <p>Gewaltprävention, Deeskalation &amp; Selbstschutz</p>
+          <a class="btn btn-outline btn-sm" href="/deeskalation-amt/">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        </article>
+        <article class="thema reveal">
+          <h3>Unser Fortbildungsprogramm 2026</h3>
+          <p>Alle Fortbildungen 2026 in unser Wh2-Akademie im Überblick</p>
+          <a class="btn btn-outline btn-sm" href="/aktuelle-kurse/">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        </article>
+        <article class="thema reveal">
+          <h3>Systemische Teamberatungen</h3>
+          <p>Mit unseren systemischen Teamberatungen, als Alternative zur klassischen Supervision, suchen wir gemeinsam nach lösungsorientierten Ideen.</p>
+          <a class="btn btn-outline btn-sm" href="/teamberatung/">Mehr dazu <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="stimmen">
+    <div class="wrap">
+      <span class="eyebrow">Rückmeldungen</span>
+      <h2>Was Einrichtungen sagen</h2>
+      <div class="referenzen reveal abstand-4">
+        <figure class="referenz reveal">
+          <blockquote>„Dank der Kooperation zwischen WH2 und dem IBAF wird das wichtige Thema der systemischen Gewaltprävention durch die vielfältigen Kompetenzen, die das Team von WH2 mitbringt, Fachkräften der EGH mit Begeisterung und Praxisnähe zugänglich gemacht.“</blockquote>
+          <figcaption><b>Maike Förster &amp; Dr. Lena Steidtmann</b>IBAF (Institut für berufliche Aus- und Fortbildung) – Fachbereich Sonderpädagogik</figcaption>
+        </figure>
+        <figure class="referenz reveal">
+          <blockquote>„Durch die ausdrucksstarke und praxisbezogene Gestaltung der Gewaltschutz-Fortbildung konnten alle Teilnehmer*innen – Nutzer*innen sowie Mitarbeiter*innen – neue Handlungsoptionen für Krisenkommunikation erlernen. Sie konnten sich mit interessanten Sichtweisen auf gewaltvolles Handeln aus der Systemik auseinandersetzen und Erfahrungen aus ihrem Lebens- und Arbeitsalltag zur Diskussion und Betrachtung einbringen. Vielen Dank und gerne wieder.“</blockquote>
+          <figcaption><b>Julia Hillerkuß &amp; Tim Reininghaus</b>Koordination Gewaltschutz, Brücke Flensburg gGmbH</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-grau" id="gewaltdynamik">
+    <div class="wrap">
+      <article class="angebot reveal ohne-oberkante">
+        <div>
+          <span class="eyebrow">Systemische Gewaltprävention</span>
+          <h2>Gewaltdynamik verstehen, Prävention &amp; Intervention</h2>
+          <h3>Ziele</h3>
+          <p>In dieser Fortbildung werden mögliche Ursachen sowie Dynamiken von Gewalt anhand eines systemischen Modells greifbar dargestellt. Dabei wird aggressives Verhalten von Gewalt abgrenzt und sich den Fragen gewidmet: Wie können die Klient*innen (und wir Fachkräfte) Wut leben ohne anderen oder sich (uns) selbst zu schaden? Warum ist es nicht hilfreich Aggressionen zu tabuisieren? Wie können wir aggressives Verhalten begleiten?</p>
+          <p>Die Teilnehmenden lernen systemische Prinzipien und die verschiedenen Säulen und Ebenen der Gewaltprävention kennen. Zudem wird ihnen ein Modell vorgestellt, das hilfreich sein kann das eigene Konfliktmuster zu durchbrechen und neue konstruktive Wege in der Kommunikation zu finden. Wertfrei, authentisch und selbstkontrolliert.</p>
+          <p>Das Reframing als Methode des Perspektivwechsels, die in festgefahrenen Situationen eingefahrene Konfliktrollen verändern kann und kleine Einheiten zum Stressmanagement für das eigene Energielevel sind an dem Tag weitere Themen.</p>
+          <p>Weitere Schwerpunkte werden die Themen Machtmissbrauch, Gruppendynamik, Nachsorge &amp; Konsequenzen (statt Strafe) und das Stressmanagement sein.</p>
+        </div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/fortbildung-seminarraum.webp" alt="Seminarraum während einer Fortbildung" width="1600" height="1163" loading="lazy" decoding="async" srcset="/assets/bilder/fortbildung-seminarraum-480.webp 480w, /assets/bilder/fortbildung-seminarraum-800.webp 800w, /assets/bilder/fortbildung-seminarraum-1200.webp 1200w, /assets/bilder/fortbildung-seminarraum.webp 1600w" sizes="100vw"></div>
+      </article>
+      <div class="reveal abstand-4">
+        <h3>Seminarinhalte</h3>
+        <ul class="leistungen zwei-spalten">
+            <li>Sensibilisierung für Gewalt</li>
+            <li>Definitionen von Macht, Aggression und Gewalt</li>
+            <li>Differenzierung von Aggression &amp; Gewalt</li>
+            <li>Ursachen &amp; Dynamiken von Gewalt</li>
+            <li>Formen der Gewalt</li>
+            <li>Ressourcenaktivierung</li>
+            <li>Ebenen &amp; Säulen der Gewaltprävention</li>
+            <li>Positive Aufmerksamkeitsfokussierung</li>
+            <li>Reframing</li>
+            <li>Gruppendynamische Prozesse &amp; Ausgrenzung</li>
+            <li>Rollen(-konflikte)</li>
+            <li>Konfliktmanagement</li>
+            <li>Stressmanagement</li>
+            <li>Wiedergutmachung statt Strafe</li>
+            <li>Nachsorge bei Gewalt</li>
+            <li>Kommunikative Deeskalation</li>
+            <li>Selbstreflexion und Nachsorge</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="sdk">
+    <div class="wrap">
+      <article class="angebot reveal ohne-oberkante">
+        <div>
+          <span class="eyebrow">Aktuelles Seminar</span>
+          <h2>SDK – Schutz durch Kontakt</h2>
+          <h3>Ziele</h3>
+          <p>Deeskalation beginnt nicht erst wenn eine Situation eskaliert, denn die meisten Eskalationen sind im Vorwege zu vermeiden. Kommunikative und präventive Deeskalation beginnt bei der Haltung.</p>
+          <p>Das Verständnis für die Hintergründe der Dynamiken eines Konfliktes und aggressiver Verhaltensweisen sind weitere elementare Bedingungen für eine erfolgreiche Deeskalation. Der defensive Fremd- und Selbstschutz wird als Notfallkonzept ebenso vermittelt und trainiert. Dieser kommt erst zum Einsatz wenn jede Form der kommunikativen Deeskalation gescheitert ist.</p>
+          <p>In dieser Fortbildung liegt der Fokus auf der Deeskalation und dem Selbstschutz in hochangespannten Situationen. Die Fachkräfte lernen, wie sie Klient*innen in akuter Aggression erreichen und die Situation erfolgreich deeskalieren können. Weiter lernen die Fachkräfte wie sie sich und andere bei Angriffen mit defensiven Techniken erfolgreich schützen können. Durch die praxisorientierte und realitätsnahe Vermittlung wird ein nachhaltiger Kompetenzerwerb und eine positive Veränderung des Mind-Sets in angespannten Situationen gewährleistet.</p>
+          <h3>Methoden</h3>
+          <p>Das Kurskonzept basiert auf Fallbeispielen, Selbsterfahrungsübungen, Rollenspielen und Simulationen.</p>
+        </div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/deeskalation-stopp.webp" alt="Person zeigt mit beiden Händen eine Stopp-Geste" width="1600" height="1023" loading="lazy" decoding="async" srcset="/assets/bilder/deeskalation-stopp-480.webp 480w, /assets/bilder/deeskalation-stopp-800.webp 800w, /assets/bilder/deeskalation-stopp-1200.webp 1200w, /assets/bilder/deeskalation-stopp.webp 1600w" sizes="100vw"></div>
+      </article>
+      <div class="reveal abstand-4">
+        <h3>Seminarinhalte</h3>
+        <ul class="leistungen zwei-spalten">
+            <li>Kommunikative Deeskalation</li>
+            <li>Kommunikationsformen</li>
+            <li>Kommunikativer Status &amp; Körpersprache</li>
+            <li>Umgang mit Widerständen</li>
+            <li>Systemische Fragen &amp; Konfliktkommunikation</li>
+            <li>Umgang mit eigenen Emotionen und Affektkontrolle</li>
+            <li>Distanzzonen</li>
+            <li>Selektive Wahrnehmung</li>
+            <li>innere &amp; äußere Haltung</li>
+            <li>Konfliktgespräche führen</li>
+            <li>Eigene Grenzen setzen</li>
+            <li>defensive Techniken zum Selbstschutz</li>
+            <li>Taktiken im Selbstschutz</li>
+            <li>Hilfsmittel im Selbstschutz</li>
+            <li>Methoden zur Selbstreflexion</li>
+            <li>elementare Aspekte der Nachsorge</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec-nur-unten">
+    <div class="wrap">
+      <div class="bilderband  reveal bild-auf">
+        <figure><img src="/assets/bilder/fortbildung-seminarraum-breit.webp" alt="Seminarraum der Wachstum²-Akademie" width="1800" height="726" loading="lazy" decoding="async" srcset="/assets/bilder/fortbildung-seminarraum-breit-480.webp 480w, /assets/bilder/fortbildung-seminarraum-breit-800.webp 800w, /assets/bilder/fortbildung-seminarraum-breit-1200.webp 1200w, /assets/bilder/fortbildung-seminarraum-breit.webp 1800w" sizes="(max-width: 820px) 342px, 488px"></figure>
+        <figure><img src="/assets/bilder/gewaltpraevention-gruppe.webp" alt="Gruppenarbeit in der Fortbildung" width="1600" height="1082" loading="lazy" decoding="async" srcset="/assets/bilder/gewaltpraevention-gruppe-480.webp 480w, /assets/bilder/gewaltpraevention-gruppe-800.webp 800w, /assets/bilder/gewaltpraevention-gruppe-1200.webp 1200w, /assets/bilder/gewaltpraevention-gruppe.webp 1600w" sizes="(max-width: 820px) 342px, 1136px"></figure>
+        <figure><img src="/assets/bilder/systemische-arbeit-figuren.webp" alt="Aufstellungsfiguren für die systemische Arbeit" width="850" height="478" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="querverweis-block">
+    <div class="wrap">
+      <p class="querverweis">Sie brauchen für eine eigene Veranstaltung einen Raum? Unsere <a href="/raeume/">Seminar- und Kursräume in Büdelsdorf</a> vermieten wir stundenweise, tageweise oder als festen Standort.</p>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Fortbildung anfragen</h2>
+      <p>Online, in Präsenz oder als Inhouse-Fortbildung bei Ihnen vor Ort.</p>
+      <a href="/kontakt/" class="btn btn-primary" data-track="cta_nextlevel_anfrage">Anfrage senden <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

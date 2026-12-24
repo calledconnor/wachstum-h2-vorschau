@@ -1,0 +1,37 @@
+---
+/**
+ * Trainingsplan - die Kurszeiten der Woche.
+ *
+ * Abschlusspruefung, C-002: Diese 26 Kurszeilen mit Ort, Tag und
+ * Uhrzeit standen zweimal bytegleich im Quelltext, auf /defence/ und
+ * auf /selfness/, je 5 087 Byte, Aehnlichkeit 100,0 Prozent. Aendert
+ * sich eine Trainingszeit, musste sie an zwei Stellen geaendert
+ * werden - die Art Fehler, die erst ein Elternteil vor verschlossener
+ * Halle bemerkt. Die Zeiten stehen jetzt in src/data/trainingsplan.json,
+ * wie die HRT-Termine, die Ferien, der Shop und die Raeume es laengst
+ * tun.
+ *
+ * Das Markup ist unveraendert uebernommen: dieselben Klassen,
+ * dieselbe Reihenfolge, derselbe Tagesfilter in
+ * public/js/interaktiv.js, der die <h3> der Tage liest.
+ */
+import plan from '../data/trainingsplan.json';
+---
+
+<div class="plan">
+  {plan.map((tag) => (
+    <div class="plan-tag reveal">
+      <h3>{tag.tag}</h3>
+      <ul class="plan-liste staffel">
+        {tag.kurse.map((k) => (
+          <li>
+            <span class="plan-kurs">
+              {'neu' in k && k.neu && <span class="plan-neu">Neu</span>}{k.kurs}<span class="plan-ort">{k.ort}</span>
+            </span>
+            <span class="plan-zeit">{k.zeit}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>

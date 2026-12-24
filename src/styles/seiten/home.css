@@ -1,0 +1,265 @@
+/* Nur fuer eine Seite. Aus public/css/home.css. */
+@layer seiten {
+  /* ==================================================================
+     Startseite
+
+     Kopfbereich und die beiden Kundenlisten bleiben so, wie sie waren —
+     samt Foto-Ueberblendung beim Zeigen, Ken-Burns-Fahrt und dem
+     Aufziehen von Titel und Unterzeile. Sie sind in dieser Form
+     gewuenscht.
+
+     Neu ab Runde 15 sind die Abschnitte darunter: Faktenleiste, Im
+     Fokus, Stimmen, die vier Bereiche, Ueber uns in Kurzform und der
+     Schlussabschnitt. Sie bestehen aus den Bausteinen in bausteine.css.
+
+     Abgeloest und geloescht: .ueberuns-grid, .person-liste, .person,
+     .marken-grund, .marken-grid, .angebote-teaser, .angebot-karte. Das
+     Team steht jetzt auf /ueber-uns/, die Angebote stehen als
+     Index-Zeilen im Fokus-Abschnitt.
+     ================================================================== */
+
+  /* ---------- Hero: Titel UND Kundenblock liegen auf demselben Foto ---------- */
+  .hero-home{
+    position:relative;
+    display:block;
+    /* Abstaende und Schriftgroessen haengen hier an der Fensterhoehe, nicht
+       nur an der Breite. Auf einem 1366 x 768-Laptop ragte der Hero sonst
+       148 px ueber den Bildschirm und die letzten Listeneintraege waren
+       abgeschnitten. */
+    padding:clamp(18px,2.4vh,44px) 0 0;
+    background:var(--ink-deep); color:var(--paper);
+    overflow:clip; text-align:center;
+  }
+  /* Runde 19: Der Startseiten-Hero traegt Text ueber der ganzen Flaeche -
+     Titel, Claim und zwei Spalten Leistungen. Er ist damit der einzige
+     Ort der Seite, an dem ein Schleier ueber dem ganzen Bild berechtigt
+     ist; ueberall sonst deckt der Verlauf nur noch die Textseite ab.
+
+     Die Staerke ist nicht geschaetzt. werkzeuge/kontrast-foto.cjs liest
+     die echten Bildpunkte unter jeder Zeile aus. Ohne diesen Schleier
+     kam der Claim auf 2,28:1 und die Dachzeile der Privatkunden-Spalte
+     auf 1,61:1 - beides schon vor dieser Runde, nur hatte es niemand
+     gemessen: axe-core meldet Text vor einem Foto nicht als Verstoss,
+     sondern als "nicht pruefbar". */
+  .hero-home .photo-loop::before{
+    background:linear-gradient(180deg,
+      rgba(8,8,8,.62) 0%, rgba(8,8,8,.58) 28%,
+      rgba(8,8,8,.58) 58%, rgba(8,8,8,.72) 100%);
+  }
+  /* Der seitliche Verlauf der Unterseiten gilt hier nicht: der Text
+     steht mittig, nicht links. */
+  .hero-home .photo-loop::after{ content:none; }
+
+  .hero-home .hero-inner{
+    position:relative; z-index:2;
+    max-width:900px; margin-inline:auto; gap:var(--s2); justify-items:center;
+    padding-bottom:clamp(12px,1.9vh,30px);
+  }
+  /* Die aufgehellte Flaeche ab der Claim-Zeile, wie live */
+  .hero-kunden{
+    position:relative; z-index:2;
+    /* Runde 17 E hatte das fuer Handys schon erkannt und dort auf eine
+       abdunkelnde Flaeche umgestellt. Runde 19 zieht nach: eine
+       aufhellende Flaeche ueber einem Foto, auf der Text steht, ist auch
+       am grossen Bildschirm falsch herum. Gemessen trug sie dazu bei,
+       dass die Dachzeile auf 1,61:1 kam. Die Flaeche bleibt als eigener
+       Bereich sichtbar - sie setzt sich jetzt nach unten statt nach oben
+       vom Bild ab. */
+    background:rgba(8,8,8,.56);
+    border-top:1px solid rgba(245,245,244,.14);
+    padding:clamp(12px,1.9vh,28px) 0 clamp(14px,2.1vh,30px);
+    text-align:left;
+  }
+  @media (max-width:760px){
+    .hero-kunden{ background:rgba(8,8,8,.66); }
+  }
+  .hero-home h1{
+    font-size:clamp(2.2rem,min(7vw,8vh),4.1rem);
+    font-weight:800; letter-spacing:-.04em; line-height:.95;
+    /* Auftritt: aus der Unschaerfe heran */
+    animation:heroTitel 1.1s var(--ease) both;
+  }
+  @keyframes heroTitel{
+    from{ opacity:0; transform:translateY(22px) scale(.97); filter:blur(10px); }
+    to  { opacity:1; transform:none; filter:blur(0); }
+  }
+  /* Die Claim-Woerter kommen einzeln nach */
+  /* Runde 16 B3: Die Unterzeile kam frueher Wort fuer Wort herein. Am
+     Handy stand zeitweise nur "die" da, und die Woerter waren
+     unterschiedlich hell, weil jedes seine eigene Verzoegerung hatte.
+     Jetzt erscheint die ganze Zeile in einem Stueck, in 400 ms. */
+  .hero-home .claim{ animation:claimZeile .4s var(--bew-kurve) .3s both; }
+  @keyframes claimZeile{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+  .hero-home .claim{
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    gap:var(--s2);
+    font-size:clamp(.92rem,1.6vw,1.12rem);
+    /* Runde 19: Die Zeile stand in --copper-light. Ueber dem hellsten
+       Teil des Fotos ergab das 2,61:1 - gemessen an den Bildpunkten,
+       nicht gerechnet. Kupfer hat auf schwarzem Grund 7,7:1, auf einem
+       hellen Foto aber zu wenig: der Ton ist dunkel (Helligkeit 0,30),
+       und ein Foto ist nicht schwarz. Um ihn tragfaehig zu machen,
+       haette der Schleier ueber dem Bild auf 82 Prozent gemusst - dann
+       waere vom Foto nichts mehr zu sehen.
+
+       Die Zeile steht deshalb in Papierweiss. Kupfer bleibt im Hero
+       dort, wo der Grund gesetzt ist statt fotografiert: in den
+       Dachzeilen der beiden Kundenspalten. */
+    color:var(--paper); font-weight:600;
+    letter-spacing:.01em;
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    .hero-home .photo-loop img{ animation:kenBurns 30s ease-in-out infinite alternate; }
+  }
+
+  /* ---------- Geschäftskunden | Privatkunden ---------- */
+  .kunden-split{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(28px,5vw,64px);
+  }
+  .kunden-col > h2{
+    font-size:clamp(1.3rem,2.4vw,1.8rem); margin:0 0 6px;
+  }
+  .kunden-col .intro{
+    color:var(--copper-light); font-weight:700; margin:0 0 4px;
+  }
+  .kunden-col .intro + p{ color:rgba(245,245,244,.78); margin:0 0 var(--s1); max-width:46ch; font-size:.93rem; }
+  .kunden-list{ list-style:none; margin:0; padding:0; display:grid; }
+  .kunden-list li{ border-top:1px solid var(--line-dark); }
+  .kunden-list li:last-child{ border-bottom:1px solid var(--line-dark); }
+  .kunden-list a{
+    position:relative;
+    display:flex; align-items:center; gap:var(--s2);
+    /* nie unter 44 px, damit die Trefferflaeche stimmt */
+    min-height:clamp(44px,5vh,54px); padding:6px 12px;
+    color:var(--paper); font-weight:600; font-size:.95rem;
+    transition:color .2s var(--ease), padding-left .2s var(--ease), background .2s var(--ease);
+  }
+  /* Kupferner Balken faehrt beim Zeigen von links ein */
+  .kunden-list a::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
+    background:var(--copper); transform:scaleY(0); transform-origin:50% 100%;
+    transition:transform .22s var(--ease);
+  }
+  .kunden-list a:hover::before, .kunden-list a:focus-visible::before{ transform:scaleY(1); transform-origin:50% 0; }
+  .kunden-list a:hover{ background:rgba(245,245,244,.05); padding-left:20px; }
+  .kunden-list a .icon{ width:17px; height:17px; color:var(--copper); flex:none; transition:transform .18s var(--ease); }
+  .kunden-list a:hover{ color:var(--copper-light); padding-left:10px; }
+  .kunden-list a:hover .icon{ transform:translateX(3px); }
+  .kunden-cta{ margin-top:clamp(12px,1.8vh,26px); text-align:center; }
+  .kunden-cta .btn{ font-size:.95rem; padding:.7em 1.9em; }
+
+  @media (max-width:720px){
+    .kunden-split{ grid-template-columns:1fr; gap:var(--s5); }
+  }
+
+  /* Hero-Foto bewegt sich beim Scrollen leicht mit (nur wenn erwuenscht) */
+  @media (prefers-reduced-motion:no-preference){
+    .hero-home .photo-loop{ will-change:transform; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-home h1, .hero-home .claim{ animation:none !important; opacity:1 !important; transform:none !important; filter:none !important; }
+  }
+
+
+  /* ------------------------------------------------------------------
+     Hero reagiert auf die Leistungsliste
+     Zeigt man auf einen Eintrag in „Geschäftskunden" oder
+     „Privatkunden", blendet das passende Foto ueber das Hero-Bild.
+     Damit zeigt die Startseite im Vorbeigehen, was hinter den Namen
+     steckt, ohne dass ein einziges Wort dazukommt. Auf dem Handy
+     passiert nichts: dort gibt es kein Zeigen, nur Tippen.
+     ------------------------------------------------------------------ */
+  /* .photo-loop ist bereits absolut ueber dem Hero aufgespannt — hier nichts
+     daran aendern, sonst klappt der Kasten auf null zusammen. */
+  .hero-home .photo-loop .hero-wechsel{
+    z-index:1;
+    opacity:0; transform:scale(1.06);
+    animation:none;                       /* nicht das langsame Zoomen des Hauptbilds */
+    /* Deutlich dunkler als das Hauptbild. Die zehn eingeblendeten Fotos
+       sind unterschiedlich hell, der weisse Text darueber muss bei jedem
+       lesbar bleiben. brightness(.38) deckelt den hellsten moeglichen
+       Bildpunkt auf 255 x 0,38 = 97, das sind 6,1:1 gegen Weiss — also
+       ueber der AA-Schwelle, unabhaengig vom Motiv.
+
+       Runde 19: grayscale(1) ist raus, brightness(.38) bleibt - der
+       Kontrastnachweis oben haengt allein an der Helligkeit, nicht an
+       der Saettigung. Bei 38 Prozent Helligkeit ist von der Farbe ohnehin
+       nur eine Ahnung uebrig; genau die fehlte vorher. */
+    filter:saturate(.85) contrast(1.05) brightness(.38);
+    transition:opacity .55s var(--ease), transform 1.2s var(--ease);
+    pointer-events:none;
+  }
+  .hero-home .photo-loop .hero-wechsel.sichtbar{ opacity:1; transform:scale(1); }
+
+  /* Der angezeigte Eintrag bekommt mehr Gewicht, die Nachbarn treten zurueck */
+  .kunden-list:hover a{ opacity:.55; transition:opacity .25s var(--ease); }
+  .kunden-list a:hover,
+  .kunden-list a:focus-visible{ opacity:1; }
+  .kunden-list a[data-hero-bild]::after{
+    content:''; position:absolute; left:0; bottom:-1px; height:2px; width:0;
+    background:var(--copper); transition:width .35s var(--ease);
+  }
+  .kunden-list a[data-hero-bild]{ position:relative; }
+  .kunden-list a[data-hero-bild]:hover::after,
+  .kunden-list a[data-hero-bild]:focus-visible::after{ width:100%; }
+
+  @media (prefers-reduced-motion:reduce){
+    .hero-home .photo-loop .hero-wechsel{ transition:none; }
+    .kunden-list:hover a{ opacity:1; }
+    .kunden-list a[data-hero-bild]::after{ transition:none; }
+  }
+
+  /* ------------------------------------------------------------------
+     Leerraum in „Über uns"
+     Die drei Spalten sind von Natur aus ungleich lang: die
+     Qualifikationsliste misst 1215 px, der Fliesstext 841, die Szene 414.
+
+
+  /* ---------- Zeitlinie -------------------------------------------
+     Stand bis Runde 15 als Reihe umrandeter Kaesten mit grossen Zahlen.
+     Jetzt die Chronik-Komponente, die dieselben Jahre als Linie zeigt.  */
+  .start-chronik{ padding-block:0; }
+
+  /* ---------- Im Fokus -------------------------------------------- */
+  .start-fokus-gross{ margin-bottom:var(--s6); }
+  .start-fokus-kicker{
+    margin:0 0 10px; font-size:.9rem; font-weight:600; color:var(--copper-dim);
+  }
+  .start-fokus-gross h3{
+    margin:0 0 var(--s3);
+    font-size:clamp(1.4rem,2.8vw,2.1rem); line-height:1.15; letter-spacing:-.025em;
+  }
+  .start-fokus-gross p{ max-width:46ch; line-height:1.65; }
+  .start-fokus-gross .preis{ margin:var(--s3) 0; }
+  .start-fokus-gross figure img{ aspect-ratio:4/3; object-fit:cover; }
+
+  /* ---------- Stimmen ---------------------------------------------
+     Der dunkle Abschnitt, der das Muster der Seite bricht: ein grosses
+     Zitat, sonst nichts.                                              */
+  .start-geschult{
+    margin:var(--s5) 0 0; padding-top:var(--s3);
+    border-top:1px solid var(--line-dark);
+    font-size:.88rem; color:rgba(245,245,244,.7);
+  }
+
+  /* ---------- Vier Bereiche ---------------------------------------
+     Die vier Bereiche stehen jetzt in der Bereiche-Komponente: Zeilen
+     mit Haarlinie, Logo links, Text rechts. Die Kartenregeln von
+     Runde 15 (.start-marke mit Rahmen und weisser Flaeche) sind weg,
+     gleich grosse umrandete Kaesten stehen auf der Verbotsliste (3.1). */
+  .start-marken{ margin-top:var(--s5); }
+
+  /* ---------- Ueber uns kurz --------------------------------------- */
+  .start-ueberuns-link{ margin:var(--s5) 0 0; }
+  .start-ueberuns-bild{ justify-self:center; width:100%; max-width:420px; }
+
+  /* ---------- Schluss ---------------------------------------------- */
+  .start-schluss-knoepfe{
+    margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3);
+  }
+  .start-schluss-tel{ font-size:.95rem; color:rgba(245,245,244,.78); }
+  .start-schluss-tel a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
+  .start-schluss-tel a:hover{ color:var(--paper); }
+}

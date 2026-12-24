@@ -1,0 +1,80 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+
+const strukturdaten: Daten[] = [
+  GESCHAEFT,
+  brotkrumen([["Systemische Teamberatung", "/teamberatung/"]]),
+];
+
+---
+<Grundlayout
+  titel={"Systemische Teamberatung statt Supervision · Wachstum²"}
+  beschreibung={"Systemische Teamberatung als Alternative zur klassischen Supervision, für pädagogische Einrichtungen und Unternehmen."}
+  canonical={"https://wachstum-hoch-zwei.de/teamberatung/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+<SeitenKopf
+  dach={"Für Einrichtungen & Unternehmen"}
+  titel={"Systemische Teamberatung"}
+  satz={"Konflikte im Team können Prozesse verlangsamen oder zum Stillstand bringen. Wir suchen gemeinsam nach lösungsorientierten Ideen."}
+  pfad={[["Systemische Teamberatung", "/teamberatung/"]]}
+  bilder={[{ src: "/assets/bilder/team-besprechung.webp", breite: 1181, hoehe: 788, srcset: "/assets/bilder/team-besprechung-480.webp 480w, /assets/bilder/team-besprechung-800.webp 800w, /assets/bilder/team-besprechung.webp 1181w", sizes: "100vw" }]}
+/>
+  <section>
+    <div class="wrap content-grid">
+      <div class="prose reveal">
+        <p>Mit unseren systemischen Teamberatungen, als Alternative zur klassischen Supervision, suchen wir gemeinsam nach lösungsorientierten Ideen. Ob in pädagogischen Einrichtungen oder in Unternehmen: wir bieten unsere systemische Teamberatung als präventive Maßnahme zur Entlastung der Mitarbeitenden, zur akuten Konfliktberatung oder für Fallbesprechungen an.</p>
+        <ul>
+          <li>Präventive Beratung zur Entlastung von Teams</li>
+          <li>Akute Konfliktberatung</li>
+          <li>Fallbesprechungen</li>
+        </ul>
+      </div>
+      <div class="reveal gitter-3">
+        <div class="photo-frame content-photo">
+          <img src="/assets/fotos/leistungen/generic-team-training.webp" alt="Tierfiguren auf einem Tisch für eine systemische Aufstellung, dahinter ein Stuhlkreis" width="768" height="432" loading="lazy" decoding="async">
+        </div>
+        <div class="info-card">
+          <h2>Auf einen Blick</h2>
+          <dl>
+            <div><dt>Zielgruppe</dt><dd>Teams, Einrichtungen, Unternehmen</dd></div>
+            <div><dt>Format</dt><dd>Individuell, vor Ort oder online</dd></div>
+            <div><dt>Anfrage</dt><dd>info@wachstum-h2.de</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec-nur-unten">
+    <div class="wrap">
+      <div class="bilderband bilderband--breit reveal bild-auf">
+        <figure><img src="/assets/bilder/gewaltpraevention-gruppe.webp" alt="Teamarbeit in der Gruppe" width="1600" height="1082" loading="lazy" decoding="async" srcset="/assets/bilder/gewaltpraevention-gruppe-480.webp 480w, /assets/bilder/gewaltpraevention-gruppe-800.webp 800w, /assets/bilder/gewaltpraevention-gruppe-1200.webp 1200w, /assets/bilder/gewaltpraevention-gruppe.webp 1600w" sizes="(max-width: 820px) 342px, 1136px"></figure>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Sprechen Sie uns an</h2>
+      <p>Wir hören uns Ihre Situation gerne unverbindlich an und finden gemeinsam den passenden Rahmen.</p>
+      <a href="/kontakt/" class="btn btn-primary" data-track="cta_teamberatung_kontakt">Jetzt schreiben <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+    </div>
+  </section>
+
+  <section class="querverweis-block">
+    <div class="wrap">
+      <p class="querverweis">Neu: <a href="/hrt/">HRT – Handlungsorientiertes Ressourcentraining</a>. Sechs Module für sichere Gespräche, als Videokurs für Ihr Team, als Tagesseminar vor Ort oder als offenes Seminar in Büdelsdorf.</p>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

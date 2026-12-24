@@ -1,0 +1,526 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import Jahresband from '../../components/grafik/Jahresband.astro';
+import Kennzeile from '../../components/grafik/Kennzeile.astro';
+import daten from '../../data/ferien.json';
+import fakten from '../../data/fakten.json';
+import { Daten } from '../../data/strukturdaten';
+
+const foto = daten.fotos[0];
+
+/* Die Angebote nach Zielgruppe sortiert — dieselbe Reihenfolge wie
+   die Filterknoepfe darueber. */
+const gruppen = daten.gruppen.map((g) => ({
+  ...g,
+  angebote: daten.angebote.filter((a) => a.gruppe === g.id),
+}));
+
+const strukturdaten: Daten[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Start",
+        item: "https://wachstum-hoch-zwei.de/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Ferienprogramm",
+        item: "https://wachstum-hoch-zwei.de/ferienprogramm/",
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Ferienprogramm der Wachstum²-Akademie",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        item: {
+          "@type": "Course",
+          name: "KiYo: Kindertanz und Yoga",
+          description: "Bewegung, Freude und Fantasie: kreativer Kindertanz und Yoga-Elemente für Körpergefühl, Konzentration und Ausgeglichenheit, behutsam angeleitet und ohne Leistungsdruck.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-kiyo",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "35",
+            priceCurrency: "EUR",
+            category: "pro Monat",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        item: {
+          "@type": "Course",
+          name: "Mitschnacken durch Fremde",
+          description: "Was tun, wenn Fremde ansprechen? Altersgerechtes Präventionstraining, das Kindern echte Handlungssicherheit gibt, ohne Angst zu erzeugen.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-mitschnacken",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "9",
+            priceCurrency: "EUR",
+            category: "pro Person",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        item: {
+          "@type": "Course",
+          name: "Muay Thai",
+          description: "Thai-Boxen für Einsteiger: Technik, Kondition und Disziplin unter Anleitung erfahrener Trainer.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-muaythai",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "10",
+            priceCurrency: "EUR",
+            category: "je Termin",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        item: {
+          "@type": "Course",
+          name: "Selbstschutz für Frauen und Mädchen",
+          description: "Klare Handlungsstrategien für den Ernstfall, vermittelt in ruhiger Atmosphäre. Keine Kampfsport-Erfahrung nötig, jede kann in ihrem eigenen Tempo einsteigen.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-selbstschutz-frauen",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "49",
+            priceCurrency: "EUR",
+            category: "pro Teilnehmerin",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 5,
+        item: {
+          "@type": "Course",
+          name: "Klangschalen",
+          description: "Entspannung durch Klang: eine ruhige Auszeit für Körper und Geist während der hektischen Ferienzeit.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-klangschalen",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "15",
+            priceCurrency: "EUR",
+            category: "pro Teilnehmer",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 6,
+        item: {
+          "@type": "Course",
+          name: "Selbstschutz für Senioren",
+          description: "Sicherheit im Alltag: einfache, wirkungsvolle Techniken für ein gutes Gefühl unterwegs. Keine Eile, keine Vorführung, jeder übt so oft er mag.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-selbstschutz-senioren",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "49",
+            priceCurrency: "EUR",
+            category: "pro Person",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 7,
+        item: {
+          "@type": "Course",
+          name: "Elternworkshops",
+          description: "Drei Workshops rund um Erziehung, Grenzen und Selbstbehauptung, im Austausch mit unseren Pädagogen.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-elternworkshops",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "25",
+            priceCurrency: "EUR",
+            category: "pro Person",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 8,
+        item: {
+          "@type": "Course",
+          name: "Waldbaden",
+          description: "Bewusstes Innehalten im Wald: Achtsamkeit und Naturerlebnis als Ausgleich zum Alltag.",
+          url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-waldbaden",
+          provider: {
+            "@type": "Organization",
+            "@id": "https://wachstum-hoch-zwei.de/#organisation",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "49",
+            priceCurrency: "EUR",
+            category: "pro Person",
+            availability: "https://schema.org/InStock",
+            url: "https://wachstum-hoch-zwei.de/ferienprogramm/#anmeldung",
+          },
+        },
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Wer betreut die Angebote?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Alle Kurse werden von erfahrenen Wachstum²-Trainern geleitet, die mit der jeweiligen Altersgruppe vertraut sind, unter anderem Tina Witt, Michèle Morell, Barbara Nissen und Henrik Bornhöft.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Wie läuft die Betreuung ab?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "In kleinen Gruppen, mit klarer Struktur und viel individueller Aufmerksamkeit. Kein Kind wird zum Mitmachen gedrängt, jedes bestimmt sein Tempo selbst.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Welche Kleidung braucht mein Kind?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Bequeme Sportkleidung reicht in der Regel aus. Was ein einzelnes Angebot darüber hinaus braucht, sagen wir dir bei der Bestätigung.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Was muss mein Kind mitbringen?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Bequeme Kleidung und etwas zu trinken.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Was passiert bei Krankheit oder Verhinderung?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Melde dich einfach kurz unter info@wachstum-h2.de oder telefonisch, wir finden gemeinsam eine Lösung.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Wie erfahre ich, ob noch Plätze frei sind?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Nach dem Absenden der Anmeldung meldet sich das Team direkt bei dir — mit einer Bestätigung oder dem Hinweis, dass ein Angebot schon voll ist.",
+        },
+      },
+    ],
+  },
+];
+
+---
+<Grundlayout
+  titel={"Ferienprogramm · Wachstum² Büdelsdorf"}
+  beschreibung={"Ferienprogramm von Wachstum² in Büdelsdorf: Selbstbehauptung, Kampfkunst und Bewegung für Kinder, Jugendliche und Erwachsene. Kleine Gruppen, erfahrene Trainer."}
+  canonical={"https://wachstum-hoch-zwei.de/ferienprogramm/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}, {"src": "/js/formular.js", "defer": true}, {"src": "/js/ferienprogramm.js", "defer": true}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+
+<section class="seiten-kopf ferien-kopf">
+  <div class="wrap">
+    <div class="ferien-kopf-raster">
+      <div>
+        <nav class="brotkrumen" aria-label="Sie sind hier">
+          <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Ferienprogramm</span>
+        </nav>
+        <p class="seiten-kicker">Ferien in Büdelsdorf</p>
+        <h1>Ferienprogramm</h1>
+        <p class="seiten-lead">Kampfkunst, Selbstbehauptung und Bewegung in kleinen Gruppen
+          bei erfahrenen Trainern – für Kinder, Jugendliche und Erwachsene.</p>
+        <p class="ferien-einstiege">
+          <a class="btn btn-primary" href="#angebote">Angebote ansehen</a>
+          <a class="btn btn-outline" href="#anmeldung">Direkt zur Anmeldung</a>
+        </p>
+      </div>
+      <!-- Die rechte Kopfhaelfte stand leer (Befund 2.4). Jetzt steht
+           dort das Bild, um das es geht. -->
+      <figure class="ferien-kopf-bild">
+        <img
+          src={`/assets/ferien/${foto.datei}.webp`}
+          alt={foto.alt}
+          width={foto.voll}
+          height={foto.hoehe}
+          decoding="async"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+    <Kennzeile
+      werte={fakten.kennzeilen.ferienprogramm}
+      beschriftung="Das Ferienprogramm in Zahlen"
+      klasse="ferien-kennzeile"
+    />
+  </div>
+</section>
+<section class="ferien-zeiten auf-soft" id="ferienzeiten">
+  <div class="wrap">
+    <div class="kopf">
+      <p class="kicker">Ferienzeiten</p>
+      <h2>Wann die Ferien liegen</h2>
+      <p>Die Angebote unten laufen das ganze Jahr. Welche davon in welcher Ferienzeit
+        stattfinden, hängt an der Trainerplanung – sobald sie steht, steht es hier.</p>
+    </div>
+    <Jahresband
+      abschnitte={daten.saisons}
+      beschriftung="Die Ferienzeiten mit Datum"
+      klasse="ferien-band"
+    />
+    <p class="ferien-merken">Du willst es als Erste oder Erster wissen?
+      <a href="#anmeldung">Trag dich unten ein</a>, dann melden wir uns, sobald die
+      Termine stehen.</p>
+  </div>
+</section>
+<section class="ferien-angebote" id="angebote">
+  <div class="wrap">
+    <div class="kopf">
+      <p class="kicker">Angebote</p>
+      <h2>Acht Wege, die Ferien zu füllen</h2>
+      <p>Tipp einen Eintrag an, dann klappt er auf.</p>
+    </div>
+    <div class="ferien-schalter-reihe" role="group" aria-label="Nach Zielgruppe filtern">
+      <button type="button" class="ferien-schalter" aria-pressed="true" data-filter="alle">Alle</button>
+      {daten.gruppen.map((g) => (
+        <button type="button" class="ferien-schalter" aria-pressed="false" data-filter={g.id}>{g.name}</button>
+      ))}
+    </div>
+    {gruppen.map((g) => (
+      <>
+        <h3 class="ferien-gruppe" id={g.id}>{g.name}
+          <span class="ferien-anzahl">{g.angebote.length} Angebote</span></h3>
+        <ul class="index ferien-liste" data-gruppe-liste={g.id}>
+          {g.angebote.map((a) => (
+            <li class="index-zeile">
+              <details class="ferien-angebot" id={`angebot-${a.id}`} data-gruppe={a.gruppe}>
+                <!-- summary nimmt nur Text und Textauszeichnung auf,
+                     deshalb stehen hier span statt div und p. Das
+                     Raster kommt aus den Klassen, nicht aus den
+                     Elementnamen. -->
+                <summary class="index-feld ferien-angebot-kopf">
+                  <span class="index-titel">
+                    <span class="index-dach">{a.zielgruppe}</span>
+                    <span class="index-name">{a.titel}</span>
+                  </span>
+                  <span class="index-satz">{a.laufend ? 'Läuft auch außerhalb der Ferien.' : ''}</span>
+                  <span class="index-angabe">
+                    <span class="index-wert">{a.preis} <span class="ferien-einheit">{a.einheit}</span></span>
+                    <Glyphe art="pfeil" klasse="index-pfeil ferien-pfeil" />
+                  </span>
+                </summary>
+                <div class="ferien-angebot-text">
+                  <p>{a.text}</p>
+                  {a.leitung && <p class="ferien-leitung">Leitung: {a.leitung}</p>}
+                  <dl class="ferien-meta">
+                    {a.meta.map((m) => <dd>{m}</dd>)}
+                  </dl>
+                  <p class="ferien-angebot-knopf">
+                    <a class="btn btn-primary" href="#anmeldung" data-vorwahl={a.titel} data-vorwahl-feld="f-programm">Platz sichern</a>
+                  </p>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </div>
+</section>
+<section class="ferien-erwartung auf-dunkel">
+  <div class="wrap">
+    <div class="ferien-erwartung-raster">
+      <div>
+        <div class="kopf kopf--breit">
+          <p class="kicker">Was erwartet dein Kind?</p>
+          <h2>Mehr als Beschäftigung in den Ferien</h2>
+        </div>
+        <div class="ferien-szenen">
+          {daten.erwartung.map((satz) => <p>{satz}</p>)}
+        </div>
+      </div>
+      <figure class="ferien-bild">
+        <img
+          src={`/assets/ferien/${foto.datei}.webp`}
+          alt={foto.alt}
+          width={foto.voll}
+          height={foto.hoehe}
+          decoding="async"
+          loading="lazy"
+        />
+        <figcaption>{foto.unterschrift}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="ferien-stimme mit-ringen">
+  <div class="ringe" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="199"/></svg></div>
+  <div class="wrap">
+    <figure class="stimme ferien-grosszitat">
+      <blockquote>Ferien dürfen Spaß machen – und Kinder können gleichzeitig etwas fürs Leben mitnehmen.</blockquote>
+      <figcaption><b>Nils Hadenfeld</b>Gründer, Wachstum²</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="ferien-faq auf-soft" id="fragen">
+  <div class="wrap">
+    <div class="kopf">
+      <p class="kicker">Bevor es losgeht</p>
+      <h2>Fragen, die Eltern uns oft stellen</h2>
+    </div>
+    <div class="akkordeon">
+      <details>
+        <summary>Wer betreut die Angebote? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="inhalt"><p>Alle Kurse werden von erfahrenen Wachstum²-Trainern geleitet, die mit der jeweiligen Altersgruppe vertraut sind, unter anderem Tina Witt, Michèle Morell, Barbara Nissen und Henrik Bornhöft.</p></div>
+      </details>
+      <details>
+        <summary>Wie läuft die Betreuung ab? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="inhalt"><p>In kleinen Gruppen, mit klarer Struktur und viel individueller Aufmerksamkeit. Kein Kind wird zum Mitmachen gedrängt, jedes bestimmt sein Tempo selbst.</p></div>
+      </details>
+      <details>
+        <summary>Welche Kleidung braucht mein Kind? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="inhalt"><p>Bequeme Sportkleidung reicht in der Regel aus. Was ein einzelnes Angebot darüber hinaus braucht, sagen wir dir bei der Bestätigung.</p></div>
+      </details>
+      <details>
+        <summary>Was muss mein Kind mitbringen? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="inhalt"><p>Bequeme Kleidung und etwas zu trinken.</p></div>
+      </details>
+      <details>
+        <summary>Was passiert bei Krankheit oder Verhinderung? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="inhalt"><p>Melde dich einfach kurz unter info@wachstum-h2.de oder telefonisch, wir finden gemeinsam eine Lösung.</p></div>
+      </details>
+      <details>
+        <summary>Wie erfahre ich, ob noch Plätze frei sind? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="inhalt"><p>Nach dem Absenden der Anmeldung meldet sich das Team direkt bei dir — mit einer Bestätigung oder dem Hinweis, dass ein Angebot schon voll ist.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="ferien-anmeldung" id="anmeldung">
+  <div class="wrap">
+    <div class="split split--7-5 split--oben">
+      <div>
+        <div class="kopf kopf--breit">
+          <p class="kicker">Anmeldung</p>
+          <h2>In zwei Minuten den Platz sichern</h2>
+          <p>Angebot wählen, Kontaktdaten eintragen – wir melden uns zur Bestätigung.
+            Du zahlst nichts im Voraus.</p>
+        </div>
+        <form id="signup-form" class="ferien-form" data-formular="mailto"
+              data-ziel="info@wachstum-h2.de" data-betreff="Anmeldung Ferienprogramm"
+              action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
+          <p class="field-group"><label for="f-programm">Welches Angebot?</label>
+            <select class="field-input" id="f-programm" name="angebot" required>
+              <option value="">Bitte wählen</option>
+              <option value="KiYo: Kindertanz und Yoga" data-preis="35 € pro Monat" data-kinder="ja">KiYo: Kindertanz und Yoga</option><option value="Mitschnacken durch Fremde" data-preis="9 € pro Person" data-kinder="ja">Mitschnacken durch Fremde</option><option value="Muay Thai" data-preis="10 € je Termin" data-kinder="ja">Muay Thai</option><option value="Selbstschutz für Frauen und Mädchen" data-preis="49 € pro Teilnehmerin">Selbstschutz für Frauen und Mädchen</option><option value="Klangschalen" data-preis="15 € pro Teilnehmer">Klangschalen</option><option value="Selbstschutz für Senioren" data-preis="49 € pro Person">Selbstschutz für Senioren</option><option value="Elternworkshops" data-preis="25 € pro Person">Elternworkshops</option><option value="Waldbaden" data-preis="49 € pro Person">Waldbaden</option>
+            </select></p>
+          <p class="ferien-bestaetigung" id="programm-bestaetigung" hidden></p>
+          <div class="feldpaar">
+            <p class="field-group"><label for="f-name">Dein Name</label>
+              <input class="field-input" type="text" id="f-name" name="name" autocomplete="name" required></p>
+            <p class="field-group"><label for="f-mail">E-Mail</label>
+              <input class="field-input" type="email" id="f-mail" name="email" autocomplete="email" required></p>
+          </div>
+          <p class="field-group"><label for="f-telefon">Telefon (freiwillig)</label>
+            <input class="field-input" type="tel" id="f-telefon" name="telefon" autocomplete="tel"></p>
+          <div class="feldpaar" id="kind-felder">
+            <p class="field-group"><label for="f-kind">Name des Kindes</label>
+              <input class="field-input" type="text" id="f-kind" name="kind"></p>
+            <p class="field-group"><label for="f-alter">Alter des Kindes</label>
+              <input class="field-input" type="text" id="f-alter" name="alter" inputmode="numeric"></p>
+          </div>
+          <p class="field-group"><label for="f-nachricht">Noch etwas, das wir wissen sollten?</label>
+            <textarea class="field-input" id="f-nachricht" name="nachricht" rows="3"></textarea></p>
+          <p class="feld-falle" aria-hidden="true">
+            <label for="f-ort">Ort (bitte frei lassen)</label>
+            <input type="text" id="f-ort" name="ort" tabindex="-1" autocomplete="off"></p>
+          <p class="field-group feld-einwilligung">
+            <input type="checkbox" id="f-ok" name="einwilligung" required>
+            <label for="f-ok">Ich bin damit einverstanden, dass meine Angaben für die
+              Bearbeitung dieser Anmeldung verarbeitet werden.
+              <a href="/datenschutz/">Datenschutzerklärung</a></label></p>
+          <button type="submit" class="btn btn-primary btn-block">Anmeldung senden <Glyphe art="pfeil" klasse="btn-pfeil" /></button>
+          <p class="form-note">Der Knopf öffnet dein Mailprogramm mit der fertigen Nachricht. Öffnet sich nichts, schreib direkt an <a href="mailto:info@wachstum-h2.de" data-kopieren="nein">info@wachstum-h2.de</a> oder ruf an: <a href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>.</p>
+        </form>
+      </div>
+      <div class="ferien-neben">
+        <h3>Lieber kurz anrufen?</h3>
+        <p><a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a></p>
+        <p>Oder schreib an <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a>.</p>
+        <h3>Wo</h3>
+        <p>Wachstum²<br>Fehmarnstraße 16<br>24782 Büdelsdorf bei Rendsburg</p>
+        <p><a href="/raeume/">So sieht es bei uns aus</a></p>
+      </div>
+    </div>
+  </div>
+</section></main>
+
+</Grundlayout>

@@ -1,0 +1,164 @@
+/* Nur fuer eine Seite. Aus public/css/raeume.css. */
+@layer seiten {
+  /* ==================================================================
+     /raeume/ (Masterprompt Runde 16, P3)
+
+     Gebaut aus Nils' Entwurf `referenz/nils/vermietung.html` und der
+     Preisliste vom 11.12.2026. Nur Seitenspezifisches steht hier; das
+     Haus, die Index-Liste, die Kennzeile und die Preisleiste kommen
+     aus grafik.css.
+
+     Was in Runde 16 wegfiel: das Vier-Kasten-Raster im Kopf (Befund
+     2.2, Verbot 3.1), die drei Merkmale als umrandete Plaketten
+     (Verbot 3.4), die Preise als lange Liste und die drei gleich hohen
+     Fotos untereinander.
+     ================================================================== */
+
+  /* ---------- Seitenkopf: Text links, Haus rechts ------------------
+     Die rechte Kopfhaelfte stand auf Desktop leer. Jetzt steht dort
+     das Haus; am Handy faellt es weg, dort traegt der Text allein. */
+  .raeume-kopf-raster{ display:grid; gap:var(--s5); align-items:center; }
+  .raeume-intro{ margin:var(--s3) 0 0; max-width:58ch; line-height:1.7; }
+  .raeume-einstiege{
+    display:flex; flex-wrap:wrap; gap:var(--s2);
+    margin:var(--s4) 0 0;
+  }
+  .raeume-kopf-modell{ display:none; }
+  /* 48 px Abstand zwischen Kopf und Kennzeile, wie im Masterprompt. */
+  .raeume-kennzeile{ margin-top:48px; }
+
+  @media (min-width:900px){
+    .raeume-kopf-raster{
+      grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+      gap:var(--s6);
+    }
+    .raeume-kopf-modell{ display:block; }
+    .raeume-kopf-modell .hausschnitt-svg{ max-height:300px; margin-inline:auto; }
+  }
+
+  /* ---------- Das Haus ---------------------------------------------- */
+  .raeume-modell .kopf{ margin-bottom:var(--s4); }
+  .raeume-haus{ margin-block-start:var(--s5); }
+
+  /* ---------- Grosser Kursraum -------------------------------------- */
+  .raum-merkmalsatz{
+    margin:0 0 var(--s3); max-width:40ch;
+    font-size:clamp(1.05rem,.95rem + .6vw,1.3rem); line-height:1.5;
+    font-weight:600; letter-spacing:-.015em;
+  }
+  .raum-text{ margin:0 0 var(--s5); max-width:60ch; line-height:1.7; }
+  .raum-preisleiste{ margin-block:0 var(--s4); }
+  .raum-knopf{ margin:var(--s4) 0 0; }
+
+  /* Drei Fotos: am Handy wischbar, auf Desktop eines gross und zwei
+     klein. Die Hoehe bleibt unter 60 % des Bildschirms, damit das Foto
+     nicht die ganze Sicht einnimmt. */
+  .raum-bilder{
+    display:flex; gap:var(--s3);
+    margin-block-start:clamp(28px,4vw,48px);
+    overflow-x:auto; scroll-snap-type:x mandatory;
+    scroll-padding-inline-start:0;
+    -webkit-overflow-scrolling:touch;
+    contain:paint;
+  }
+  .raum-bilder:focus-visible{ outline:2px solid var(--copper); outline-offset:4px; }
+  .raum-bild{
+    flex:0 0 82%; margin:0; scroll-snap-align:start;
+    display:grid; grid-template-rows:auto auto;
+  }
+  .raum-bild img{
+    display:block; width:100%; height:auto;
+    max-height:60svh; object-fit:cover; aspect-ratio:4/5;
+    filter:saturate(.94) contrast(1.06);
+    transition:filter .3s var(--ease);
+  }
+  .raum-bild:hover img{ filter:none; }
+  .raum-bild figcaption{
+    margin-top:6px; font-size:.78rem; line-height:1.45; color:var(--ink-soft);
+  }
+
+  @media (min-width:900px){
+    .raum-bilder{
+      display:grid; overflow:visible;
+      grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+      grid-template-rows:auto auto;
+      align-items:start;
+    }
+    .raum-bild{ flex:none; }
+    .raum-bild--gross{ grid-row:1 / span 2; }
+    .raum-bild--gross img{ max-height:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .raum-bild img{ transition:none; }
+  }
+
+  /* ---------- Raumlisten -------------------------------------------- */
+  .raeume-liste{ margin-block-start:var(--s4); }
+  .raeume-bild{
+    margin:clamp(28px,4vw,48px) 0 0; max-width:420px;
+    display:grid; grid-template-rows:auto auto;
+  }
+  .raeume-bild img{
+    display:block; width:100%; height:auto;
+    filter:saturate(.94) contrast(1.06);
+    transition:filter .3s var(--ease);
+  }
+  .raeume-bild:hover img{ filter:none; }
+  .raeume-bild figcaption{
+    margin-top:6px; font-size:.78rem; line-height:1.45; color:var(--ink-soft);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .raeume-bild img{ transition:none; }
+  }
+  .raeume-hinweis{
+    margin:var(--s4) 0 0; max-width:58ch;
+    font-size:.92rem; color:var(--ink-soft);
+  }
+
+  /* ---------- Ablauf: eine Zeile, keine Nummernkreise ---------------
+     Vorher drei Felder mit Nummer (Verbot 3.5). Jetzt steht der Weg
+     als ein Satz, darunter je ein Satz zur Erklaerung. */
+  .raeume-schrittzeile{
+    margin:0; font-size:clamp(1.25rem,1rem + 1.6vw,2rem);
+    line-height:1.25; letter-spacing:-.025em; font-weight:800;
+    text-wrap:balance;
+  }
+  /* Runde 19: --copper ist eine Flaechenfarbe und traegt auf Papier nur
+     3,0:1. Der Trennstrich stand damit unter WCAG AA. --copper-dim ist
+     die Textfarbe auf hellem Grund: 5,5:1. */
+  .raeume-schritt-trenn{ color:var(--copper-dim); font-weight:400; }
+  .raeume-schritte{
+    list-style:none; margin:var(--s4) 0 0; padding:0;
+    display:grid; gap:0;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  }
+  .raeume-schritte li{
+    padding:var(--s3) var(--s3) var(--s3) 0;
+    border-top:1px solid var(--line);
+  }
+  .raeume-schritte h3{
+    margin:0 0 6px; font-size:.84rem; font-weight:600;
+    color:var(--ink-soft); letter-spacing:0;
+  }
+  .raeume-schritte p{ margin:0; max-width:34ch; line-height:1.6; }
+
+  /* ---------- Anfrageformular --------------------------------------- */
+  .raum-form{ margin-top:var(--s4); }
+  .raum-kontakt h3{
+    margin:0 0 var(--s3);
+    font-size:1.15rem; letter-spacing:-.02em;
+  }
+  .raum-kontakt p{ margin:0 0 var(--s3); line-height:1.7; }
+  .raum-adresse{ color:var(--ink); }
+  .raum-kontakt a{ text-decoration:underline; text-underline-offset:3px; }
+  .raum-kontakt a:hover{ color:var(--copper-dim); }
+  .raum-mobil{ font-size:.82rem; color:var(--ink-soft); }
+
+  /* ---------- Schmale Fenster --------------------------------------- */
+  @media (max-width:820px){
+    .raeume-anfrage .split--7-5{ grid-template-columns:minmax(0,1fr); }
+  }
+  @media (max-width:600px){
+    .raeume-einstiege .btn{ flex:1 1 100%; justify-content:center; }
+  }
+}

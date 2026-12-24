@@ -1,0 +1,161 @@
+{
+  "browser": "158.0.8127.36",
+  "faelle": {
+    "kein-webgl-desktop": {
+      "bereit": null,
+      "canvasDa": false,
+      "svgVisibility": "visible",
+      "svgGroesse": {
+        "w": 420,
+        "h": 525
+      },
+      "svgPfade": 30,
+      "svgTexte": [
+        "DG",
+        "OG",
+        "EG"
+      ],
+      "titel": "Das Haus in der Fehmarnstraße 16, auseinandergezogen",
+      "beschreibung": "\nDrei Etagen übereinander. Im Erdgeschoss der große Kurs- und\n      Bewegungsraum mit 66 Quadratmetern und der Lagerraum. Im\n      Obergeschoss der kleine Kursraum, der Konferenzraum, die Küche und\n      der Coachingraum. Im Dachgeschoss das Baumhaus. Die Flächen sind\n      maßstäblich, die Anordnung im Grundriss ist geschätzt.\n",
+      "unterText": "Die Flächen sind maßstäblich zueinander. Wo genau im Haus ein Raum\n      liegt, ist in dieser Zeichnung geschätzt.",
+      "listeneintraege": 7,
+      "fehler": []
+    },
+    "reduced-motion-desktop": {
+      "bereit": null,
+      "canvasDa": false,
+      "svgVisibility": "visible",
+      "svgGroesse": {
+        "w": 420,
+        "h": 525
+      },
+      "svgPfade": 30,
+      "svgTexte": [
+        "DG",
+        "OG",
+        "EG"
+      ],
+      "titel": "Das Haus in der Fehmarnstraße 16, auseinandergezogen",
+      "beschreibung": "\nDrei Etagen übereinander. Im Erdgeschoss der große Kurs- und\n      Bewegungsraum mit 66 Quadratmetern und der Lagerraum. Im\n      Obergeschoss der kleine Kursraum, der Konferenzraum, die Küche und\n      der Coachingraum. Im Dachgeschoss das Baumhaus. Die Flächen sind\n      maßstäblich, die Anordnung im Grundriss ist geschätzt.\n",
+      "unterText": "Die Flächen sind maßstäblich zueinander. Wo genau im Haus ein Raum\n      liegt, ist in dieser Zeichnung geschätzt.",
+      "listeneintraege": 7,
+      "fehler": []
+    },
+    "normal-desktop": {
+      "bereit": "ja",
+      "canvasDa": true,
+      "svgVisibility": "hidden",
+      "svgGroesse": {
+        "w": 420,
+        "h": 525
+      },
+      "svgPfade": 30,
+      "svgTexte": [
+        "DG",
+        "OG",
+        "EG"
+      ],
+      "titel": "Das Haus in der Fehmarnstraße 16, auseinandergezogen",
+      "beschreibung": "\nDrei Etagen übereinander. Im Erdgeschoss der große Kurs- und\n      Bewegungsraum mit 66 Quadratmetern und der Lagerraum. Im\n      Obergeschoss der kleine Kursraum, der Konferenzraum, die Küche und\n      der Coachingraum. Im Dachgeschoss das Baumhaus. Die Flächen sind\n      maßstäblich, die Anordnung im Grundriss ist geschätzt.\n",
+      "unterText": "Die Flächen sind maßstäblich zueinander. Wo genau im Haus ein Raum\n      liegt, ist in dieser Zeichnung geschätzt.",
+      "listeneintraege": 7
+    },
+    "wenig-speicher-desktop": {
+      "bereit": null,
+      "canvasDa": false,
+      "svgVisibility": "visible",
+      "svgGroesse": {
+        "w": 420,
+        "h": 525
+      },
+      "svgPfade": 30,
+      "svgTexte": [
+        "DG",
+        "OG",
+        "EG"
+      ],
+      "titel": "Das Haus in der Fehmarnstraße 16, auseinandergezogen",
+      "beschreibung": "\nDrei Etagen übereinander. Im Erdgeschoss der große Kurs- und\n      Bewegungsraum mit 66 Quadratmetern und der Lagerraum. Im\n      Obergeschoss der kleine Kursraum, der Konferenzraum, die Küche und\n      der Coachingraum. Im Dachgeschoss das Baumhaus. Die Flächen sind\n      maßstäblich, die Anordnung im Grundriss ist geschätzt.\n",
+      "unterText": "Die Flächen sind maßstäblich zueinander. Wo genau im Haus ein Raum\n      liegt, ist in dieser Zeichnung geschätzt.",
+      "listeneintraege": 7
+    },
+    "kein-webgl-handy": {
+      "bereit": null,
+      "canvasDa": false,
+      "svgVisibility": "visible",
+      "svgGroesse": {
+        "w": 350,
+        "h": 438
+      },
+      "svgPfade": 30,
+      "svgTexte": [
+        "DG",
+        "OG",
+        "EG"
+      ],
+      "titel": "Das Haus in der Fehmarnstraße 16, auseinandergezogen",
+      "beschreibung": "\nDrei Etagen übereinander. Im Erdgeschoss der große Kurs- und\n      Bewegungsraum mit 66 Quadratmetern und der Lagerraum. Im\n      Obergeschoss der kleine Kursraum, der Konferenzraum, die Küche und\n      der Coachingraum. Im Dachgeschoss das Baumhaus. Die Flächen sind\n      maßstäblich, die Anordnung im Grundriss ist geschätzt.\n",
+      "unterText": "Die Flächen sind maßstäblich zueinander. Wo genau im Haus ein Raum\n      liegt, ist in dieser Zeichnung geschätzt.",
+      "listeneintraege": 7,
+      "fehler": []
+    },
+    "reduced-motion-handy": {
+      "bereit": null,
+      "canvasDa": false,
+      "svgVisibility": "visible",
+      "svgGroesse": {
+        "w": 350,
+        "h": 438
+      },
+      "svgPfade": 30,
+      "svgTexte": [
+        "DG",
+        "OG",
+        "EG"
+      ],
+      "titel": "Das Haus in der Fehmarnstraße 16, auseinandergezogen",
+      "beschreibung": "\nDrei Etagen übereinander. Im Erdgeschoss der große Kurs- und\n      Bewegungsraum mit 66 Quadratmetern und der Lagerraum. Im\n      Obergeschoss der kleine Kursraum, der Konferenzraum, die Küche und\n      der Coachingraum. Im Dachgeschoss das Baumhaus. Die Flächen sind\n      maßstäblich, die Anordnung im Grundriss ist geschätzt.\n",
+      "unterText": "Die Flächen sind maßstäblich zueinander. Wo genau im Haus ein Raum\n      liegt, ist in dieser Zeichnung geschätzt.",
+      "listeneintraege": 7,
+      "fehler": []
+    },
+    "normal-handy": {
+      "bereit": "ja",
+      "canvasDa": true,
+      "svgVisibility": "hidden",
+      "svgGroesse": {
+        "w": 350,
+        "h": 438
+      },
+      "svgPfade": 30,
+      "svgTexte": [
+        "DG",
+        "OG",
+        "EG"
+      ],
+      "titel": "Das Haus in der Fehmarnstraße 16, auseinandergezogen",
+      "beschreibung": "\nDrei Etagen übereinander. Im Erdgeschoss der große Kurs- und\n      Bewegungsraum mit 66 Quadratmetern und der Lagerraum. Im\n      Obergeschoss der kleine Kursraum, der Konferenzraum, die Küche und\n      der Coachingraum. Im Dachgeschoss das Baumhaus. Die Flächen sind\n      maßstäblich, die Anordnung im Grundriss ist geschätzt.\n",
+      "unterText": "Die Flächen sind maßstäblich zueinander. Wo genau im Haus ein Raum\n      liegt, ist in dieser Zeichnung geschätzt.",
+      "listeneintraege": 7
+    },
+    "wenig-speicher-handy": {
+      "bereit": null,
+      "canvasDa": false,
+      "svgVisibility": "visible",
+      "svgGroesse": {
+        "w": 350,
+        "h": 438
+      },
+      "svgPfade": 30,
+      "svgTexte": [
+        "DG",
+        "OG",
+        "EG"
+      ],
+      "titel": "Das Haus in der Fehmarnstraße 16, auseinandergezogen",
+      "beschreibung": "\nDrei Etagen übereinander. Im Erdgeschoss der große Kurs- und\n      Bewegungsraum mit 66 Quadratmetern und der Lagerraum. Im\n      Obergeschoss der kleine Kursraum, der Konferenzraum, die Küche und\n      der Coachingraum. Im Dachgeschoss das Baumhaus. Die Flächen sind\n      maßstäblich, die Anordnung im Grundriss ist geschätzt.\n",
+      "unterText": "Die Flächen sind maßstäblich zueinander. Wo genau im Haus ein Raum\n      liegt, ist in dieser Zeichnung geschätzt.",
+      "listeneintraege": 7
+    }
+  }
+}

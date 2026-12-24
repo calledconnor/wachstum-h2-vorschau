@@ -1,0 +1,224 @@
+---
+import Grundlayout from '../layouts/Grundlayout.astro';
+import Glyphe from '../components/grafik/Glyphe.astro';
+import Chronik from '../components/grafik/Chronik.astro';
+import Index from '../components/grafik/Index.astro';
+import Bereiche from '../components/grafik/Bereiche.astro';
+import fakten from '../data/fakten.json';
+import { Daten, GESCHAEFT } from '../data/strukturdaten';
+import SzeneWachstum from '../components/grafik/SzeneWachstum.astro';
+
+const strukturdaten: Daten[] = [
+  GESCHAEFT,
+];
+
+---
+<Grundlayout
+  titel={"Wachstum² · Akademie für Selbstbehauptung in Büdelsdorf"}
+  beschreibung={"Wachstum² ist die Akademie für Selbstbehauptung in Büdelsdorf: Kampfkunst, Gewaltprävention, Coaching und Fortbildungen für Familien und Fachkräfte."}
+  canonical={"https://wachstum-hoch-zwei.de/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  preloadVorn={"<link rel=\"preload\" as=\"image\" href=\"/assets/bilder/hero-startseite-800.webp\"\n      imagesrcset=\"/assets/bilder/hero-startseite-480.webp 480w, /assets/bilder/hero-startseite-800.webp 800w, /assets/bilder/hero-startseite-1200.webp 1200w, /assets/bilder/hero-startseite.webp 1536w\"\n      imagesizes=\"100vw\" fetchpriority=\"high\">"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart", "i-chevrons"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+<header class="hero hero-home" id="top">
+  <div class="photo-loop single" aria-hidden="true">
+    <img class="hero-wechsel" alt="" width="1536" height="1024" decoding="async" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+    <img src="/assets/bilder/hero-startseite.webp" alt="" width="1536" height="1024" decoding="async" fetchpriority="high" srcset="/assets/bilder/hero-startseite-480.webp 480w, /assets/bilder/hero-startseite-800.webp 800w, /assets/bilder/hero-startseite-1200.webp 1200w, /assets/bilder/hero-startseite.webp 1536w" sizes="100vw">
+  </div>
+  <div class="wrap hero-inner">
+    <h1>Wachstum²</h1>
+    <p class="claim">die Akademie für Selbstbehauptung</p>
+  </div>
+  <div class="hero-kunden" id="leistungen">
+    <div class="wrap">
+      <div class="kunden-split">
+        <div class="kunden-col reveal">
+          <h2>Geschäftskunden</h2>
+          <p class="intro">WH2-next level:</p>
+          <p>Angebote für Schulen, Kitas, Jugendhilfe, Eingliederungshilfe, Unternehmen, Ämter &amp; Behörden</p>
+          <ul class="kunden-list">
+          <li><a href="/nextlevel/" data-hero-bild="/assets/bilder/fortbildung-seminarraum-800.webp" data-hero-text="Seminarraum während einer Fortbildung"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2 next Level - (pädagogische) Fortbildungen</span></a></li>
+          <li><a href="/gewaltpraevention/" data-hero-bild="/assets/bilder/gewaltpraevention-gruppe-800.webp" data-hero-text="Gruppe im Gewaltpräventionstraining"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2-Gewaltprävention</span></a></li>
+          <li><a href="/deeskalation-amt/" data-hero-bild="/assets/bilder/deeskalation-stopp-800.webp" data-hero-text="Stopp-Geste als Zeichen der Deeskalation"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Deeskalation im Amt</span></a></li>
+          <li><a href="/sozialkompetenz/" data-hero-bild="/assets/bilder/kinder-ausgrenzung-800.webp" data-hero-text="Kinder in einer Gruppensituation"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Sozialkompetenz-Training</span></a></li>
+          <li><a href="/teamberatung/" data-hero-bild="/assets/bilder/team-besprechung-800.webp" data-hero-text="Team in einer Besprechung"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Systemische Teamberatung</span></a></li>
+          <li><a href="/aktuelle-kurse/" data-hero-bild="/assets/bilder/akademie-halle-800.webp" data-hero-text="Trainingshalle, Symbolbild"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Aktuelle Seminare</span></a></li>
+          </ul>
+        </div>
+        <div class="kunden-col reveal">
+          <h2>Privatkunden</h2>
+          <p class="intro">WH2-selfness, defence, coaching &amp; Beratung:</p>
+          <p>Sie interessieren sich für unsere Angebote für die ganze Familie?</p>
+          <ul class="kunden-list">
+          <li><a href="/defence/" data-hero-bild="/assets/bilder/defence-training-echt.webp" data-hero-text="Training im Wachstum²-defence-Shirt"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2 defence - Selbstschutz &amp; Kampfkunst</span></a></li>
+          <li><a href="/selfness/" data-hero-bild="/assets/bilder/yoga-paar-800.webp" data-hero-text="Zwei Menschen beim Yoga"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2 selfness</span></a></li>
+          <li><a href="/coaching/" data-hero-bild="/assets/bilder/systemische-arbeit-figuren.webp" data-hero-text="Figuren einer systemischen Aufstellung"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2 coaching</span></a></li>
+          <li><a href="/shop/" data-hero-bild="/assets/bilder/fortbildung-wh2-weste.webp" data-hero-text="Wachstum²-Weste aus dem Shop"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Wh2 Shop</span></a></li>
+          <li><a href="/aktuelle-kurse/" data-hero-bild="/assets/bilder/akademie-halle-800.webp" data-hero-text="Trainingshalle, Symbolbild"><svg class="icon"><use href="#i-chevrons"/></svg> <span>Aktuelle Seminare</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="kunden-cta reveal">
+        <a class="btn btn-primary" href="/aktuelle-kurse/" data-track="cta_home_seminare">Aktuelle Seminare <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <section class="start-chronik">
+    <div class="wrap">
+      <Chronik punkte={fakten.chronik} beschriftung="Von 2001 bis heute" />
+    </div>
+  </section>
+
+  <section class="start-fokus" id="fokus">
+    <div class="wrap">
+      <div class="kopf">
+        <span class="kicker">Im Fokus</span>
+        <h2>Womit die meisten bei uns anfangen</h2>
+      </div>
+      <div class="split split--7-5 start-fokus-gross">
+        <div>
+          <p class="start-fokus-kicker">Für Einrichtungen und Teams</p>
+          <h3>HRT – Handlungsorientiertes Ressourcentraining</h3>
+          <p>Sicher im Umgang mit Menschen, auch wenn es schwierig wird. Sechs Module für Ämter, Schulen, soziale Dienste und Betriebe.</p>
+          <p class="preis preis--klein"><strong>Videokurs ab 590 € pro Team</strong></p>
+          <p><a class="btn btn-outline" href="/hrt/">Zum HRT</a></p>
+        </div>
+        <figure>
+          <img src="/assets/hrt/raum-bestuhlt.webp" alt="Schulungsraum mit Stuhlreihen in der Wachstum²-Akademie" width="1050" height="787" loading="lazy" decoding="async" srcset="/assets/hrt/raum-bestuhlt-480.webp 480w, /assets/hrt/raum-bestuhlt-800.webp 800w, /assets/hrt/raum-bestuhlt.webp 1050w" sizes="(max-width: 840px) 100vw, 38vw">
+        </figure>
+      </div>
+      <Index klasse="start-fokus-liste" ueberschriften beschriftung="Weitere Angebote" zeilen={[
+        {
+          titel: 'Ferienprogramm',
+          satz: 'Kampfkunst, Selbstbehauptung und Bewegung in kleinen Gruppen bei erfahrenen Trainern. Acht Angebote für Kinder, Jugendliche und Erwachsene.',
+          angabe: 'Termine je Ferienzeit',
+          url: '/ferienprogramm/',
+        },
+        {
+          titel: 'Wh2-Shop',
+          satz: 'Trainingskleidung und Ausrüstung im Defence-Design. Mitglieder bekommen ihre Bestellung kostenfrei im Training übergeben.',
+          angabe: 'Starterpakete ab 29 €',
+          url: '/shop/',
+        },
+        {
+          titel: 'Räume mieten',
+          satz: 'Kursräume, Konferenzraum und Stellplätze in der Fehmarnstraße 16 – stundenweise, tageweise oder als fester Standort.',
+          angabe: `Kursraum ${fakten.werte.kursraum_einstieg.anzeige}`,
+          url: '/raeume/',
+        },
+      ]} />
+    </div>
+  </section>
+
+  <section class="start-stimmen auf-dunkel">
+    <div class="wrap">
+      <figure class="stimme">
+        <blockquote>„Dank der Kooperation zwischen WH2 und dem IBAF wird das wichtige Thema der systemischen Gewaltprävention durch die vielfältigen Kompetenzen, die das Team von WH2 mitbringt, Fachkräften der EGH mit Begeisterung und Praxisnähe zugänglich gemacht.“</blockquote>
+        <figcaption><b>Maike Förster &amp; Dr. Lena Steidtmann</b>IBAF (Institut für berufliche Aus- und Fortbildung) – Fachbereich Sonderpädagogik</figcaption>
+      </figure>
+      <p class="start-geschult"><span class="geschult-wort">Bereits geschult</span><span class="geschult-namen">Ordnungsamt Rendsburg · Jobcenter Flensburg</span></p>
+    </div>
+  </section>
+
+  <section class="start-bereiche" id="bereiche">
+    <div class="wrap">
+      <div class="kopf">
+        <span class="kicker">Unsere vier Bereiche</span>
+        <h2>Wofür Wachstum² steht</h2>
+      </div>
+      <Bereiche klasse="start-marken" beschriftung="Die vier Bereiche von Wachstum²" bereiche={[
+        {
+          name: 'Wh2-defence',
+          satz: 'Realistischer Selbstschutz: neben den körperlichen Fähigkeiten schulen wir taktische Möglichkeiten, um eine Gefahrensituation einschätzen zu können. Ziel ist, die körperliche Auseinandersetzung gar nicht erst entstehen zu lassen. Als Kampfkunstsystem schulen wir Wing Chun.',
+          url: '/defence/',
+          logo: '/assets/bilder/marke-defence.webp',
+          logoAlt: 'Wh2-defence',
+          breite: 726, hoehe: 332,
+        },
+        {
+          name: 'Wh2-selfness',
+          satz: 'Unterstützung im Alltag und auf dem Weg zur Selbstverantwortung: Körper und Geist die richtigen Bausteine für die Gesunderhaltung liefern. Für Kinder kreativer Kindertanz und Kinderyoga, für Erwachsene Yoga-Kurse sowie Kurse und Events rund um Achtsamkeit und Entspannung.',
+          url: '/selfness/',
+          logo: '/assets/bilder/marke-selfness.webp',
+          logoAlt: 'Wh2-selfness',
+          breite: 726, hoehe: 332,
+        },
+        {
+          name: 'Wh2-next level',
+          satz: 'Gewaltprävention an Schulen, Kitas und anderen Einrichtungen sowie unser Fortbildungsangebot für pädagogische Fachkräfte, Behörden und Unternehmen – Konfliktmanagement, Deeskalation und Stressmanagement.',
+          url: '/nextlevel/',
+          logo: '/assets/bilder/marke-nextlevel.webp',
+          logoAlt: 'Wh2-next level',
+          breite: 726, hoehe: 332,
+        },
+        {
+          name: 'Wh2-coaching',
+          satz: 'Systemische Beratung für Teams in Unternehmen und pädagogischen Einrichtungen oder für Familien: Probleme aus einem anderen Blickwinkel betrachten und neue lösungsorientierte Ideen entwickeln.',
+          url: '/coaching/',
+          logo: '/assets/bilder/marke-coaching.webp',
+          logoAlt: 'Wh2-coaching',
+          breite: 726, hoehe: 332,
+        },
+      ]} />
+    </div>
+  </section>
+
+  <section class="start-ueberuns" id="ueberuns">
+    <div class="wrap">
+      <div class="split split--7-5 split--oben">
+        <div>
+          <div class="kopf">
+            <span class="kicker">Über uns</span>
+            <h2>Die Akademie für Selbstbehauptung</h2>
+          </div>
+          <div class="prose">
+            <p>Wachstum² wurde 2023 aus dem Anspruch heraus gegründet, Menschen zu
+              stärken und zu befähigen, stetig weiter zu wachsen – uns selbst
+              inbegriffen.</p>
+            <p>Bei uns verbindet sich die Erfahrung aus über 20 Jahren
+              Gewaltprävention, Kampfkunst, psychosozialer Arbeit und Elternsein mit
+              einer ressourcenorientierten Haltung.</p>
+            <p>Wir sind in Kitas, Schulen und Einrichtungen der Jugendhilfe und
+              Eingliederungshilfe im Kreis Rendsburg-Eckernförde vertreten und
+              arbeiten in ganz Schleswig-Holstein.</p>
+          </div>
+          <p class="start-ueberuns-link">
+            <a class="btn btn-outline" href="/ueber-uns/">Mehr über uns und das Team</a>
+          </p>
+        </div>
+        <div class="start-ueberuns-bild reveal bild-auf">
+        <div class="szene-wachstum" data-szene>
+          <SzeneWachstum />
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="start-schluss auf-dunkel">
+    <div class="wrap">
+      <div class="kopf kopf--breit">
+        <span class="kicker">Einfach mal vorbeikommen</span>
+        <h2>Das Probetraining ist kostenlos</h2>
+        <p>Komm vorbei, schau dir eine Stunde an und entscheide danach. Für Kinder,
+          Jugendliche und Erwachsene.</p>
+      </div>
+      <p class="start-schluss-knoepfe">
+        <!-- R16 B4: Ziel ist /kontakt/?thema=probetraining, solange es
+             keine eigene Seite /probetraining/ gibt. Der Parameter waehlt
+             im Formular gleich den richtigen Betreff. -->
+        <a class="btn btn-primary" href="/kontakt/?thema=probetraining">Probetraining vereinbaren</a>
+        <span class="start-schluss-tel">oder anrufen: <a href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a></span>
+      </p>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

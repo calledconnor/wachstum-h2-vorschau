@@ -1,0 +1,1866 @@
+{
+ "engine": "chromium",
+ "zeit": "2026-12-24T10:02:07.711Z",
+ "seiten": {
+  "/ @390x844": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 7108
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4620
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2985
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 7108
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3554
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2252
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3909,
+     "scrollVorher": 3909,
+     "scrollNachher": 3909,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 7108,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 0,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#oben": {
+     "position": {
+      "oben": 0,
+      "verdeckt": 77,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/hrt/ @390x844": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 22615
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 14700
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [
+      {
+       "tag": "li",
+       "klasse": "",
+       "text": "Vor Ort für Teams bis rund 20 Personen",
+       "deckkraft": 0.545,
+       "versteckt": false,
+       "versatz": 24,
+       "schuld": "div.hrt-hero-text",
+       "oben": -11
+      },
+      {
+       "tag": "li",
+       "klasse": "",
+       "text": "Ohne Vorkenntnisse",
+       "deckkraft": 0.545,
+       "versteckt": false,
+       "versatz": 24,
+       "schuld": "div.hrt-hero-text",
+       "oben": 18
+      }
+     ],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 9498
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 22615
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 11308
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 6905
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 12438,
+     "scrollVorher": 12438,
+     "scrollNachher": 12438,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [
+      {
+       "name": "bandRand",
+       "dauer": 0.001,
+       "ziel": "ul.abschnitte-band"
+      }
+     ],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 22615,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 1053,
+      "kopfUnterkante": 1130
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#auswahl": {
+     "position": {
+      "oben": 153,
+      "verdeckt": -11,
+      "kopfUnterkante": 142
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#modell": {
+     "position": {
+      "oben": 153,
+      "verdeckt": -11,
+      "kopfUnterkante": 142
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/defence/ @390x844": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 12061
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 7840
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 5066
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 12061
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 6031
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3738
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 6634,
+     "scrollVorher": 6634,
+     "scrollNachher": 6634,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 12061,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 685,
+      "kopfUnterkante": 762
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#wahl": {
+     "position": {
+      "oben": 152,
+      "verdeckt": -10,
+      "kopfUnterkante": 142
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#kinder": {
+     "position": {
+      "oben": 153,
+      "verdeckt": -11,
+      "kopfUnterkante": 142
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/ferienprogramm/ @390x844": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 7613
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4945
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3197
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 7613
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3807
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2404
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4187,
+     "scrollVorher": 4187,
+     "scrollNachher": 4187,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 7613,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 0,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#angebote": {
+     "position": {
+      "oben": 96,
+      "verdeckt": -19,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#anmeldung": {
+     "position": {
+      "oben": 96,
+      "verdeckt": -19,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/ueber-uns/ @390x844": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 7366
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4790
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3094
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 7366
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3683
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2330
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4051,
+     "scrollVorher": 4051,
+     "scrollNachher": 4051,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 7366,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 0,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#oben": {
+     "position": {
+      "oben": 0,
+      "verdeckt": 77,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/raeume/ @390x844": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 11218
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 7295
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4712
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 11218
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [
+      {
+       "tag": "text",
+       "klasse": "",
+       "text": "DG",
+       "deckkraft": 1,
+       "versteckt": true,
+       "versatz": 0,
+       "schuld": "text.",
+       "oben": 170
+      },
+      {
+       "tag": "text",
+       "klasse": "",
+       "text": "OG",
+       "deckkraft": 1,
+       "versteckt": true,
+       "versatz": 0,
+       "schuld": "text.",
+       "oben": 296
+      },
+      {
+       "tag": "text",
+       "klasse": "",
+       "text": "EG",
+       "deckkraft": 1,
+       "versteckt": true,
+       "versatz": 0,
+       "schuld": "text.",
+       "oben": 422
+      }
+     ],
+     "ueber": 0,
+     "scrollY": 5609
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3485
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 6170,
+     "scrollVorher": 6170,
+     "scrollNachher": 6170,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 11218,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 0,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#kursraum": {
+     "position": {
+      "oben": 96,
+      "verdeckt": -19,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#weitere": {
+     "position": {
+      "oben": 96,
+      "verdeckt": -19,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/shop/ @390x844": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 13700
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 8905
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 5754
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 13700
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 6850
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4230
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 7535,
+     "scrollVorher": 7535,
+     "scrollNachher": 7535,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 13700,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 1205,
+      "kopfUnterkante": 1282
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#lieferung": {
+     "position": {
+      "oben": 176,
+      "verdeckt": -98,
+      "kopfUnterkante": 78
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#starterpakete": {
+     "position": {
+      "oben": 176,
+      "verdeckt": -24,
+      "kopfUnterkante": 152
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/kontakt/ @390x844": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 1780
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 1789
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 1160
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 751
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 1789
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 895
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 657
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 984,
+     "scrollVorher": 984,
+     "scrollNachher": 984,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 1789,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 0,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#oben": {
+     "position": {
+      "oben": 0,
+      "verdeckt": 77,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/ @1440x900": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4676
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3040
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 1964
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4676
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2338
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 1523
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2572,
+     "scrollVorher": 2572,
+     "scrollNachher": 2572,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 4676,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 0,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#oben": {
+     "position": {
+      "oben": 0,
+      "verdeckt": 77,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/hrt/ @1440x900": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 16244
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 10560
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [
+      {
+       "tag": "li",
+       "klasse": "",
+       "text": "Ohne Vorkenntnisse",
+       "deckkraft": 0.294,
+       "versteckt": false,
+       "versatz": 38,
+       "schuld": "div.hrt-hero-text",
+       "oben": -3
+      }
+     ],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 6822
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 16244
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 8122
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4993
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 8934,
+     "scrollVorher": 8934,
+     "scrollNachher": 8934,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [
+      {
+       "name": "bandRand",
+       "dauer": 0.001,
+       "ziel": "ul.abschnitte-band"
+      }
+     ],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 16244,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 825,
+      "kopfUnterkante": 902
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#auswahl": {
+     "position": {
+      "oben": 153,
+      "verdeckt": -11,
+      "kopfUnterkante": 142
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#modell": {
+     "position": {
+      "oben": 153,
+      "verdeckt": -11,
+      "kopfUnterkante": 142
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/defence/ @1440x900": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 7873
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 5115
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3307
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 7873
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3937
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2482
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4330,
+     "scrollVorher": 4330,
+     "scrollNachher": 4330,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 7873,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 614,
+      "kopfUnterkante": 691
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#wahl": {
+     "position": {
+      "oben": 153,
+      "verdeckt": -11,
+      "kopfUnterkante": 142
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#kinder": {
+     "position": {
+      "oben": 153,
+      "verdeckt": -11,
+      "kopfUnterkante": 142
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/ferienprogramm/ @1440x900": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 5440
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3535
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2285
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 5440
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2720
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 1752
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2992,
+     "scrollVorher": 2992,
+     "scrollNachher": 2992,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 5440,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 0,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#angebote": {
+     "position": {
+      "oben": 96,
+      "verdeckt": -19,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#anmeldung": {
+     "position": {
+      "oben": 96,
+      "verdeckt": -19,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/ueber-uns/ @1440x900": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 5527
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3595
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2321
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 5527
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2764
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 1778
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3040,
+     "scrollVorher": 3040,
+     "scrollNachher": 3040,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 5527,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 0,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#oben": {
+     "position": {
+      "oben": 0,
+      "verdeckt": 77,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/raeume/ @1440x900": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 9143
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [
+      {
+       "tag": "text",
+       "klasse": "",
+       "text": "EG",
+       "deckkraft": 1,
+       "versteckt": true,
+       "versatz": 0,
+       "schuld": "text.",
+       "oben": 115
+      }
+     ],
+     "ueber": 0,
+     "scrollY": 5945
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3840
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 9143
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [
+      {
+       "tag": "text",
+       "klasse": "",
+       "text": "DG",
+       "deckkraft": 1,
+       "versteckt": true,
+       "versatz": 0,
+       "schuld": "text.",
+       "oben": 631
+      },
+      {
+       "tag": "text",
+       "klasse": "",
+       "text": "OG",
+       "deckkraft": 1,
+       "versteckt": true,
+       "versatz": 0,
+       "schuld": "text.",
+       "oben": 783
+      }
+     ],
+     "ueber": 0,
+     "scrollY": 4572
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2863
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [
+      {
+       "tag": "text",
+       "klasse": "",
+       "text": "DG",
+       "deckkraft": 1,
+       "versteckt": true,
+       "versatz": 0,
+       "schuld": "text.",
+       "oben": 217
+      },
+      {
+       "tag": "text",
+       "klasse": "",
+       "text": "OG",
+       "deckkraft": 1,
+       "versteckt": true,
+       "versatz": 0,
+       "schuld": "text.",
+       "oben": 369
+      },
+      {
+       "tag": "text",
+       "klasse": "",
+       "text": "EG",
+       "deckkraft": 1,
+       "versteckt": true,
+       "versatz": 0,
+       "schuld": "text.",
+       "oben": 521
+      }
+     ],
+     "ueber": 0,
+     "scrollY": 5029,
+     "scrollVorher": 5029,
+     "scrollNachher": 5029,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 9143,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 0,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#kursraum": {
+     "position": {
+      "oben": 96,
+      "verdeckt": -19,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#weitere": {
+     "position": {
+      "oben": 96,
+      "verdeckt": -19,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/shop/ @1440x900": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2980
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 9158
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 5955
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 640
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 3846
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 9158
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 4579
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 2867
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 5037,
+     "scrollVorher": 5037,
+     "scrollNachher": 5037,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 9158,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 981,
+      "kopfUnterkante": 1058
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#lieferung": {
+     "position": {
+      "oben": 176,
+      "verdeckt": -98,
+      "kopfUnterkante": 78
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#starterpakete": {
+     "position": {
+      "oben": 176,
+      "verdeckt": -48,
+      "kopfUnterkante": 128
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  },
+  "/kontakt/ @1440x900": {
+   "szenen": {
+    "langsam-20px": {
+     "wo": "nach 150x20px",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 740
+    },
+    "schnell-3spruenge": {
+     "wo": "am Ende",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 745
+    },
+    "ruckartig-10x": {
+     "wo": "nach 10 Wechseln",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 485
+    },
+    "richtungswechsel": {
+     "wo": "nach Wechsel",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 625
+    },
+    "anhalten-3s": {
+     "wo": "3 s Ruhe",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 313
+    },
+    "zurueck-nach-oben": {
+     "wo": "oben",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 0
+    },
+    "erneut-herunter": {
+     "wo": "wieder unten",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 745
+    },
+    "groesse-aendern": {
+     "wo": "nach Resize",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 373
+    },
+    "tabwechsel": {
+     "wo": "nach Rueckkehr",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 344
+    },
+    "reload-mitten": {
+     "wo": "nach Reload",
+     "befunde": [],
+     "ueber": 0,
+     "scrollY": 410,
+     "scrollVorher": 410,
+     "scrollNachher": 410,
+     "fehler": []
+    },
+    "ohne-javascript": {
+     "wo": "Skripte blockiert",
+     "befunde": [],
+     "bewegt": false,
+     "ueber": 0
+    },
+    "reduced-motion": {
+     "wo": "reduce",
+     "befunde": [],
+     "laufendeAnimationen": [],
+     "fehler": [],
+     "bewegt": false
+    }
+   },
+   "fehler": [],
+   "scrollHoehe": 745,
+   "anker": {
+    "#inhalt": {
+     "position": {
+      "oben": 77,
+      "verdeckt": 0,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    },
+    "#oben": {
+     "position": {
+      "oben": 0,
+      "verdeckt": 77,
+      "kopfUnterkante": 77
+     },
+     "befunde": [],
+     "fehler": []
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,568 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import Haus from '../../components/grafik/Haus.astro';
+import HausSchnitt from '../../components/grafik/HausSchnitt.astro';
+import Index from '../../components/grafik/Index.astro';
+import Kennzeile from '../../components/grafik/Kennzeile.astro';
+import Preisleiste from '../../components/grafik/Preisleiste.astro';
+import daten from '../../data/raeume.json';
+import fakten from '../../data/fakten.json';
+import { Daten } from '../../data/strukturdaten';
+
+const haupt = daten.hauptraum;
+
+/* Merkmale als ein Satz statt als drei Plaketten (Befund 2.2,
+   Verbot 3.4). Die Werte selbst stehen unveraendert in raeume.json. */
+const [flaeche, etage, ausstattung] = haupt.merkmale;
+const merkmalsatz = `${flaeche} im ${etage}, mit ${ausstattung}.`;
+
+/* Alle Raeume, die eine Lage im Grundriss haben, fuer das Modell.
+   Reihenfolge: von unten nach oben, in jeder Etage der groesste
+   zuerst — so laeuft der Lichtkegel beim Scrollen sinnvoll durchs
+   Haus. Der Einstiegspreis kommt aus demselben Datensatz wie die
+   Preisleisten, damit es nur eine Quelle gibt. */
+const ETAGENFOLGE = { EG: 0, OG: 1, DG: 2 };
+const mitLage = [haupt, ...daten.raeume, ...daten.dazu].filter((r) => 'lage' in r && r.lage);
+const imHaus = mitLage
+  .slice()
+  .sort((a, b) =>
+    ETAGENFOLGE[a.etage] - ETAGENFOLGE[b.etage] || b.flaeche_m2 - a.flaeche_m2)
+  .map((r) => ({
+    id: r.id,
+    name: r.name,
+    etage: r.etage,
+    flaeche_m2: r.flaeche_m2,
+    lage: r.lage,
+    ab: r.preise?.length ? `ab ${r.preise[0].wert}` : 'auf Anfrage',
+    url: `#${r.id}`,
+  }));
+
+/* Preise einer Zeile als eine Angabe: „25 € / 60 Minuten · 80 € /
+   halber Tag“. So bleibt jeder Preis stehen, ohne dass die rechte
+   Spalte zur Liste wird. */
+const preisangabe = (preise) =>
+  (preise ?? []).map((pr) => `${pr.wert} / ${pr.einheit}`).join(' · ');
+
+const weitereZeilen = daten.raeume.map((r) => ({
+  id: r.id,
+  dach: r.einordnung,
+  titel: r.name,
+  satz: [r.nutzen, r.zusatz].filter(Boolean).join(' '),
+  angabe: preisangabe(r.preise) || 'Monatsmiete auf Anfrage',
+  url: '#anfrage',
+  vorwahl: r.name,
+}));
+
+const dazuZeilen = daten.dazu.map((r) => ({
+  id: r.id,
+  dach: r.einordnung,
+  titel: r.name,
+  satz: [r.nutzen, r.zusatz].filter(Boolean).join(' '),
+  angabe: preisangabe(r.preise),
+  url: '#anfrage',
+  vorwahl: r.name,
+}));
+
+const stellZeilen = daten.stellplaetze.liste.map((r) => ({
+  id: r.id,
+  titel: r.name,
+  satz: r.nutzen,
+  angabe: preisangabe(r.preise),
+  url: '#anfrage',
+  vorwahl: r.name,
+}));
+
+const alleNamen = [
+  haupt.name,
+  ...daten.raeume.map((r) => r.name),
+  ...daten.dazu.map((r) => r.name),
+  ...daten.stellplaetze.liste.map((r) => r.name),
+];
+
+const strukturdaten: Daten[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Start",
+        item: "https://wachstum-hoch-zwei.de/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Räume mieten",
+        item: "https://wachstum-hoch-zwei.de/raeume/",
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://wachstum-hoch-zwei.de/#organisation",
+    makesOffer: [
+      {
+        "@type": "Offer",
+        name: "Großer Kurs- und Bewegungsraum",
+        url: "https://wachstum-hoch-zwei.de/raeume/#grosser-kursraum",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "39",
+          priceCurrency: "EUR",
+          unitText: "60 Minuten",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Kleiner Kursraum",
+        url: "https://wachstum-hoch-zwei.de/raeume/#kleiner-kursraum",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "25",
+          priceCurrency: "EUR",
+          unitText: "60 Minuten",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Konferenzraum",
+        url: "https://wachstum-hoch-zwei.de/raeume/#konferenzraum",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "45",
+          priceCurrency: "EUR",
+          unitText: "120 Minuten",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Coachingraum",
+        url: "https://wachstum-hoch-zwei.de/raeume/#coachingraum",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "50",
+          priceCurrency: "EUR",
+          unitText: "halber Tag",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Das „Baumhaus“ unterm Dach",
+        url: "https://wachstum-hoch-zwei.de/raeume/#baumhaus",
+        availability: "https://schema.org/PreOrder",
+      },
+      {
+        "@type": "Offer",
+        name: "Lagerraum",
+        url: "https://wachstum-hoch-zwei.de/raeume/#lagerraum",
+        availability: "https://schema.org/PreOrder",
+      },
+      {
+        "@type": "Offer",
+        name: "Küche im Obergeschoss",
+        url: "https://wachstum-hoch-zwei.de/raeume/#kueche",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "50",
+          priceCurrency: "EUR",
+          unitText: "halber Tag",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Event-Areal – das ganze Obergeschoss",
+        url: "https://wachstum-hoch-zwei.de/raeume/#event-areal",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "390",
+          priceCurrency: "EUR",
+          unitText: "halber Tag",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Sonderveranstaltung",
+        url: "https://wachstum-hoch-zwei.de/raeume/#sonderveranstaltung",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "100",
+          priceCurrency: "EUR",
+          unitText: "pauschal",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Carport-Stellplatz",
+        url: "https://wachstum-hoch-zwei.de/raeume/#carport",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "70",
+          priceCurrency: "EUR",
+          unitText: "pro Monat",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Stellplatz auf dem Hof",
+        url: "https://wachstum-hoch-zwei.de/raeume/#hof",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "19",
+          priceCurrency: "EUR",
+          unitText: "pro Tag",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Motorrad in der Garage",
+        url: "https://wachstum-hoch-zwei.de/raeume/#motorrad-garage",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "35",
+          priceCurrency: "EUR",
+          unitText: "pro Monat",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Motorrad im Carport",
+        url: "https://wachstum-hoch-zwei.de/raeume/#motorrad-carport",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "25",
+          priceCurrency: "EUR",
+          unitText: "pro Monat",
+        },
+      },
+    ],
+  },
+];
+
+---
+<Grundlayout
+  titel={"Kursräume mieten in Büdelsdorf bei Rendsburg · Wachstum²"}
+  beschreibung={"Kursräume, Konferenzraum, Coachingraum und Stellplätze in der Fehmarnstraße 16 in Büdelsdorf bei Rendsburg – stundenweise, tageweise oder als fester Standort."}
+  canonical={"https://wachstum-hoch-zwei.de/raeume/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/raeume/kursraum-leer-800.webp"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/raeume/kursraum-leer-800.webp"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}, {"src": "/js/formular.js", "defer": true}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+
+<section class="seiten-kopf raeume-kopf">
+  <div class="wrap">
+    <div class="raeume-kopf-raster">
+      <div class="raeume-kopf-text">
+        <nav class="brotkrumen" aria-label="Sie sind hier">
+          <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Räume mieten</span>
+        </nav>
+        <p class="seiten-kicker">Vermietung</p>
+        <h1>Räume mieten bei Wachstum²</h1>
+        <p class="seiten-lead">Kursräume und Gewerbeflächen in Büdelsdorf bei Rendsburg</p>
+        <p class="raeume-intro">Helle Räume mit Fußbodenheizung in der Fehmarnstraße 16 – für deinen
+          wöchentlichen Kurs, deinen Workshop oder als festen Standort für dein Business.
+          Parkplätze direkt am Gebäude.</p>
+        <p class="raeume-einstiege">
+          <a class="btn btn-primary" href="#kursraum">Raum für meinen Kurs</a>
+          <a class="btn btn-outline" href="#weitere">Fester Standort</a>
+        </p>
+      </div>
+      <!-- Die rechte Kopfhaelfte stand auf Desktop leer (Befund 2.2).
+           Jetzt steht dort das Haus selbst, mit dem grossen Kursraum
+           hervorgehoben: die Antwort auf die Frage, die der alten Seite
+           ganz gefehlt hat — wo liegt welcher Raum. -->
+      <div class="raeume-kopf-modell" aria-hidden="true">
+        <HausSchnitt raeume={imHaus} aktiv={haupt.id} kennung="haus-kopf" hinweis={false} />
+      </div>
+    </div>
+    <Kennzeile
+      werte={fakten.kennzeilen.raeume}
+      beschriftung="Die Räume in Zahlen"
+      klasse="raeume-kennzeile"
+    />
+  </div>
+</section>
+
+<section class="raeume-haupt" id="kursraum">
+  <div class="wrap">
+    <div class="kopf">
+      <p class="kicker">Für deinen Kurs</p>
+      <h2 id="grosser-kursraum">{haupt.name}</h2>
+      <p>{haupt.anriss}</p>
+    </div>
+    <p class="raum-merkmalsatz">{merkmalsatz}</p>
+    <p class="raum-text">{haupt.text}</p>
+    <Preisleiste
+      preise={haupt.preise}
+      beschriftung="Preise für den großen Kurs- und Bewegungsraum"
+      klasse="raum-preisleiste"
+    />
+    <p class="raum-knopf">
+      <a class="btn btn-primary" href="#anfrage" data-vorwahl={haupt.name} data-vorwahl-feld="raum-wahl">
+        {haupt.knopf} <Glyphe art="pfeil" klasse="btn-pfeil" />
+      </a>
+    </p>
+    <div
+      class="raum-bilder"
+      tabindex="0"
+      role="group"
+      aria-label="Drei Fotos vom großen Kurs- und Bewegungsraum"
+    >
+      {haupt.fotos.map((f, i) => (
+        <figure class:list={['raum-bild', i === 0 && 'raum-bild--gross']}>
+          <picture>
+            <source
+              type="image/avif"
+              srcset={`/assets/raeume/${f.datei}-480.avif 480w, /assets/raeume/${f.datei}-800.avif 800w`}
+              sizes={i === 0 ? '(min-width: 900px) 44vw, 82vw' : '(min-width: 900px) 21vw, 82vw'}
+            />
+            <img
+              src={`/assets/raeume/${f.datei}-800.webp`}
+              srcset={`/assets/raeume/${f.datei}-480.webp 480w, /assets/raeume/${f.datei}-800.webp 800w`}
+              sizes={i === 0 ? '(min-width: 900px) 44vw, 82vw' : '(min-width: 900px) 21vw, 82vw'}
+              alt={f.alt}
+              width="1050"
+              height="1400"
+              decoding="async"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : undefined}
+            />
+          </picture>
+          <figcaption>{f.unterschrift}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="raeume-weitere auf-soft" id="weitere">
+  <div class="wrap">
+    <div class="kopf kopf--breit">
+      <p class="kicker">Weitere Räume</p>
+      <h2>Für Seminare, Beratung und deinen festen Standort</h2>
+      <p>Alle Räume kannst du einzeln nach Termin buchen oder als festen Standort monatlich
+        mieten. Die Räume im Obergeschoss gibt es auch zusammen als Gewerbeeinheit mit Küche
+        und WC.</p>
+    </div>
+    <Index
+      zeilen={weitereZeilen}
+      beschriftung="Weitere Räume mit Etage und Preis"
+      ueberschriften={true}
+      vorwahlFeld="raum-wahl"
+      klasse="raeume-liste"
+    />
+    <figure class="raeume-bild">
+      <picture>
+        <source type="image/avif" srcset="/assets/raeume/konferenzraum-480.avif 480w, /assets/raeume/konferenzraum-800.avif 800w" sizes="(min-width: 900px) 44vw, 90vw" />
+        <img src="/assets/raeume/konferenzraum-800.webp" srcset="/assets/raeume/konferenzraum-480.webp 480w, /assets/raeume/konferenzraum-800.webp 800w" sizes="(min-width: 900px) 44vw, 90vw" alt="Konferenzraum mit langem Holztisch, Bildschirm, Leinwand und Holzwand" width="1050" height="1400" decoding="async" loading="lazy" />
+      </picture>
+      <figcaption>Der Konferenzraum im Obergeschoss.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="raeume-dazu" id="dazu">
+  <div class="wrap">
+    <div class="kopf">
+      <p class="kicker">Dazu buchbar</p>
+      <h2>Küche, ganzes Obergeschoss, Sonderveranstaltung</h2>
+    </div>
+    <Index
+      zeilen={dazuZeilen}
+      beschriftung="Zubuchungen mit Preis"
+      ueberschriften={true}
+      vorwahlFeld="raum-wahl"
+      klasse="raeume-liste"
+    />
+  </div>
+</section>
+
+<!-- Fixrunde B-027: Das Haus stand frueher vor den Raeumen. Wer
+     einen Raum mieten will, fragt aber zuerst nach Groesse, Preis und
+     Anfrage — das Modell beantwortet die zweite Frage, wo der Raum
+     liegt. Deshalb steht es jetzt hinter dem Angebot, als freiwillige
+     Vertiefung. Der Querschnitt im Seitenkopf zeigt die Lage weiter
+     sofort. -->
+<section class="raeume-modell" id="im-haus">
+  <div class="wrap">
+    <div class="kopf">
+      <p class="kicker">Das Haus</p>
+      <h2>Wo welcher Raum liegt</h2>
+      <p>Drei Etagen – vom großen Kursraum im Erdgeschoss bis zum Baumhaus unterm Dach.
+        Das Haus liegt hier auseinandergezogen vor dir: welcher Raum auf welcher Etage
+        liegt und wie groß er ist.</p>
+    </div>
+    <Haus raeume={imHaus} klasse="raeume-haus" />
+  </div>
+</section>
+
+<section class="raeume-parken auf-soft" id="parken">
+  <div class="wrap">
+    <div class="kopf kopf--breit">
+      <p class="kicker">Parken und Stellplätze</p>
+      <h2>Platz fürs Fahrzeug</h2>
+      <p>{daten.stellplaetze.text}</p>
+    </div>
+    <Index
+      zeilen={stellZeilen}
+      beschriftung="Stellplätze mit Preis"
+      ueberschriften={true}
+      vorwahlFeld="raum-wahl"
+      klasse="raeume-liste"
+    />
+    <p class="raeume-hinweis">{daten.stellplaetze.hinweis}</p>
+    <figure class="raeume-bild">
+      <picture>
+        <source type="image/avif" srcset="/assets/raeume/akademie-aussen-480.avif 480w, /assets/raeume/akademie-aussen-800.avif 800w" sizes="(min-width: 900px) 54vw, 90vw" />
+        <img src="/assets/raeume/akademie-aussen-800.webp" srcset="/assets/raeume/akademie-aussen-480.webp 480w, /assets/raeume/akademie-aussen-800.webp 800w" sizes="(min-width: 900px) 54vw, 90vw" alt="Akademie Wachstum² von außen mit Parkplätzen und Carport" width="1024" height="768" decoding="async" loading="lazy" />
+      </picture>
+      <figcaption>Die Akademie in der Fehmarnstraße 16 – Parkplätze direkt am Haus, rechts das Carport.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="raeume-ablauf" id="ablauf">
+  <div class="wrap">
+    <div class="kopf">
+      <p class="kicker">So einfach geht’s</p>
+      <h2>Drei Schritte bis zum eigenen Zeitfenster</h2>
+    </div>
+    <p class="raeume-schrittzeile">
+      {daten.ablauf.map((s, i) => (
+        <>{i > 0 && <span class="raeume-schritt-trenn" aria-hidden="true"> — </span>}<b>{s.titel}</b></>
+      ))}
+    </p>
+    <ol class="raeume-schritte">
+      {daten.ablauf.map((s) => (
+        <li>
+          <h3>{s.titel}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="raeume-anfrage auf-soft" id="anfrage">
+  <div class="wrap">
+    <div class="split split--7-5 split--oben">
+      <div>
+        <div class="kopf kopf--breit">
+          <p class="kicker">Anfrage und Besichtigung</p>
+          <h2>Sag uns, was du vorhast</h2>
+          <p>Wir melden uns persönlich bei dir. Je mehr du schon weißt, desto schneller
+            können wir dir einen freien Platz nennen.</p>
+        </div>
+        <form id="raum-form" class="raum-form" data-formular="mailto"
+              data-ziel="info@wachstum-h2.de" data-betreff="Raumanfrage über die Webseite"
+              action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
+          <div class="feldpaar">
+            <p class="field-group"><label for="raum-name">Name</label>
+              <input class="field-input" type="text" id="raum-name" name="name" autocomplete="name" required></p>
+            <p class="field-group"><label for="raum-mail">E-Mail</label>
+              <input class="field-input" type="email" id="raum-mail" name="email" autocomplete="email" required></p>
+          </div>
+          <p class="field-group"><label for="raum-zweck">Wofür suchst du einen Raum?</label>
+            <select class="field-input" id="raum-zweck" name="zweck">
+              <option>Regelmäßiger Kurs</option>
+              <option>Einzelner Workshop oder Seminar</option>
+              <option>Fester Standort (Monatsmiete)</option>
+            </select></p>
+          <p class="field-group"><label for="raum-wahl">Welcher Raum?</label>
+            <select class="field-input" id="raum-wahl" name="raum">
+              <option>Noch unsicher – berate mich</option>
+              {alleNamen.map((n) => <option value={n}>{n}</option>)}
+            </select></p>
+          <div class="feldpaar">
+            <p class="field-group"><label for="raum-termin">Wunschtermin</label>
+              <!-- Fixrunde B-019: data-min="heute" setzt das Skript beim Laden
+                   auf das heutige Datum. Fest eingebaut wuerde es veralten. -->
+              <input class="field-input" type="date" id="raum-termin" name="termin" data-min="heute"></p>
+            <p class="field-group"><label for="raum-zeit">Von</label>
+              <input class="field-input" type="time" id="raum-zeit" name="zeit"></p>
+          </div>
+          <!-- Fixrunde B-027: Aus "Dauer" und "Rhythmus" als Freitext sind
+               klare Angaben geworden: Anfang und Ende als Uhrzeit, der
+               Rhythmus als Auswahl. Damit steht in der Anfrage, was wir
+               fuer ein Angebot brauchen, ohne Rueckfrage. Ob der Termin
+               frei ist, sagt die Seite weiterhin nicht — das klaeren wir
+               persoenlich. -->
+          <div class="feldpaar">
+            <p class="field-group"><label for="raum-bis">Bis</label>
+              <input class="field-input" type="time" id="raum-bis" name="bis"></p>
+            <p class="field-group"><label for="raum-rhythmus">Rhythmus</label>
+              <select class="field-input" id="raum-rhythmus" name="rhythmus">
+                <option value="">Bitte auswählen</option>
+                <option value="einmalig">einmalig</option>
+                <option value="wöchentlich">wöchentlich</option>
+                <option value="14-täglich">14-täglich</option>
+                <option value="monatlich">monatlich</option>
+                <option value="mehrere Tage am Stück">mehrere Tage am Stück</option>
+                <option value="noch offen">noch offen</option>
+              </select></p>
+          </div>
+          <div class="feldpaar">
+            <p class="field-group"><label for="raum-gruppe">Gruppengröße</label>
+              <input class="field-input" type="number" id="raum-gruppe" name="gruppe" min="1" step="1" inputmode="numeric"></p>
+            <p class="field-group"><label for="raum-taetigkeit">Deine Tätigkeit</label>
+              <input class="field-input" type="text" id="raum-taetigkeit" name="taetigkeit" placeholder="z. B. Yogalehrerin"></p>
+          </div>
+          <p class="field-group"><label for="raum-besichtigung">Besichtigung gewünscht?</label>
+            <select class="field-input" id="raum-besichtigung" name="besichtigung">
+              <option>Ja, gern</option>
+              <option>Erst mal nur Infos</option>
+            </select></p>
+          <p class="feld-falle" aria-hidden="true">
+            <label for="raum-ort">Ort (bitte frei lassen)</label>
+            <input type="text" id="raum-ort" name="ort" tabindex="-1" autocomplete="off"></p>
+          <p class="field-group feld-einwilligung">
+            <input type="checkbox" id="raum-ok" name="einwilligung" required>
+            <label for="raum-ok">Ich bin damit einverstanden, dass meine Angaben für die
+              Beantwortung dieser Anfrage verarbeitet werden.
+              <a href="/datenschutz/">Datenschutzerklärung</a></label></p>
+          <button type="submit" class="btn btn-primary btn-block">Anfrage senden <Glyphe art="pfeil" klasse="btn-pfeil" /></button>
+          <p class="form-note">Der Knopf öffnet dein Mailprogramm mit der fertigen Nachricht. Öffnet sich nichts, schreib direkt an <a href="mailto:info@wachstum-h2.de" data-kopieren="nein">info@wachstum-h2.de</a> oder ruf an: <a href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>.</p>
+        </form>
+      </div>
+      <div class="raum-kontakt">
+        <h3>Direkt melden</h3>
+        <p class="raum-adresse">Wachstum² – Akademie für Selbstbehauptung<br>
+          Nils Hadenfeld<br>
+          Fehmarnstraße 16<br>
+          24782 Büdelsdorf bei Rendsburg</p>
+        <p><a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a><br>
+          <a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a><br>
+          <a href="tel:+491738858415">0173&nbsp;88&nbsp;58&nbsp;415</a> <span class="raum-mobil">mobil</span></p>
+      </div>
+    </div>
+  </div>
+</section></main>
+
+</Grundlayout>

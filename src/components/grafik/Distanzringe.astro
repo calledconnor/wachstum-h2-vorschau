@@ -1,0 +1,83 @@
+---
+/**
+ * Distanzringe — die fuenf Selbstschutz-Distanzen als Scroll-Szene.
+ *
+ * Masterprompt Runde 16, P4, und Abnahmepunkt von Connor: „Figur laeuft
+ * durch fuenf Distanzen und wieder hinaus."
+ *
+ * Bis Runde 15 war das eine Grafik mit fuenf Knoepfen daneben, deren
+ * Nummern in Kreisen standen (Verbot 3.5). Man musste raten, dass sich
+ * da etwas anklicken laesst. Jetzt erzaehlt die Szene von selbst: beim
+ * Scrollen kommt das Gegenueber von aussen herein, durchquert die fuenf
+ * Distanzen bis zur Mitte und geht wieder hinaus — der Grundsatz des
+ * Moduls („zurueck in die sichere Distanz") als Bewegung.
+ *
+ * Welcher Ring hell wird, haengt daran, welche Distanz gerade gelesen
+ * wird: jeder Listeneintrag gibt eine Zeitleiste weiter.
+ *
+ * Ohne scroll-gebundene Zeitleisten, ohne JavaScript und bei
+ * reduzierter Bewegung steht die Figur in sicherem Abstand, alle Ringe
+ * sind sichtbar und die fuenf Distanzen stehen vollstaendig als Text
+ * daneben. Die Grafik selbst traegt keine Information, die nicht auch
+ * im Text steht, und ist deshalb aria-hidden.
+ */
+export interface Distanz {
+  /** „Visuelle Distanz“ */
+  titel: string;
+  /** Was man in dieser Distanz tut. */
+  satz: string;
+}
+
+interface Props {
+  distanzen: Distanz[];
+  /** Der Grundsatz unter der Szene. */
+  grundsatz?: string;
+  klasse?: string;
+}
+
+const { distanzen, grundsatz, klasse = '' } = Astro.props;
+
+/* Fuenf Ringe von aussen nach innen, Mittelpunkt 220/220. Die Abstaende
+   nehmen nach innen ab, wie die Zeit, die bleibt. */
+const radien = [196, 158, 120, 82, 46];
+---
+
+<div class={['distanzen', klasse].filter(Boolean).join(' ')}>
+  <div class="distanzen-bild">
+    <svg viewBox="0 0 440 440" class="distanzen-svg" aria-hidden="true" focusable="false">
+      {radien.map((r, i) => (
+        <circle class="distanzen-ring" data-distanz={String(i)} cx="220" cy="220" r={r} />
+      ))}
+
+      <!-- Sie: in der Mitte, ruhig. -->
+      <g class="distanzen-ich">
+        <circle cx="220" cy="206" r="9" />
+        <path d="M220 215 V248 M220 223 L206 234 M220 223 L234 234 M220 248 L210 268 M220 248 L230 268" />
+      </g>
+
+      <!-- Das Gegenueber: kommt von rechts herein und geht wieder. -->
+      <g class="distanzen-anderer">
+        <circle cx="220" cy="206" r="9" />
+        <path d="M220 215 V248 M220 223 L206 234 M220 223 L234 234 M220 248 L210 268 M220 248 L230 268" />
+      </g>
+    </svg>
+  </div>
+
+  <ol class="distanzen-liste">
+    {distanzen.map((d, i) => (
+      <li class="distanzen-eintrag" data-distanz={String(i)}>
+        <h3 class="distanzen-titel">{d.titel}</h3>
+        <p class="distanzen-satz">{d.satz}</p>
+      </li>
+    ))}
+  </ol>
+
+</div>
+{/* Der Grundsatz steht ausserhalb des Rasters.
+    Drinnen lag er im Rasterfeld der angehefteten Grafik, und die
+    wanderte beim Scrollen darueber - gemessen bei 1024 und 1440 px.
+    grid-column:1/-1 half nicht: der Spielraum eines angehefteten
+    Rasterelements reicht in Chromium ueber die ganze Rasterflaeche,
+    nicht nur ueber seine eigene Zeile. Ausserhalb kann das nicht
+    passieren. */}
+{grundsatz && <p class="distanzen-grundsatz">{grundsatz}</p>}

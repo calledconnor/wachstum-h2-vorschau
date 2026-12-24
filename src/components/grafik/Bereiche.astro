@@ -1,0 +1,62 @@
+---
+/**
+ * Bereiche — die Marken von Wachstum², als Zeilen.
+ *
+ * Masterprompt Runde 16, C4. Vorher standen die vier Bereiche als 2x2-
+ * Karten („Wofür Wachstum² steht“). Dabei sah die Karte „coaching“
+ * deaktiviert aus — ihr Logo war in Graustufen und blasser als die
+ * anderen, und die Einblendung blieb manchmal auf halbem Weg stehen.
+ *
+ * Jetzt vier Zeilen im Index-Stil: links das echte Bereichslogo, 56 px
+ * hoch, in voller Farbe und voller Deckkraft. Kein Graufilter, kein
+ * Ausblenden, keine eigene Bewegung. Rechts, wohin die Zeile fuehrt.
+ */
+import Glyphe from './Glyphe.astro';
+
+export interface Bereich {
+  /** Markenname, wie er geschrieben wird: „Wh2-defence“. */
+  name: string;
+  /** Ein Satz dazu. */
+  satz: string;
+  /** Ziel der Zeile. */
+  url: string;
+  /** Pfad zum Logo unter /public. */
+  logo: string;
+  /** Alternativtext des Logos. */
+  logoAlt: string;
+  /** Breite und Hoehe der Logodatei, fuer den Platzhalter beim Laden. */
+  breite: number;
+  hoehe: number;
+  /** Beschriftung des Links rechts, etwa „Mehr über Wh2-defence“. */
+  mehr?: string;
+  track?: string;
+}
+
+interface Props {
+  bereiche: Bereich[];
+  beschriftung?: string;
+  klasse?: string;
+}
+
+const { bereiche, beschriftung = 'Die Bereiche von Wachstum²', klasse = '' } = Astro.props;
+---
+
+<ul class={['bereiche', klasse].filter(Boolean).join(' ')} aria-label={beschriftung}>
+  {bereiche.map((b) => (
+    <li class="bereiche-zeile">
+      <a href={b.url} class="bereiche-feld" data-track={b.track}>
+        <span class="bereiche-logo">
+          <img src={b.logo} alt={b.logoAlt} width={b.breite} height={b.hoehe} loading="lazy" decoding="async" />
+        </span>
+        <span class="bereiche-text">
+          <span class="bereiche-name">{b.name}</span>
+          <span class="bereiche-satz">{b.satz}</span>
+        </span>
+        <span class="bereiche-mehr">
+          <span class="bereiche-mehr-wort">{b.mehr ?? `Mehr über ${b.name}`}</span>
+          <Glyphe art="pfeil" klasse="bereiche-pfeil" />
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

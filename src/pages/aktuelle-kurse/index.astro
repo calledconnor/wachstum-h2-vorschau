@@ -1,0 +1,227 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+// B-004: Der Gutscheinabsatz nannte info@wachstum-hoch-zwei.de, waehrend
+// die uebrigen 91 Stellen im gebauten HTML info@wachstum-h2.de nennen.
+// Die Adresse kommt jetzt aus der zentralen Quelle, damit sie nicht
+// wieder auseinanderlaeuft. Ob die alte Adresse weiterhin Post
+// empfaengt, muss Nils bestaetigen (FRAGEN-AN-NILS, B-004).
+import kontakt from '../../data/kontakt.json';
+import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+import SzeneWachstum from '../../components/grafik/SzeneWachstum.astro';
+
+const strukturdaten: Daten[] = [
+  GESCHAEFT,
+  brotkrumen([["Aktuelle Seminare", "/aktuelle-kurse/"]]),
+];
+
+---
+<Grundlayout
+  titel={"Trainingsplan und aktuelle Seminare · Wachstum² Büdelsdorf"}
+  beschreibung={"Der wöchentliche Trainingsplan von Wachstum² an allen Standorten, plus aktuelle Fortbildungen und Sonderseminare."}
+  canonical={"https://wachstum-hoch-zwei.de/aktuelle-kurse/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+<SeitenKopf
+  dach={"Trainingsplan & Fortbildungen"}
+  titel={"Wann und wo trainieren wir?"}
+  satz={"Der wöchentliche Trainingsplan an allen Standorten, plus aktuelle Fortbildungen und Sonderseminare."}
+  pfad={[["Aktuelle Seminare", "/aktuelle-kurse/"]]}
+  bilder={[{ src: "/assets/bilder/fortbildung-seminarraum.webp", breite: 1600, hoehe: 1163, srcset: "/assets/bilder/fortbildung-seminarraum-480.webp 480w, /assets/bilder/fortbildung-seminarraum-800.webp 800w, /assets/bilder/fortbildung-seminarraum-1200.webp 1200w, /assets/bilder/fortbildung-seminarraum.webp 1600w", sizes: "100vw" }]}
+/>
+  <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
+    <div class="wrap">
+      <ul>
+        <li><a href="#fachkraft">Fachkraft-Weiterbildung</a></li>
+        <li><a href="#programm">Programm 2026</a></li>
+        <li><a href="#koerpereinklang">Körpereinklang</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Online &amp; Präsenz</span>
+      <h2>Aktuelle Seminare</h2>
+      <p class="shop-lead">Hier findest du unsere aktuellen Seminare aus den Bereichen Defence, Selfness und Next Level.</p>
+      <div class="themen reveal abstand-5">
+        <article class="thema reveal">
+          <h3>Fachkraft für systemische Gewaltprävention</h3>
+          <p>Berufsbegleitende Weiterbildung in der Wh2-Akademie. <strong>Neuer Termin in Planung.</strong></p>
+          <a class="btn btn-outline btn-sm" href="#fachkraft">Zum Seminar <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        </article>
+        <article class="thema reveal">
+          <h3>Fort- und Weiterbildungsprogramm 2026</h3>
+          <p>Für pädagogische Fachkräfte.</p>
+          <a class="btn btn-outline btn-sm" href="#programm">Zum Programm <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        </article>
+        <article class="thema reveal">
+          <h3>Körpereinklang</h3>
+          <p>Achtsamkeitsübungen &amp; Klangschalen Meditation. <strong>Körpereinklang 2027 – neue Termine in Planung.</strong></p>
+          <a class="btn btn-outline btn-sm" href="#koerpereinklang">Zu den Terminen <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-grau" id="fachkraft">
+    <div class="wrap">
+      <article class="angebot reveal ohne-oberkante">
+        <div>
+          <span class="eyebrow">Wh2-Weiterbildung in der Akademie in Büdelsdorf</span>
+          <h2>Fachkraft für systemische Gewaltprävention</h2>
+          <p class="preis"><strong>4 Module zu je 2,5 Tagen</strong> <span class="einheit">80 Unterrichtseinheiten</span></p>
+          <p>Die Weiterbildung richtet sich an pädagogische Fachkräfte aus verschiedenen Bereichen, die systemische Gewaltprävention in ihrer Einrichtung implementieren möchten oder als selbstständige Trainer*innen Kurse geben möchten.</p>
+          <h3>Termine</h3>
+          <p class="hinweis">Neuer Termin in Planung</p>
+          <p class="abstand-3">Das komplette Konzept gibt es auf Anfrage unter <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a></p>
+        </div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/fortbildung-seminarraum-breit.webp" alt="Seminarraum der Wachstum²-Akademie" width="1800" height="726" loading="lazy" decoding="async" srcset="/assets/bilder/fortbildung-seminarraum-breit-480.webp 480w, /assets/bilder/fortbildung-seminarraum-breit-800.webp 800w, /assets/bilder/fortbildung-seminarraum-breit-1200.webp 1200w, /assets/bilder/fortbildung-seminarraum-breit.webp 1800w" sizes="(max-width: 820px) 342px, 488px"></div>
+      </article>
+
+      <h3 class="abstand-5">Die vier Module</h3>
+      <div class="akkordeon reveal abstand-3">
+    <details open>
+      <summary>Modul 1: Sensibilisierung, Gruppendynamik &amp; Konflikte <svg class="icon"><use href="#i-chevron"/></svg></summary>
+      <div class="inhalt"><ul class="leistungen staffel">
+        <li>Definitionen von Gewalt, Aggression &amp; Macht</li>
+        <li>Formen der Gewalt</li>
+        <li>Aggressionstheorien und Gründe für Gewalt</li>
+        <li>Aggression &amp; Gewalt – eine Differenzierung</li>
+        <li>Ebenen der Gewaltprävention</li>
+        <li>Die 6 Säulen der Wh2-Gewaltprävention</li>
+        <li>Systemische Prinzipien</li>
+        <li>Positive Aufmerksamkeitsfokussierung</li>
+        <li>Gruppendynamik</li>
+        <li>Konfliktdynamik verstehen</li>
+        <li>Destruktive und Konstruktive Konflikte</li>
+        <li>Selbstreflexion in Konflikten</li>
+        <li>Eskalationsspiralen</li>
+        <li>Konfliktgespräche führen</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>Modul 2: Methoden für die Arbeit mit Klient*innen <svg class="icon"><use href="#i-chevron"/></svg></summary>
+      <div class="inhalt"><ul class="leistungen staffel">
+        <li>Selbstbehauptung</li>
+        <li>Empathie-Schulung</li>
+        <li>Niedrigschwellige Sensibilisierung</li>
+        <li>Ressourcenaktivierung</li>
+        <li>Selbstreflexion</li>
+        <li>Arbeit mit Metaphern</li>
+        <li>Systemische Mobbingintervention</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>Modul 3: Kommunikation, Deeskalation &amp; Selbstschutz <svg class="icon"><use href="#i-chevron"/></svg></summary>
+      <div class="inhalt"><ul class="leistungen staffel">
+        <li>Kommunikationsformen</li>
+        <li>Kommunikative Deeskalation</li>
+        <li>Systemische Fragen</li>
+        <li>Gesprächsleitfaden</li>
+        <li>Reframing</li>
+        <li>Kritikgespräche führen</li>
+        <li>Körpersprache</li>
+        <li>Defensiver Selbstschutz</li>
+        <li>Nachsorge bei Gewalt</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>Modul 4: Stressmanagement, Konzepterstellung und Abschlusskolloquium <svg class="icon"><use href="#i-chevron"/></svg></summary>
+      <div class="inhalt"><ul class="leistungen staffel">
+        <li>Resilienz &amp; Salutogenese</li>
+        <li>Methoden für akute und präventive Stressbewältigung</li>
+        <li>Dankbarkeits-Übungen</li>
+        <li>Konzepterstellung</li>
+        <li>Abschlusskolloquium</li>
+      </ul></div>
+    </details>
+      </div>
+
+      <div class="referenzen reveal abstand-6 eine-spalte">
+        <figure class="referenz reveal">
+          <blockquote>
+            <p>„Das Seminar ‚Fachkraft für systemische Gewaltprävention‘ war für mich eine außergewöhnlich bereichernde und inspirierende Erfahrung. Inhaltlich wie methodisch bewegt es sich auf einem sehr hohen Niveau und verbindet fundierte theoretische Grundlagen mit einer beeindruckenden Praxisnähe. Die systemische Perspektive wurde klar, verständlich und zugleich tiefgehend vermittelt, sodass komplexe Zusammenhänge greifbar und direkt anwendbar wurden.</p>
+            <p>Besonders hervorzuheben ist die hohe fachliche Kompetenz des Seminarleiters. Mit großer Professionalität, Empathie und Authentizität wurde ein Lernraum geschaffen, der von Wertschätzung, Offenheit und Reflexion geprägt war. Eigene Erfahrungen, Fragen und Praxisbeispiele fanden jederzeit Platz und wurden konstruktiv aufgegriffen – dadurch entstand ein intensiver Austausch.</p>
+            <p>Die Inhalte waren hervorragend strukturiert, didaktisch abwechslungsreich aufbereitet und stets praxisorientiert. Übungen, Fallbeispiele und systemische Methoden ermöglichten es, das Gelernte unmittelbar zu verinnerlichen und auf den eigenen beruflichen Kontext zu übertragen. Besonders wertvoll war der respektvolle Umgang mit und unter allen Beteiligten in Gewaltkontexten.</p>
+            <p>Das Seminar hat nicht nur meine fachliche Kompetenzen erweitert, sondern auch die meine eigene Haltung nachhaltig geschärft. Es stärkt die Handlungssicherheit im professionellen Umgang mit Gewaltprävention und fördert gleichzeitig Selbstreflexion, Klarheit und Verantwortungsbewusstsein.</p>
+            <p>Insgesamt kann ich dieses Seminar uneingeschränkt empfehlen. Es ist fachlich und menschlich bereichernd und von großer Relevanz für alle, die sich qualifiziert, reflektiert und wirksam im Bereich der systemischen Gewaltprävention engagieren möchten.“</p>
+          </blockquote>
+          <figcaption><b>Swenja Büchmann</b>Diplom-Pädagogin, systemische Beraterin, Studienrätin</figcaption>
+        </figure>
+      </div>
+
+      <p class="reveal abstand-4">
+        <a class="btn btn-primary" href="/kontakt/" data-track="cta_kurse_fachkraft">Hier anmelden <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+      </p>
+    </div>
+  </section>
+
+  <section id="programm">
+    <div class="wrap">
+      <article class="angebot reveal ohne-oberkante">
+        <div>
+          <span class="eyebrow">Für pädagogische Fachkräfte</span>
+          <h2>Fort- und Weiterbildungsprogramm 2026</h2>
+          <p>Alle Fortbildungen 2026 in unserer Wh2-Akademie im Überblick.</p>
+          <p>Das Programm 2026 gibt es auch beim Kursportal SH.</p>
+          <p class="abstand-3">
+            <a class="btn btn-outline" href="https://www.kursportal.sh/" target="_blank" rel="noopener">Zum Kursportal SH <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+            <a class="btn btn-primary" href="/kontakt/">Hier anmelden <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+          </p>
+          <!-- OFFEN: Der Link zum Kursportal SH ist die Startseite. Die genaue Anbieterseite liegt nicht vor. Siehe OFFEN.md A-12. -->
+        </div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/fortbildungsplan-2026.webp" alt="Fortbildungsprogramm 2026 der Wachstum²-Akademie" width="595" height="842" loading="lazy" decoding="async"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec-grau" id="koerpereinklang">
+    <div class="wrap">
+      <article class="angebot reveal ohne-oberkante">
+        <div>
+          <span class="eyebrow">Achtsamkeitsübungen &amp; Klangschalen Meditation</span>
+          <h2>Körpereinklang 2027 – neue Termine in Planung</h2>
+          <h3>Achtsamkeitsübungen für den Körper</h3>
+          <p>Atmung, Erdung, von außen nach innen, Körpergefühl und Mobilität.</p>
+          <h3>Klangschalen Meditation</h3>
+          <p>Klangschalen werden in angenehmer Folge angespielt, es bilden sich Obertöne und Klänge, die anders als Musikstücke nicht emotional oder mental mit Erinnerungen behaftet sind. Das Gehirn kann den Klängen schnell nicht mehr folgen, sodass zeitnah der Alpha-/Thetazustand hergestellt wird, in dem die Selbstheilungskräfte durch Tiefenentspannung wirken können.</p>
+          <p class="preis"><strong>15 € / Teilnehmende</strong> <span class="einheit">nachmittags 15:00 – 16:30 Uhr</span></p>
+          <p class="hinweis abstand-3">Wie wäre es mit einem Gutschein für Achtsamkeit im neuen Jahr? Die Gutscheine könnt ihr euch unter <a href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a> bestellen und bekommt diese dann ganz bequem per E-Mail zum Selbstausdrucken oder ihr holt euch euren Gutschein in der Wh2-Akademie in Büdelsdorf ab.</p>
+          <p class="abstand-3"><a class="btn btn-primary" href={`mailto:${kontakt.mail}?subject=Koerpereinklang%20Anmeldung%20oder%20Gutschein`}>Hier anmelden oder Gutschein bestellen <Glyphe art="pfeil" klasse="btn-pfeil" /></a></p>
+        </div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/klangschalen-breit.webp" alt="Klangschalen-Anwendung während einer Körpereinklang-Einheit" width="1600" height="900" loading="lazy" decoding="async" srcset="/assets/bilder/klangschalen-breit-480.webp 480w, /assets/bilder/klangschalen-breit-800.webp 800w, /assets/bilder/klangschalen-breit-1200.webp 1200w, /assets/bilder/klangschalen-breit.webp 1600w" sizes="(max-width: 820px) 342px, 488px"></div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Trainingszeiten</span>
+      <h2>Laufendes Training</h2>
+      <p class="shop-lead">Die wöchentlichen Defence-, Muay-Thai- und Kindertanz-Zeiten stehen auf den jeweiligen Seiten.</p>
+      <div class="shop-infolinks abstand-4">
+        <a class="btn btn-outline" href="/defence/#trainingszeiten">Trainingsplan defence <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        <a class="btn btn-outline" href="/selfness/#trainingszeiten">Trainingsplan selfness <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+      </div>
+    </div>
+  </section>
+  <section class="sec-nur-unten">
+    <div class="wrap">
+      <div class="bilderband  reveal bild-auf">
+        <figure><img src="/assets/bilder/staerke-tafel.webp" alt="Sinnbild für Stärke" width="1181" height="787" loading="lazy" decoding="async" srcset="/assets/bilder/staerke-tafel-480.webp 480w, /assets/bilder/staerke-tafel-800.webp 800w, /assets/bilder/staerke-tafel.webp 1181w" sizes="(max-width: 820px) 342px, 597px"></figure>
+        <figure><div class="szene-wachstum" data-szene>
+  <SzeneWachstum kennung="szene-kurse" />
+</div></figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+</Grundlayout>

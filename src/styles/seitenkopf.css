@@ -1,0 +1,166 @@
+/* Seitenkopf. Runde 19.
+   Gehoert zu src/components/SeitenKopf.astro. */
+@layer komponenten {
+
+  /* ------------------------------------------------------------------
+     PFADLEISTE
+     Eine schmale Zeile auf Papier zwischen Kopfzeile und Bild. Sie
+     traegt den Weg hierher und sonst nichts.
+     ------------------------------------------------------------------ */
+  .pfadleiste{
+    border-bottom:1px solid var(--line-2);
+    background:var(--paper);
+  }
+  .pfadleiste ol{
+    list-style:none; margin:0; padding:0;
+    display:flex; flex-wrap:wrap; align-items:center;
+    gap:0 var(--s1);
+    font-size:.8125rem;
+  }
+  .pfadleiste li{ display:inline-flex; align-items:center; gap:var(--s1); min-width:0; }
+  .pfadleiste a{
+    display:inline-flex; align-items:center; min-height:44px;
+    color:var(--ink-mute); text-decoration:none;
+  }
+  .pfadleiste a:hover{ color:var(--copper-dim); text-decoration:underline; text-underline-offset:3px; }
+  .pfadleiste [aria-current]{
+    display:inline-flex; align-items:center; min-height:44px;
+    color:var(--ink); font-weight:600;
+    /* Ein langer Seitenname darf die Zeile umbrechen, nicht sprengen. */
+    overflow-wrap:anywhere;
+  }
+  /* Das Zeichen zeigt im Sprite nach unten; im Pfad trennt es zwei
+     Stationen und zeigt deshalb nach rechts. */
+  .pfad-pfeil{ width:.66em; height:.66em; color:var(--line); flex:none; }
+
+  /* ------------------------------------------------------------------
+     KOPF MIT FOTO
+     Das Bild liegt in voller Breite, der Satz steht unten links darauf.
+
+     Die Hoehe haengt am Bildschirm, nicht an einer festen Zahl: am Handy
+     etwa ein Drittel der Hoehe fuer das Bild und darunter so viel, wie
+     der Satz braucht; ab Tablet ein breites Band.
+     ------------------------------------------------------------------ */
+  .seitenkopf{ position:relative; }
+
+  /* --- Am Handy: Foto und Satz untereinander ---
+     Runde 19. Der erste Versuch legte den Satz auch am Handy auf das
+     Foto. Gemessen an den echten Bildpunkten kam die Dachzeile dabei auf
+     1,15 bis 2,7 zu eins - unlesbar. Man kann das mit einem staerkeren
+     Verlauf erschlagen, dann sieht man das Foto aber nicht mehr, und ein
+     Foto, das man nicht sieht, ist kein Foto.
+
+     Auf einem 390 Pixel breiten Bildschirm ist schlicht kein Platz fuer
+     beides uebereinander. Also stehen sie untereinander: oben das Bild,
+     ungetruebt und in voller Breite, darunter der Satz auf einer
+     ruhigen dunklen Flaeche. Der Kontrast ist damit nicht gemessen,
+     sondern gesetzt - 18,1 zu eins, unabhaengig vom Motiv. */
+  .seitenkopf--foto{
+    background:var(--ink-deep);
+    color:var(--paper);
+    overflow:clip;
+    display:grid;
+    grid-template-rows:auto auto;
+  }
+  .seitenkopf--foto .photo-loop{
+    position:relative; inset:auto;
+    aspect-ratio:3/2; max-height:40svh;
+  }
+  .seitenkopf--foto .seitenkopf-satz{
+    padding-block:var(--s4) var(--s5);
+  }
+  /* Kein Verlauf ueber dem Bild, solange nichts darauf steht. */
+  @media (max-width:719.98px){
+    .seitenkopf--foto .photo-loop::before,
+    .seitenkopf--foto .photo-loop::after{ content:none; }
+  }
+
+  /* --- Ab Tablet: der Satz steht auf dem Bild ---
+     Hier ist Platz. Der Satz nimmt die linke Haelfte, das Bild bleibt
+     rechts sichtbar. */
+  @media (min-width:720px){
+    .seitenkopf--foto{
+      display:grid;
+      grid-template-rows:1fr;
+      align-content:end;
+      min-height:clamp(400px, 56svh, 560px);
+      padding-block:var(--s7) var(--s6);
+    }
+    .seitenkopf--foto .photo-loop{
+      position:absolute; inset:0; aspect-ratio:auto; max-height:none;
+    }
+    .seitenkopf--foto .seitenkopf-satz{ padding-block:0; align-self:end; }
+  }
+
+  .seitenkopf-satz{
+    position:relative; z-index:2;
+    display:grid; gap:var(--s2);
+    /* Am Handy die ganze Breite, am Schreibtisch hoechstens gut die
+       Haelfte: der Rest des Bildes bleibt sichtbar. Ein Foto, das zu
+       drei Vierteln unter einem Verlauf liegt, haette man auch weglassen
+       koennen. */
+    justify-items:start;
+  }
+  .seitenkopf-satz > *{ max-width:min(100%, 34ch); }
+  @media (min-width:720px){
+    .seitenkopf-satz > *{ max-width:min(62%, 44ch); }
+  }
+
+  .seitenkopf--foto h1{
+    font-family:var(--font-display);
+    /* Runde 19: Obergrenze von 68 auf 60 px. Bei 68 px passte
+       "Selbstverteidigung" (603 px) nicht mehr in die Spalte und musste
+       getrennt werden; bei 60 px braucht es 532 px und steht in einer
+       Zeile. Die Schlagzeile wirkt dadurch nicht kleiner, sondern
+       ruhiger. */
+    font-size:clamp(2.25rem, 1.45rem + 3.2vw, 3.75rem);
+    line-height:1.04;
+    letter-spacing:-.025em;
+    text-wrap:balance;
+    margin:0;
+  }
+
+  .seitenkopf--foto .eyebrow{
+    font-family:var(--font-ui);
+    font-size:.8125rem; font-weight:700;
+    letter-spacing:.06em; text-transform:none;
+    color:var(--copper-light);
+  }
+
+  .seitenkopf-lead{
+    margin:0;
+    font-size:clamp(1rem, .95rem + .25vw, 1.1875rem);
+    line-height:1.55;
+    color:var(--paper-soft-on-dark);
+    text-wrap:pretty;
+  }
+
+  /* ------------------------------------------------------------------
+     RUHIGER KOPF
+     Rechtstexte und Hinweisseiten. Kein Bild - sie haben keins, und ein
+     beliebiges Foto ueber einer Widerrufsbelehrung waere Behauptung.
+     Die Flaeche traegt stattdessen die Typografie.
+     ------------------------------------------------------------------ */
+  .seitenkopf--ruhig{
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(32px,5vw,56px) clamp(28px,4.5vw,48px);
+  }
+  .seitenkopf--ruhig .seitenkopf-satz{ gap:var(--s1); }
+  .seitenkopf--ruhig .seitenkopf-satz > *{ max-width:min(100%, 44ch); }
+  .seitenkopf--ruhig h1{
+    font-family:var(--font-display);
+    font-size:clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+    line-height:1.1; letter-spacing:-.02em;
+    text-wrap:balance; margin:0;
+  }
+  .seitenkopf--ruhig .eyebrow{
+    font-family:var(--font-ui);
+    font-size:.8125rem; font-weight:700; letter-spacing:.06em;
+    color:var(--copper-dim);
+  }
+  .seitenkopf--ruhig .seitenkopf-lead{
+    color:var(--ink-soft);
+    font-size:1.0625rem;
+  }
+}

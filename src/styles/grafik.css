@@ -1,0 +1,1073 @@
+/* Die eigenen Bausteine aus Paket C.
+   Runde 16, Abschnitt 6. Alles hier ersetzt ein Muster, das auf der
+   Verbotsliste steht: Kachelraster, Plaketten, Symbole in Rahmen,
+   Haken und Pfeile als Schriftzeichen. */
+@layer komponenten {
+
+  /* ==================================================================
+     Glyphe — die fuenf erlaubten Zeichen
+     ================================================================== */
+  .glyphe{
+    /* basis.css stellt jedes svg auf display:block. Im Fliesstext —
+       etwa zwischen zwei Stationen im Brotkrumenpfad — braechen dann
+       Zeilen um den Pfeil herum um. In Flex- und Rasterfeldern wirkt
+       inline-block ohnehin wie ein Block. */
+    display:inline-block;
+    width:1em; height:1em; flex:none;
+    /* Sitzt auf der Grundlinie des Textes, nicht darunter. */
+    vertical-align:-0.125em;
+  }
+
+  /* Im Brotkrumenpfad trennt der Pfeil zwei Stationen; er ist dort
+     kleiner als die Schrift und blasser. Bis Runde 15 stand an dieser
+     Stelle das Zeichen › im Text (Verbot 3.3). */
+  .brot-pfeil{ width:.72em; height:.72em; color:var(--ink-soft); opacity:.7; }
+
+  /* ==================================================================
+     Index — Zeilen statt Karten (C3)
+
+     Die Regeln sprechen li.index-zeile an, nicht .index-zeile: in der
+     alten Fassung aus Runde 15 traegt das <a> diese Klasse. Solange
+     noch nicht jede Seite umgebaut ist, stehen beide Fassungen
+     nebeneinander, ohne sich doppelte Haarlinien zu geben.
+     ================================================================== */
+  .index{
+    list-style:none; margin:0; padding:0;
+    /* Container-Abfrage: die Zeile richtet sich nach ihrem Feld, nicht
+       nach dem Bildschirm. In einer halben Spalte bleibt sie schmal. */
+    container-type:inline-size; container-name:index;
+  }
+  /* Die Runde-15-Fassung legt .index-zeile selbst als dreispaltiges
+     Raster an — dort traegt das <a> die Klasse. Hier ist es das <li>.
+     Ohne diese Ruecksetzung sitzt das ganze Feld in der ersten Spalte
+     jenes Rasters, und Beschreibung und Preis ueberlappen sich (genau
+     der Befund 2.1, den wir beheben wollen). Faellt mit den letzten
+     alten Index-Listen weg (P7). */
+  .index:has(li.index-zeile){ border-block-start:0; }
+  .index > li.index-zeile{
+    display:block; padding:0; margin-inline:0; background:none;
+    border-block-end:0;
+    border-block-start:1px solid var(--line);
+  }
+  .index > li.index-zeile:last-child{ border-block-end:1px solid var(--line); }
+  /* Der Pfeil steht hier in einem Flexfeld, nicht in einer Rasterspalte. */
+  .index-feld .index-pfeil{
+    grid-column:auto; justify-self:auto; align-self:auto;
+    width:1em; height:1em; flex:none;
+  }
+
+  .index-feld{
+    display:grid; gap:4px var(--s3);
+    padding-block:var(--s3);
+    color:inherit; text-decoration:none;
+    /* Runde 17 C - Handy: alles untereinander.
+       Vorher standen Titel und Angabe nebeneinander. Bei 390 px blieben
+       dem Titel keine 160 px, "Raeume mieten" brach in zwei Zeilen und
+       daneben stand "Kursraum ab 39 EUR je 60 Minuten". Jetzt bekommt
+       der Titel die volle Breite, darunter der Satz, darunter die
+       Angabe mit dem Pfeil am rechten Ende - eine ruhige Zeile, die
+       auch zeigt, dass es weitergeht. */
+    grid-template-columns:minmax(0, 1fr);
+    grid-template-areas:
+      'titel'
+      'satz'
+      'angabe';
+    align-items:start;
+  }
+  /* Abschlusspruefung, M-012: Diese drei Regeln standen ohne Bezug auf
+     .index-feld und trafen damit jedes .index-titel der Seite - auch die
+     der aelteren Zeilenvorlage in komponenten.css:1147, die mit
+     minmax(0,7fr) minmax(0,5fr) auto arbeitet und gar keinen Bereich
+     "titel" kennt. grid-area:titel legte dort eine zusaetzliche,
+     implizite Spur an; fuer 7fr und 5fr blieben bei 360 px Fensterbreite
+     42 Bildpunkte. Auf /shop/ lief der Satz "Online-Akademie - im Aufbau"
+     dadurch als 7 px schmale Buchstabensaeule ueber 1938 px Hoehe, bei
+     320 px auf 0 px Breite. Es ist die letzte Zeile der Website, die
+     noch die alte Vorlage benutzt - darum fiel es nur dort auf. Die
+     Regeln gehoeren an .index-feld gebunden, wo die Bereiche definiert
+     sind. */
+  .index-feld .index-titel{ grid-area:titel; min-width:0; }
+  .index-feld .index-satz{ grid-area:satz; margin:0; color:var(--ink-soft); }
+  .index-feld .index-angabe{
+    grid-area:angabe;
+    display:flex; align-items:baseline; gap:10px;
+    justify-content:space-between;
+    margin-block-start:6px;
+  }
+
+  .index-dach{
+    display:block; font-size:.78rem; font-weight:600; color:var(--ink-soft);
+    margin-block-end:2px;
+  }
+  .index-name{
+    margin:0; font-size:var(--h3); line-height:1.25; font-weight:700;
+    text-wrap:balance;
+  }
+  p.index-name{ font-size:1.0625rem; }
+  .index-wert{
+    font-variant-numeric:tabular-nums; color:var(--ink-soft); font-size:.95rem;
+    text-align:start; text-wrap:balance;
+  }
+  .index-pfeil{
+    color:var(--ink-soft);
+    transition:transform .18s var(--bew-kurve), color .18s var(--bew-kurve);
+  }
+
+  /* Ab 640 px Feldbreite drei Spalten. Die rechte ist mindestens 18
+     Zeichen breit — daran lag die Ueberlappung von Beschreibung und
+     Preis auf der Startseite (Befund 2.1). */
+  @container index (min-width:640px){
+    .index-feld{
+      grid-template-columns:minmax(0, 4fr) minmax(0, 5fr) minmax(22ch, 3fr);
+      grid-template-areas:'titel satz angabe';
+      align-items:baseline;
+      padding-block:var(--s3);
+    }
+    .index-angabe{ justify-content:flex-end; margin-block-start:0; }
+    .index-wert{ text-align:end; }
+  }
+  /* Rueckfall fuer Browser ohne Container-Abfragen. */
+  @supports not (container-type: inline-size){
+    @media (min-width:720px){
+      .index-feld{
+        grid-template-columns:minmax(0, 4fr) minmax(0, 5fr) minmax(22ch, 3fr);
+        grid-template-areas:'titel satz angabe';
+        align-items:baseline;
+      }
+      .index-angabe{ justify-content:flex-end; margin-block-start:0; }
+      .index-wert{ text-align:end; }
+    }
+  }
+
+  a.index-feld:hover .index-pfeil,
+  a.index-feld:focus-visible .index-pfeil{ transform:translateX(4px); color:var(--copper-dim); }
+  li.index-zeile:has(a.index-feld:hover),
+  li.index-zeile:has(a.index-feld:focus-visible){ border-block-start-color:var(--copper); }
+  .index-zeile:last-child:has(a.index-feld:hover),
+  .index-zeile:last-child:has(a.index-feld:focus-visible){ border-block-end-color:var(--copper); }
+  a.index-feld:hover .index-name{ color:var(--copper-dim); }
+
+  /* Auf dunklem Grund. */
+  .auf-dunkel li.index-zeile, .hrt-dunkel li.index-zeile{ border-color:var(--line-dark); }
+  .auf-dunkel .index-satz, .hrt-dunkel .index-satz, .auf-dunkel .index-wert, .hrt-dunkel .index-wert, .auf-dunkel .index-dach, .hrt-dunkel .index-dach{ color:rgba(245,245,244,.78); }
+
+  /* ==================================================================
+     Kennzeile — eine Zeile Kennzahlen (C2)
+     ================================================================== */
+  .kennzeile-feld{ container-type:inline-size; container-name:kennzeile; }
+  .kennzeile{
+    margin:0; padding:0;
+    display:grid; gap:var(--s2) 0;
+  }
+  .kennzeile-paar{
+    padding-block:var(--s2);
+    border-block-start:1px solid var(--line);
+  }
+  .kennzeile dt{
+    font-size:var(--h3); font-weight:700; line-height:1.2;
+    font-variant-numeric:tabular-nums; color:var(--ink);
+  }
+  .kennzeile dd{ margin:2px 0 0; color:var(--ink-soft); font-size:.95rem; line-height:1.45; }
+
+  /* Ab 640 px eine Zeile, getrennt durch senkrechte Haarlinien. Kein
+     Rahmen aussen — das waere wieder ein Kasten. */
+  @container kennzeile (min-width:640px){
+    .kennzeile{
+      grid-auto-flow:column; grid-auto-columns:1fr;
+      gap:0;
+    }
+    .kennzeile-paar{
+      padding:0 var(--s3);
+      border-block-start:0; border-inline-start:1px solid var(--line);
+    }
+    .kennzeile-paar:first-child{ padding-inline-start:0; border-inline-start:0; }
+    .kennzeile-paar:last-child{ padding-inline-end:0; }
+  }
+  @supports not (container-type: inline-size){
+    @media (min-width:720px){
+      .kennzeile{ grid-auto-flow:column; grid-auto-columns:1fr; gap:0; }
+      .kennzeile-paar{ padding:0 var(--s3); border-block-start:0; border-inline-start:1px solid var(--line); }
+      .kennzeile-paar:first-child{ padding-inline-start:0; border-inline-start:0; }
+    }
+  }
+
+  /* Nach einer Knopfreihe mindestens 48 px Luft (B1). Auf /raeume/ und
+     /ferienprogramm/ klebte das Raster direkt unter den Knoepfen. */
+  .kennzeile-feld{ margin-block-start:var(--s5); }
+
+  .auf-dunkel .kennzeile-paar, .hrt-dunkel .kennzeile-paar{ border-color:var(--line-dark); }
+  .auf-dunkel .kennzeile dt, .hrt-dunkel .kennzeile dt{ color:var(--paper); }
+  .auf-dunkel .kennzeile dd, .hrt-dunkel .kennzeile dd{ color:rgba(245,245,244,.78); }
+
+  /* ==================================================================
+     Preisleiste — Preise nebeneinander (C5)
+     ================================================================== */
+  .preisleiste-block{ container-type:inline-size; container-name:preisleiste; }
+  .preisleiste{
+    margin:0; padding:0;
+    display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0;
+  }
+  .preisleiste-paar{
+    padding:var(--s2) var(--s3);
+    border-block-start:1px solid var(--line);
+  }
+  .preisleiste-paar:nth-child(odd){ padding-inline-start:0; }
+  .preisleiste dt{
+    font-size:clamp(1.4rem, 1.1rem + 1.1vw, 1.9rem); font-weight:700; line-height:1.1;
+    font-variant-numeric:tabular-nums; letter-spacing:-.02em;
+  }
+  .preisleiste dd{ margin:4px 0 0; font-size:.88rem; color:var(--ink-soft); }
+  .preisleiste-fussnote{
+    margin:var(--s2) 0 0; font-size:.875rem; color:var(--ink-soft);
+  }
+  .auf-dunkel .preisleiste-paar, .hrt-dunkel .preisleiste-paar,
+  .hrt-preisbox .preisleiste-paar{ border-color:var(--line-dark); }
+  .auf-dunkel .preisleiste dd, .hrt-dunkel .preisleiste dd,
+  .hrt-preisbox .preisleiste dd,
+  .auf-dunkel .preisleiste-fussnote, .hrt-dunkel .preisleiste-fussnote,
+  .hrt-preisbox .preisleiste-fussnote{ color:rgba(245,245,244,.78); }
+
+  @container preisleiste (min-width:560px){
+    .preisleiste{ grid-auto-flow:column; grid-auto-columns:1fr; grid-template-columns:none; }
+    .preisleiste-paar{
+      padding:0 var(--s3);
+      border-block-start:0; border-inline-start:1px solid var(--line);
+    }
+    .preisleiste-paar:first-child{ padding-inline-start:0; border-inline-start:0; }
+  }
+  @supports not (container-type: inline-size){
+    @media (min-width:640px){
+      .preisleiste{ grid-auto-flow:column; grid-auto-columns:1fr; grid-template-columns:none; }
+      .preisleiste-paar{ padding:0 var(--s3); border-block-start:0; border-inline-start:1px solid var(--line); }
+      .preisleiste-paar:first-child{ padding-inline-start:0; border-inline-start:0; }
+    }
+  }
+
+  /* ==================================================================
+     Chronik — die Zeitlinie (C1)
+     ================================================================== */
+  .chronik{
+    position:relative;
+    margin-block-start:var(--s6);
+    container-type:inline-size; container-name:chronik;
+  }
+  /* Die Linie besteht aus Teilstuecken: jeder Punkt zieht eine Linie
+     zum naechsten. So endet sie genau am letzten Ring und nicht
+     irgendwo darunter — und beim Scrollen waechst sie Abschnitt fuer
+     Abschnitt. Senkrecht ist die Voreinstellung, so sieht es am Handy
+     aus. */
+  .chronik-punkt:not(:last-child)::before{
+    content:''; position:absolute;
+    background:var(--ink); opacity:.3;
+    inset-block:12px calc(-1 * (var(--s4) + 12px));
+    inset-inline-start:7.5px;
+    width:1px;
+    transform-origin:top center;
+  }
+
+  .chronik-punkte{
+    list-style:none; margin:0; padding:0;
+    display:grid; gap:var(--s4);
+  }
+  .chronik-punkt{
+    position:relative;
+    padding-inline-start:var(--s4);
+  }
+  .chronik-ring{
+    position:absolute; inset-block-start:4px; inset-inline-start:0;
+    width:16px; height:16px; color:var(--ink);
+  }
+  .chronik-punkt--betont .chronik-ring{ color:var(--copper); }
+  .chronik-jahr{
+    margin:0; font-size:clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem); font-weight:700;
+    line-height:1.05; letter-spacing:-.02em; font-variant-numeric:tabular-nums;
+  }
+  .chronik-satz{
+    margin:6px 0 0; font-size:.9375rem; line-height:1.5; color:var(--ink-soft);
+    max-width:34ch;
+  }
+
+  /* Ab 640 px Feldbreite liegt die Linie waagerecht. */
+  @container chronik (min-width:640px){
+    .chronik-punkt:not(:last-child)::before{
+      inset-block:calc(-1 * var(--s4) + 7px) auto;
+      inset-inline:8px calc(-1 * (var(--s3) + 8px));
+      width:auto; height:1px;
+      transform-origin:left center;
+    }
+    .chronik-punkte{
+      grid-auto-flow:column; grid-auto-columns:1fr;
+      gap:0 var(--s3);
+      padding-block-start:var(--s4);
+    }
+    .chronik-punkt{ padding-inline-start:0; }
+    .chronik-ring{
+      inset-block-start:calc(-1 * var(--s4) - 1px);
+      inset-inline-start:0;
+    }
+    .chronik-satz{ max-width:28ch; }
+    html.bewegt .chronik-punkt::before{ animation-name:chronikLinieQuer; }
+  }
+  @supports not (container-type: inline-size){
+    @media (min-width:720px){
+      .chronik-punkt:not(:last-child)::before{
+        inset-block:calc(-1 * var(--s4) + 7px) auto;
+        inset-inline:8px calc(-1 * (var(--s3) + 8px));
+        width:auto; height:1px; transform-origin:left center;
+      }
+      .chronik-punkte{ grid-auto-flow:column; grid-auto-columns:1fr; gap:0 var(--s3); padding-block-start:var(--s4); }
+      .chronik-punkt{ padding-inline-start:0; }
+      .chronik-ring{ inset-block-start:calc(-1 * var(--s4) - 1px); inset-inline-start:0; }
+    }
+  }
+
+  /* Die Linie zeichnet sich beim Scrollen, die Ringe kommen danach.
+     Nur wenn der Browser scroll-gebundene Zeitleisten kann und
+     Bewegung erlaubt ist. Sonst steht alles fertig da. */
+  @supports (animation-timeline: view()){
+    @media (prefers-reduced-motion: no-preference){
+      /* Einzelne Eigenschaften, keine Kurzschreibweise: der Minifizierer
+         faltet "animation" samt Zeitleiste zu einer Zeile zusammen, die
+         der Browser nicht mehr versteht - die Bewegung faellt dann
+         stillschweigend aus. */
+      html.bewegt .chronik-punkt::before{
+        animation-name:chronikLinieHoch;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range:entry 10% cover 40%;
+      }
+      /* Abschlusspruefung, A-001: Im breiten Satz liegt die Chronik-Linie
+         waagerecht - 1 px hoch, ein paar hundert breit. Dafuer setzt der
+         @container-Block weiter oben chronikLinieQuer (scaleX). Dieser
+         Block hier kam danach, mit derselben Spezifitaet, und ueberschrieb
+         ihn mit chronikLinieHoch (scaleY). Dokumentreihenfolge gewinnt.
+         scaleY auf einer Haarlinie bewirkt nichts Sichtbares: die Linie
+         zeichnete sich nicht, sie erschien schlagartig. Gemessen in
+         Chromium und WebKit ab etwa 1024 px. Darum hier noch einmal die
+         richtige Richtung, in derselben Verschachtelung wie oben. */
+      @container chronik (min-width:640px){
+        html.bewegt .chronik-punkt::before{ animation-name:chronikLinieQuer; }
+      }
+      @supports not (container-type: inline-size){
+        @media (min-width:720px){
+          html.bewegt .chronik-punkt::before{ animation-name:chronikLinieQuer; }
+        }
+      }
+      html.bewegt .chronik-ring{
+        opacity:0;
+        animation-name:chronikRing;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range:entry 10% cover 45%;
+      }
+      html.bewegt .chronik-punkt[data-n="1"] .chronik-ring{ animation-range:entry 14% cover 50%; }
+      html.bewegt .chronik-punkt[data-n="2"] .chronik-ring{ animation-range:entry 18% cover 55%; }
+      html.bewegt .chronik-punkt[data-n="3"] .chronik-ring{ animation-range:entry 22% cover 60%; }
+      html.bewegt .chronik-punkt[data-n="4"] .chronik-ring{ animation-range:entry 26% cover 65%; }
+    }
+  }
+  @keyframes chronikLinieHoch{ from{ transform:scaleY(0); } to{ transform:scaleY(1); } }
+  @keyframes chronikLinieQuer{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+  @keyframes chronikRing{ from{ opacity:0; } 60%{ opacity:1; } to{ opacity:1; } }
+
+  /* ==================================================================
+     Bereiche — die Marken als Zeilen (C4)
+     ================================================================== */
+  .bereiche{
+    list-style:none; margin:0; padding:0;
+    container-type:inline-size; container-name:bereiche;
+  }
+  .bereiche-zeile{ border-block-start:1px solid var(--line); }
+  .bereiche-zeile:last-child{ border-block-end:1px solid var(--line); }
+  .bereiche-feld{
+    display:grid; gap:var(--s2) var(--s3);
+    padding-block:var(--s3);
+    color:inherit; text-decoration:none;
+    align-items:center;
+  }
+  .bereiche-logo img{
+    display:block; height:56px; width:auto; max-width:100%;
+    /* Die Logodateien haben einen weissen Kasten als Hintergrund.
+       Multiplizieren laesst ihn auf dem hellen Papier verschwinden,
+       ohne die Farben des Logos anzutasten. */
+    mix-blend-mode:multiply;
+    /* Kein Graufilter und keine halbe Deckkraft: die Karte „coaching“
+       sah dadurch deaktiviert aus (Befund 2.1). */
+    filter:none; opacity:1;
+  }
+  .bereiche-name{
+    display:block; font-size:var(--h3); font-weight:700; line-height:1.25;
+  }
+  .bereiche-satz{ display:block; margin-block-start:4px; color:var(--ink-soft); }
+  .bereiche-mehr{
+    display:flex; align-items:center; gap:10px;
+    font-size:.95rem; font-weight:600; color:var(--ink-soft);
+  }
+  .bereiche-pfeil{ transition:transform .18s var(--bew-kurve), color .18s var(--bew-kurve); }
+  a.bereiche-feld:hover .bereiche-pfeil,
+  a.bereiche-feld:focus-visible .bereiche-pfeil{ transform:translateX(4px); color:var(--copper-dim); }
+  a.bereiche-feld:hover .bereiche-name{ color:var(--copper-dim); }
+  .bereiche-zeile:has(a:hover), .bereiche-zeile:has(a:focus-visible){ border-block-start-color:var(--copper); }
+
+  @container bereiche (min-width:720px){
+    .bereiche-feld{
+      grid-template-columns:4fr 6fr 2fr;
+      align-items:center;
+    }
+    .bereiche-mehr{ justify-content:flex-end; white-space:nowrap; }
+  }
+  @supports not (container-type: inline-size){
+    @media (min-width:860px){
+      .bereiche-feld{ grid-template-columns:4fr 6fr 2fr; }
+      .bereiche-mehr{ justify-content:flex-end; white-space:nowrap; }
+    }
+  }
+
+  .auf-dunkel .bereiche-zeile, .hrt-dunkel .bereiche-zeile{ border-color:var(--line-dark); }
+  .auf-dunkel .bereiche-satz, .hrt-dunkel .bereiche-satz, .auf-dunkel .bereiche-mehr, .hrt-dunkel .bereiche-mehr{ color:rgba(245,245,244,.78); }
+
+  /* ==================================================================
+     Abschnittsnavigation — die mitlaufende Leiste (C6)
+     ================================================================== */
+  /* Sie klebt unter der Kopfzeile und muss ueber allem liegen, was
+     unter ihr durchlaeuft — auch ueber dunklen Abschnitten, die einen
+     eigenen Stapelzusammenhang aufmachen. Ohne z-index schrieb sich
+     der Text der Seite mitten durch die Leiste. */
+  .abschnitte{
+    position:sticky; top:var(--kopfhoehe); z-index:40;
+    background:var(--paper);
+    border-block-end:1px solid var(--line);
+  }
+  .abschnitte-band{
+    list-style:none; display:flex; gap:var(--s1); margin:0; padding:0;
+    overflow-x:auto;
+    scroll-snap-type:x proximity;
+    scrollbar-width:none;
+    /* Der Verlauf rechts zeigt, dass es weitergeht. Er sitzt auf der
+       Maske, nicht als Farbflaeche darueber — so funktioniert er auf
+       jedem Hintergrund. Sobald das Ende erreicht ist, laeuft er
+       heraus (animation-timeline: scroll). */
+    mask-image:linear-gradient(to right, #000 calc(100% - 48px), transparent 100%);
+    /* Runde 17 B: bis an den Bildschirmrand, damit der Schnitt nicht
+       mitten im Textkoerper sitzt. */
+    margin-inline:calc(var(--rand) * -1);
+    padding-inline:var(--rand);
+    scroll-padding-inline:var(--rand);
+  }
+  .abschnitte-band::-webkit-scrollbar{ display:none; }
+  .abschnitte-band > li{ scroll-snap-align:start; }
+  .abschnitte-band a{
+    display:flex; align-items:center; min-height:44px; padding:0 14px;
+    border:0; border-block-end:2px solid transparent; border-radius:0;
+    font-size:.9rem; font-weight:600; white-space:nowrap; color:var(--ink-soft);
+    transition:color .18s var(--bew-kurve), border-color .18s var(--bew-kurve);
+  }
+  .abschnitte-band a:hover{ color:var(--ink); }
+  .abschnitte-band a[aria-current="true"]{
+    color:var(--ink); border-block-end-color:var(--copper); background:none;
+  }
+
+  /* Am Ende des Bandes verschwindet der Verlauf. */
+  @supports (animation-timeline: scroll(self inline)){
+    .abschnitte-band{
+      animation-name:bandRand;
+      animation-duration:1ms;
+      animation-timing-function:linear;
+      animation-fill-mode:both;
+      animation-timeline:scroll(self inline);
+      animation-range:cover 85% cover 100%;
+    }
+  }
+  @keyframes bandRand{
+    to{ mask-image:linear-gradient(to right, #000 100%, transparent 100%); }
+  }
+
+  /* Ankerspruenge muessen an zwei Leisten vorbei: Kopfzeile und
+     Abschnittsleiste. Das Polster gehoert an das Dokument, nicht an
+     jedes Ziel - sonst addiert es sich zum Polster aus komponenten.css
+     und der Sprung landet 240 px zu hoch. */
+  html:has(.abschnitte){ scroll-padding-top:calc(var(--kopfhoehe) + 76px); }
+
+
+  /* ==================================================================
+     Zeitbalken — ein Ablauf nach Dauer (P4)
+
+     Oben der Balken: jeder Abschnitt so breit, wie er lang dauert,
+     Pausen als Luecke. Darunter dieselben Abschnitte als Liste, denn
+     in einen 42 Pixel breiten Streifen passt kein Satz.
+     ================================================================== */
+  .zeitbalken-balken{
+    display:flex; gap:3px; margin-block-start:var(--s4);
+  }
+  .zeitbalken-strich{
+    flex-basis:0; min-width:2px; height:8px;
+    background:var(--copper);
+  }
+  .zeitbalken-strich[data-einheiten="1"]{ flex-grow:1; }
+  .zeitbalken-strich[data-einheiten="2"]{ flex-grow:2; }
+  .zeitbalken-strich[data-einheiten="3"]{ flex-grow:3; }
+  .zeitbalken-strich[data-einheiten="4"]{ flex-grow:4; }
+  .zeitbalken-strich[data-einheiten="5"]{ flex-grow:5; }
+  .zeitbalken-strich[data-einheiten="6"]{ flex-grow:6; }
+  .zeitbalken-strich[data-einheiten="7"]{ flex-grow:7; }
+  .zeitbalken-strich[data-einheiten="8"]{ flex-grow:8; }
+  .zeitbalken-strich[data-einheiten="9"]{ flex-grow:9; }
+  .zeitbalken-strich[data-einheiten="10"]{ flex-grow:10; }
+  .zeitbalken-strich[data-einheiten="11"]{ flex-grow:11; }
+  .zeitbalken-strich[data-einheiten="12"]{ flex-grow:12; }
+  .zeitbalken-strich[data-einheiten="13"]{ flex-grow:13; }
+  .zeitbalken-strich[data-einheiten="14"]{ flex-grow:14; }
+  .zeitbalken-strich[data-einheiten="15"]{ flex-grow:15; }
+  .zeitbalken-strich[data-einheiten="16"]{ flex-grow:16; }
+  .zeitbalken-strich[data-einheiten="17"]{ flex-grow:17; }
+  .zeitbalken-strich[data-einheiten="18"]{ flex-grow:18; }
+  .zeitbalken-strich[data-einheiten="19"]{ flex-grow:19; }
+  .zeitbalken-strich[data-einheiten="20"]{ flex-grow:20; }
+  .zeitbalken-strich[data-einheiten="21"]{ flex-grow:21; }
+  .zeitbalken-strich[data-einheiten="22"]{ flex-grow:22; }
+  .zeitbalken-strich[data-einheiten="23"]{ flex-grow:23; }
+  .zeitbalken-strich[data-einheiten="24"]{ flex-grow:24; }
+  .zeitbalken{
+    list-style:none; margin:var(--s3) 0 0; padding:0;
+  }
+  .zeitbalken-teil{
+    display:grid; grid-template-columns:5.5rem minmax(0,1fr);
+    gap:0 var(--s2); align-items:baseline;
+    padding-block:10px; border-block-start:1px solid var(--line);
+  }
+  .zeitbalken-teil:first-child{ border-block-start:0; }
+  .zeitbalken-dauer{
+    font-size:.86rem; font-weight:700; font-variant-numeric:tabular-nums;
+    color:var(--ink);
+  }
+  .zeitbalken-titel{ font-size:.92rem; line-height:1.5; color:var(--ink-soft); }
+  .zeitbalken-summe{
+    margin:var(--s2) 0 0; font-size:.82rem; color:var(--ink-soft);
+  }
+  .auf-dunkel .zeitbalken-dauer, .hrt-dunkel .zeitbalken-dauer{ color:var(--paper); }
+  .auf-dunkel .zeitbalken-titel, .hrt-dunkel .zeitbalken-titel,
+  .auf-dunkel .zeitbalken-summe, .hrt-dunkel .zeitbalken-summe{ color:rgba(245,245,244,.78); }
+  .auf-dunkel .zeitbalken-teil, .hrt-dunkel .zeitbalken-teil{ border-color:var(--line-dark); }
+
+  /* ==================================================================
+     Eskalation — die drei Saetze als Szene (P4)
+
+     Die Figur rueckt naeher, die Linie dazwischen wird kuerzer und
+     faerbt sich. Alles scroll-gebunden und nur, wenn der Browser das
+     kann und Bewegung erlaubt ist. Der Ausgangszustand im CSS ist
+     immer der fertige: Saetze sichtbar, Figur nah.
+     ================================================================== */
+  .eskalation{ margin-block-start:var(--s6); }
+  .eskalation-saetze{
+    list-style:none; margin:0; padding:0;
+    display:grid; gap:var(--s2);
+  }
+  .eskalation-satz{
+    margin:0;
+    font-size:clamp(1.5rem, 1.1rem + 2.2vw, 2.75rem);
+    line-height:1.15; letter-spacing:-.02em; font-weight:700;
+    text-wrap:balance;
+  }
+  .eskalation-satz[data-schritt="2"]{ padding-inline-start:var(--s4); }
+  .eskalation-satz[data-schritt="3"]{ padding-inline-start:var(--s6); color:var(--copper-dim); }
+  .eskalation-bild{ margin-block-start:var(--s5); max-width:520px; }
+  .eskalation-svg{ display:block; width:100%; height:auto; }
+  .eskalation-ich, .eskalation-gegenueber{
+    fill:none; stroke:var(--ink); stroke-width:2;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+  .eskalation-linie{
+    stroke:var(--copper); stroke-width:2; stroke-linecap:round;
+  }
+  /* Endzustand: das Gegenueber steht nah, die Linie ist kurz. */
+  .eskalation-gegenueber{ transform:translateX(-150px); }
+  .eskalation-linie{ transform:scaleX(.34); transform-origin:left center; }
+  .eskalation-pointe{
+    margin:var(--s5) 0 0; max-width:34ch;
+    font-size:clamp(1.25rem, 1rem + 1.2vw, 1.9rem);
+    line-height:1.3; font-weight:600;
+  }
+  .auf-dunkel .eskalation-ich, .hrt-dunkel .eskalation-ich, .auf-dunkel .eskalation-gegenueber, .hrt-dunkel .eskalation-gegenueber{ stroke:var(--paper); }
+  .auf-dunkel .eskalation-satz[data-schritt="3"], .hrt-dunkel .eskalation-satz[data-schritt="3"]{ color:var(--copper-light); }
+
+  @supports (animation-timeline: view()){
+    @media (prefers-reduced-motion: no-preference){
+      html.bewegt .eskalation-satz{
+        opacity:0;
+        animation-name:eskalationSatz;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+      }
+      html.bewegt .eskalation-satz[data-schritt="1"]{
+        animation-range-start:entry 15%; animation-range-end:entry 45%;
+      }
+      html.bewegt .eskalation-satz[data-schritt="2"]{
+        animation-range-start:entry 35%; animation-range-end:entry 70%;
+      }
+      html.bewegt .eskalation-satz[data-schritt="3"]{
+        animation-range-start:entry 60%; animation-range-end:cover 15%;
+      }
+      html.bewegt .eskalation-gegenueber{
+        animation-name:eskalationNaeher;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range-start:entry 20%;
+        animation-range-end:cover 25%;
+      }
+      html.bewegt .eskalation-linie{
+        animation-name:eskalationLinie;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range-start:entry 20%;
+        animation-range-end:cover 25%;
+      }
+    }
+  }
+  /* Drei Schritte, keine gleitende Fahrt: steps() macht aus der
+     Bewegung ein Naeherruecken in Etappen. */
+  @keyframes eskalationSatz{
+    from{ opacity:0; transform:translateY(8px); }
+    to  { opacity:1; transform:none; }
+  }
+  @keyframes eskalationNaeher{
+    from{ transform:translateX(0); }
+    to  { transform:translateX(-150px); }
+  }
+  @keyframes eskalationLinie{
+    from{ transform:scaleX(1); stroke:var(--ink); }
+    to  { transform:scaleX(.34); stroke:var(--copper); }
+  }
+
+  /* ==================================================================
+     HRT-Kompass — die sechs Module als Ring (P4)
+
+     Links der Ring, der beim Scrollen stehen bleibt, rechts die sechs
+     Module. Welches Segment sich faerbt, haengt daran, welches Modul
+     gerade im Bild ist: jeder Listeneintrag gibt eine Zeitleiste
+     (view-timeline-name) weiter, der zugehoerige Bogen hoert darauf.
+     timeline-scope macht die Namen im ganzen Kompass bekannt.
+
+     Ohne diese Technik — und bei reduzierter Bewegung — sind alle
+     Segmente gefuellt. Es fehlt dann nichts, nur die Zuordnung.
+     ================================================================== */
+  .kompass{ display:grid; gap:var(--s5); margin-block-start:var(--s5); }
+  .kompass-svg{ display:block; width:100%; height:auto; pointer-events:none; }
+  .kompass-spur{
+    fill:none; stroke:currentColor; stroke-width:20; opacity:.12;
+    stroke-linecap:butt;
+  }
+  .kompass-bogen{
+    fill:none; stroke:var(--copper); stroke-width:20; stroke-linecap:butt;
+  }
+  .kompass-figur{
+    fill:none; stroke:currentColor; stroke-width:1.25; opacity:.55;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+  .kompass-liste{ list-style:none; margin:0; padding:0; }
+  .kompass-modul{
+    padding-block:var(--s5);
+    border-block-start:1px solid var(--line);
+  }
+  .kompass-modul:last-child{ border-block-end:1px solid var(--line); }
+  .kompass-titel{
+    margin:0; font-size:var(--h3); line-height:1.2; font-weight:700;
+    letter-spacing:-.02em;
+  }
+  .kompass-unter{
+    margin:2px 0 0; font-size:.82rem; font-weight:600; color:var(--copper-dim);
+  }
+  .kompass-satz{ margin:var(--s2) 0 0; max-width:48ch; line-height:1.6; }
+  .auf-dunkel .kompass-modul, .hrt-dunkel .kompass-modul{ border-color:var(--line-dark); }
+  .auf-dunkel .kompass-unter, .hrt-dunkel .kompass-unter{ color:var(--copper-light); }
+
+  /* Handy und Tablet: der Ring steht einmal oben und scrollt mit.
+     ----------------------------------------------------------------
+     Runde 16 hatte ihn hier angeheftet (position:sticky), damit sich
+     die Boegen beim Scrollen durch die Liste fuellen. Gemessen in
+     Runde 19 bei 390 und 768 px: an acht von acht Scrollstaenden lag
+     der Ring ueber dem Modultext - "Selbstfuehrung & Ziele" und sein
+     ganzer Absatz standen hinter einem orangefarbenen Kreis. Oberhalb
+     von 900 px passiert das nie, weil Ring und Liste dort in zwei
+     getrennten Spalten stehen.
+
+     Der Grund: In einem einspaltigen Raster hat der angeheftete Ring
+     die ganze Rasterflaeche als Spielraum, nicht nur seine eigene
+     Zeile. Er wandert also ueber die Liste, die unter ihm liegt.
+
+     Ein undurchsichtiges Band haette das verdeckt, aber 200 von 844
+     Bildpunkten Hoehe fuer eine Grafik zu belegen, waehrend man 1400
+     Bildpunkte Text liest, ist kein guter Tausch. Der Ring sagt seine
+     eine Sache - die sechs Module ergeben zusammen einen Kreis -
+     einmal am Anfang. Danach gehoert der Bildschirm dem Inhalt. */
+  .kompass-bild{
+    width:180px; max-width:55%; margin-inline:auto;
+  }
+  @media (min-width:900px){
+    .kompass-bild{
+      position:sticky; top:calc(var(--kopfhoehe) + var(--s2));
+      z-index:1;
+    }
+    .kompass{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s6); align-items:start; }
+    .kompass-bild{
+      width:100%; max-width:360px; margin-inline:0;
+      top:calc(var(--kopfhoehe) + var(--s5));
+    }
+  }
+
+  /* Die Boegen fuellen sich nur dort, wo der Ring auch stehen bleibt.
+     Unter 900 px ist er beim zweiten Modul aus dem Bild - eine
+     Animation, die niemand sieht, kostet nur Rechenzeit. Dort steht
+     der Ring von Anfang an vollstaendig. */
+  @supports (animation-timeline: view()) and (timeline-scope: --a){
+    @media (min-width:900px) and (prefers-reduced-motion: no-preference){
+      html.bewegt .kompass{ timeline-scope:--kompass-0, --kompass-1, --kompass-2, --kompass-3, --kompass-4, --kompass-5; }
+      html.bewegt .kompass-bogen{
+        stroke-dasharray:1000;
+        stroke-dashoffset:1000;
+        animation-name:kompassFuellen;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-range-start:entry 60%;
+        animation-range-end:contain 40%;
+      }
+      html.bewegt .kompass-modul[data-modul="0"]{ view-timeline-name:--kompass-0; }
+      html.bewegt .kompass-bogen[data-modul="0"]{ animation-timeline:--kompass-0; }
+      html.bewegt .kompass-modul[data-modul="1"]{ view-timeline-name:--kompass-1; }
+      html.bewegt .kompass-bogen[data-modul="1"]{ animation-timeline:--kompass-1; }
+      html.bewegt .kompass-modul[data-modul="2"]{ view-timeline-name:--kompass-2; }
+      html.bewegt .kompass-bogen[data-modul="2"]{ animation-timeline:--kompass-2; }
+      html.bewegt .kompass-modul[data-modul="3"]{ view-timeline-name:--kompass-3; }
+      html.bewegt .kompass-bogen[data-modul="3"]{ animation-timeline:--kompass-3; }
+      html.bewegt .kompass-modul[data-modul="4"]{ view-timeline-name:--kompass-4; }
+      html.bewegt .kompass-bogen[data-modul="4"]{ animation-timeline:--kompass-4; }
+      html.bewegt .kompass-modul[data-modul="5"]{ view-timeline-name:--kompass-5; }
+      html.bewegt .kompass-bogen[data-modul="5"]{ animation-timeline:--kompass-5; }
+    }
+  }
+  /* pathLength setzt die Pfadlaenge auf einen bekannten Wert, damit
+     dasharray und dashoffset in derselben Einheit rechnen. */
+  @keyframes kompassFuellen{
+    from{ stroke-dashoffset:1000; }
+    to  { stroke-dashoffset:0; }
+  }
+
+  /* ==================================================================
+     Distanzringe — die fuenf Selbstschutz-Distanzen (P4)
+
+     Dasselbe Muster wie beim Kompass: die Liste rechts gibt
+     Zeitleisten weiter, die Grafik links hoert darauf. Dazu laeuft das
+     Gegenueber ueber die ganze Szene hinweg herein und wieder hinaus.
+     ================================================================== */
+  .distanzen{ display:grid; gap:var(--s5); margin-block-start:var(--s5); }
+  .distanzen-svg{ display:block; width:100%; height:auto; pointer-events:none; }
+  .distanzen-ring{
+    fill:none; stroke:currentColor; stroke-width:1; opacity:.28;
+  }
+  .distanzen-ich, .distanzen-anderer{
+    fill:none; stroke:currentColor; stroke-width:2;
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+  .distanzen-anderer{ stroke:var(--copper); transform:translateX(150px); }
+  .distanzen-liste{ list-style:none; margin:0; padding:0; counter-reset:distanz; }
+  .distanzen-eintrag{
+    padding-block:var(--s4);
+    border-block-start:1px solid var(--line);
+  }
+  .distanzen-eintrag:last-child{ border-block-end:1px solid var(--line); }
+  .distanzen-titel{
+    margin:0; font-size:var(--h3); line-height:1.2; font-weight:700;
+    letter-spacing:-.02em;
+  }
+  /* Die Nummer steht in der Grundschrift vor dem Titel, nicht in einem
+     Kreis (Verbot 3.5). Sie ist bedeutsam: die Distanzen folgen
+     aufeinander. */
+  .distanzen-titel::before{
+    counter-increment:distanz; content:counter(distanz) ' · ';
+    color:var(--copper-dim); font-variant-numeric:tabular-nums;
+  }
+  .distanzen-satz{ margin:var(--s2) 0 0; max-width:48ch; line-height:1.6; }
+  .distanzen-grundsatz{
+    margin:var(--s5) 0 0; max-width:52ch;
+    font-size:clamp(1.05rem, .95rem + .6vw, 1.3rem); line-height:1.5;
+    padding-block-start:var(--s3); border-block-start:1px solid var(--line);
+  }
+  .auf-dunkel .distanzen-eintrag, .hrt-dunkel .distanzen-eintrag,
+  .auf-dunkel .distanzen-grundsatz, .hrt-dunkel .distanzen-grundsatz{ border-color:var(--line-dark); }
+  .auf-dunkel .distanzen-titel::before, .hrt-dunkel .distanzen-titel::before{ color:var(--copper-light); }
+  .auf-dunkel .distanzen-anderer, .hrt-dunkel .distanzen-anderer{ stroke:var(--copper-light); }
+
+  /* Derselbe Befund wie beim Kompass, dieselbe Ursache: angeheftet in
+     einem einspaltigen Raster wandert die Grafik ueber die Liste, die
+     unter ihr liegt. Gemessen bei 320, 390 und 768 px - die Ringe lagen
+     ueber "Trittdistanz" und ueber dem Grundsatz. Erst ab 900 px, wo
+     Grafik und Liste getrennte Spalten haben, wird angeheftet. */
+  .distanzen-bild{
+    width:220px; max-width:64%; margin-inline:auto;
+  }
+  @media (min-width:900px){
+    .distanzen{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s6); align-items:start; }
+    .distanzen-bild{
+      position:sticky; z-index:1;
+      width:100%; max-width:380px; margin-inline:0;
+      top:calc(var(--kopfhoehe) + var(--s5));
+    }
+  }
+
+  @supports (animation-timeline: view()) and (timeline-scope: --a){
+    @media (min-width:900px) and (prefers-reduced-motion: no-preference){
+      html.bewegt .distanzen{ timeline-scope:--distanz-0, --distanz-1, --distanz-2, --distanz-3, --distanz-4; }
+      html.bewegt .distanzen-ring{
+        animation-name:distanzRing;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-range-start:entry 70%;
+        animation-range-end:contain 30%;
+      }
+      html.bewegt .distanzen-eintrag[data-distanz="0"]{ view-timeline-name:--distanz-0; }
+      html.bewegt .distanzen-ring[data-distanz="0"]{ animation-timeline:--distanz-0; }
+      html.bewegt .distanzen-eintrag[data-distanz="1"]{ view-timeline-name:--distanz-1; }
+      html.bewegt .distanzen-ring[data-distanz="1"]{ animation-timeline:--distanz-1; }
+      html.bewegt .distanzen-eintrag[data-distanz="2"]{ view-timeline-name:--distanz-2; }
+      html.bewegt .distanzen-ring[data-distanz="2"]{ animation-timeline:--distanz-2; }
+      html.bewegt .distanzen-eintrag[data-distanz="3"]{ view-timeline-name:--distanz-3; }
+      html.bewegt .distanzen-ring[data-distanz="3"]{ animation-timeline:--distanz-3; }
+      html.bewegt .distanzen-eintrag[data-distanz="4"]{ view-timeline-name:--distanz-4; }
+      html.bewegt .distanzen-ring[data-distanz="4"]{ animation-timeline:--distanz-4; }
+      /* Der Weg herein und wieder hinaus haengt an der ganzen Szene. */
+      html.bewegt .distanzen-anderer{
+        animation-name:distanzWeg;
+        animation-duration:1ms;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range-start:entry 0%;
+        animation-range-end:exit 100%;
+      }
+    }
+  }
+  @keyframes distanzRing{
+    from{ opacity:.28; stroke-width:1; }
+    to  { opacity:1; stroke-width:2; }
+  }
+  @keyframes distanzWeg{
+    0%  { transform:translateX(200px); }
+    50% { transform:translateX(14px); }
+    100%{ transform:translateX(200px); }
+  }
+
+  /* ==================================================================
+     HausSchnitt — das Gebaeude als isometrische Zeichnung (P3)
+
+     Matt wie ein Architekturmodell: Papierweiss fuer die Deckflaechen,
+     zwei Grauwerte fuer die Seiten, Haarlinien in Tinte bei 20 Prozent.
+     Keine Verlaeufe, kein Glanz, ein gedachtes Licht von links oben.
+     ================================================================== */
+  .hausschnitt{ margin:0; }
+  .hausschnitt-svg{
+    display:block; width:100%; height:auto;
+    stroke-linejoin:round;
+  }
+  .hausschnitt-boden-deck{ fill:#DCD7CD; }
+  .hausschnitt-boden-vorn{ fill:#C9C3B7; }
+  .hausschnitt-boden-links{ fill:#B5AEA1; }
+  .hausschnitt-etage path{ stroke:rgba(20,20,20,.3); stroke-width:.9; }
+  .hausschnitt-raum-deck{ fill:var(--paper); }
+  .hausschnitt-raum-vorn{ fill:#E7E3DC; }
+  .hausschnitt-raum-links{ fill:#D4CFC6; }
+  .hausschnitt-raum--aktiv .hausschnitt-raum-deck{ fill:var(--copper); }
+  .hausschnitt-raum--aktiv .hausschnitt-raum-vorn{ fill:#8F3A10; }
+  .hausschnitt-raum--aktiv .hausschnitt-raum-links{ fill:#6E2C0C; }
+  .hausschnitt-schild{
+    fill:var(--ink-soft); font-size:13px; font-weight:700;
+    font-variant-numeric:tabular-nums; stroke:none;
+    text-anchor:end; dominant-baseline:middle;
+  }
+  .hausschnitt-text{
+    margin:var(--s2) 0 0; font-size:.8rem; line-height:1.5; color:var(--ink-soft);
+    max-width:40ch;
+  }
+  .auf-dunkel .hausschnitt-text, .hrt-dunkel .hausschnitt-text{ color:rgba(245,245,244,.7); }
+
+  /* ==================================================================
+     Haus — Modell und Raumliste nebeneinander (P3)
+
+     Dasselbe Muster wie Kompass und Distanzringe: links die Buehne,
+     die beim Scrollen stehen bleibt, rechts die Liste. Die Buehne
+     enthaelt immer die isometrische Zeichnung; die Echtzeitszene legt
+     sich als Leinwand darueber, sobald sie geladen ist.
+     ================================================================== */
+  .haus{ display:grid; gap:var(--s5); margin-block-start:var(--s5); }
+  .haus-buehne{
+    position:sticky; top:calc(var(--kopfhoehe) + var(--s2));
+    width:100%; max-width:420px; margin-inline:auto;
+    aspect-ratio:4 / 5;
+    z-index:1;
+  }
+  /* Beide liegen uebereinander, damit beim Wechsel nichts springt. */
+  .haus-schnitt, .haus-leinwand{
+    position:absolute; inset:0; width:100%; height:100%;
+  }
+  .haus-schnitt .hausschnitt-svg{ width:100%; height:100%; }
+  .haus-schnitt .hausschnitt-text{
+    position:absolute; inset-block-end:-2.6em; inset-inline-start:0;
+  }
+  /* Die Leinwand nimmt keine Eingaben an - die Zuhoerer haengen an der
+     Raumliste, nicht hier. Ohne pointer-events:none liegt ihr Kasten
+     ueber der Bildunterschrift darunter, die sich dann nicht markieren
+     und am Handy nicht antippen laesst. */
+  .haus-leinwand{ display:block; pointer-events:none; }
+  /* Sobald die Szene laeuft, tritt die Zeichnung zurueck. Sie bleibt
+     im Dokument: beim Drucken und fuer Vorlesegeraete ist sie der
+     Inhalt. */
+  [data-haus-bereit] .haus-schnitt .hausschnitt-svg{ visibility:hidden; }
+
+  .haus-liste{ list-style:none; margin:0; padding:0; }
+  .haus-eintrag{ border-block-start:1px solid var(--line); }
+  .haus-eintrag:last-child{ border-block-end:1px solid var(--line); }
+  .haus-feld{
+    display:grid; gap:2px var(--s3);
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:
+      'etage  zahlen'
+      'name   zahlen';
+    align-items:baseline;
+    padding-block:var(--s3);
+    color:inherit; text-decoration:none;
+  }
+  .haus-etage{
+    grid-area:etage; font-size:.78rem; font-weight:600; color:var(--ink-soft);
+  }
+  .haus-name{
+    grid-area:name; font-size:var(--h3); line-height:1.25; font-weight:700;
+    letter-spacing:-.02em;
+  }
+  .haus-zahlen{
+    grid-area:zahlen; display:flex; flex-direction:column; align-items:flex-end;
+    gap:2px; text-align:end;
+  }
+  .haus-flaeche{
+    font-variant-numeric:tabular-nums; font-weight:700; font-size:1.05rem;
+  }
+  .haus-ab{ font-size:.85rem; color:var(--ink-soft); white-space:nowrap; }
+  .haus-eintrag[data-aktiv] .haus-name,
+  .haus-feld:hover .haus-name{ color:var(--copper-dim); }
+  .haus-eintrag[data-aktiv]{ border-block-start-color:var(--copper); }
+  .haus-eintrag[data-aktiv] + .haus-eintrag{ border-block-start-color:var(--copper); }
+
+  @media (min-width:900px){
+    .haus{
+      grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s6);
+      align-items:start; padding-block-end:clamp(140px,24vh,300px);
+    }
+    /* Mehr Luft je Zeile: die Liste gibt dem Modell die Strecke, auf
+       der die Etagen auffahren und jeder Raum einmal drankommt. */
+    .haus-feld{ padding-block:var(--s5); }
+    .haus-buehne{
+      max-width:none; margin-inline:0;
+      top:calc(var(--kopfhoehe) + var(--s5));
+    }
+  }
+  /* Am Handy klebt nichts: das Modell steht als Bild ueber der Liste,
+     ein Tipp in der Liste hebt den Raum hervor. Masterprompt P3. */
+  @media (max-width:899px){
+    /* position:relative, nicht static: die Leinwand liegt absolut im
+       Rahmen der Buehne. Ohne das rutscht sie am Handy auf die volle
+       Fensterbreite. */
+    .haus-buehne{ position:relative; top:auto; max-width:min(100%, 360px); }
+  }
+
+  /* ==================================================================
+     Jahresband — zwoelf Monate als Band (P5)
+
+     Die Ferien standen vorher als zwei Zeilen Text da. Jetzt sieht
+     man, wann sie liegen und wie lang sie sind, von heute aus.
+     Zwei Zeichnungen aus denselben Zahlen: liegend fuer breite
+     Fenster, stehend fuers Handy.
+     ================================================================== */
+  .jahresband{ margin:var(--s5) 0 0; }
+  .jahresband-svg{ display:block; width:100%; height:auto; overflow:visible; }
+  .jahresband-svg--hoch{ display:none; max-width:360px; }
+  @media (max-width:700px){
+    .jahresband-svg--quer{ display:none; }
+    .jahresband-svg--hoch{ display:block; }
+  }
+
+  .jahresband-achse{ stroke:var(--line); stroke-width:1; }
+  .jahresband-tick{ stroke:var(--line); stroke-width:1; }
+  .jahresband-monat{
+    fill:var(--ink-soft); font-size:15px; text-anchor:middle;
+    font-variant-numeric:tabular-nums;
+  }
+  .jahresband-monat--links{ text-anchor:end; dominant-baseline:middle; }
+  .jahresband-monat--jahr{ fill:var(--ink); font-weight:700; }
+  .jahresband-datum{
+    fill:var(--ink); font-size:17px; font-weight:700;
+    font-variant-numeric:tabular-nums; text-anchor:start;
+  }
+  .jahresband-datum--hoch{ font-size:19px; text-anchor:start; }
+  .jahresband-balken{ fill:var(--copper); }
+  .jahresband-heute{ stroke:var(--ink); stroke-width:1; }
+  .jahresband-heute-schild{
+    fill:var(--ink-soft); font-size:14px; text-anchor:middle;
+  }
+  .jahresband-heute-schild--hoch{ text-anchor:start; }
+
+  /* Die einzige Bewegung: jeder Abschnitt waechst einmal auf, wenn er
+     ins Bild kommt — waagerecht von links, senkrecht von oben. Keine
+     Wiederholung, keine Dauerschleife. */
+  .jahresband-balken{ transform-box:fill-box; }
+  @supports (animation-timeline: view()){
+    @media (prefers-reduced-motion: no-preference){
+      html.bewegt .jahresband-balken{
+        transform-origin:left center; transform:scaleX(0);
+        animation-name:bandAuf; animation-duration:1ms;
+        animation-timing-function:linear; animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range-start:entry 40%; animation-range-end:entry 90%;
+      }
+      html.bewegt .jahresband-balken[data-nr="1"]{
+        animation-range-start:entry 55%; animation-range-end:cover 5%;
+      }
+      html.bewegt .jahresband-balken--hoch{
+        transform-origin:center top; transform:scaleY(0);
+        animation-name:bandAufHoch;
+      }
+    }
+  }
+  @keyframes bandAuf{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+  @keyframes bandAufHoch{ from{ transform:scaleY(0); } to{ transform:scaleY(1); } }
+
+  .jahresband-liste{
+    list-style:none; margin:var(--s4) 0 0; padding:0;
+    display:grid; gap:0 var(--s5);
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  }
+  .jahresband-liste > li{
+    padding-block:var(--s3); border-block-start:1px solid var(--line);
+  }
+  .jahresband-name{
+    margin:0; font-size:var(--h3); line-height:1.25; font-weight:700;
+    letter-spacing:-.02em;
+  }
+  .jahresband-zeitraum{
+    margin:2px 0 0; font-weight:700; font-variant-numeric:tabular-nums;
+    color:var(--copper-dim);
+  }
+  .jahresband-stand{
+    margin:8px 0 0; font-size:.9rem; line-height:1.55; color:var(--ink-soft);
+    max-width:40ch;
+  }
+  .auf-soft .jahresband-liste > li{ border-block-start-color:var(--line); }
+}

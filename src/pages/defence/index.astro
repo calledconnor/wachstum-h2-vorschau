@@ -1,0 +1,297 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+import Reportage from '../../components/abschnitt/Reportage.astro';
+import Entscheidung from '../../components/abschnitt/Entscheidung.astro';
+import Beleg from '../../components/abschnitt/Beleg.astro';
+import Erklaerbild from '../../components/abschnitt/Erklaerbild.astro';
+import Trainingsplan from '../../components/Trainingsplan.astro';
+
+const strukturdaten: Daten[] = [
+  GESCHAEFT,
+  brotkrumen([["Wh2-defence", "/defence/"]]),
+];
+
+---
+<Grundlayout
+  titel={"Wh2-defence · Selbstverteidigung & Kampfkunst · Wachstum²"}
+  beschreibung={"Wh2-defence: realistische Selbstverteidigung und Kampfkunst für Kinder, Jugendliche und Erwachsene in Büdelsdorf, Fockbek, Rendsburg und Umgebung."}
+  canonical={"https://wachstum-hoch-zwei.de/defence/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+<SeitenKopf
+  dach={"Für Privatpersonen"}
+  titel={"Selbstverteidigung & Kampfkunst"}
+  satz={"Realistisches Training für Kinder, Jugendliche und Erwachsene, druckfrei und in kleinen Gruppen, an mehreren Standorten rund um Büdelsdorf."}
+  pfad={[["Wh2-defence", "/defence/"]]}
+  bilder={[{ src: "/assets/bilder/defence-training-echt.webp", breite: 709, hoehe: 531 }]}
+/>
+  <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
+    <div class="wrap">
+      <ul>
+        <li><a href="#wahl">Welches Training</a></li>
+        <li><a href="#kinder">Kinder &amp; Jugendliche</a></li>
+        <li><a href="#erwachsene">Erwachsene</a></li>
+        <li><a href="#kurse">Kurse für Gruppen</a></li>
+        <li><a href="#trainingszeiten">Trainingszeiten</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <Entscheidung
+    id="wahl"
+    dach="Übersicht"
+    titel="Welches Training ist das richtige?"
+    frage="Fünf Gruppen, acht Orte, eine Entscheidung. Hier steht, für wen jede Gruppe gedacht ist, wann sie trainiert und was sie kostet."
+    wahlen={[
+      {
+        titel: "Defence für Kinder und Jugendliche",
+        fuer: "Minis ab 6 Jahren, Maxis ab 10 Jahren und Jugendliche. Selbstbehauptung, Wing Chun und das Erkennen von Gefahren.",
+        wann: "An acht Orten, Montag bis Freitag",
+        preis: "32 € im Monat",
+        weg: "#kinder",
+      },
+      {
+        titel: "Muay Thai für Kinder und Jugendliche",
+        fuer: "Minis und Maxis, in der Wh2-Akademie in Büdelsdorf, mit Michèle.",
+        wann: "Donnerstag, 15 bis 16 und 16 bis 17 Uhr",
+        preis: "35 € im Monat",
+        weg: "#muaythai-kids",
+      },
+      {
+        titel: "Defence für Erwachsene",
+        fuer: "Wing Chun, Selbstverteidigung und Fitness für Erwachsene jeden Alters.",
+        wann: "Dienstag, 18:45 bis 20:15 Uhr, Büdelsdorf",
+        preis: "49 € im Monat",
+        weg: "#erwachsene",
+      },
+      {
+        titel: "Muay Thai für Frauen",
+        fuer: "Eine reine Frauengruppe. Echter Kampfsport, kein Fitnesskurs.",
+        wann: "Donnerstag, 17:30 bis 19:00 Uhr, Wh2-Akademie",
+        preis: "38 € im Monat",
+        weg: "#muaythai-frauen",
+      },
+      {
+        titel: "Selbstverteidigungskurse",
+        fuer: "Kurse für Frauen, Senioren, Jugendliche, Vereine und andere Gruppen, in ganz Schleswig-Holstein.",
+        wann: "Nach Absprache",
+        weg: "#kurse",
+      },
+    ]}
+  >
+    <p class="entscheidung-nachsatz">Die Monatsbeiträge für Defence kommen zu einem Jahresbeitrag von 25 €
+    hinzu. Zum Kennenlernen könnt ihr viermal kostenlos mittrainieren.</p>
+  </Entscheidung>
+
+  <Reportage
+    id="kinder"
+    gross={true}
+    seite="rechts"
+    dach="Minis ab 6, Maxis ab 10"
+    titel="Selbstbehauptung & Selbstverteidigung für Kinder und Jugendliche"
+    bild={{
+      src: "/assets/bilder/defence-training-echt.webp",
+      alt: "Trainer im Wachstum²-defence-Shirt, dahinter Kinder beim Training auf roten Matten",
+      breite: 709, hoehe: 531,
+    }}
+    bildtext="Training in der Wh2-Akademie: kleine Gruppen, feste Trainer, kein Druck."
+  >
+    <p>Wir bieten Training in unseren Mini-Gruppen für Kinder ab 6 Jahren und in den
+    Maxi-Gruppen für Kinder ab 10 und Jugendliche an. Die Kinder und Jugendlichen lernen
+    sich zu behaupten und Gefahren frühzeitig zu erkennen. Auch die Vermittlung sozialer
+    Kompetenzen stehen im Fokus unseres Trainings.</p>
+    <p>Ziel ist es stets die Eskalation eines Konfliktes zu verhindern, wofür die Kinder
+    und Jugendlichen altersgerecht sensibilisiert werden. Zusätzlich lernen sie effektive
+    Techniken der Kampfkunst und Selbstverteidigung kennen. Unsere Kampfkunst Wing Chun
+    trainiert dabei in einem besonderen Maße die Konzentration, das Körpergefühl, die
+    links-rechts-Koordination und den Gleichgewichtssinn.</p>
+    <p class="hinweis">Kommt gerne 4&nbsp;× zum kostenlosen Probetraining vorbei!</p>
+    <h3>Unsere aktuellen Trainingsorte</h3>
+    <ul class="orte staffel">
+      <li>Rendsburg</li>
+      <li>Fockbek</li>
+      <li>Büdelsdorf</li>
+      <li>Schacht-Audorf</li>
+      <li>Westerrönfeld</li>
+      <li>Osterrönfeld</li>
+      <li>Owschlag</li>
+      <li>Selk</li>
+    </ul>
+    <p class="preis"><strong>32 € / Monat</strong> <span class="einheit">zzgl. 25 € Jahresbeitrag</span></p>
+  </Reportage>
+
+  <Erklaerbild
+    id="gruppen"
+    dach="Welche Gruppe passt zum Alter?"
+    titel="Minis, Maxis, Erwachsene"
+    satz="Die drei Defence-Gruppen sind nach Alter geschnitten und überschneiden sich bewusst: Wer zehn wird, wechselt nicht am Geburtstag, sondern wenn es passt."
+  >
+    <div slot="grafik" class="altersleiter" aria-hidden="true">
+      {/* Die Lage jeder Bahn steht in defence.css, nicht als
+          style-Attribut hier. Grund: die Inhaltssicherheitsregel der
+          Seite erlaubt nur style-src 'self'. Ein style-Attribut wird
+          vom Browser verworfen - auf der ausgelieferten Seite laegen
+          dann alle drei Bahnen bei Breite null. Das Werkzeug
+          csp-pruefen.cjs hat genau das gemeldet. */}
+      <div class="altersleiter-bahnen">
+        <div class="altersleiter-bahn altersleiter-bahn--minis">
+          <span class="altersleiter-name">Minis</span>
+          <span class="altersleiter-spanne">ab 6 Jahren</span>
+        </div>
+        <div class="altersleiter-bahn altersleiter-bahn--maxis">
+          <span class="altersleiter-name">Maxis</span>
+          <span class="altersleiter-spanne">ab 10 Jahren und Jugendliche</span>
+        </div>
+        <div class="altersleiter-bahn altersleiter-bahn--erwachsene altersleiter-bahn--offen">
+          <span class="altersleiter-name">Erwachsene</span>
+          <span class="altersleiter-spanne">jedes Alter</span>
+        </div>
+      </div>
+      <div class="altersleiter-achse">
+        <span class="altersleiter-bei-6">6</span>
+        <span class="altersleiter-bei-10">10</span>
+        <span class="altersleiter-bei-14">14</span>
+        <span class="altersleiter-bei-18">18</span>
+        <span class="altersleiter-einheit">Jahre</span>
+      </div>
+    </div>
+
+    <p>Die <strong>Minis</strong> trainieren ab 6 Jahren, die <strong>Maxis</strong> ab 10
+    Jahren zusammen mit den Jugendlichen, das <strong>Erwachsenentraining</strong> steht
+    jedem Alter offen. Für Muay Thai gibt es eigene Mini- und Maxi-Gruppen am Donnerstag.</p>
+    <p>Wenn ihr unsicher seid, welche Gruppe passt: kommt zum Probetraining, dann sehen
+    wir es gemeinsam.</p>
+  </Erklaerbild>
+
+  <Reportage
+    id="muaythai-kids"
+    seite="links"
+    dach="Donnerstags in der Akademie"
+    titel="Muay Thai für Kinder und Jugendliche"
+    bild={{
+      src: "/assets/bilder/akademie-halle.webp",
+      alt: "Leere Trainingshalle, Sinnbild für den Trainingsraum",
+      breite: 1080, hoehe: 720,
+      srcset: "/assets/bilder/akademie-halle-480.webp 480w, /assets/bilder/akademie-halle-800.webp 800w, /assets/bilder/akademie-halle.webp 1080w",
+      sizes: "(max-width: 820px) 100vw, 46vw",
+    }}
+    bildtext="Symbolbild. Ein Foto aus dem Muay-Thai-Kindertraining fehlt uns noch."
+  >
+    <h3>Muay Thai Minis</h3>
+    <p>Jeden Donnerstag von 15 bis 16 Uhr in der Wh2 Akademie mit Michèle.</p>
+    <h3>Muay Thai Maxis</h3>
+    <p>Jeden Donnerstag von 16 bis 17 Uhr.</p>
+    <p class="preis"><strong>35 € / Monat</strong></p>
+  </Reportage>
+
+  <Reportage
+    id="erwachsene"
+    seite="rechts"
+    dach="Kampfkunst, Selbstverteidigung & Fitness"
+    titel="Erwachsenentraining"
+    bild={{
+      src: "/assets/bilder/staerke-tafel.webp",
+      alt: "Person vor einer Tafel mit gezeichneten Armen, Sinnbild für Stärke",
+      breite: 1181, hoehe: 787,
+      srcset: "/assets/bilder/staerke-tafel-480.webp 480w, /assets/bilder/staerke-tafel-800.webp 800w, /assets/bilder/staerke-tafel.webp 1181w",
+      sizes: "(max-width: 820px) 100vw, 46vw",
+    }}
+  >
+    <p>Das Erwachsenentraining findet regelmäßig am Dienstag Abend in Büdelsdorf statt.
+    Hier wird neben der Kampfkunst Wing Chun auch die effektive Selbstverteidigung und die
+    Fitness trainiert. Ziel ist es fit und gesund zu werden und zu bleiben. Kommt gerne 4x
+    zum kostenlosen Probetraining vorbei und überzeugt euch selbst!</p>
+    <p class="preis"><strong>49 € / Monat</strong> <span class="einheit">zzgl. 25 € Jahresbeitrag</span></p>
+  </Reportage>
+
+  <Beleg
+    dunkel={true}
+    dach="Wachstum² defence"
+    zahlen={[
+      { wert: "8", text: "Trainingsorte rund um Büdelsdorf" },
+      { wert: "26", text: "Trainingszeiten pro Woche" },
+      { wert: "4 ×", text: "kostenlos zum Probetraining" },
+    ]}
+  />
+
+  <Reportage
+    id="muaythai-frauen"
+    seite="links"
+    dach="Reine Frauengruppe"
+    titel="Muay Thai für Frauen"
+    bild={{
+      src: "/assets/bilder/yoga-gruppe-inklusiv.webp",
+      alt: "Gruppentraining in der Wachstum²-Akademie",
+      breite: 709, hoehe: 531,
+    }}
+  >
+    <p><strong>Kein Fitnesskurs. Echter Kampfsport.</strong></p>
+    <p>In einer reinen Frauengruppe trainierst du Schlag-, Tritt-, Knie- und
+    Ellbogentechniken aus dem Muay Thai. Strukturiert. Kontrolliert. Kraftvoll.</p>
+    <h3>Was du bekommst</h3>
+    <ul class="leistungen staffel">
+      <li>Mehr Kraft und Körperspannung.</li>
+      <li>Einen klaren Kopf, Fokus und echtes Selbstvertrauen.</li>
+      <li>Selbstbehauptung – körperlich und mental.</li>
+      <li>Sinnvolle Fitness, die dich stärker macht.</li>
+      <li>Training unter Frauen. Direkt. Wertschätzend. Klar.</li>
+    </ul>
+    <h3>Training</h3>
+    <p>Donnerstag · 17:30–19:00<br>Wh² Akademie · mit Michèle</p>
+    <p class="preis"><strong>38 € / Monat</strong></p>
+  </Reportage>
+
+  <Reportage
+    id="kurse"
+    seite="rechts"
+    dach="sicher & selbstbewusst"
+    titel="Selbstverteidigungskurse"
+    bild={{
+      src: "/assets/bilder/selbstverteidigung-training.webp",
+      alt: "Frau beim Selbstverteidigungstraining",
+      breite: 1600, hoehe: 1068,
+      srcset: "/assets/bilder/selbstverteidigung-training-480.webp 480w, /assets/bilder/selbstverteidigung-training-800.webp 800w, /assets/bilder/selbstverteidigung-training-1200.webp 1200w, /assets/bilder/selbstverteidigung-training.webp 1600w",
+      sizes: "(max-width: 820px) 100vw, 46vw",
+    }}
+  >
+    <p>In unseren Selbstverteidigungskursen steht die realistische Vermittlung und
+    Anwendbarkeit der Techniken genauso im Fokus wie taktische und vorbeugende Techniken um
+    kein Opfer von Gewalttaten zu werden. Wir bieten regelmäßig Kurse für verschiedene
+    Zielgruppen (Frauen, Senioren, Jugendliche, Vereine etc.) in ganz Schleswig-Holstein an.</p>
+    <p class="hinweis">regelmäßige Kurse speziell für Frauen und Senioren</p>
+    <p><a class="btn btn-outline" href="/kontakt/?thema=selbstverteidigungskurs">Kurs anfragen <Glyphe art="pfeil" klasse="btn-pfeil" /></a></p>
+  </Reportage>
+
+  <section class="sec-grau" id="trainingszeiten">
+    <div class="wrap">
+      <span class="eyebrow">Trainingszeiten</span>
+      <h2>Wann und wo trainieren wir?</h2>
+      <p class="shop-lead">Alle Defence-, Muay-Thai- und Kindertanz-Zeiten im Überblick. Änderungen in den Ferien geben wir rechtzeitig bekannt.</p>
+      <div class="abstand-5">
+<Trainingsplan />
+      </div>
+      <div class="shop-infolinks abstand-5">
+        <a class="btn btn-outline" href="/kindertanz-yoga/">Kindertanz &amp; Yoga <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        <a class="btn btn-outline" href="/shop/">Trainingskleidung im Shop <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Erstes Training kostenlos testen</h2>
+      <p>Kommt gerne 4 × zum kostenlosen Probetraining vorbei und überzeugt euch selbst.</p>
+      <a href="/kontakt/?thema=probetraining" class="btn btn-primary" data-track="cta_defence_probetraining">Kostenloses Probetraining <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

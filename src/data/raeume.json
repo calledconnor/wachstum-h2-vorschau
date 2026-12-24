@@ -1,0 +1,325 @@
+{
+  "_quellen": [
+    "referenz/nils/vermietung.html — Nils' Entwurf, liefert Raumnamen, Beschreibungen, Fotos und Ablauf",
+    "referenz/nils/preisliste-2026-12-11.txt — Preisliste Stand 11.12.2026, liefert alle Preise"
+  ],
+  "_regel": "Bei Abweichung gilt die Preisliste (OFFEN E-11). Groessenangaben stehen nur dort, wo der Entwurf sie selbst nennt (OFFEN E-12).",
+  "hauptraum": {
+    "id": "grosser-kursraum",
+    "name": "Großer Kurs- und Bewegungsraum",
+    "merkmale": [
+      "66 m²",
+      "Erdgeschoss",
+      "Fußbodenheizung"
+    ],
+    "anriss": "Du möchtest jede Woche einen eigenen Yogakurs geben? Frag uns nach einem festen Zeitfenster im 66 m² großen Kursraum.",
+    "text": "Ideal für Yoga, Pilates, Meditation, Entspannung, Bewegungskurse sowie Workshops und Fortbildungen mit praktischen Übungen. Einzeltermine und wiederkehrende Zeiten nach Absprache – gerade vormittags ist noch Platz. Du gestaltest und organisierst deinen Kurs eigenständig.",
+    "preise": [
+      {
+        "wert": "39 €",
+        "einheit": "60 Minuten"
+      },
+      {
+        "wert": "60 €",
+        "einheit": "120 Minuten"
+      },
+      {
+        "wert": "85 €",
+        "einheit": "180 Minuten"
+      },
+      {
+        "wert": "212 €",
+        "einheit": "pro Tag, 8 bis 18 Uhr"
+      }
+    ],
+    "knopf": "Freie Kurszeit anfragen",
+    "fotos": [
+      {
+        "datei": "kursraum-leer",
+        "alt": "Heller, leerer großer Kursraum mit Holzboden und Fenstern ins Grüne",
+        "unterschrift": "Der Raum ohne Möblierung – 66 m² für Bewegung."
+      },
+      {
+        "datei": "kursraum-bestuhlt",
+        "alt": "Großer Kursraum mit Bestuhlung und Leinwand",
+        "unterschrift": "Bestuhlt mit Leinwand, für Workshops und Fortbildungen."
+      },
+      {
+        "datei": "kursraum-stuhlreihen",
+        "alt": "Großer Kursraum mit Stuhlreihen für Vorträge und Seminare",
+        "unterschrift": "Stuhlreihen für Vorträge und Seminare."
+      }
+    ],
+    "etage": "EG",
+    "flaeche_m2": 66.0,
+    "lage": {
+      "x": 0,
+      "y": 0,
+      "b": 88,
+      "t": 75
+    },
+    "lage_geprueft": false
+  },
+  "raeume": [
+    {
+      "id": "kleiner-kursraum",
+      "name": "Kleiner Kursraum",
+      "einordnung": "Obergeschoss · Echtholzparkett · Fußbodenheizung",
+      "nutzen": "Für Schulungen, Kleingruppen und Workshops – flexibel stunden-, halb- oder ganztags.",
+      "preise": [
+        {
+          "wert": "25 €",
+          "einheit": "60 Minuten"
+        },
+        {
+          "wert": "80 €",
+          "einheit": "halber Tag"
+        },
+        {
+          "wert": "100 €",
+          "einheit": "pro Tag"
+        }
+      ],
+      "etage": "OG",
+      "flaeche_m2": 28.0,
+      "lage": {
+        "x": 0,
+        "y": 0,
+        "b": 50,
+        "t": 56
+      },
+      "lage_geprueft": false
+    },
+    {
+      "id": "konferenzraum",
+      "name": "Konferenzraum",
+      "einordnung": "Obergeschoss · großer Konferenztisch aus Buche",
+      "nutzen": "Für Teamsitzungen, Besprechungen und Seminare in ruhiger, warmer Atmosphäre. Flipchart vorhanden.",
+      "preise": [
+        {
+          "wert": "45 €",
+          "einheit": "120 Minuten"
+        },
+        {
+          "wert": "65 €",
+          "einheit": "halber Tag"
+        },
+        {
+          "wert": "120 €",
+          "einheit": "pro Tag, zwei Tage 180 €"
+        }
+      ],
+      "zusatz": "Technik und Beamer vorhanden. Reinigung 20 € pro Tag.",
+      "foto": {
+        "datei": "konferenzraum",
+        "alt": "Konferenzraum mit langem Holztisch, Bildschirm, Leinwand und Holzwand",
+        "unterschrift": "Der Konferenzraum im Obergeschoss."
+      },
+      "etage": "OG",
+      "flaeche_m2": 20.0,
+      "lage": {
+        "x": 50,
+        "y": 0,
+        "b": 50,
+        "t": 40
+      },
+      "lage_geprueft": false
+    },
+    {
+      "id": "coachingraum",
+      "name": "Coachingraum",
+      "einordnung": "Obergeschoss · ca. 14 m²",
+      "nutzen": "Für Coaching, Beratung und Einzelgespräche – tageweise oder als fester Praxisraum an bestimmten Tagen im Monat.",
+      "preise": [
+        {
+          "wert": "50 €",
+          "einheit": "halber Tag"
+        },
+        {
+          "wert": "80 €",
+          "einheit": "pro Tag"
+        }
+      ],
+      "zusatz": "Monatsmiete auf Anfrage.",
+      "etage": "OG",
+      "flaeche_m2": 14.0,
+      "lage": {
+        "x": 0,
+        "y": 56,
+        "b": 40,
+        "t": 35
+      },
+      "lage_geprueft": false
+    },
+    {
+      "id": "baumhaus",
+      "name": "Das „Baumhaus“ unterm Dach",
+      "einordnung": "Dachgeschoss · ca. 22,45 m² Hauptraum plus Stauraum",
+      "nutzen": "Heller Raum mit Dachschrägen und eigenem Treppenzugang – für dein Büro, Kreativarbeit oder Videoaufnahmen.",
+      "preise": [],
+      "zusatz": "Monatsmiete auf Anfrage.",
+      "etage": "DG",
+      "flaeche_m2": 22.45,
+      "lage": {
+        "x": 10,
+        "y": 8,
+        "b": 64,
+        "t": 35
+      },
+      "lage_geprueft": false
+    },
+    {
+      "id": "lagerraum",
+      "name": "Lagerraum",
+      "einordnung": "Erdgeschoss · ca. 14 m² · gefliester Boden",
+      "nutzen": "Trockener Raum für Material, Kursausstattung oder Ware.",
+      "preise": [],
+      "zusatz": "Monatsmiete auf Anfrage.",
+      "etage": "EG",
+      "flaeche_m2": 14.0,
+      "lage": {
+        "x": 0,
+        "y": 75,
+        "b": 56,
+        "t": 25
+      },
+      "lage_geprueft": false
+    }
+  ],
+  "dazu": [
+    {
+      "id": "kueche",
+      "name": "Küche im Obergeschoss",
+      "einordnung": "16 m²",
+      "nutzen": "Einzeln buchbar oder als Zubuchung zu einem Raum.",
+      "preise": [
+        {
+          "wert": "50 €",
+          "einheit": "halber Tag"
+        },
+        {
+          "wert": "100 €",
+          "einheit": "pro Tag"
+        },
+        {
+          "wert": "25 €",
+          "einheit": "als Zubuchung"
+        }
+      ],
+      "etage": "OG",
+      "flaeche_m2": 16.0,
+      "lage": {
+        "x": 50,
+        "y": 40,
+        "b": 50,
+        "t": 32
+      },
+      "lage_geprueft": false
+    },
+    {
+      "id": "event-areal",
+      "name": "Event-Areal – das ganze Obergeschoss",
+      "einordnung": "alle Räume plus Küche und WC",
+      "nutzen": "Für größere Veranstaltungen, nach Vereinbarung.",
+      "preise": [
+        {
+          "wert": "390 €",
+          "einheit": "halber Tag"
+        }
+      ],
+      "zusatz": "Zuzüglich 20 € Endreinigung je genutztem Raum."
+    },
+    {
+      "id": "sonderveranstaltung",
+      "name": "Sonderveranstaltung",
+      "einordnung": "nach Absprache",
+      "nutzen": "Für alles, was nicht in die Raster oben passt – sprich uns an.",
+      "preise": [
+        {
+          "wert": "100 €",
+          "einheit": "pauschal"
+        }
+      ]
+    }
+  ],
+  "stellplaetze": {
+    "foto": {
+      "datei": "akademie-aussen",
+      "alt": "Akademie Wachstum² von außen mit Parkplätzen und Carport",
+      "unterschrift": "Die Akademie in der Fehmarnstraße 16 – Parkplätze direkt am Haus, rechts das Carport."
+    },
+    "text": "Parkplätze am Gebäude – Anzahl und Nutzung stimmen wir bei der Buchung ab.",
+    "liste": [
+      {
+        "id": "carport",
+        "name": "Carport-Stellplatz",
+        "nutzen": "Überdacht, für Wohnmobil oder Wohnwagen – mindestens 6 Monate.",
+        "preise": [
+          {
+            "wert": "70 €",
+            "einheit": "pro Monat"
+          }
+        ]
+      },
+      {
+        "id": "hof",
+        "name": "Stellplatz auf dem Hof",
+        "nutzen": "Ohne Mindestlaufzeit, einschließlich 3 kW Strom.",
+        "preise": [
+          {
+            "wert": "19 €",
+            "einheit": "pro Tag"
+          }
+        ]
+      },
+      {
+        "id": "motorrad-garage",
+        "name": "Motorrad in der Garage",
+        "nutzen": "Abgeschlossen und trocken.",
+        "preise": [
+          {
+            "wert": "35 €",
+            "einheit": "pro Monat"
+          }
+        ]
+      },
+      {
+        "id": "motorrad-carport",
+        "name": "Motorrad im Carport",
+        "nutzen": "Überdacht im Außenbereich.",
+        "preise": [
+          {
+            "wert": "25 €",
+            "einheit": "pro Monat"
+          }
+        ]
+      }
+    ],
+    "hinweis": "Stellplätze sind oft belegt – frag nach dem nächsten freien Platz, wir merken dich gern vor."
+  },
+  "ablauf": [
+    {
+      "titel": "Anfragen",
+      "text": "Sag uns kurz, was du vorhast und wann."
+    },
+    {
+      "titel": "Besichtigen",
+      "text": "Du schaust dir den Raum vor Ort an – wir prüfen freie Zeiten."
+    },
+    {
+      "titel": "Loslegen",
+      "text": "Termin oder Mietvertrag festmachen – und starten."
+    }
+  ],
+  "_lage_hinweis": "Etage, Flaeche und Lage je Raum sind fuer das Gebaeudemodell ergaenzt (Masterprompt Runde 16, P3). Etage und die genannten Flaechen stammen aus Nils’ Entwurf; die Anordnung im Grundriss ist geschaetzt und steht als Frage F-6 in OFFEN.md. Deshalb traegt jeder Raum \"lage_geprueft\": false. Das Modell zeigt Groessenverhaeltnisse, keinen vermessenen Grundriss.",
+  "_grundriss": {
+    "breite": 100,
+    "tiefe": 100,
+    "einheit": "Dezimeter",
+    "etagen": [
+      "EG",
+      "OG",
+      "DG"
+    ]
+  }
+}

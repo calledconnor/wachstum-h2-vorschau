@@ -1,0 +1,33 @@
+{
+  "hinweis": "navigator-Merkmale, auf die Haus.astro die Entscheidung stuetzt. Firefox/WebKit hier headless ohne GPU.",
+  "ergebnis": {
+    "chromium": {
+      "deviceMemory": 16,
+      "hardwareConcurrency": 4,
+      "connection": {
+        "saveData": false,
+        "effectiveType": "4g"
+      },
+      "webgl2": true,
+      "reducedMotion": false,
+      "wenigSpeicher": false,
+      "sparsam": false
+    },
+    "firefox": {
+      "deviceMemory": "nicht vorhanden",
+      "hardwareConcurrency": 4,
+      "connection": "nicht vorhanden",
+      "webgl2": false,
+      "reducedMotion": false,
+      "wenigSpeicher": false
+    },
+    "webkit": {
+      "deviceMemory": "nicht vorhanden",
+      "hardwareConcurrency": 4,
+      "connection": "nicht vorhanden",
+      "webgl2": true,
+      "reducedMotion": false,
+      "wenigSpeicher": false
+    }
+  }
+}

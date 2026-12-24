@@ -1,0 +1,100 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+
+const strukturdaten: Daten[] = [
+  GESCHAEFT,
+  brotkrumen([["Wh2-Gewaltprävention", "/gewaltpraevention/"]]),
+];
+
+---
+<Grundlayout
+  titel={"Gewaltprävention für Kita und Schule · Wachstum² Büdelsdorf"}
+  beschreibung={"Gewaltprävention für Kita, Grundschule und weiterführende Schulen: niedrigschwellig, altersgerecht, mit optionalen Elternworkshops."}
+  canonical={"https://wachstum-hoch-zwei.de/gewaltpraevention/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart", "i-play"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+<SeitenKopf
+  dach={"Für Einrichtungen & Schulen"}
+  titel={"Gewaltprävention"}
+  satz={"Niedrigschwellig, altersgerecht: Wir erreichen Kinder und Jugendliche jeden Alters in Kitas, Grundschulen und weiterführenden Schulen."}
+  pfad={[["Wh2-Gewaltprävention", "/gewaltpraevention/"]]}
+  bilder={[{ src: "/assets/bilder/kind-superheld.webp", breite: 1600, hoehe: 1067, srcset: "/assets/bilder/kind-superheld-480.webp 480w, /assets/bilder/kind-superheld-800.webp 800w, /assets/bilder/kind-superheld-1200.webp 1200w, /assets/bilder/kind-superheld.webp 1600w", sizes: "100vw" }]}
+/>
+  <section>
+    <div class="wrap content-grid">
+      <div class="prose reveal">
+        <p>Neben der Selbstbehauptung geht es in unserer Gewaltprävention an Kitas und Schulen insbesondere um die kindgerechte Sensibilisierung für Gewalt, das faire Miteinander, den Umgang mit der eigenen Wut und die altersgerechte Konfrontation mit den Folgen von Gewalt.</p>
+        <p>Wir sind bereits in vielen Kitas, Schulen und anderen Einrichtungen in Rendsburg und Umgebung als Dozent*innen und Berater*innen vertreten und bieten unsere Präsenzangebote in ganz Schleswig-Holstein und auch über die Landesgrenze hinaus an.</p>
+        <p>Optional bieten wir Elternworkshops für die Klassen und Kita-Gruppen an, zu den Themen:</p>
+        <ul>
+          <li>Umgang mit Aggressionen des eigenen Kindes</li>
+          <li>Gelingende Konfliktkommunikation</li>
+          <li>Selbstwertstärkung des Kindes</li>
+        </ul>
+        <p>Wir empfehlen die Kombination aus Präventionskurs für die Kinder/Jugendlichen, Elternworkshop und Fortbildung für die Fachkräfte, um eine möglichst große Nachhaltigkeit zu gewährleisten.</p>
+      </div>
+      <div class="reveal gitter-3">
+        <div class="photo-frame content-photo">
+          <img src="/assets/fotos/leistungen/gewaltpraevention-kindergarten.webp" alt="Gewaltprävention in der Kita" width="1024" height="683" srcset="/assets/fotos/leistungen/gewaltpraevention-kindergarten-480.webp 480w, /assets/fotos/leistungen/gewaltpraevention-kindergarten-800.webp 800w, /assets/fotos/leistungen/gewaltpraevention-kindergarten.webp 1024w" sizes="(max-width: 820px) 340px, 423px">
+        </div>
+        <div class="info-card">
+          <h2>Auf einen Blick</h2>
+          <dl>
+            <div><dt>Zielgruppe</dt><dd>Kita, Grundschule, weiterf. Schulen</dd></div>
+            <div><dt>Einzugsgebiet</dt><dd>Rendsburg-Eckernförde, ganz S-H</dd></div>
+            <div><dt>Optional</dt><dd>Elternworkshops</dd></div>
+            <div><dt>Konzept</dt><dd>auf Anfrage</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="video reveal abstand-5 breite-820">
+        <h2>Gewaltprävention im Film</h2>
+        <div class="video-rahmen" data-video="xrZ87a9QFVY" data-titel="Wachstum² Gewaltprävention">
+          <img src="/assets/bilder/kind-superheld.webp" alt="Vorschaubild zum Video über die Wachstum²-Gewaltprävention" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/bilder/kind-superheld-480.webp 480w, /assets/bilder/kind-superheld-800.webp 800w, /assets/bilder/kind-superheld-1200.webp 1200w, /assets/bilder/kind-superheld.webp 1600w" sizes="100vw">
+          <button type="button" class="video-start"><svg class="icon"><use href="#i-play"/></svg> Video abspielen</button>
+        </div>
+        <p class="video-hinweis">Das Video wird erst nach dem Klick von YouTube geladen (über youtube-nocookie.com). Vorher werden keine Daten an YouTube übertragen.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec-nur-unten">
+    <div class="wrap">
+      <div class="bilderband  reveal bild-auf">
+        <figure><img src="/assets/bilder/fortbildung-seminarraum.webp" alt="Fortbildung in der Wachstum²-Akademie" width="1600" height="1163" loading="lazy" decoding="async" srcset="/assets/bilder/fortbildung-seminarraum-480.webp 480w, /assets/bilder/fortbildung-seminarraum-800.webp 800w, /assets/bilder/fortbildung-seminarraum-1200.webp 1200w, /assets/bilder/fortbildung-seminarraum.webp 1600w" sizes="100vw"></figure>
+        <figure><img src="/assets/bilder/gewaltpraevention-gruppe.webp" alt="Gruppenarbeit zur Gewaltprävention" width="1600" height="1082" loading="lazy" decoding="async" srcset="/assets/bilder/gewaltpraevention-gruppe-480.webp 480w, /assets/bilder/gewaltpraevention-gruppe-800.webp 800w, /assets/bilder/gewaltpraevention-gruppe-1200.webp 1200w, /assets/bilder/gewaltpraevention-gruppe.webp 1600w" sizes="(max-width: 820px) 342px, 1136px"></figure>
+        <figure><img src="/assets/bilder/kinder-ausgrenzung.webp" alt="Kinder in einer Gruppensituation" width="1600" height="1066" loading="lazy" decoding="async" srcset="/assets/bilder/kinder-ausgrenzung-480.webp 480w, /assets/bilder/kinder-ausgrenzung-800.webp 800w, /assets/bilder/kinder-ausgrenzung-1200.webp 1200w, /assets/bilder/kinder-ausgrenzung.webp 1600w" sizes="100vw"></figure>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Konzept für Ihre Einrichtung anfragen</h2>
+      <p>Wir stellen Ihnen gerne ein passendes Konzept für Ihre Kita oder Schule zusammen.</p>
+      <a href="/kontakt/" class="btn btn-primary" data-track="cta_gewaltpraevention_kontakt">Jetzt anfragen <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+    </div>
+  </section>
+
+  <section class="querverweis-block">
+    <div class="wrap">
+      <p class="querverweis">Neu: <a href="/hrt/">HRT – Handlungsorientiertes Ressourcentraining</a>. Sechs Module für sichere Gespräche, als Videokurs für Ihr Team, als Tagesseminar vor Ort oder als offenes Seminar in Büdelsdorf.</p>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

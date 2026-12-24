@@ -1,0 +1,35 @@
+# Prueflauf-Screenshots: gross und jederzeit neu erzeugbar.
+# Die Messwerte stehen in _pruefung/report.json und in OFFEN.md.
+_pruefung/*.png
+_pruefung/teile/
+_pruefung/vorschau/
+_pruefung/*.json
+_vorschau/
+
+# Python-Zwischenstaende der Generatoren.
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.astro/
+
+# Bildschirmfotos der Sichtpruefung bleiben lokal, die Pruefdokumente
+# gehoeren ins Repo: ein Audit, das nur im Container liegt, ist keins.
+pruefung/*
+!pruefung/r19/
+!pruefung/final-qa/
+# Die Pruefdokumente gehoeren ins Repo, die Rohdaten nicht: Aufnahmen
+# und Traces sind gross und jederzeit neu erzeugbar.
+pruefung/final-qa/screenshots/
+pruefung/final-qa/traces/
+pruefung/r19/bilder/
+pruefung/r19/vorher-nachher/
+pruefung/r19/chatgpt/
+pruefung/r19/*.png
+pruefung/r19/*.jpg
+pruefung/r19/*.zip
+
+
+# Die rohen Lighthouse-Berichte sind je 400 bis 900 KB und liegen
+# 36-fach vor. Im Bericht stehen die Werte, die daraus gerechnet sind.
+pruefung/final-qa/messwerte/lighthouse/

@@ -1,0 +1,93 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+import Trainingsplan from '../../components/Trainingsplan.astro';
+
+const strukturdaten: Daten[] = [
+  GESCHAEFT,
+  brotkrumen([["Wh2-selfness", "/selfness/"]]),
+];
+
+---
+<Grundlayout
+  titel={"Wh2-selfness · Gesund bleiben · Wachstum²"}
+  beschreibung={"Wh2-selfness: Einzel-Coachings und Gruppenkurse für mehr Resilienz und einen gesunden Umgang mit Stress, mit Einflüssen aus Yoga, Kampfkunst und Meditation."}
+  canonical={"https://wachstum-hoch-zwei.de/selfness/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  twitterBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+<SeitenKopf
+  dach={"Für Privatpersonen"}
+  titel={"Gesund bleiben"}
+  satz={"Die WHO hat Stress im Beruf zu einer der größten Gefahren des 21. Jahrhunderts erklärt. Bei Selfness geht es uns darum, dich zu stärken."}
+  pfad={[["Wh2-selfness", "/selfness/"]]}
+  bilder={[
+    { src: "/assets/bilder/yoga-gruppe-inklusiv.webp", breite: 709, hoehe: 531 },
+    { src: "/assets/bilder/klangschalen-anwendung.webp", breite: 631, hoehe: 742 },
+  ]}
+/>
+  <section>
+    <div class="wrap">
+      <article class="angebot reveal">
+        <div>
+          <span class="eyebrow">Selfness – Achtsamkeit &amp; Energie- und Stressmanagement</span>
+          <h2>Gesund bleiben</h2>
+          <p>Die Weltgesundheitsorganisation WHO hat Stress im Beruf zu einer der größten Gefahren des 21. Jahrhunderts erklärt. Die Folgen von chronischem Stress reichen von Einschlafproblemen, über Aggression, psychosomatische Schmerzen bis hin zu Burn-Out, Depressionen, Sucht und anderen psychischen Erkrankungen.</p>
+          <p>Bei Selfness geht es uns darum den Menschen zu stärken. Wir müssen uns bewusst machen, dass Stress nur zu einem Teil durch äußere Einflüsse entsteht. Eine viel wichtigere Rolle beim Erleben von und Umgang mit Stress spielen unsere eigenen Ressourcen und das Mind-Set mit diesen äußeren Einflüssen umzugehen, unsere Resilienz. Im Sinne der Salutogenese verbinden sich bei uns Einflüsse aus dem Yoga, chinesischer Kampfkünste, Meditation, Naturpädagogik, Ernährungsberatung und Bonsaipflege mit dem Know-How über die Entstehung und Wirkung von Stress.</p>
+          <p>So bieten wir individuelle Einzel-Coachings und Gruppen-Kurse an, die dir helfen gesund zu bleiben!</p>
+          <p>Für Einrichtungen und Unternehmen bieten wir Yoga-Kurse und Inhouse-Fortbildungen zum Stressmanagement an.</p>
+          <p class="hinweis">Sprechen Sie uns an!</p>
+          <p class="abstand-3"><a class="btn btn-primary" href="/kontakt/">Kontakt aufnehmen <Glyphe art="pfeil" klasse="btn-pfeil" /></a></p>
+        </div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/yoga-gruppe-inklusiv.webp" alt="Gruppe beim gemeinsamen Yoga im Sitzkreis" width="709" height="531" loading="lazy" decoding="async"></div>
+      </article>
+
+      <article class="angebot reveal">
+        <div>
+          <h2>Yoga, Klang und Entspannung</h2>
+          <p>Neben Yoga-Kursen bietet Barbara Nissen als zertifizierte Klangtherapeutin auch Klangschalen-Meditationen, -Reisen und -Massagen an.</p>
+        </div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/klangschalen-anwendung.webp" alt="Klangschalen-Anwendung während einer Selfness-Einheit" width="631" height="742" loading="lazy" decoding="async"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec-grau" id="trainingszeiten">
+    <div class="wrap">
+      <span class="eyebrow">Trainingszeiten</span>
+      <h2>Wann und wo trainieren wir?</h2>
+      <div class="abstand-5">
+<Trainingsplan />
+      </div>
+      <div class="shop-infolinks abstand-5">
+        <a class="btn btn-outline" href="/defence/">Kampfkunst-Training (defence) <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        <a class="btn btn-outline" href="/kindertanz-yoga/">Kindertanz &amp; Yoga <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+      </div>
+    </div>
+  </section>
+  <section class="sec-nur-unten">
+    <div class="wrap">
+      <div class="bilderband  reveal bild-auf">
+        <figure><img src="/assets/bilder/yoga-paar.webp" alt="Yoga-Übung zu zweit" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/bilder/yoga-paar-480.webp 480w, /assets/bilder/yoga-paar-800.webp 800w, /assets/bilder/yoga-paar-1200.webp 1200w, /assets/bilder/yoga-paar.webp 1600w" sizes="(max-width: 820px) 342px, 560px"></figure>
+        <figure><img src="/assets/bilder/meditation-breit.webp" alt="Meditation und Entspannung" width="1800" height="734" loading="lazy" decoding="async" srcset="/assets/bilder/meditation-breit-480.webp 480w, /assets/bilder/meditation-breit-800.webp 800w, /assets/bilder/meditation-breit-1200.webp 1200w, /assets/bilder/meditation-breit.webp 1800w" sizes="(max-width: 820px) 342px, 560px"></figure>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Sprechen Sie uns an</h2>
+      <p>Einzel-Coaching, Gruppenkurs oder Inhouse-Fortbildung — schreiben Sie uns, was Sie brauchen.</p>
+      <a href="/kontakt/" class="btn btn-primary" data-track="cta_selfness_kontakt">Zum Kontakt <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

@@ -1,0 +1,100 @@
+---
+/**
+ * HRT-Kompass — die sechs Module als Ring.
+ *
+ * Masterprompt Runde 16, P4: „Sechs Module wird HRT-Kompass: Ring aus
+ * sechs Bogensegmenten, in der Mitte die Vitruv-Figur als Linie.
+ * Desktop angeheftete Zweispaltigkeit, beim Scrollen fuellt sich das
+ * passende Segment in --copper; Handy Kompass oben 200 px."
+ *
+ * Vorher waren das sechs gleich gebaute Karten mit Symbol im Kasten,
+ * Nummer 01–06 und blassem Hintergrundsymbol — das deutlichste
+ * Vorlagen-Muster der ganzen Seite (Verboten 3.1, 3.2, 3.5, 3.10).
+ *
+ * Der Ring ist kein Schmuck: Er zeigt, dass die sechs Module
+ * gleichwertig nebeneinander stehen und zusammen einen Kreis ergeben —
+ * genau das, was der Text sagt. Die Figur in der Mitte ist die
+ * Vitruv-Figur als reine Linie: der Mensch, um den es geht.
+ *
+ * Die Bogenpfade werden hier beim Bauen gerechnet, nicht im Browser.
+ *
+ * Ohne JavaScript, ohne scroll-gebundene Zeitleisten und bei
+ * reduzierter Bewegung sind alle sechs Segmente gefuellt und die
+ * vollstaendige Liste steht daneben. Die Grafik ist aria-hidden; der
+ * Inhalt steht in der Liste.
+ */
+export interface Modul {
+  /** „Körper & Gesundheit“ */
+  titel: string;
+  /** Der englische Zweitname aus Nils’ Unterlagen: „Physical Training“ */
+  unter: string;
+  /** Ein Satz, worum es geht. */
+  satz: string;
+}
+
+interface Props {
+  module: Modul[];
+  klasse?: string;
+}
+
+const { module, klasse = '' } = Astro.props;
+
+/* --- Die sechs Boegen ------------------------------------------------
+   Mittelpunkt 120/120, Radius 92, Strichbreite 20. Zwischen den
+   Segmenten bleiben 4 Grad Luft, damit sechs Teile sichtbar bleiben
+   und nicht ein geschlossener Ring entsteht. Oben beginnen. */
+const M = 120;
+const R = 92;
+const LUECKE = 4;
+const bogen = (i: number) => {
+  const schritt = 360 / module.length;
+  const von = -90 + i * schritt + LUECKE / 2;
+  const bis = -90 + (i + 1) * schritt - LUECKE / 2;
+  const punkt = (grad: number) => {
+    const b = (grad * Math.PI) / 180;
+    return `${(M + R * Math.cos(b)).toFixed(2)} ${(M + R * Math.sin(b)).toFixed(2)}`;
+  };
+  const gross = bis - von > 180 ? 1 : 0;
+  return `M${punkt(von)} A${R} ${R} 0 ${gross} 1 ${punkt(bis)}`;
+};
+/* pathLength=1000 normiert jeden Bogen auf dieselbe Rechenlaenge; so
+   gilt in grafik.css ein einziger Wert fuer dasharray und dashoffset. */
+const boegen = module.map((m, i) => ({ d: bogen(i), ...m }));
+---
+
+<div class={['kompass', klasse].filter(Boolean).join(' ')} data-kompass>
+  <div class="kompass-bild">
+    <svg viewBox="0 0 240 240" class="kompass-svg" aria-hidden="true" focusable="false">
+      <g class="kompass-ring">
+        {boegen.map((b, i) => (
+          <>
+            <path class="kompass-spur" d={b.d} />
+            <path class="kompass-bogen" data-modul={String(i)} d={b.d} pathLength="1000" />
+          </>
+        ))}
+      </g>
+      <!-- Vitruv: der Mensch im Kreis und im Quadrat, als Linie.
+           Zwei Armpaare und zwei Beinpaare, wie in der Zeichnung. -->
+      <g class="kompass-figur">
+        <rect x="76" y="76" width="88" height="88" />
+        <circle cx="120" cy="120" r="44" />
+        <circle cx="120" cy="92" r="8" />
+        <path d="M120 100 V146" />
+        <path d="M120 110 L84 120 M120 110 L156 120" />
+        <path d="M120 110 L86 88 M120 110 L154 88" />
+        <path d="M120 146 L104 164 M120 146 L136 164" />
+        <path d="M120 146 L92 160 M120 146 L148 160" />
+      </g>
+    </svg>
+  </div>
+
+  <ol class="kompass-liste">
+    {module.map((m, i) => (
+      <li class="kompass-modul" data-modul={String(i)}>
+        <h3 class="kompass-titel">{m.titel}</h3>
+        <p class="kompass-unter">{m.unter}</p>
+        <p class="kompass-satz">{m.satz}</p>
+      </li>
+    ))}
+  </ol>
+</div>

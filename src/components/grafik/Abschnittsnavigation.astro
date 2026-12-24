@@ -1,0 +1,46 @@
+---
+/**
+ * Abschnittsnavigation — die mitlaufende Leiste am Seitenanfang.
+ *
+ * Masterprompt Runde 16, C6. Auf /hrt/ war sie am Handy rechts
+ * abgeschnitten, ohne dass etwas darauf hinwies, dass sich wischen
+ * laesst. Jetzt:
+ *
+ *   - wischbar mit scroll-snap-type: x proximity
+ *   - rechts laeuft der Inhalt unter einem Verlauf aus (mask-image).
+ *     Der Verlauf verschwindet, sobald das Ende erreicht ist — er ist
+ *     der Hinweis, nicht Dekoration
+ *   - der aktive Abschnitt bekommt eine 2-px-Linie unten in Kupfer und
+ *     wird automatisch ins Sichtfeld geholt
+ *   - sie klebt unter der Kopfzeile; Ankerspruenge rechnen beide
+ *     Leisten ein (scroll-margin-top)
+ *
+ * Welcher Abschnitt gerade dran ist, setzt src/scripts/bewegung.ts als
+ * aria-current. Ohne JavaScript bleibt die Leiste eine Liste von
+ * Sprungmarken — sie funktioniert, nur ohne Markierung.
+ */
+export interface Sprungmarke {
+  /** Ziel ohne Raute: „modell“. */
+  id: string;
+  /** Beschriftung. */
+  titel: string;
+}
+
+interface Props {
+  marken: Sprungmarke[];
+  beschriftung?: string;
+  klasse?: string;
+}
+
+const { marken, beschriftung = 'Abschnitte dieser Seite', klasse = '' } = Astro.props;
+---
+
+<nav class={['abschnitte', klasse].filter(Boolean).join(' ')} aria-label={beschriftung} data-abschnitte>
+  <div class="wrap">
+    <ul class="abschnitte-band">
+      {marken.map((m) => (
+        <li><a href={`#${m.id}`}>{m.titel}</a></li>
+      ))}
+    </ul>
+  </div>
+</nav>

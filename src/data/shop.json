@@ -1,0 +1,559 @@
+{
+  "_hinweis": "Erzeugt von werkzeuge/shop-daten-lesen.py. Nicht von Hand aendern. quelle=live: Name, Groesse und Preis von der Live-Produktseite, in WooCommerce bestellbar, Kauf-Link erlaubt. quelle=entwurf: steht nur in referenz/nils/shop-entwurf.html, in WooCommerce nicht vorhanden, daher kein Kauf-Link.",
+  "shop_basis": "https://shop.wachstum-hoch-zwei.de",
+  "lieferzeit": "ca. 10 Werktage",
+  "versand": {
+    "betrag": "6,90 €",
+    "gebiet": "pro Bestellung nach Deutschland & Österreich",
+    "preis": "6,90 € pro Bestellung nach Deutschland & Österreich",
+    "uebergabe": "Als Mitglied bekommst du deine Bestellung kostenfrei im Unterricht – wähle dazu im Bestellvorgang „Übergabe im Training“.",
+    "nur_uebergabe": [
+      "Tierabwehrspray",
+      "Security-Bundle"
+    ],
+    "_abweichung_entwurf": "Nils' Entwurf nennt 5,90 € innerhalb Deutschlands und „ab 59 € versandkostenfrei\". Die Live-Seite nennt 6,90 € nach Deutschland und Oesterreich und keine Freigrenze. Auf der Seite steht der Live-Wert (OFFEN A-13)."
+  },
+  "waschtipps": {
+    "intro": "Unsere (nicht ganz ernste) Waschanleitung für bedruckte Kleidung. Damit dein Lieblingsteil lange schön bleibt, gibt’s hier ein paar Regeln – und ja, die lohnen sich wirklich:",
+    "punkte": [
+      {
+        "titel": "Dreh mich um!",
+        "text": "Bitte immer auf links waschen – sonst fühlt sich der Druck wie in der Waschmaschine auf dem Rummelplatz."
+      },
+      {
+        "titel": "Cool bleiben",
+        "text": "Wasch mich bei maximal 30 °C. Ich mag’s frisch und kühl – Sauna ist eher nichts für mich."
+      },
+      {
+        "titel": "Sanft, bitte!",
+        "text": "Kein aggressives Waschmittel mit Bleichzeug. Color- oder Feinwaschmittel sind mein Wellnessprogramm."
+      },
+      {
+        "titel": "Trocknen wie ein Star",
+        "text": "Trockner? Nein danke – ich steh mehr auf Frischluft. Am liebsten flattere ich draußen im Wind (oder hänge brav auf der Leine)."
+      },
+      {
+        "titel": "Bügeln mit Köpfchen",
+        "text": "Wenn schon bügeln, dann bitte von links. Und bitte, bitte – nicht auf meinem Druck rumbügeln. Ich bin ein Motiv, kein Bügelbrett."
+      },
+      {
+        "titel": "Extra-Tipp",
+        "text": "Nicht knicken, nicht quetschen, nicht verdrehen – ich bin schließlich ein Kunstwerk!"
+      }
+    ],
+    "schluss": "So bleibt dein Teil lange hübsch, und du hast Freude statt Falten im Shirt."
+  },
+  "schuelergrade": [
+    {
+      "grad": "1–4",
+      "grund": [
+        "Hoodie",
+        "Trainingshose",
+        "Sport Shorts"
+      ],
+      "zusatz": []
+    },
+    {
+      "grad": "5–8",
+      "grund": [
+        "Hoodie",
+        "Trainingshose",
+        "Sport Shorts"
+      ],
+      "zusatz": [
+        "Faustschoner"
+      ]
+    },
+    {
+      "grad": "9–10",
+      "grund": [
+        "Hoodie",
+        "Trainingshose",
+        "Sport Shorts"
+      ],
+      "zusatz": [
+        "Faustschoner",
+        "Schienbeinschoner",
+        "Safety-Stock"
+      ]
+    }
+  ],
+  "starterpakete": [
+    {
+      "slug": "kleines-starterpaket",
+      "name": "Kleines Starterpaket",
+      "preis_vorlaeufig": "29,00",
+      "bild": "starter-klein",
+      "inhalt": [
+        "T-Shirt mit WH²-Logo",
+        "Broschüre: Schülergrade & Regeln",
+        "Mitgliedsausweis / WH²-Pass"
+      ],
+      "quelle": "entwurf",
+      "bestellbar": false
+    },
+    {
+      "slug": "mittleres-starterpaket",
+      "name": "Mittleres Starterpaket",
+      "preis_vorlaeufig": "41,00",
+      "bild": "starter-mittel",
+      "inhalt": [
+        "T-Shirt mit WH²-Logo",
+        "Broschüre: Schülergrade & Regeln",
+        "Mitgliedsausweis / WH²-Pass",
+        "Faustschoner"
+      ],
+      "quelle": "entwurf",
+      "bestellbar": false
+    },
+    {
+      "slug": "grosses-starterpaket",
+      "name": "Großes Starterpaket",
+      "preis_vorlaeufig": "72,99",
+      "bild": "starter-gross",
+      "inhalt": [
+        "T-Shirt mit WH²-Logo",
+        "Broschüre: Schülergrade & Regeln",
+        "Mitgliedsausweis / WH²-Pass",
+        "Faustschoner",
+        "WH²-Hose (mit oder ohne Bündchen)"
+      ],
+      "quelle": "entwurf",
+      "bestellbar": false
+    }
+  ],
+  "bekleidung": [
+    {
+      "slug": "hoodie-defence-grau",
+      "name": "Hoodie „DEFENCE“ Grau",
+      "preis": "45,00",
+      "bild": "hoodie-defence-grau",
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "filter": [
+        "hoodies"
+      ]
+    },
+    {
+      "slug": "hoodie-defence-kids-grau",
+      "name": "Hoodie „DEFENCE“ Kids Grau",
+      "preis": "35,00",
+      "bild": "hoodie-defence-kids-grau",
+      "groessen": [
+        "XS (98/104)",
+        "S (110/116)",
+        "M (122/128)",
+        "L (134/140)",
+        "XL (146/152)",
+        "XXL (158/164)"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "filter": [
+        "hoodies",
+        "kids"
+      ]
+    },
+    {
+      "slug": "zipper-hoodie-defence-grau",
+      "name": "Zipper-Hoodie „DEFENCE“ Grau",
+      "preis": "59,00",
+      "bild": "zipper-hoodie-defence-grau",
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "filter": [
+        "hoodies"
+      ]
+    },
+    {
+      "slug": "result-steppweste-recycelt",
+      "name": "Result-Steppweste recycelt",
+      "preis": "69,00",
+      "bild": "result-steppweste-recycelt",
+      "groessen": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "filter": [
+        "hoodies"
+      ]
+    },
+    {
+      "slug": "t-shirt-defence-erwachsene-blau",
+      "name": "T-Shirt „DEFENCE“ – Erwachsene blau",
+      "preis": "25,00",
+      "bild": "t-shirt-defence-erwachsene-blau",
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "filter": [
+        "tshirts"
+      ]
+    },
+    {
+      "slug": "t-shirt-defence-erwachsene-schwarz",
+      "name": "T-Shirt „DEFENCE“ – Erwachsene schwarz",
+      "preis": "25,00",
+      "bild": "t-shirt-defence-erwachsene-schwarz",
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "filter": [
+        "tshirts"
+      ]
+    },
+    {
+      "slug": "t-shirt-defence-erwachsene-weiss",
+      "name": "T-Shirt „DEFENCE“ – Erwachsene weiß",
+      "preis": "25,00",
+      "bild": "t-shirt-defence-erwachsene-weiss",
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "filter": [
+        "tshirts"
+      ]
+    },
+    {
+      "slug": "t-shirt-techniker-erwachsene-weinrot",
+      "name": "T-Shirt „Techniker“ – Erwachsene Weinrot",
+      "preis": "25,00",
+      "bild": "t-shirt-techniker-erwachsene-weinrot",
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "filter": [
+        "tshirts"
+      ]
+    },
+    {
+      "slug": "t-shirt-defence-kids-weiss-schuelergrad-1-4",
+      "name": "T-Shirt „DEFENCE“ Kids weiß (Schülergrad 1-4)",
+      "preis": "19,00",
+      "bild": "t-shirt-defence-kids-weiss-schuelergrad-1-4",
+      "groessen": [
+        "98",
+        "104",
+        "110",
+        "116",
+        "122",
+        "128",
+        "134",
+        "140",
+        "146",
+        "152",
+        "164"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "grad": "1-4",
+      "filter": [
+        "tshirts",
+        "kids"
+      ]
+    },
+    {
+      "slug": "t-shirt-defence-kids-blau-schuelergrad-5-8",
+      "name": "T-Shirt „DEFENCE“ Kids blau (Schülergrad 5-8)",
+      "preis": "19,00",
+      "bild": "t-shirt-defence-kids-blau-schuelergrad-5-8",
+      "groessen": [
+        "90",
+        "104",
+        "116",
+        "128",
+        "140",
+        "152"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "grad": "5-8",
+      "filter": [
+        "tshirts",
+        "kids"
+      ]
+    },
+    {
+      "slug": "t-shirt-defence-kids-schwarz-schuelergrad-9-10",
+      "name": "T-Shirt „DEFENCE“ Kids Schwarz (Schülergrad 9-10)",
+      "preis": "19,00",
+      "bild": "t-shirt-defence-kids-schwarz-schuelergrad-9-10",
+      "groessen": [
+        "90",
+        "104",
+        "116",
+        "128",
+        "140",
+        "152"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "grad": "9-10",
+      "filter": [
+        "tshirts",
+        "kids"
+      ]
+    },
+    {
+      "slug": "t-shirt-glueck-gestalten-kids-schwarz",
+      "name": "T-Shirt „Glück gestalten“ Kids Schwarz",
+      "preis": "18,50",
+      "bild": "t-shirt-glueck-gestalten-kids-schwarz",
+      "groessen": [
+        "90",
+        "104",
+        "116",
+        "128",
+        "140",
+        "152"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "filter": [
+        "tshirts",
+        "kids"
+      ]
+    },
+    {
+      "slug": "trainingshose-mit-buendchen",
+      "name": "Trainingshose mit Bündchen",
+      "preis": "31,99",
+      "bild": "trainingshose-mit-buendchen",
+      "groessen": [
+        "100",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "160",
+        "170",
+        "180",
+        "190",
+        "200"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "preis_bis": "32,99",
+      "filter": [
+        "hosen"
+      ]
+    },
+    {
+      "slug": "trainingshose-ohne-buendchen",
+      "name": "Trainingshose ohne Bündchen",
+      "preis": "31,99",
+      "bild": "trainingshose-ohne-buendchen",
+      "groessen": [
+        "100",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "160",
+        "170",
+        "180",
+        "190",
+        "200"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "preis_bis": "32,99",
+      "filter": [
+        "hosen"
+      ]
+    },
+    {
+      "slug": "wh%c2%b2-sport-shorts-defence",
+      "name": "WH²-Sport Shorts „DEFENCE“",
+      "preis": "24,99",
+      "bild": "wh2-sport-shorts-defence",
+      "groessen": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "filter": [
+        "hosen"
+      ]
+    }
+  ],
+  "ausruestung": [
+    {
+      "slug": "wh2-faustschoner-lat-sao",
+      "name": "Wh2-Faustschoner (Lat Sao)",
+      "preis": "11,99",
+      "bild": "wh2-faustschoner-lat-sao",
+      "groessen": [
+        "Junior",
+        "S-M",
+        "L-XL"
+      ],
+      "quelle": "live",
+      "bestellbar": true,
+      "abweichung_entwurf": "12,00 €",
+      "gruppe": "schutz"
+    },
+    {
+      "slug": "becher-wachstum-defence",
+      "name": "Becher WACHSTUM-DEFENCE",
+      "preis": "9,60",
+      "bild": null,
+      "groessen": [],
+      "quelle": "live",
+      "bestellbar": true,
+      "bild_fehlt": true,
+      "gruppe": "zubehoer"
+    },
+    {
+      "slug": "schluesselband-wachstum",
+      "name": "Schlüsselband Wachstum",
+      "preis": "9,00",
+      "bild": null,
+      "groessen": [],
+      "quelle": "live",
+      "bestellbar": true,
+      "bild_fehlt": true,
+      "gruppe": "zubehoer"
+    },
+    {
+      "slug": "wh2-schienbeinschoner",
+      "name": "Wh2-Schienbeinschoner",
+      "preis_entwurf": "27,95 €",
+      "id_entwurf": "2005",
+      "gruppe": "schutz",
+      "quelle": "entwurf",
+      "bestellbar": false
+    },
+    {
+      "slug": "wh2-safety-stock",
+      "name": "Wh2-Safety-Stock",
+      "preis_entwurf": "17,90 €",
+      "id_entwurf": "2002",
+      "gruppe": "geraete",
+      "quelle": "entwurf",
+      "bestellbar": false
+    },
+    {
+      "slug": "wh2-gummimesser",
+      "name": "Wh2-Gummimesser (Trainingsmesser)",
+      "preis_entwurf": "11,90 €",
+      "id_entwurf": "2003",
+      "gruppe": "geraete",
+      "quelle": "entwurf",
+      "bestellbar": false
+    },
+    {
+      "slug": "wh2-security-bundle",
+      "name": "Wh2-Security-Bundle (Selbstschutz-Kurs)",
+      "preis_entwurf": "39,90 €",
+      "id_entwurf": "2008",
+      "gruppe": "selbstschutz",
+      "quelle": "entwurf",
+      "bestellbar": false
+    },
+    {
+      "slug": "wh2-kubotan",
+      "name": "Wh2-Kubotan",
+      "preis_entwurf": "9,90 €",
+      "id_entwurf": "2001",
+      "gruppe": "selbstschutz",
+      "quelle": "entwurf",
+      "bestellbar": false
+    },
+    {
+      "slug": "wh2-taschenalarm",
+      "name": "Wh2-Taschenalarm mit Taschenlampe",
+      "preis_entwurf": "19,90 €",
+      "id_entwurf": "2004",
+      "gruppe": "selbstschutz",
+      "quelle": "entwurf",
+      "bestellbar": false
+    },
+    {
+      "slug": "wh2-tactical-pen",
+      "name": "Wh2-Tactical Pen",
+      "preis_entwurf": "14,90 €",
+      "id_entwurf": "2006",
+      "gruppe": "selbstschutz",
+      "quelle": "entwurf",
+      "bestellbar": false
+    },
+    {
+      "slug": "ballistol-pfeffer-ko-jet",
+      "name": "Ballistol Pfeffer-KO JET 50 ml (Tierabwehrspray)",
+      "preis_entwurf": "12,90 €",
+      "id_entwurf": "2007",
+      "gruppe": "selbstschutz",
+      "quelle": "entwurf",
+      "bestellbar": false
+    }
+  ],
+  "freizeit": [
+    {
+      "name": "Polo-Shirt W² Schwarz",
+      "preis_entwurf": "Bald erhältlich",
+      "bild": "w2-polo",
+      "quelle": "entwurf",
+      "bestellbar": false
+    }
+  ]
+}

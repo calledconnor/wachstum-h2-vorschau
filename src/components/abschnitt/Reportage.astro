@@ -1,0 +1,79 @@
+---
+/* Abschnittstyp 1 von 4: Reportage.
+   ---------------------------------------------------------------
+   Erzaehlt eine Sache am Ort, an dem sie stattfindet. Ein grosses
+   echtes Foto, daneben Flaeche fuer Text, darunter eine Bildunterschrift,
+   die sagt, was zu sehen ist.
+
+   Wofuer er da ist: Die fuenf Angebote auf /defence/ lagen vorher in
+   fuenf baugleichen Bloecken - Text links, Bild rechts, immer gleich
+   gross, immer derselbe Rhythmus. Jeder Block sah gleich wichtig aus,
+   also war keiner wichtig. Die Reportage ist der Typ fuer das eine
+   Angebot, das eine Seite traegt.
+
+   Was ihn von einer Karte unterscheidet: kein Rahmen, kein Schatten,
+   keine Flaeche. Das Foto steht fuer sich, der Text steht fuer sich,
+   und zwischen beiden ist Luft statt einer Kante.
+*/
+interface Bild {
+  src: string;
+  alt: string;
+  breite: number;
+  hoehe: number;
+  srcset?: string;
+  sizes?: string;
+}
+interface Props {
+  dach?: string;
+  titel: string;
+  id?: string;
+  bild: Bild;
+  /** Steht unter dem Foto und sagt, was zu sehen ist. Keine Wiederholung
+      der Ueberschrift: wer das Bild nicht deuten kann, liest hier, was
+      er sieht. */
+  bildtext?: string;
+  /** Auf welcher Seite das Bild steht. Wechselt man es von Abschnitt zu
+      Abschnitt, entsteht der Rhythmus, den eine Seite aus lauter
+      gleichen Bloecken nicht hat. */
+  seite?: 'links' | 'rechts';
+  /** Groesser als eine normale Reportage: fuer das eine Angebot, mit dem
+      eine Seite aufmacht. */
+  gross?: boolean;
+  klasse?: string;
+}
+const {
+  dach,
+  titel,
+  id,
+  bild,
+  bildtext,
+  seite = 'rechts',
+  gross = false,
+  klasse = '',
+} = Astro.props as Props;
+---
+<section
+  class:list={['reportage', `reportage--${seite}`, gross && 'reportage--gross', klasse]}
+  id={id}
+>
+  <div class="wrap reportage-innen">
+    <figure class="reportage-bild reveal">
+      <img
+        src={bild.src}
+        alt={bild.alt}
+        width={bild.breite}
+        height={bild.hoehe}
+        srcset={bild.srcset}
+        sizes={bild.sizes}
+        loading="lazy"
+        decoding="async"
+      />
+      {bildtext && <figcaption>{bildtext}</figcaption>}
+    </figure>
+    <div class="reportage-text reveal">
+      {dach && <p class="reportage-dach">{dach}</p>}
+      <h2>{titel}</h2>
+      <slot />
+    </div>
+  </div>
+</section>

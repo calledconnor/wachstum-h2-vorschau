@@ -1,0 +1,217 @@
+{
+  "aufloesung": [
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844,
+        "dpr": 2
+      },
+      "puffer": [
+        525,
+        657
+      ],
+      "pixel": 344925,
+      "css": [
+        350,
+        438
+      ],
+      "pixelRatio": 1.5,
+      "dpr": 2,
+      "handyZweig": true,
+      "megapixel": 0.345
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844,
+        "dpr": 3
+      },
+      "puffer": [
+        525,
+        657
+      ],
+      "pixel": 344925,
+      "css": [
+        350,
+        438
+      ],
+      "pixelRatio": 1.5,
+      "dpr": 3,
+      "handyZweig": true,
+      "megapixel": 0.345
+    },
+    {
+      "viewport": {
+        "w": 768,
+        "h": 1024,
+        "dpr": 2
+      },
+      "puffer": [
+        540,
+        675
+      ],
+      "pixel": 364500,
+      "css": [
+        360,
+        450
+      ],
+      "pixelRatio": 1.5,
+      "dpr": 2,
+      "handyZweig": true,
+      "megapixel": 0.364
+    },
+    {
+      "viewport": {
+        "w": 1024,
+        "h": 768,
+        "dpr": 1
+      },
+      "puffer": [
+        357,
+        447
+      ],
+      "pixel": 159579,
+      "css": [
+        357,
+        447
+      ],
+      "pixelRatio": 1,
+      "dpr": 1,
+      "handyZweig": false,
+      "megapixel": 0.16
+    },
+    {
+      "viewport": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "puffer": [
+        420,
+        525
+      ],
+      "pixel": 220500,
+      "css": [
+        420,
+        525
+      ],
+      "pixelRatio": 1,
+      "dpr": 1,
+      "handyZweig": false,
+      "megapixel": 0.221
+    },
+    {
+      "viewport": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 2
+      },
+      "puffer": [
+        840,
+        1050
+      ],
+      "pixel": 882000,
+      "css": [
+        420,
+        525
+      ],
+      "pixelRatio": 2,
+      "dpr": 2,
+      "handyZweig": false,
+      "megapixel": 0.882
+    },
+    {
+      "viewport": {
+        "w": 1920,
+        "h": 1080,
+        "dpr": 1
+      },
+      "puffer": [
+        420,
+        525
+      ],
+      "pixel": 220500,
+      "css": [
+        420,
+        525
+      ],
+      "pixelRatio": 1,
+      "dpr": 1,
+      "handyZweig": false,
+      "megapixel": 0.221
+    },
+    {
+      "viewport": {
+        "w": 2560,
+        "h": 1440,
+        "dpr": 1
+      },
+      "puffer": [
+        420,
+        525
+      ],
+      "pixel": 220500,
+      "css": [
+        420,
+        525
+      ],
+      "pixelRatio": 1,
+      "dpr": 1,
+      "handyZweig": false,
+      "megapixel": 0.221
+    },
+    {
+      "viewport": {
+        "w": 2560,
+        "h": 1440,
+        "dpr": 2
+      },
+      "puffer": [
+        840,
+        1050
+      ],
+      "pixel": 882000,
+      "css": [
+        420,
+        525
+      ],
+      "pixelRatio": 2,
+      "dpr": 2,
+      "handyZweig": false,
+      "megapixel": 0.882
+    }
+  ],
+  "handyTipp": {
+    "getippt": true,
+    "vor": {
+      "r": 2,
+      "buehneImBild": true,
+      "eintragImBild": true
+    },
+    "nach": {
+      "r": 15,
+      "aktiv": "grosser-kursraum",
+      "hash": "#grosser-kursraum",
+      "buehneImBild": false
+    },
+    "neueRenders": 13
+  },
+  "andereBrowser": {
+    "firefox": {
+      "version": "155.0",
+      "bereit": null,
+      "webgl2": false,
+      "canvas": 0,
+      "svg": "visible",
+      "fehler": []
+    },
+    "webkit": {
+      "version": "26.6",
+      "bereit": "ja",
+      "webgl2": true,
+      "canvas": 1,
+      "svg": "hidden",
+      "fehler": []
+    }
+  }
+}

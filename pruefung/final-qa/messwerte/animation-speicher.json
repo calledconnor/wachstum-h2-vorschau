@@ -1,0 +1,309 @@
+{
+ "zyklen /hrt/": {
+  "vor": {
+   "heap": 781195,
+   "z": {
+    "io": 3,
+    "ro": 1,
+    "raf": 0,
+    "hoerer": 52
+   },
+   "canvas": 0,
+   "anims": 14,
+   "laufend": 8
+  },
+  "nach": {
+   "heap": 915941,
+   "z": {
+    "io": 3,
+    "ro": 1,
+    "raf": 0,
+    "hoerer": 52
+   },
+   "canvas": 0,
+   "anims": 14,
+   "laufend": 1
+  },
+  "heapProZyklus": [
+   1059479,
+   1196035,
+   1333475,
+   1469651,
+   1605675,
+   1741875,
+   933483,
+   1068883,
+   1204919,
+   1339331
+  ],
+  "wachstumBytes": 134746,
+  "wachstumProzent": 17.2
+ },
+ "zyklen /ferienprogramm/": {
+  "vor": {
+   "heap": 854016,
+   "z": {
+    "io": 2,
+    "ro": 1,
+    "raf": 0,
+    "hoerer": 51
+   },
+   "canvas": 0,
+   "anims": 2,
+   "laufend": 2
+  },
+  "nach": {
+   "heap": 979872,
+   "z": {
+    "io": 1,
+    "ro": 1,
+    "raf": 0,
+    "hoerer": 45
+   },
+   "canvas": 0,
+   "anims": 2,
+   "laufend": 2
+  },
+  "heapProZyklus": [
+   1123010,
+   1253618,
+   1385514,
+   1516150,
+   1647810,
+   1799510,
+   1928958,
+   1292078,
+   1423838,
+   1553578
+  ],
+  "wachstumBytes": 125856,
+  "wachstumProzent": 14.7
+ },
+ "zyklen /": {
+  "vor": {
+   "heap": 751464,
+   "z": {
+    "io": 3,
+    "ro": 1,
+    "raf": 0,
+    "hoerer": 83
+   },
+   "canvas": 0,
+   "anims": 8,
+   "laufend": 6
+  },
+  "nach": {
+   "heap": 883168,
+   "z": {
+    "io": 2,
+    "ro": 1,
+    "raf": 0,
+    "hoerer": 77
+   },
+   "canvas": 0,
+   "anims": 8,
+   "laufend": 6
+  },
+  "heapProZyklus": [
+   1022502,
+   1155790,
+   1289070,
+   1421090,
+   924950,
+   1078402,
+   1209158,
+   1339894,
+   1472254,
+   967606
+  ],
+  "wachstumBytes": 131704,
+  "wachstumProzent": 17.5
+ },
+ "raeume-wechsel": {
+  "ersteSzene": {
+   "canvas": 0,
+   "haus": 0
+  },
+  "vor": {
+   "heap": 1008948,
+   "z": {
+    "io": 2,
+    "ro": 1,
+    "raf": 0,
+    "hoerer": 53
+   },
+   "canvas": 0,
+   "anims": 0,
+   "laufend": 0
+  },
+  "nach": {
+   "heap": 1031099,
+   "z": {
+    "io": 2,
+    "ro": 1,
+    "raf": 0,
+    "hoerer": 53
+   },
+   "canvas": 0,
+   "anims": 0,
+   "laufend": 0
+  },
+  "verlauf": [
+   {
+    "heap": 1038519,
+    "z": {
+     "io": 2,
+     "ro": 1,
+     "raf": 0,
+     "hoerer": 53
+    },
+    "canvas": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1070539,
+    "z": {
+     "io": 2,
+     "ro": 1,
+     "raf": 0,
+     "hoerer": 53
+    },
+    "canvas": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1070539,
+    "z": {
+     "io": 2,
+     "ro": 1,
+     "raf": 0,
+     "hoerer": 53
+    },
+    "canvas": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1070539,
+    "z": {
+     "io": 2,
+     "ro": 1,
+     "raf": 0,
+     "hoerer": 53
+    },
+    "canvas": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1070539,
+    "z": {
+     "io": 2,
+     "ro": 1,
+     "raf": 0,
+     "hoerer": 53
+    },
+    "canvas": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1836985,
+    "z": {
+     "io": 2,
+     "ro": 1,
+     "raf": 0,
+     "hoerer": 53
+    },
+    "canvas": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1836969,
+    "z": {
+     "io": 2,
+     "ro": 1,
+     "raf": 0,
+     "hoerer": 53
+    },
+    "canvas": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1836465,
+    "z": {
+     "io": 2,
+     "ro": 1,
+     "raf": 0,
+     "hoerer": 53
+    },
+    "canvas": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1837661,
+    "z": {
+     "io": 2,
+     "ro": 1,
+     "raf": 0,
+     "hoerer": 53
+    },
+    "canvas": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1836969,
+    "z": {
+     "io": 2,
+     "ro": 1,
+     "raf": 0,
+     "hoerer": 53
+    },
+    "canvas": 0,
+    "anims": 0,
+    "laufend": 0
+   }
+  ],
+  "wachstumBytes": 22151,
+  "wachstumProzent": 2.2,
+  "webglMeldungen": []
+ },
+ "pausieren": {
+  "imBild": {
+   "imBild": 0,
+   "laufend": [
+    "chronikLinieHoch",
+    "chronikRing",
+    "chronikLinieHoch",
+    "chronikRing",
+    "chronikRing"
+   ]
+  },
+  "ausserhalbDesBildes": {
+   "imBild": 0,
+   "laufend": [
+    "chronikLinieHoch",
+    "chronikRing",
+    "chronikLinieHoch",
+    "chronikRing",
+    "chronikRing"
+   ]
+  },
+  "versteckterTab": {
+   "imBild": 0,
+   "laufend": [
+    "chronikLinieHoch",
+    "chronikRing",
+    "chronikLinieHoch",
+    "chronikRing",
+    "chronikRing"
+   ]
+  }
+ }
+}

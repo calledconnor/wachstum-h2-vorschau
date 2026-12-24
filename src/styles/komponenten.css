@@ -1,0 +1,1582 @@
+/* Bausteine, aus public/css/styles.css */
+@layer komponenten {
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:.6em;
+    padding:.9em 1.6em;
+    border-radius:var(--radius);
+    border:1px solid transparent;
+    font-weight:600;
+    font-size:.94rem;
+    letter-spacing:-.005em;
+    transition:transform .3s var(--ease), background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .btn:focus-visible{ outline:2px solid var(--copper-light); outline-offset:3px; }
+  /* Der Knopf ist ein Flex-Behaelter mit eigener Luecke. Stuende
+     "Kostenloses" als eigenes Kind darin, trennte diese Luecke die
+     beiden Woerter doppelt so weit wie ein Leerzeichen. Die ganze
+     Beschriftung ist deshalb ein einziges Kind. */
+  .cta-text{ display:inline; }
+
+  /* ---------- "Bereits geschult" ----------------------------------
+     Die zwei Namen sind der staerkste Beleg fuer eine Behoerde, die
+     einkaufen soll. Sie standen klein und blass unter dem Zitat; jetzt
+     bleibt nur die Dachzeile leise. */
+  .geschult-wort{
+    display:block; font-size:.78rem; letter-spacing:.02em;
+    color:rgba(245,245,244,.6);
+  }
+  .geschult-namen{
+    display:block; margin-top:6px;
+    font-size:1.05rem; font-weight:600; color:var(--paper);
+    text-wrap:balance;
+  }
+  .btn .icon{ transition:transform .25s var(--ease); }
+  .btn:hover .icon{ transform:translate(3px,-3px); }
+  /* Hintergrund ist copper-dim statt copper: weisser Text auf #E8631F erreicht
+     nur 3,09:1, auf #B84E17 sind es 4,65:1 (WCAG AA). Siehe CHANGELOG. */
+  .btn-primary{ background:var(--copper-dim); color:#fff; }
+  .btn-primary:hover{ background:#8C360D; }
+  .btn-ghost{ background:transparent; border-color:var(--line-dark); color:var(--paper); }
+  .btn-ghost:hover{ border-color:var(--paper); }
+  .btn-outline{ background:transparent; border-color:var(--ink); color:var(--ink); }
+  .btn-outline:hover{ background:var(--ink); color:var(--paper); }
+  .btn-block{ width:100%; justify-content:center; }
+  .btn-sm{ padding:.6em 1.1em; font-size:.82rem; }
+
+  /* Fixrunde B-020: Eine Vergleichstabelle passt am Handy nicht in die
+     Breite. Sie bleibt eine Tabelle — gestapelte Zeilen beantworten die
+     Frage „was ist anders?" schlechter. Stattdessen zwei Hilfen: dieser
+     Satz sagt, dass man wischen kann, und die erste Spalte bleibt beim
+     Wischen stehen (siehe shop.css und hrt.css). */
+  .tabellen-wisch{ display:none; }
+  @media (max-width:760px){
+    .tabellen-wisch{
+      display:block; margin:var(--s2) 0 0;
+      font-size:.82rem; color:var(--ink-soft);
+    }
+  }
+
+  /* ============================================================
+     HEADER / NAVIGATION — auf jeder Seite gleich
+     ============================================================ */
+  .site-header{
+    position:sticky; top:0; z-index:50;
+    /* Deckend statt Milchglas. Unschaerfe hinter Flaechen steht auf der
+       Verbotsliste (3.7) — und sie kostet auf dem Handy bei jedem
+       Scrollschritt Rechenzeit. */
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header .wrap{ display:flex; align-items:center; justify-content:space-between; gap:var(--s3); height:76px; }
+  /* Abschlusspruefung, M-001: Das Logo stand mit flex:none und
+     max-width:none fest auf 177,125 px Eigenbreite. Zusammen mit den
+     40 px Innenabstand der .wrap und dem 44 px breiten Menueknopf sind
+     das rund 265 px. Darunter wuchs die Flex-Zeile ueber ihren Behaelter
+     hinaus, statt das Logo zu verkleinern - der Menueknopf lag dann
+     ganz ausserhalb des Fensters und wurde von html{overflow-x:clip}
+     verdeckt. Gemessen ab 255 px in Chromium, ab 232 px in WebKit; bei
+     195 px lieferte elementFromPoint in der Knopfmitte das Logo. Damit
+     hatte die Seite bei 200 Prozent Seitenzoom auf einem 390-pt-Telefon
+     ueberhaupt keine Navigation mehr, nur noch die Fusszeile. WCAG 1.4.4
+     verlangt 200 Prozent ohne Verlust von Inhalt oder Funktion.
+     flex:0 1 auto mit min-width:0 laesst das Logo schrumpfen, bevor der
+     Knopf weichen muss; height:auto haelt dabei das Seitenverhaeltnis. */
+  .site-header .brand{ flex:0 1 auto; min-width:0; }
+  .site-header .brand img{ height:34px; width:auto; max-width:100%; }
+  @media (max-width:300px){
+    .site-header .brand img{ height:auto; }
+  }
+  .site-nav{ display:flex; align-items:center; gap:var(--s4); }
+  .site-nav > ul{ display:flex; align-items:center; gap:var(--s3); list-style:none; margin:0; padding:0; }
+  .site-nav > ul > li{ position:relative; }
+  .site-nav a{ font-size:.88rem; font-weight:600; color:var(--ink); transition:color .2s ease; white-space:nowrap; }
+  .site-nav a:hover{ color:var(--copper-dim); }
+  .site-nav .has-sub > a{ display:flex; align-items:center; gap:5px; }
+  .site-nav .has-sub > a .icon{ width:.8em; height:.8em; transition:transform .2s ease; }
+  .site-nav .has-sub:hover > a .icon,
+  .site-nav .has-sub:focus-within > a .icon{ transform:rotate(180deg); }
+
+  .sub-menu{
+    position:absolute; top:100%; left:50%; transform:translateX(-50%) translateY(6px);
+    display:grid; grid-template-columns:1fr 1fr; gap:var(--s4);
+    background:#fff; border:1px solid var(--line); box-shadow:0 24px 48px -20px rgba(20,20,20,.18);
+    /* Abschlusspruefung, J-001: Das Panel stand fest auf 560 px, und
+       .site-nav a traegt white-space:nowrap - richtig fuer die Leiste
+       oben, die nie umbrechen soll, falsch hier drinnen. Die beiden
+       laengsten Beschriftungen der rechten Spalte ragten dadurch ueber
+       die Panelkante hinaus und standen dort dunkel auf dem dunklen
+       Heldenbild: "Wh2-defence Selbstverteidigung" 23 px, "Wh2-Kindertanz
+       & Kinderyoga" 7 px daneben, bei 1280, 1440, 1600 und 1920 px
+       gleichermassen. Das Panel richtet sich jetzt nach seinem Inhalt
+       und bleibt dabei im Fenster. */
+    padding:var(--s4); width:max-content; max-width:min(680px, calc(100vw - 2 * var(--rand)));
+    opacity:0; visibility:hidden; pointer-events:none;
+    /* visibility springt, es blendet nicht. Beim Schliessen muss der
+       Sprung warten, bis das Ausblenden durch ist - beim Oeffnen darf er
+       das nicht. Stand hier nur "visibility .2s", wurde das Untermenue
+       erst 200 ms nach dem Fokus fokussierbar: wer zweimal schnell Tab
+       drueckt, sprang daran vorbei (gemessen in der Abschlusspruefung,
+       B-001). Darum hier die Verzoegerung, in der offenen Regel keine. */
+    transition:opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  /* Abschlusspruefung, B-001: Es gab nur die :hover-Regel. Die elf
+     Angebotsseiten waren aus der Kopfzeile heraus mit der Tastatur nicht
+     erreichbar - nach "Leistungen" sprang der Fokus weiter auf "Shop",
+     gemessen in allen drei Engines. Das verletzt WCAG 2.1.1 Tastatur.
+     Dass der Elternlink auf /#leistungen fuehrt, wo dieselben Seiten
+     als Liste stehen, ist ein Umweg, keine Bedienbarkeit.
+     :focus-within haelt das Untermenue offen, solange der Fokus darin
+     steht - damit laeuft die Tabkette durch alle elf Links. Die
+     Abweisbarkeit per Escape (1.4.13) macht public/js/script.js.
+     [data-untermenue-zu] ist der Riegel, den Escape setzt. */
+  .site-nav .has-sub:hover .sub-menu,
+  .site-nav .has-sub:focus-within .sub-menu{ opacity:1; visibility:visible; pointer-events:auto; transform:translateX(-50%) translateY(0);
+    transition:opacity .2s ease, transform .2s ease, visibility 0s; }
+  .site-nav .has-sub[data-untermenue-zu] .sub-menu{ opacity:0; visibility:hidden; pointer-events:none; }
+  .sub-menu-group .sub-menu-titel{ font-size:.78rem; letter-spacing:0; color:var(--ink-soft); margin-bottom:var(--s2); font-family:var(--font-ui); font-weight:700; }
+  .sub-menu-group ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
+  .sub-menu-group a{ display:block; padding:6px 0; font-weight:500; color:var(--ink); white-space:normal; }
+  .sub-menu-group a:hover{ color:var(--copper-dim); }
+
+  .header-cta{ display:flex; align-items:center; gap:var(--s3); }
+  /* Runde 16 B4: Der Knopf bricht nie um. Wird es eng, verkuerzt sich
+     erst der Abstand in der Navigation, dann faellt "Kostenloses" weg,
+     dann geht die ganze Leiste ins Menue. */
+  .header-cta .btn{ font-size:.82rem; padding:.7em 1.3em; white-space:nowrap; }
+
+  /* 44 x 44, nicht 40: das ist der Projektstandard fuer alles
+     Antippbare (B-010). */
+  .nav-toggle{ display:none; width:44px; height:44px; align-items:center; justify-content:center; }
+  .nav-toggle .icon{ width:1.4em; height:1.4em; }
+
+  /* Zuerst ruecken die Navigationspunkte zusammen. */
+  @media (max-width:1440px){
+    .site-nav{ gap:var(--s3); }
+    .site-nav > ul{ gap:var(--s2); }
+  }
+  @media (max-width:1360px){
+    .header-cta{ gap:var(--s2); }
+    .header-cta .btn-outline{ display:none; }
+    /* Unter 1360 px heisst der Knopf nur noch "Probetraining".
+       Vorgelesen wird weiter der volle Satz (aria-label am Knopf). */
+    .cta-lang{ display:none; }
+    /* Darueber heisst er wieder "Kostenloses Probetraining". */
+  }
+  @media (max-width:1100px){
+    .site-nav{ display:none; }
+    .nav-toggle{ display:flex; }
+    .header-cta{ display:none; }
+  }
+
+  /* Mobile-Menü */
+  .mobile-menu{
+    position:fixed; inset:0; z-index:60; background:var(--ink-deep); color:var(--paper);
+    width:100%; max-width:100vw;
+    padding:var(--s4); transform:translateX(100%);
+    overflow-y:auto; overflow-x:hidden;
+    /* Geschlossen komplett aus Layout und Darstellung nehmen. Vorher stand das
+       Menue per translateX rechts neben der Seite und vergroesserte dadurch den
+       Scrollbereich - auf dem Handy entstand horizontales Scrollen. */
+    visibility:hidden;
+    transition:transform .35s var(--ease), visibility 0s linear .35s;
+  }
+  .mobile-menu.open{ transform:translateX(0); visibility:visible; transition:transform .35s var(--ease), visibility 0s; }
+  .mobile-menu-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--s5); }
+  /* Der Schliessknopf war 29 x 19 px - der meistbenutzte Knopf des
+     Menues und der kleinste der Seite. Die Pruefung mass das Menue
+     geschlossen und sah ihn nie. Der negative Rand haelt das Logo
+     dabei auf seiner Hoehe. */
+  .mobile-menu-close{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:44px; height:44px; margin:-12px -10px -12px 0;
+  }
+  .mobile-menu-head img{ height:30px; width:auto; }
+  .mobile-menu ul{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+  .mobile-menu > .wrap > ul > li{ border-top:1px solid var(--line-dark); }
+  .mobile-menu > .wrap > ul > li:last-child{ border-bottom:1px solid var(--line-dark); }
+  .mobile-menu > .wrap > ul > li > a, .mobile-menu-cat > summary{ padding:var(--s3) 0; font-size:1.1rem; font-weight:700; font-family:var(--font-display); display:flex; align-items:center; justify-content:space-between; }
+  /* Runde 17 E: Der Warenkorb hat ein Zeichen VOR dem Wort, keinen
+     Pfeil dahinter. Mit space-between klebte das Zeichen links am Rand
+     und der Text rechts - dazwischen lag die halbe Bildschirmbreite. */
+  /* Diese Regel verlor bis Runde 19 gegen die allgemeine Menuezeile
+     darueber: .mobile-menu .mobile-cart ist (0,2,0),
+     .mobile-menu > .wrap > ul > li > a ist (0,2,3). Also blieb
+     justify-content:space-between stehen, und im Menue stand das
+     Wagensymbol ganz links und "Warenkorb im Shop" ganz rechts, mit
+     einer Luecke dazwischen. Mit a.mobile-cart gewinnt sie. */
+  .mobile-menu > .wrap > ul > li > a.mobile-cart{ justify-content:flex-start; gap:12px; }
+  .mobile-menu-cat[open] summary .icon{ transform:rotate(180deg); }
+  .mobile-menu-cat summary{ cursor:pointer; list-style:none; }
+  .mobile-menu-cat summary::-webkit-details-marker{ display:none; }
+  .mobile-menu-cat ul{ padding-bottom:var(--s2); }
+  /* 44 px Trefferflaeche auch im aufgeklappten Untermenue. Bis Runde
+     19 waren es 32 px: die Pruefung misst das Menue im geschlossenen
+     Zustand und sah diese elf Links nie. Gemessen am offenen Menue. */
+  .mobile-menu-cat li a{
+    display:flex; align-items:center; min-height:44px;
+    padding:2px 0; font-size:.94rem; font-weight:500; color:rgba(245,245,244,.7);
+  }
+  .mobile-menu-cat li a:hover, .mobile-menu-cat li a:focus-visible{ color:var(--paper); }
+  .mobile-menu .btn{ margin-top:var(--s4); }
+
+  /* ============================================================
+     SECTION SCAFFOLD
+     ============================================================ */
+  /* Abschnittsluft: vorher 128px oben und unten, also 256px je Abschnitt.
+     Dadurch war /defence/ 74% hoeher als die Live-Seite bei gleichem Inhalt.
+     Jetzt mitwachsend zwischen 44 und 80px. */
+  section{ padding:clamp(44px,5.5vw,80px) 0; }
+  @media (max-width:640px){ section{ padding:clamp(36px,8vw,52px) 0; } }
+  .section-head.auf-dunkel p{ color:rgba(245,245,244,.62); }
+  .auf-dunkel{ color:var(--paper); }
+
+  /* Das Einblenden steht weiter unten in einem Stueck (Runde 16 B3).
+     Die zweite, aeltere Fassung an dieser Stelle ist entfallen. */
+
+  /* ============================================================
+     HERO — für Startseite und Unterseiten
+     ============================================================ */
+  .hero{
+    position:relative;
+    background:var(--ink-deep);
+    color:var(--paper);
+    padding:clamp(72px,10vw,120px) 0;
+    overflow:clip;
+  }
+  /* Der orange Radial-Verlauf ist entfernt: Farbverlaeufe stehen auf der
+     Slop-Pruefliste. Die Tiefe kommt jetzt aus dem echten Foto darunter. */
+  .hero-inner{ position:relative; z-index:2; display:grid; gap:var(--s3); max-width:700px; }
+  .hero h1{ font-size:clamp(2.4rem, 6vw, 4rem); letter-spacing:-.03em; }
+  .hero h1 .accent{ display:block; color:var(--copper-light); font-weight:700; }
+  .hero .slogan{
+    font-size:clamp(1rem,1.6vw,1.15rem);
+    color:rgba(245,245,244,.68);
+    max-width:52ch; line-height:1.6;
+    padding-left:var(--s3); border-left:1px solid var(--line-dark);
+  }
+
+  /* Kompakter Hero für Unterseiten (Leistungen) */
+  .hero-sub{ padding:clamp(56px,8vw,88px) 0; }
+  /* Der Kopf steht auf demselben Raster wie der Rest der Seite.
+     Vorher begrenzte max-width die .wrap selbst — und die steht
+     mittig, sodass der Text auf breiten Fenstern 324 statt 104 px vom
+     Rand begann (Befund 2.5). Begrenzt werden jetzt die Zeilen, nicht
+     der Rahmen. */
+  .hero-sub .hero-inner{ max-width:var(--max); gap:var(--s2); }
+  .hero-sub .hero-inner > *{ max-width:760px; }
+  .hero-sub h1{ font-size:clamp(2rem,5vw,3.1rem); }
+  .breadcrumb{ display:flex; align-items:center; gap:8px; font-size:.8rem; color:rgba(245,245,244,.5); margin-bottom:var(--s1); }
+  .breadcrumb a{ color:rgba(245,245,244,.7); }
+  .breadcrumb a:hover{ color:var(--copper-light); }
+
+  /* ============================================================
+     FOTOSCHICHT — Hero-Bilder auf Leistungsseiten und der Startseite.
+
+     Runde 19, B-R19-09. Hier stand eine Duoton-Schicht: jedes Foto lief
+     durch grayscale(1), darueber eine Flaeche in Kupfer mit
+     mix-blend-mode:color. Das Ergebnis war auf jeder Seite dasselbe
+     braune Bild. Die Menschen darauf hatten alle denselben Hautton, und
+     woran man eine Trainingshalle von einem Seminarraum erkennt - Licht,
+     Holz, Mattenfarbe, die roten Shirts der Trainer - war weg.
+
+     Das war die staerkste einzelne Ursache dafuer, dass die Seite nach
+     Baukasten aussah: eine Filterschicht ueber allem sieht immer nach
+     Filterschicht aus, nie nach Fotografie.
+
+     Jetzt behalten die Fotos ihre Farbe. Die Behandlung ist eine
+     Abstimmung, keine Verkleidung:
+       saturate(.94)   nimmt den Fotos das Grelle, nicht die Farbe
+       contrast(1.06)  gibt ihnen Tiefe
+     Was Text lesbar macht, ist kein Filter ueber dem ganzen Bild,
+     sondern ein Verlauf genau dort, wo der Text steht (.foto-schleier).
+     Gemessen wird nicht gegen den Verlauf, sondern gegen die
+     tatsaechlichen Bildpunkte - siehe werkzeuge/kontrast-pruefen.cjs.
+     ============================================================ */
+  @keyframes photoLoop{
+    0%   { opacity:1; transform:scale(1.02); }
+    25%  { opacity:1; }
+    31%  { opacity:0; }
+    100% { opacity:0; transform:scale(1.12); }
+  }
+  @keyframes kenBurns{ 0%{ transform:scale(1); } 100%{ transform:scale(1.08); } }
+
+  .photo-loop{ position:absolute; inset:0; z-index:0; background:var(--ink-deep); }
+  .photo-loop img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0; transform:scale(1.02);
+    filter:saturate(.94) contrast(1.06);
+    animation:photoLoop 32s infinite;
+  }
+  .photo-loop img:nth-child(1){ animation-delay:0s; }
+  .photo-loop img:nth-child(2){ animation-delay:-8s; }
+  .photo-loop img:nth-child(3){ animation-delay:-16s; }
+  .photo-loop img:nth-child(4){ animation-delay:-24s; }
+  .photo-loop.two img{ animation-duration:16s; }
+  .photo-loop.two img:nth-child(2){ animation-delay:-8s; }
+  .photo-loop.single img{ opacity:1; filter:saturate(.94) contrast(1.06); }
+
+
+  /* Runde 19, B-R19-10: Das Standbild lief mit kenBurns 26s unendlich.
+     Ein unbegrenzt laufender Zoom auf einem bildschirmfuellenden Foto
+     haelt die Grafikeinheit des Handys dauerhaft beschaeftigt, und
+     niemand sieht ihm zu. Die Dauerschleife bleibt nur dort, wo
+     tatsaechlich mehrere Fotos wechseln (.photo-loop ohne .single).
+
+     Der eine Bewegungsmoment einer Leistungsseite ist jetzt ein
+     einmaliges, langsames Heranfahren beim ersten Erscheinen. Es laeuft
+     drei Sekunden und hoert dann auf. */
+  @keyframes heranfahren{
+    from{ transform:scale(1.045); }
+    to  { transform:scale(1); }
+  }
+  .photo-loop.single img{
+    animation:heranfahren 3s var(--ease) both;
+  }
+
+  /* Der Schleier liegt NUR dort, wo Text steht, und laeuft zur
+     Gegenseite hin auf null. Vorher deckte ein Verlauf die ganze Flaeche
+     mit 46 bis 100 Prozent Schwarz ab - das Foto war dann Dekoration
+     hinter Milchglas. Jetzt bleiben drei Viertel des Bildes unberuehrt.
+
+     Die Werte sind nicht geschaetzt: werkzeuge/kontrast-pruefen.cjs
+     liest die wirklichen Bildpunkte unter jeder Textzeile aus und
+     rechnet den schlechtesten Fall. */
+  .photo-loop::before{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:
+      linear-gradient(to top,
+        rgba(8,8,8,.92) 0%, rgba(8,8,8,.86) 22%,
+        rgba(8,8,8,.55) 52%, rgba(8,8,8,.24) 76%, rgba(8,8,8,.14) 100%);
+  }
+  /* Ab Tablet steht der Text links. Dort kommt ein zweiter, seitlicher
+     Verlauf dazu, damit die rechte Bildhaelfte frei bleibt - das ist der
+     Teil, auf dem man noch sieht, was fotografiert wurde. */
+  @media (min-width:720px){
+    .photo-loop::after{
+      content:""; position:absolute; inset:0; z-index:1;
+      background:linear-gradient(to right,
+        rgba(8,8,8,.78) 0%, rgba(8,8,8,.62) 32%,
+        rgba(8,8,8,.22) 62%, rgba(8,8,8,0) 88%);
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .photo-loop img{ animation:none !important; opacity:0; transform:none; }
+    .photo-loop img:first-child{ opacity:1; }
+    .photo-loop.single img{ opacity:1; animation:none; }
+  }
+
+  /* Inhaltsbild. Runde 19: ohne Duoton-Schicht. Ein Foto im Text hat
+     keinen Text darauf und braucht deshalb gar keine Abdeckung - nur
+     dieselbe leise Abstimmung wie die Hero-Bilder, damit alle Fotos der
+     Seite aus einer Kamera zu kommen scheinen. */
+  .photo-frame{ position:relative; overflow:hidden; background:var(--paper-soft); }
+  .photo-frame img{
+    display:block; width:100%; height:100%; object-fit:cover;
+    filter:saturate(.94) contrast(1.06);
+    transition:transform .7s var(--ease);
+  }
+  .content-photo{ aspect-ratio:4/3; border:1px solid var(--line); }
+  a:hover .photo-frame img, .service-card:hover .photo-frame img{ transform:scale(1.07); }
+
+  /* ============================================================
+     FERIENPROGRAMM-BANNER — eigener Funnel, prominent auf der Startseite
+     und im Footer verlinkt, bewusst anders gestaltet als die
+     Leistungsseiten-Kacheln, damit klar ist: das ist eine separate Seite.
+     ============================================================ */
+
+  /* ============================================================
+     SERVICE-KACHELN — Foto-Karten für die Startseiten-Navigation
+     (ersetzt reine Text-Links, damit Unterseiten besser sichtbar sind)
+     ============================================================ */
+  @media (max-width:900px){ .service-cards{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .service-cards{ grid-template-columns:1fr; } }
+  .service-card-body{ padding:var(--s3); display:grid; gap:6px; align-content:start; }
+
+  /* ============================================================
+     CONTENT BLOCKS — für Fließtext auf Leistungsseiten
+     ============================================================ */
+  /* Runde 19, E14: Der Fliesstext stand auf --ink-soft. Mit der neuen,
+     echten zweiten Textfarbe waere das graue Lesetext geworden - das
+     deutlichste Merkmal einer Seite, die niemand gestaltet hat. Der
+     Fliesstext steht auf --ink; den Einstieg markiert der erste Absatz
+     weiter unten durch Groesse, nicht durch Blaesse. */
+  .prose{ display:grid; gap:var(--s3); max-width:var(--mass); font-size:1rem; color:var(--ink); line-height:1.7; }
+  /* Runde 17 E: Der erste Absatz traegt den Abschnitt.
+     Vorher standen vier, fuenf gleich grosse Absaetze untereinander -
+     am Handy eine Textwand ohne Anfang. Jetzt ist der erste Absatz
+     eine Spur groesser, dunkler und wird nicht getrennt. Das kostet
+     nichts, gibt dem Abschnitt aber einen Einstieg. */
+  .prose > p:first-of-type{
+    font-size:1.16em; line-height:1.55; color:var(--ink);
+    hyphens:manual; text-wrap:pretty;
+  }
+  .prose strong{ color:var(--ink); font-weight:700; }
+  /* Runde 16 P7: Diese Listen hingen am Haken-Symbol vor jedem Punkt.
+     Das Symbol ist weg (Verbot 3), die Zeilen brauchen also wieder eine
+     eigene Ordnung — dieselbe Haarlinie wie in der Leistungsliste. */
+  .prose ul{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+  .prose ul li{
+    padding:8px 0; border-bottom:1px solid var(--line-2); line-height:1.55;
+  }
+  .prose ul li:first-child{ border-top:1px solid var(--line-2); }
+
+  .content-grid{ display:grid; grid-template-columns:1.3fr .9fr; gap:var(--s7); align-items:start; }
+  .content-grid > *{ min-width:0; }
+  @media (max-width:900px){ .content-grid{ grid-template-columns:1fr; gap:var(--s5); } }
+
+  @media (max-width:700px){ .content-grid-2{ grid-template-columns:1fr; } }
+
+  @media (max-width:900px){ .content-grid-3{ grid-template-columns:1fr; } }
+
+  /* Runde 16 P7: kein umrandeter Kasten mehr. Die Haarlinien der
+     Zeilen tragen die Liste, die Ueberschrift steht als ruhige
+     Dachzeile darueber. */
+  .info-card{ display:grid; gap:var(--s2); padding-top:var(--s2); border-top:1px solid var(--line); }
+  /* Markup und CSS waren auseinandergelaufen: in den Karten steht ein h2,
+     die Regel galt nur fuer h3. Bisher fiel das nicht auf, weil es gar
+     keine Groesse fuer h2 gab; seit der Typo-Leiter aus B2 schon. */
+  .info-card :is(h2,h3){ font-size:.82rem; letter-spacing:0; font-weight:600; color:var(--ink-mute); }
+  .info-card dl{ display:grid; gap:var(--s2); margin:0; }
+  /* Zwei Spalten statt Flex mit space-between: sonst schrumpfte die
+     linke Spalte so weit, dass "Zielgruppe" mitten im Wort brach. */
+  .info-card dl > div{
+    display:grid; grid-template-columns:minmax(min-content,auto) minmax(0,1fr);
+    gap:var(--s2); padding-top:var(--s2);
+    border-top:1px solid var(--line-2); font-size:.9rem;
+  }
+  .info-card dl > div:first-child{ border-top:0; padding-top:0; }
+  .info-card dt{ color:var(--ink-soft); hyphens:none; }
+  .info-card dd{ margin:0; font-weight:600; text-align:right; }
+
+  /* ---------- Testimonial-Zitat (aus echten Kundenstimmen) ---------- */
+  /* Runde 16 P7, Verbot 6: kein farbiger Seitenstrich am Zitat. Die
+     Schriftgroesse traegt es, eine Haarlinie trennt es vom Text. */
+
+  /* ============================================================
+     TEAM — Über-uns-Sektion
+     ============================================================ */
+  @media (max-width:900px){ .team-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ .team-grid{ grid-template-columns:1fr; } }
+
+  /* ============================================================
+     KACHEL-LINKS (Geschäftskunden / Privatkunden Übersicht)
+     ============================================================ */
+  @media (max-width:820px){ .audience-split{ grid-template-columns:1fr; } }
+
+  /* ============================================================
+     NETZWERK-LISTE (Über uns)
+     ============================================================ */
+
+  /* ============================================================
+     CTA-BAND (vor dem Footer, Kontakt-Aufforderung)
+     ============================================================ */
+  .cta-band{ background:var(--ink-deep); color:var(--paper); text-align:center; }
+  .cta-band .wrap{ display:grid; gap:var(--s3); justify-items:center; max-width:640px; }
+  .cta-band h2{ font-size:clamp(1.6rem,4.5vw,2.4rem); }
+  .cta-band p{ color:rgba(245,245,244,.65); }
+
+  /* ============================================================
+     FOOTER — identisch zur Ferienprogramm-Seite, um weitere Rubriken erweitert
+     ============================================================ */
+  /* Fusszeile: vorher 96px Luft oben. Da der Markenbereich darueber ebenfalls
+     fast schwarz ist, entstand unten ein 160px hoher leerer schwarzer Balken
+     ohne erkennbare Trennung. Jetzt knapper und mit sichtbarer Naht. */
+  /* Nur der Seitenfuss. Vorher traf diese Regel jeden <footer>, auch
+     den Quellenhinweis in einem <blockquote>. */
+  footer[aria-label="Seitenfuß"]{
+    background:var(--ink-deep); color:rgba(245,245,244,.5);
+    padding-top:clamp(36px,4.5vw,56px);
+    border-top:1px solid rgba(245,245,244,.14);
+  }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:var(--s4); padding-bottom:clamp(28px,3.4vw,44px); }
+  @media (max-width:900px){ .footer-grid{ grid-template-columns:1fr 1fr; gap:var(--s5) var(--s4); } }
+  /* Bis Runde 19 fiel die Fusszeile unter 560 px auf eine Spalte
+     zurueck. Mit 26 Links zu je 44 Bildpunkten Trefferflaeche wurde
+     sie dort 1829 Bildpunkte hoch - gut zwei Handybildschirme, die
+     man nach jeder Seite durchscrollt. Die Beschriftungen sind kurz
+     genug fuer zwei Spalten; die Trefferflaechen bleiben bei 44 px.
+     Nur der Markenblock nimmt die ganze Breite. */
+  @media (max-width:560px){
+    .footer-grid{ grid-template-columns:1fr 1fr; gap:var(--s4) var(--s3); }
+    .footer-brand{ grid-column:1 / -1; }
+    .footer-col a{ font-size:.82rem; }
+  }
+  .footer-brand img{ height:32px; width:auto; margin-bottom:var(--s2); }
+  .footer-brand p{ font-size:.86rem; max-width:32ch; }
+  .footer-col h2{ font-size:.86rem; line-height:1.3; letter-spacing:0; color:rgba(245,245,244,.78); margin-bottom:var(--s2); font-family:var(--font-ui); font-weight:700; }
+  .footer-col ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
+  .footer-col a{ font-size:.86rem; color:rgba(245,245,244,.7); transition:color .2s ease; }
+  .footer-col a:hover{ color:var(--paper); }
+  footer[aria-label="Seitenfuß"] .foot-bottom{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--s3); padding:var(--s4) 0; border-top:1px solid var(--line-dark); font-size:.8rem; }
+  footer[aria-label="Seitenfuß"] .foot-social{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line-dark); border-radius:var(--radius); color:rgba(245,245,244,.82); transition:border-color .2s ease, color .2s ease; }
+  footer[aria-label="Seitenfuß"] .foot-social:hover{ border-color:var(--copper-light); color:var(--copper-light); }
+  .foot-social-row{ display:flex; gap:var(--s2); }
+  /* Mail und Telefon in der Fusszeile: Trefferflaeche 44 px, ohne
+     dass die Anschriftzeile auseinanderfaellt. */
+  .foot-kontakt a{
+    display:inline-flex; align-items:center; min-height:44px;
+    color:rgba(245,245,244,.82); text-decoration:underline;
+    text-decoration-color:rgba(245,245,244,.32); text-underline-offset:3px;
+  }
+  .foot-kontakt a:hover, .foot-kontakt a:focus-visible{
+    color:var(--copper-light); text-decoration-color:currentColor;
+  }
+  /* Der Weg nach oben fuer Handy und Tablet, wo der schwebende Knopf
+     ueber dem Text laege. Ab 1120 px uebernimmt wieder .nach-oben. */
+  footer[aria-label="Seitenfuß"] .foot-oben{ display:inline-flex; align-items:center; min-height:44px; color:rgba(245,245,244,.82); }
+  footer[aria-label="Seitenfuß"] .foot-oben:hover{ color:var(--copper-light); }
+  @media (min-width:1120px){ footer[aria-label="Seitenfuß"] .foot-oben{ display:none; } }
+
+  /* ============================================================
+     SHOP — Produktraster (Optik, keine Kauf-Funktion in Stufe 1)
+     ============================================================ */
+  @media (max-width:980px){ .shop-grid{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:700px){ .shop-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:440px){ .shop-grid{ grid-template-columns:1fr; } }
+  .shop-note{ border:1px solid var(--line); background:var(--paper-soft); padding:var(--s3) var(--s4); font-size:.86rem; color:var(--ink-soft); display:flex; align-items:flex-start; gap:var(--s2); }
+  .shop-note .icon{ color:var(--copper); flex:none; margin-top:.2em; }
+
+  /* ============================================================
+     TRAININGSPLAN — wöchentlicher Stundenplan
+     ============================================================ */
+
+  /* ---------- Seminar-Karten (Fortbildungen mit Termin) ---------- */
+  @media (max-width:600px){ .seminar-item{ grid-template-columns:1fr; } }
+
+  /* ============================================================
+     KONTAKTSEITE
+     ============================================================ */
+  .contact-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:var(--s7); align-items:start; }
+  .contact-grid > *{ min-width:0; }
+  @media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; gap:var(--s5); } }
+  .contact-info{ display:grid; gap:var(--s4); }
+  .contact-info-item{ display:flex; gap:var(--s3); align-items:flex-start; }
+  .contact-info-item .icon{ color:var(--copper); flex:none; margin-top:.15em; width:1.3em; height:1.3em; }
+  .contact-info-item :is(h2,h3){ font-size:.82rem; font-weight:600; letter-spacing:0; color:var(--ink-mute); margin-bottom:4px; }
+  .contact-info-item p, .contact-info-item a{ font-size:.96rem; color:var(--ink); }
+  .field-group{ display:grid; gap:6px; }
+  /* Runde 17 E: 14 px statt 12,5 px und in Tintenfarbe. Eine
+     Feldbeschriftung ist keine Fussnote - am Handy war sie kleiner als
+     alles andere auf der Seite. */
+  .field-group label{ font-size:.88rem; font-weight:600; color:var(--ink); }
+  .field-input{
+    width:100%;
+    /* Runde 17 E: 1 rem statt .94 rem. Safari auf dem iPhone zoomt in
+       jedes Feld hinein, dessen Schrift kleiner als 16 px ist - danach
+       steht die Seite schief und man muss von Hand zurueckzoomen. */
+    font:inherit; font-size:1rem;
+    /* Die Linie war mit 12 % Deckkraft kaum zu sehen; das Feld wirkte
+       wie eine leere Flaeche. 26 % ist ruhig und trotzdem eine Kante. */
+    border:1px solid rgba(20,20,20,.26); background:#fff;
+    padding:.8em .9em;
+    color:var(--ink); transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .field-input::placeholder{ color:rgba(20,20,20,.45); }
+  .field-input:focus{
+    outline:none; border-color:var(--copper-dim);
+    box-shadow:0 0 0 2px rgba(232,99,31,.25);
+  }
+  .field-input:user-invalid{ border-color:#9B2C12; }
+  textarea.field-input{ resize:vertical; min-height:120px; }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
+  .field-row > *{ min-width:0; }
+  @media (max-width:520px){ .field-row{ grid-template-columns:1fr; } }
+  .form-note{ font-size:.8rem; color:var(--ink-mute); margin-top:var(--s2); }
+  /* Mailadresse und Rufnummer im Hinweis duerfen nicht umbrechen: der
+     Bindestrich in wachstum-h2 saehe sonst wie eine Worttrennung aus. */
+  .form-note a{ hyphens:none; white-space:nowrap; }
+
+  /* Warenkorb – fuehrt direkt in den WooCommerce-Warenkorb, ohne Zaehler.
+     btn-ghost ist fuer dunkle Flaechen gedacht, im hellen Kopf braucht es Tintenfarbe. */
+  .header-cart{ padding-inline:11px; color:var(--ink); border:1px solid var(--line); }
+  .header-cart:hover{ color:var(--copper-dim); border-color:var(--copper-dim); }
+  .header-cart .icon{ width:19px; height:19px; }
+  .mobile-cart{ display:flex; align-items:center; gap:10px; }
+  .mobile-cart .icon{ width:20px; height:20px; color:var(--copper); flex:none; }
+
+  /* ------------------------------------------------------------------
+     Barrierefreiheit: Tap-Flaechen mind. 44 px und klar sichtbarer Fokus.
+     ------------------------------------------------------------------ */
+  .nav-toggle{ width:44px; height:44px; }
+
+  /* Fusszeilen-Links: Textgroesse bleibt, die Trefferflaeche waechst */
+  .footer-col ul li{ margin:0; }
+  .footer-col ul li a{ display:inline-flex; align-items:center; min-height:44px; padding:2px 0; }
+  footer[aria-label="Seitenfuß"] .foot-social .icon{ width:19px; height:19px; }
+  .foot-bottom{ gap:var(--s2); }
+
+  /* Brotkrumen */
+  /* Das Sprite-Chevron zeigt nach unten; im Brotkrumenpfad trennt es zwei
+     Stationen und muss deshalb nach rechts zeigen. */
+  /* Die Groesse stand bis Runde 15 als style-Attribut an jedem Chevron.
+     Sie gehoert hierher, damit der Quelltext ohne Inline-Stile auskommt
+     (CSP ohne 'unsafe-inline', P10). */
+  .breadcrumb .icon{ transform:rotate(-90deg); width:.7em; height:.7em; }
+  .breadcrumb a{ display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
+
+  /* Sichtbarer Fokus auf allen bedienbaren Elementen */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible{
+    outline:3px solid var(--copper);
+    outline-offset:2px;
+    border-radius:var(--radius);
+  }
+  .hero a:focus-visible,
+  footer a:focus-visible,
+  .mobile-menu a:focus-visible{ outline-color:var(--copper-light); }
+
+  /* Sprunglink zum Inhalt */
+  .skip-link{
+    position:absolute; left:-9999px; top:0; z-index:100;
+    background:var(--ink); color:var(--paper);
+    padding:14px 20px; font-weight:600;
+  }
+  .skip-link:focus{ left:8px; top:8px; }
+
+  /* ------------------------------------------------------------------
+     Rechts- und Infoseiten: ruhiger heller Kopf statt schwarzem Block.
+     Diese Seiten tragen keinen Anspruch auf Wirkung, sie sollen lesbar
+     sein. Ein Foto waere hier Dekoration ohne Aussage.
+     ------------------------------------------------------------------ */
+  .hero-legal{
+    background:var(--paper);
+    color:var(--ink);
+    padding:clamp(40px,6vw,64px) 0 clamp(28px,4vw,40px);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-legal .hero-inner{ max-width:78ch; gap:var(--s1); }
+  .hero-legal h1{ font-size:clamp(1.8rem,4vw,2.6rem); }
+  .hero-legal .breadcrumb{ color:var(--ink-soft); margin-bottom:var(--s2); }
+  .hero-legal .breadcrumb a{ color:var(--ink-soft); }
+  .hero-legal .breadcrumb a:hover{ color:var(--copper-dim); }
+  .hero-legal .eyebrow{ color:var(--copper-dim); }
+
+  /* Hauptnavigation: Schriftgroesse bleibt, die Trefferflaeche waechst auf 44 px.
+     Betrifft auch das Untermenue. */
+  .site-nav > ul > li > a,
+  .sub-menu-group ul a{
+    display:inline-flex; align-items:center; min-height:44px;
+  }
+  .site-nav .has-sub > a{ display:inline-flex; }
+
+  /* Lange nackte URLs in den Rechtstexten umbrechen lassen.
+     Die Datenschutzerklaerung nennt mehrere volle Links (PayPal, Google, Meta),
+     die sonst auf dem Handy die Seite aufsprengen. */
+  .legal-doc a{ overflow-wrap:anywhere; word-break:break-word; }
+  .legal-doc{ overflow-wrap:anywhere; }
+
+  /* Letzte Absicherung gegen horizontales Scrollen. clip statt hidden, damit
+     position:sticky (Kopfzeile, Shop-Bereichsleiste) weiter funktioniert. */
+  html, body{ overflow-x:clip; }
+
+  /* Grosse CTA-Baender brauchen nicht die volle Abschnittsluft */
+  section.cta-band{ padding:clamp(40px,5vw,64px) 0; }
+
+  /* ------------------------------------------------------------------
+     Runde 8 · Trefferflaechen
+     Gemessen mit Playwright bei 360 px. Ziel: 44 x 44 px (WCAG 2.5.5).
+     Die Regeln aendern nur die Trefferflaeche, nicht das Aussehen:
+     schmale Textlinks wachsen unsichtbar in die Breite, flache
+     Schaltflaechen bekommen eine Mindesthoehe. Links mitten im
+     Textfluss bleiben ausgenommen (WCAG 2.5.8, Ausnahme "inline").
+     ------------------------------------------------------------------ */
+  .site-header .brand{ display:inline-flex; align-items:center; min-height:44px; }
+  .btn, .btn-sm{ min-height:44px; }
+  .header-cart{ min-width:44px; min-height:44px; justify-content:center; }
+  .site-nav > ul > li > a,
+  .sub-menu-group ul a,
+  .footer-col ul a,
+  .foot-bottom a{ min-width:44px; }
+  .footer-col ul a{ display:inline-flex; align-items:center; min-height:44px; }
+  .skip-link{ padding:16px 20px; }
+
+  /* Formularfelder: 21 px hohe Eingaben sind auf dem Handy nicht zu treffen. */
+  input[type=text], input[type=email], input[type=tel], input[type=date],
+  input[type=number], select, textarea{ min-height:44px; }
+  input[type=checkbox], input[type=radio]{ width:24px; height:24px; }
+  button[type=submit], input[type=submit]{ min-height:44px; }
+
+  /* Rechtsseiten: Links in den Cookie-Tabellen stehen zu dicht fuer 44 px
+     (die Tabelle hat ueber 60 Zeilen und kommt 1:1 von der Live-Seite).
+     Sie erreichen hier die AA-Schwelle von 24 px aus WCAG 2.5.8. */
+  .legal-doc a, .seiten-inhalt a{ display:inline-block; padding-block:2px; }
+
+  /* ------------------------------------------------------------------
+     Bildausschnitt in den Unterseiten-Kopfbereichen
+     Ein hochformatiges Foto in einem breiten, flachen Band wird von
+     object-fit:cover brutal beschnitten — auf /kontakt/ war vom Portraet
+     nur noch der Mund zu sehen. Zwei Gegenmassnahmen:
+     1. Das Band ist hoeher, der Beschnitt dadurch schwaecher.
+     2. Jedes Foto bekommt den Bildausschnitt, der zu seinem Motiv passt.
+        Die Werte stammen aus einem Blick auf die Bilder, nicht aus einer
+        Pauschalregel.
+     ------------------------------------------------------------------ */
+  .hero-sub{
+    min-height:clamp(280px, 30vw, 420px);
+    display:flex; align-items:center;
+  }
+  .hero-sub .hero-inner{ width:100%; }
+
+  .photo-loop img[src*="nils-hadenfeld"]            { object-position:32% 20%; }
+  .photo-loop img[src*="defence-training-echt"]     { object-position:50% 42%; }
+  .photo-loop img[src*="yoga-gruppe-inklusiv"]      { object-position:50% 40%; }
+  .photo-loop img[src*="systemische-arbeit-figuren"]{ object-position:50% 58%; }
+  .photo-loop img[src*="fortbildung-seminarraum"]   { object-position:50% 48%; }
+  .photo-loop img[src*="kind-superheld"]            { object-position:50% 28%; }
+  .photo-loop img[src*="team-besprechung"]          { object-position:50% 34%; }
+  .photo-loop img[src*="klangschalen-anwendung"]    { object-position:58% 38%; }
+  .photo-loop img[src*="kinder-ausgrenzung"]        { object-position:50% 44%; }
+  .photo-loop img[src*="deeskalation-stopp"]        { object-position:50% 46%; }
+  .photo-loop img[src*="fortbildung-wh2-weste"]     { object-position:60% 42%; }
+  .photo-loop img[src*="fortbildung-gruppe"]        { object-position:50% 42%; }
+
+  /* ---------- Nur fuer Vorleseprogramme ----------
+     Stand frueher in home.css. Jetzt global, weil mehrere Seiten
+     Schaltflaechen haben, deren Zweck man sieht, aber nicht liest. */
+  .nur-lesen{
+    position:absolute; width:1px; height:1px;
+    overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+  }
+}
+
+/* Bausteine, aus public/css/bausteine.css */
+@layer komponenten {
+  /* ==================================================================
+     Bausteine, die auf mehreren Seiten vorkommen.
+     Entsprechen den Elementor-Widgets der Live-Seite:
+     Angebotsblock, Preis, Trainingsplan, Referenz, Video, Akkordeon.
+     ================================================================== */
+
+  /* ---------- Angebotsblock: Text neben Bild, abwechselnd ---------- */
+  .angebot{
+    display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+    gap:clamp(24px,4vw,56px); align-items:center;
+    padding:clamp(26px,3.4vw,44px) 0;
+    border-top:1px solid var(--line);
+  }
+  .angebot:first-of-type{ border-top:0; padding-top:0; }
+  .angebot:nth-of-type(even) .angebot-bild{ order:-1; }
+  .angebot h2{ font-size:clamp(1.45rem,2.8vw,2rem); margin:0 0 var(--s2); }
+  .angebot h3{ font-size:1.12rem; margin:var(--s3) 0 6px; }
+  .angebot p{ line-height:1.65; margin:0 0 12px; }
+  /* Bildhoehe deckeln, sonst treibt das Bild den ganzen Block in die Hoehe */
+  .angebot-bild img{
+    width:100%; height:auto; max-height:340px; object-fit:cover;
+    display:block; border:1px solid var(--line);
+  }
+  .angebot-bild figcaption{ margin-top:var(--s1); font-size:.8rem; color:var(--ink-mute); }
+
+
+  /* ---------- Hinweiszeile ---------- */
+  /* Runde 16 P7: Der Kasten mit dem Info-Symbol ist weg (Verbot 2).
+     Wichtiger noch: display:flex machte jedes <strong> im Satz zu einer
+     eigenen Spalte — auf /sozialkompetenz/ stand "5 Mo-dule" senkrecht
+     untereinander. Eine Hinweiszeile ist Fliesstext. */
+  .hinweis{
+    display:block;
+    margin:var(--s3) 0 0; padding-top:var(--s2);
+    border-top:1px solid var(--line);
+    font-size:.95rem; line-height:1.6; color:var(--ink-soft);
+  }
+  .hinweis strong{ color:var(--ink); }
+
+  /* ---------- Orte als Aufzählung ---------- */
+  /* Runde 16 P7, Verbot 4: keine Plaketten. Die Orte stehen als Zeile
+     mit Trennpunkten. */
+  /* Runde 19: Zeilenabstand 0 und ein knapper Spaltenabstand liessen
+     die acht Orte am Handy als eine einzige lange Textzeile lesen, in
+     zwei Reihen ohne Luft dazwischen. Jetzt steht jeder Name fuer sich. */
+  .orte{ list-style:none; margin:var(--s2) 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px var(--s3); }
+  .orte li{
+    font-size:.9rem; color:var(--ink-soft);
+  }
+
+  /* ---------- Trainingsplan ---------- */
+  /* Wochenplan: die Tage nebeneinander statt 26 Zeilen untereinander.
+     Das spart rund 1.300px Hoehe und man sieht die Woche auf einen Blick. */
+  .plan{
+    display:grid; gap:var(--s3) var(--s4);
+    grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+    align-items:start;
+  }
+  .plan-tag{ break-inside:avoid; }
+  .plan-tag > h3{
+    font-size:1.05rem; margin:0 0 var(--s1); padding-bottom:8px;
+    border-bottom:2px solid var(--ink); display:inline-block; min-width:140px;
+  }
+  .plan-liste{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+  .plan-liste li{
+    display:grid; grid-template-columns:minmax(0,1fr) auto;
+    gap:var(--s2) var(--s3); align-items:baseline;
+    padding:9px 0; border-bottom:1px solid var(--line-2);
+  }
+  .plan-liste li:last-child{ border-bottom:0; }
+  .plan-kurs{ font-weight:600; }
+  .plan-ort{ display:block; font-weight:400; font-size:.86rem; color:var(--ink-soft); margin-top:2px; }
+  .plan-zeit{
+    font-variant-numeric:tabular-nums; font-weight:600; font-size:.92rem;
+    color:var(--copper-dim); white-space:nowrap; text-align:right;
+  }
+  .plan-neu{
+    display:inline-block; margin-right:7px; padding:2px 7px;
+    /* weiss auf #E8631F sind 3,36:1, auf #A84413 sind es 6,0:1 (WCAG AA) */
+    background:var(--copper-dim); color:#fff; border-radius:var(--radius);
+    font-size:.72rem; font-weight:700; letter-spacing:.01em;
+    vertical-align:middle;
+  }
+
+  /* ---------- Referenz / Zitat ---------- */
+  .referenzen{ display:grid; gap:var(--s3); grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+  /* Runde 16 P7, Verbot 6: Das Zitat stand in einem weissen Kasten mit
+     kupferfarbenem Seitenstrich. Jetzt traegt es die Schrift: groesser
+     als der Fliesstext, darueber eine Haarlinie, darunter der Name. */
+  .referenz{
+    margin:0; padding:var(--s4) 0 0; background:none;
+    border:0; border-top:1px solid var(--line);
+  }
+  .referenz blockquote{
+    margin:0 0 var(--s3); padding:0; border:0;
+    font-family:var(--font-display); font-weight:500;
+    font-size:clamp(1.1rem,1.9vw,1.35rem); line-height:1.5;
+    letter-spacing:-.01em; text-wrap:pretty;
+  }
+  .referenz figcaption{ font-size:.86rem; color:var(--ink-soft); line-height:1.5; }
+  .referenz figcaption b{ display:block; color:var(--ink); font-weight:600; }
+
+  /* ---------- Video erst nach Klick ---------- */
+  .video{ margin:var(--s4) 0 0; }
+  .video-rahmen{
+    position:relative; aspect-ratio:16/9; width:100%;
+    background:var(--ink-deep); border:1px solid var(--line);
+    display:grid; place-items:center; overflow:hidden;
+  }
+  .video-rahmen img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.5; }
+  .video-rahmen iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-start{
+    position:relative; z-index:2; cursor:pointer; font:inherit;
+    display:inline-flex; align-items:center; gap:12px;
+    min-height:56px; padding:0 26px;
+    background:var(--copper-dim); color:#fff; border:0; border-radius:var(--radius);
+    font-weight:700; font-size:1rem;
+  }
+  .video-start:hover{ background:#8C360D; }
+  .video-start .icon{ width:20px; height:20px; }
+  .video-hinweis{
+    margin:var(--s2) 0 0; font-size:.82rem; color:var(--ink-soft); line-height:1.55;
+  }
+
+  /* ---------- Akkordeon ---------- */
+  .akkordeon{ border:1px solid var(--line); background:#fff; }
+  .akkordeon details{ border-bottom:1px solid var(--line); }
+  .akkordeon details:last-child{ border-bottom:0; }
+  .akkordeon summary{
+    display:flex; align-items:center; justify-content:space-between; gap:var(--s2);
+    min-height:60px; padding:14px var(--s3); cursor:pointer;
+    font-weight:600; list-style:none;
+  }
+  .akkordeon summary::-webkit-details-marker{ display:none; }
+  .akkordeon summary .icon{ width:16px; height:16px; color:var(--copper); flex:none; transition:transform .2s var(--ease); }
+  .akkordeon details[open] summary .icon{ transform:rotate(180deg); }
+  .akkordeon .inhalt{ padding:0 var(--s3) var(--s3); }
+  .akkordeon .inhalt p{ margin:0 0 var(--s2); line-height:1.7; }
+
+  /* ---------- Leistungsliste (Fortbildungsangebot o. ae.) ---------- */
+  .leistungen{ list-style:none; margin:var(--s2) 0 0; padding:0; display:grid; gap:2px; }
+  .leistungen li{
+    padding:8px 0; border-bottom:1px solid var(--line-2); line-height:1.5;
+  }
+  .leistungen li:last-child{ border-bottom:0; }
+  /* Der Haken vor jedem Punkt ist weg (Verbot 3 und 9). Die Haarlinie
+     zwischen den Zeilen reicht. */
+
+  /* ---------- Themen ---------------------------------------------
+     Bis Runde 15 drei gleich gebaute Karten nebeneinander — genau das
+     Muster aus Verbot 10. Jetzt Zeilen: links der Name, rechts die
+     Erklaerung, dazwischen nichts als eine Haarlinie. */
+  .themen{ display:grid; gap:0; }
+  .thema{
+    display:grid; gap:4px var(--s4);
+    padding:var(--s3) 0; border-top:1px solid var(--line);
+    background:none; border-inline:0; border-bottom:0;
+  }
+  .thema:last-child{ border-bottom:1px solid var(--line); }
+  .thema h3{ margin:0; font-size:1.1rem; letter-spacing:-.02em; }
+  .thema p{ margin:0; color:var(--ink-soft); font-size:.96rem; line-height:1.6; }
+  .thema a{ justify-self:start; }
+  @media (min-width:760px){
+    .thema{ grid-template-columns:minmax(0,15rem) minmax(0,1fr); align-items:baseline; }
+    .thema h3{ grid-column:1; }
+    .thema > :not(h3){ grid-column:2; }
+  }
+
+  @media (max-width:780px){
+    .angebot{ grid-template-columns:1fr; }
+    .angebot:nth-of-type(even) .angebot-bild{ order:0; }
+    .plan-liste li{ grid-template-columns:1fr; gap:4px; }
+    .plan-zeit{ text-align:left; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .akkordeon summary .icon{ transition:none; }
+  }
+
+  /* ------------------------------------------------------------------
+     Grid-Blowout verhindern. Grid- und Flex-Kinder haben von Haus aus
+     min-width:auto und koennen dadurch breiter werden als ihre Spur.
+     Eine lange Eyebrow-Zeile hat so auf dem Handy die Seite gesprengt
+     (416 px Inhalt in einer 327 px breiten Spalte).
+     ------------------------------------------------------------------ */
+  .angebot > *,
+  .ueberuns-grid > *,
+  .person > *,
+  .themen > *,
+  .referenzen > *,
+  .kunden-split > *{ min-width:0; }
+
+  /* Die Eyebrow darf umbrechen, der Strich bleibt am Zeilenanfang */
+
+  /* ---------- Bilderband: zwei bis vier Bilder nebeneinander ---------- */
+  .bilderband{
+    display:grid; gap:var(--s2);
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    margin:var(--s3) 0 0;
+  }
+  .bilderband figure{ margin:0; overflow:hidden; }
+  .bilderband img{
+    width:100%; height:100%; display:block;
+    aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line);
+  }
+  .bilderband figcaption{ margin-top:6px; font-size:.78rem; color:var(--ink-mute); line-height:1.45; }
+  /* Einzelbild-Band: bewusst flach, damit es auf kurzen Seiten nicht
+     die halbe Seitenhoehe frisst. */
+  .bilderband--breit{ grid-template-columns:1fr; }
+  /* Feste Hoehe statt aspect-ratio: zusammen mit height:100% aus der
+     Grundregel kam sonst die volle Bildhoehe heraus (1113px statt 300px). */
+  .bilderband--breit img{ aspect-ratio:auto; height:clamp(200px,24vw,300px); object-fit:cover; }
+
+  /* Inhaltsbild im Fliesstext */
+
+  /* ==================================================================
+     Wachstums-Szene
+     Ersetzt das Stockfoto „Baum im Topf mit Schmetterlingen". Gleiches
+     Motiv, aber als Vektorszene: scharf in jeder Groesse, 1/20 der
+     Dateigroesse, in den Hausfarben statt im Rot des Fotos — und sie
+     bewegt sich. Drei Ebenen reagieren unterschiedlich stark auf Zeiger
+     und Scrollen, dadurch entsteht Tiefe. Keine Bibliothek.
+     ================================================================== */
+  .szene-wachstum{
+    --szene-dunst:       #D9D5CE;
+    --szene-kopf:        #E9E5DE;
+    --szene-kante:       #B9B3A8;
+    --szene-ast:         #4A443C;
+    --szene-blatt:       #A84413;
+    --szene-blatt-hell:  #E8631F;
+    --szene-stamm-hell:  #6B6258;
+    --szene-stamm:       #4A443C;
+    --szene-stamm-tief:  #332F29;
+    --szene-topf-hell:   #C9682F;
+    --szene-topf-mitte:  #A84413;
+    --szene-topf-tief:   #76300E;
+    --szene-topf-rand:   #B85620;
+    --szene-topf-linie:  #76300E;
+    --szene-topf-glanz:  #E8A77C;
+    --szene-erde:        #3A332B;
+    --szene-schatten:    #0A0A0A;
+    position:relative;
+    isolation:isolate;
+  }
+  .szene-svg{ display:block; width:100%; height:auto; border-radius:2px; overflow:visible; }
+  /* Der Rahmen schneidet die Falter sonst am Bildrand ab. */
+  .szene-wachstum{ overflow:visible; }
+  .ueberuns-bild, .angebot-bild, .bilderband figure:has(.szene-wachstum){ overflow:visible; }
+  /* Kein Kasten um die Szene darf abschneiden, und zwar aus zwei
+     Gruenden. Der sichtbare: die Falter fliegen ueber den Bildrand
+     hinaus. Der unsichtbare und wichtigere: `overflow` ungleich
+     `visible` macht den Kasten zum Scrollbereich, gegen den `view()`
+     die Lage misst. Dieser Kasten scrollt selbst nie, also steht der
+     Fortschritt fest, die Animation klebt am Endzustand und es sieht
+     aus, als gaebe es sie nicht. Genau so war es bis hierher: die
+     Ausnahme oben nennt `.ueberuns-bild` und `.angebot-bild`, der
+     Bildkasten der Startseite heisst aber `.start-ueberuns-bild`, und
+     `.bild-auf{overflow:hidden}` steht ohnehin weiter unten und gewinnt
+     bei gleicher Spezifitaet. Deshalb hier mit `:has()`, das sticht
+     `.bild-auf` sicher und gilt fuer alle drei Seiten mit der Szene.
+     Geprueft von `werkzeuge/zeitleisten-pruefen.cjs`. */
+  .bild-auf:has(.szene-wachstum){ overflow:visible; }
+
+  /* Die drei Ebenen trugen bis Runde 15 eine Verschiebung nach Zeiger und
+     Scrollposition. Zeigereffekte stehen auf der Verbotsliste (Runde 16,
+     3.13), das Skript dazu ist weg. Die Gruppen bleiben, weil sie die
+     Zeichnung gliedern. */
+
+  /* --- Schmetterlinge ---
+     Die fuenf Falter sind auf allen drei Seiten dieselben.
+
+     Sie fliegen in Dauerschleife aus dem Bild heraus, so wie in
+     Runde 15 — ausdruecklicher Wunsch von Connor am 17.12.2026. Der
+     Zwischenstand mit einer scroll-gebundenen Bahn ist damit hinfaellig
+     und ganz entfernt. Zwei Gruende sprachen ohnehin dagegen: eine
+     scroll-gebundene Bahn steht still, sobald man nicht scrollt, und
+     `animation-timeline` kann Safari erst ab 26 und Firefox erst ab
+     159. Gewoehnliche Keyframes laufen in jedem Browser.
+
+     Drei Ebenen, jede mit eigener Dauer, damit nichts im Gleichschritt
+     laeuft und es nicht nach Maschine aussieht:
+       .falter-flug    die Bahn nach rechts oben, mit Ein- und
+                       Ausblenden an beiden Enden (kein Sprung)
+       .falter-koerper ein leichtes Pendeln quer zur Bahn
+       .fluegel        der Fluegelschlag
+
+     Alles haengt an `html.bewegt .im-bild`. `.bewegt` setzt nur das
+     Skript und nur ohne reduzierte Bewegung; `.im-bild` nur, solange
+     die Szene im Bild steht. Ohne JavaScript, bei reduzierter Bewegung
+     und im Ausdruck sitzen die Falter still an ihrem Platz und die
+     Zeichnung ist vollstaendig. */
+
+  /* --x/--y Standort, --s Groesse, --dreh Neigung.
+     --flug-x/--flug-y die Bahn, --dauer ihre Laenge, --verzug ein
+     negativer Vorlauf: damit startet jeder Falter mitten in seiner
+     Runde und die fuenf sind von der ersten Sekunde an verteilt.
+     --schlag der Fluegeltakt, --pendel das Querpendeln. */
+  .falter[data-falter="1"]{ --x:300px; --y:150px; --s:1.05; --dreh:-18deg;
+    --flug-x:86px;  --flug-y:-168px; --dauer:17s; --verzug:-3s;  --schlag:.52s; --pendel:4.3s; }
+  .falter[data-falter="2"]{ --x:372px; --y:128px; --s:0.88; --dreh:12deg;
+    --flug-x:104px; --flug-y:-152px; --dauer:21s; --verzug:-12s; --schlag:.46s; --pendel:3.7s; }
+  .falter[data-falter="3"]{ --x:430px; --y:196px; --s:1.2;  --dreh:-8deg;
+    --flug-x:72px;  --flug-y:-196px; --dauer:19s; --verzug:-7s;  --schlag:.58s; --pendel:5.1s; }
+  .falter[data-falter="4"]{ --x:452px; --y:150px; --s:0.92; --dreh:-22deg;
+    --flug-x:118px; --flug-y:-174px; --dauer:23s; --verzug:-17s; --schlag:.50s; --pendel:4.7s; }
+  .falter[data-falter="5"]{ --x:408px; --y:112px; --s:0.76; --dreh:-14deg;
+    --flug-x:92px;  --flug-y:-142px; --dauer:15s; --verzug:-9s;  --schlag:.42s; --pendel:3.3s; }
+  .falter{
+    transform:translate(var(--x), var(--y)) rotate(var(--dreh)) scale(var(--s));
+  }
+
+  /* Am Handy ist die Szene so breit wie die Spalte, und ueber ihr steht
+     Text. Die Bahn wird deshalb kuerzer, damit kein Falter in den
+     Absatz darueber fliegt. */
+  @media (max-width:760px){
+    .falter[data-falter="1"]{ --flug-x:52px;  --flug-y:-100px; }
+    .falter[data-falter="2"]{ --flug-x:62px;  --flug-y:-92px;  }
+    .falter[data-falter="3"]{ --flug-x:44px;  --flug-y:-118px; }
+    .falter[data-falter="4"]{ --flug-x:70px;  --flug-y:-104px; }
+    .falter[data-falter="5"]{ --flug-x:56px;  --flug-y:-86px;  }
+  }
+
+  html.bewegt .im-bild .falter-flug{
+    animation:falterZug var(--dauer) linear var(--verzug) infinite;
+  }
+  html.bewegt .im-bild .falter-koerper{
+    animation:falterPendel var(--pendel) ease-in-out var(--verzug) infinite alternate;
+  }
+  html.bewegt .im-bild .fluegel{
+    animation:falterSchlag var(--schlag) ease-in-out 0s infinite alternate;
+  }
+
+  /* Bild 0 ist der Ruhezustand: am Platz und voll sichtbar. So sieht
+     niemand einen Sprung, wenn die Schleife anlaeuft oder anhaelt.
+     Zwischen 86 und 100 % kehrt der Falter unsichtbar an den Platz
+     zurueck und blendet dort wieder auf. */
+  @keyframes falterZug{
+    0%   { transform:translate(0,0); opacity:1; }
+    58%  { transform:translate(calc(var(--flug-x) * .62), calc(var(--flug-y) * .62)); opacity:1; }
+    85%  { transform:translate(var(--flug-x), var(--flug-y)); opacity:0; }
+    86%  { transform:translate(0,0); opacity:0; }
+    100% { transform:translate(0,0); opacity:1; }
+  }
+  @keyframes falterPendel{
+    from{ transform:translateX(-5px); }
+    to  { transform:translateX(5px); }
+  }
+  @keyframes falterSchlag{
+    from{ transform:scaleX(1); }
+    to  { transform:scaleX(.42); }
+  }
+  /* Der Schlag dreht jeden Fluegel um die Seite am Leib, nicht um seine
+     Mitte — sonst klappt er durch den Koerper hindurch. */
+  .fluegel--l{ transform-origin:100% 50%; }
+  .fluegel--r{ transform-origin:0% 50%; }
+
+  .fluegel{ fill:var(--szene-blatt); transform-box:fill-box; }
+  .falter--mittel .fluegel{ fill:var(--szene-blatt-hell); }
+  .falter--fern   .fluegel{ fill:var(--szene-blatt-hell); opacity:.62; }
+  .falter-leib{ stroke:var(--szene-stamm); stroke-width:2.4; stroke-linecap:round; }
+
+  /* ---------- Querverweis auf eine verwandte Seite ---------------
+     Hiess .hrt-hinweis-block / .hrt-querverweis, als es den Verweis nur
+     auf /hrt/ gab. Jetzt tragen ihn auch die Raeume. Der Seitenstrich
+     links ist weg: Schmucklinien stehen auf der Verbotsliste (1.3). An
+     seiner Stelle eine Haarlinie oben, wie ueberall sonst.            */
+  .querverweis-block{ background:var(--paper-soft); padding:var(--s4) 0; }
+  .querverweis{
+    margin:0; max-width:65ch; line-height:1.65;
+    border-top:1px solid var(--line); padding-top:var(--s3);
+  }
+  .querverweis a{ font-weight:700; color:var(--copper-dim); }
+  .querverweis a:hover{ color:var(--ink); }
+
+  /* ==================================================================
+     DOJO-AKTE · Komponenten-Inventar (Masterprompt Runde 15, 3.2)
+
+     Diese Bausteine ersetzen die Kartenreihen. Sie gehoeren keiner
+     einzelnen Seite, haben deshalb kein Praefix und stehen in DESIGN.md
+     beschrieben. Regeln: nur Token-Farben, Radius 2 px, Bewegung nur
+     ueber transform und opacity, jede Bewegung bei reduzierter Bewegung
+     aus.
+     ================================================================== */
+
+  /* ---------- .kopf · Abschnittskopf ------------------------------
+     Kicker in normaler Schreibweise, kein Strich, keine Versalien.    */
+  .kopf{ max-width:62ch; margin-bottom:var(--s5); }
+  .kopf > .kicker{
+    display:block; margin-bottom:10px;
+    font-size:.9rem; font-weight:600; letter-spacing:0;
+    color:var(--copper-dim);
+  }
+  .kopf > h2{
+    margin:0;
+    font-size:clamp(1.6rem,3.4vw,2.5rem); line-height:1.1;
+    letter-spacing:-.03em; font-weight:800;
+  }
+  .kopf > h2 + p{ margin:var(--s3) 0 0; color:var(--ink-soft); line-height:1.65; }
+  .kopf--breit{ max-width:none; }
+  /* Auf dunklem Grund */
+  .auf-dunkel .kopf > .kicker{ color:var(--copper-light); }
+  .auf-dunkel .kopf > h2 + p{ color:rgba(245,245,244,.78); }
+
+  /* ---------- .index · grosse Zeilen statt Kartenreihen -----------
+     Links der Titel gross, in der Mitte eine Zeile Nutzen, rechts die
+     Einordnung, ganz rechts der Pfeil. Haarlinie dazwischen.          */
+  .index{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .index > li{ border-bottom:1px solid var(--line); }
+  .index-zeile{
+    position:relative;
+    display:grid; align-items:baseline;
+    grid-template-columns:minmax(0,7fr) minmax(0,5fr) auto;
+    column-gap:clamp(16px,2.6vw,40px); row-gap:4px;
+    padding:clamp(16px,2vw,24px) clamp(10px,1.4vw,18px);
+    margin-inline:calc(-1 * clamp(10px,1.4vw,18px));
+    transition:background-color .22s var(--ease);
+  }
+  .index-zeile:hover,
+  .index-zeile:focus-visible{ background:var(--paper-soft); }
+  .index-titel{
+    font-size:clamp(1.15rem,2vw,1.55rem); font-weight:700;
+    letter-spacing:-.02em; line-height:1.2; color:var(--ink);
+  }
+  .index-nutzen{ font-size:.92rem; line-height:1.5; color:var(--ink-soft); }
+  .index-pfeil{
+    grid-column:3; justify-self:end; align-self:center;
+    width:18px; height:18px; flex:none;
+    color:var(--copper-dim);
+    stroke:currentColor; stroke-width:1.8; fill:none;
+    stroke-linecap:round; stroke-linejoin:round;
+    transition:transform .22s var(--ease);
+  }
+  .index-zeile:hover .index-pfeil,
+  .index-zeile:focus-visible .index-pfeil{ transform:translateX(6px); }
+  /* Variante mit Einordnung UND Pfeil: vier Spalten */
+
+  /* .index--eng: fuer schmale Spalten (zwei Listen nebeneinander). Titel,
+     Nutzen und Einordnung stehen untereinander, der Pfeil oben rechts.   */
+  .index--eng .index-zeile,
+  .index--eng .index-nutzen{ grid-column:1; }
+  .index--eng .index-pfeil,
+  .index--eng .index-titel{ font-size:clamp(1.05rem,1.5vw,1.3rem); }
+
+  @media (prefers-reduced-motion:reduce){
+    .index-zeile, .index-pfeil{ transition:none; }
+    .index-zeile:hover .index-pfeil{ transform:none; }
+  }
+  /* Auf dunklem Grund */
+  .auf-dunkel .index{ border-top-color:var(--line-dark); }
+  .auf-dunkel .index > li{ border-bottom-color:var(--line-dark); }
+  .auf-dunkel .index-titel{ color:var(--paper); }
+  .auf-dunkel .index-nutzen,
+  .auf-dunkel .index-pfeil{ color:var(--copper-light); }
+  .auf-dunkel .index-zeile:hover,
+  .auf-dunkel .index-zeile:focus-visible{ background:rgba(245,245,244,.06); }
+
+  /* ---------- .fakten · 2 bis 4 echte Zahlen ---------------------- */
+
+  /* ---------- .stimme · Grosszitat, ohne Seitenstrich ------------- */
+  .stimme{ margin:0; max-width:46rem; }
+  .stimme blockquote{
+    margin:0; border:0; padding:0;
+    font-size:clamp(1.2rem,2.4vw,1.75rem); line-height:1.35;
+    letter-spacing:-.015em; font-weight:500; color:var(--ink);
+    text-wrap:balance;
+  }
+  .stimme figcaption{
+    margin-top:var(--s3); padding-top:var(--s3);
+    border-top:1px solid var(--line);
+    font-size:.86rem; line-height:1.5; color:var(--ink-soft);
+  }
+  .stimme figcaption b{ display:block; color:var(--ink); font-weight:600; }
+  .auf-dunkel .stimme blockquote{ color:var(--paper); }
+  .auf-dunkel .stimme figcaption{ border-top-color:var(--line-dark); color:rgba(245,245,244,.72); }
+  .auf-dunkel .stimme figcaption b{ color:var(--paper); }
+
+  /* ---------- .split · asymmetrischer Zweispalter ----------------- */
+  .split{ display:grid; gap:clamp(24px,4vw,64px); align-items:center; }
+  .split--7-5{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
+  .split--5-7{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); }
+  .split--oben{ align-items:start; }
+  .split > figure{ margin:0; }
+  .split img{ display:block; width:100%; height:auto; }
+  @media (max-width:840px){
+    .split--7-5, .split--5-7, .split--8-4{ grid-template-columns:minmax(0,1fr); }
+  }
+
+  /* ---------- .ringe · Ringmotiv als Signatur --------------------- */
+  .ringe{
+    position:absolute; z-index:0; pointer-events:none;
+    color:var(--line);
+  }
+  .ringe svg{ display:block; width:100%; height:auto; }
+  .ringe circle{ fill:none; stroke:currentColor; stroke-width:1; vector-effect:non-scaling-stroke; }
+  .auf-dunkel .ringe{ color:var(--line-dark); }
+  /* Sehr langsame Drehung, nur am Schreibtisch und nur ohne reduzierte Bewegung. */
+  @media (min-width:1025px) and (prefers-reduced-motion:no-preference){
+  }
+  @keyframes ringeDreht{ to{ transform:rotate(360deg); } }
+  /* Abschnitt, der ein Ringmotiv traegt */
+  .mit-ringen{ position:relative; isolation:isolate; overflow:clip; }
+  .mit-ringen > .wrap{ position:relative; z-index:1; }
+
+  /* ---------- .serie · Bildserie mit Akten-Unterschrift ----------- */
+  .serie--hoch img{ aspect-ratio:4/5; }
+  .serie--breit img{ aspect-ratio:16/9; }
+  @media (prefers-reduced-motion:reduce){
+  }
+  /* Farbe behalten, wo das Bild selbst der Inhalt ist (Produktfotos). */
+  .serie--farbe img{ filter:none; }
+
+  /* ---------- .preis · Preis gross, Einheit klein ----------------- */
+  .preis{ margin:0; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .preis strong{
+    font-size:clamp(1.5rem,2.6vw,2rem); font-weight:800; line-height:1;
+    letter-spacing:-.025em;
+    font-variant-numeric:tabular-nums lining-nums;
+  }
+  .preis .einheit{ font-size:.86rem; color:var(--ink-soft); }
+  .preis .ust{ flex-basis:100%; margin:6px 0 0; font-size:.78rem; color:var(--ink-soft); }
+  .preis--klein strong{ font-size:1.18rem; }
+  .auf-dunkel .preis strong{ color:var(--copper-light); }
+  .auf-dunkel .preis .einheit,
+  .auf-dunkel .preis .ust{ color:rgba(245,245,244,.72); }
+
+  /* ---------- .leer · sauberer Leerzustand ------------------------ */
+
+  /* ---------- .spaltenliste · lange Inhaltslisten ohne Icons ------
+     Loest die Haekchenlisten ab. Feine Linien statt Symbolen.        */
+  .spaltenliste{
+    list-style:none; margin:0; padding:0;
+    columns:2; column-gap:clamp(24px,3.4vw,56px);
+  }
+  .spaltenliste li{
+    break-inside:avoid;
+    padding:9px 0; border-top:1px solid var(--line-2);
+    font-size:.92rem; line-height:1.45; color:var(--ink-soft);
+  }
+  .spaltenliste li:first-child{ border-top:0; }
+  @media (max-width:860px){ .spaltenliste--3{ columns:2; } }
+  @media (max-width:600px){ .spaltenliste, .spaltenliste--3{ columns:1; } }
+  .auf-dunkel .spaltenliste li{ border-top-color:var(--line-dark-2); color:rgba(245,245,244,.78); }
+
+  /* ---------- Seitenkopf fuer die neuen Seiten -------------------
+     Brotkrumen, Kicker, grosse H1, Unterzeile. Teilen sich /ueber-uns/,
+     /raeume/ und die Seiten aus P8.                                   */
+  .seiten-kopf{
+    padding:clamp(36px,5vh,72px) 0 clamp(28px,4vh,52px);
+    border-bottom:1px solid var(--line);
+  }
+  .brotkrumen{ font-size:.82rem; color:var(--ink-soft); margin-bottom:var(--s3); }
+  .brotkrumen a{ text-decoration:underline; text-underline-offset:3px; }
+  .brotkrumen a:hover{ color:var(--copper-dim); }
+  .brotkrumen span[aria-hidden]{ margin:0 6px; color:var(--line); }
+  .seiten-kicker{
+    margin:0 0 10px; font-size:.9rem; font-weight:600; color:var(--copper-dim);
+  }
+  .seiten-kopf h1{
+    margin:0; max-width:18ch;
+    font-size:clamp(2.1rem,5.4vw,3.6rem); line-height:1.05;
+    letter-spacing:-.035em; font-weight:800;
+  }
+  .seiten-lead{
+    margin:var(--s4) 0 0; max-width:52ch;
+    font-size:clamp(1rem,1.5vw,1.12rem); line-height:1.6; color:var(--ink-soft);
+  }
+
+  /* ---------- Formularteile, die mehrere Seiten brauchen ---------
+     Feldpaar, Honigtopf und Einwilligung. Standen zuerst in raeume.css;
+     seit /ferienprogramm/ dieselben Teile benutzt, gehoeren sie hierher. */
+  .feldpaar{
+    display:grid; gap:var(--s3);
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    margin:0 0 var(--s3);
+  }
+  .raum-form .field-group{ margin:0 0 var(--s3); }
+  .feldpaar .field-group{ margin:0; }
+
+  /* Honigtopf: steht im Quelltext, sieht niemand, liest kein
+     Vorlesewerkzeug. display:none wuerde manche Robots abschrecken,
+     darum aus dem Bild geschoben. */
+  .feld-falle{
+    position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;
+  }
+
+  .feld-einwilligung{
+    display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px;
+    align-items:start; margin:var(--s3) 0 var(--s4);
+    font-size:.9rem; line-height:1.55; color:var(--ink-soft);
+  }
+  .feld-einwilligung input{ width:20px; height:20px; margin-top:2px; accent-color:var(--copper-dim); }
+  .feld-einwilligung label{ cursor:pointer; }
+  .feld-einwilligung a{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* ---------- Gemeinsames: ruhige Flaeche ------------------------ */
+  .auf-soft{ background:var(--paper-soft); }
+
+  /* ---------- Gemeinsames: dunkler Abschnitt --------------------- */
+  .auf-dunkel{ background:var(--ink-deep); color:var(--paper); }
+  .auf-dunkel h2, .auf-dunkel h3{ color:var(--paper); }
+  .auf-dunkel p{ color:rgba(245,245,244,.78); }
+  .auf-dunkel .btn-outline{ border-color:rgba(245,245,244,.4); color:var(--paper); }
+  .auf-dunkel .btn-outline:hover{ background:var(--paper); color:var(--ink); }
+
+  /* ---------- Nur fuer Vorlesewerkzeuge --------------------------
+     Fuer Tabellenecken und andere Stellen, an denen eine Beschriftung
+     gebraucht wird, die niemand sehen soll. Nicht display:none: das
+     nimmt auch dem Vorlesewerkzeug den Text weg. */
+  .vh{
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+    overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;
+  }
+}
+
+/* Bausteine, aus public/css/bewegung.css */
+@layer komponenten {
+  /* ==================================================================
+     Bewegung. Zweck vor Effekt:
+     Einbluenden beim Scrollen, Bilder, die sich aufziehen, Zaehlwerke fuer
+     echte Zahlen, ein Lesefortschritt und eine mitlaufende Abschnittsleiste.
+     Alles verstummt bei prefers-reduced-motion.
+     ================================================================== */
+
+  /* ---------- Grundlage: Einbluenden ----------------------------------
+     Runde 16 B3. Der Ausgangszustand ist sichtbar. Erst das Skript
+     markiert Elemente, die unterhalb des sichtbaren Bereichs liegen,
+     mit data-aus; nur die blenden dann ein. Ohne JavaScript, bei
+     reduzierter Bewegung, nach einem Ankersprung und beim Ausdrucken
+     steht alles sofort da.
+     Nur opacity und transform, nichts anderes. */
+  .reveal, .staffel > *{ opacity:1; transform:none; }
+
+  html.bewegt .reveal[data-aus],
+  html.bewegt .staffel[data-aus] > *{
+    opacity:0;
+    transform:translateY(var(--bew-weg));
+  }
+  html.bewegt .reveal[data-rev="links"][data-aus]{ transform:translateX(calc(-1 * var(--bew-weg))); }
+  html.bewegt .reveal[data-rev="rechts"][data-aus]{ transform:translateX(var(--bew-weg)); }
+  html.bewegt .reveal[data-rev="ruhig"][data-aus]{ transform:none; }
+
+  html.bewegt .reveal,
+  html.bewegt .staffel > *{
+    transition:opacity var(--bew-dauer) var(--bew-kurve),
+               transform var(--bew-dauer) var(--bew-kurve);
+  }
+  /* Die Staffel laeuft ueber hoechstens vier Elemente und nie laenger
+     als 400 ms insgesamt. --n setzt das Skript. */
+  html.bewegt .staffel > *{ transition-delay:calc(var(--n, 0) * var(--bew-staffel)); }
+
+  /* ---------- Bilder ----------------------------------------------
+     Das Aufziehen mit Saettigungswechsel ist raus: B3 erlaubt nur
+     opacity, transform und stroke-dashoffset, und ein Foto, das sich
+     beim Scrollen zurechtrueckt, ist Dekoration. */
+  .bild-auf{ overflow:hidden; }
+
+  /* ---------- Zaehlwerk ---------- */
+  .zahlen{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:var(--s3); margin:var(--s4) 0 0;
+  }
+  .zahl{ padding:var(--s3) 0; border-top:2px solid var(--copper); }
+  .zahl b{
+    display:block; font-size:clamp(2rem,4.5vw,3rem); line-height:1;
+    font-variant-numeric:tabular-nums; letter-spacing:-.03em; color:var(--ink);
+  }
+  .zahl span{ display:block; margin-top:6px; font-size:.9rem; color:var(--ink-soft); line-height:1.45; }
+  .auf-dunkel .zahl b, .marken .zahl b{ color:var(--paper); }
+  .auf-dunkel .zahl span, .marken .zahl span{ color:rgba(245,245,244,.75); }
+
+  /* ---------- Lesefortschritt ---------- */
+  .fortschritt{
+    position:fixed; top:0; left:0; z-index:70;
+    height:3px; width:100%; transform-origin:0 50%; transform:scaleX(0);
+    background:var(--copper); pointer-events:none;
+  }
+
+  /* ---------- Mitlaufende Abschnittsleiste ---------- */
+  .abschnitte{
+    position:sticky; top:0; z-index:19;
+    margin:0 0 var(--s4);
+    padding:10px 0;
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:none;
+    border-bottom:1px solid var(--line);
+  }
+  .abschnitte ul{
+    list-style:none; display:flex; gap:var(--s1); margin:0; padding:0;
+    overflow-x:auto; scrollbar-width:thin;
+    /* Runde 17 B: laeuft bis an den Bildschirmrand und blendet dort aus.
+       Vorher endete die Leiste am Textrand und schnitt den letzten
+       Punkt mitten im Wort ab - das sah nach Fehler aus. */
+    margin-inline:calc(var(--rand) * -1);
+    padding-inline:var(--rand);
+    scroll-padding-inline:var(--rand);
+    scroll-snap-type:x proximity;
+    mask-image:linear-gradient(to right, #000 calc(100% - 44px), transparent 100%);
+  }
+  .abschnitte ul > li{ scroll-snap-align:start; }
+  .abschnitte a{
+    display:flex; align-items:center; min-height:44px; padding:0 14px;
+    border:1px solid var(--line); border-radius:var(--radius);
+    font-size:.86rem; font-weight:600; white-space:nowrap; color:var(--ink-soft);
+    transition:background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+  }
+  .abschnitte a:hover{ border-color:var(--ink); color:var(--ink); }
+  .abschnitte a[aria-current="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+
+  /* ---------- Beim Zeigen ------------------------------------------
+     Runde 16 B3: unter 200 ms, und nur Farbe, Linie oder zwei Pixel
+     Versatz. Der angehobene Kasten mit Schlagschatten ist raus; ein
+     Schatten unter einer Karte steht auf der Verbotsliste (3.7). */
+  .shop-card{
+    transition:border-color .18s var(--bew-kurve), transform .18s var(--bew-kurve);
+  }
+  .shop-card:hover{
+    border-color:var(--ink);
+    transform:translateY(-2px);
+  }
+  .angebot-bild{ overflow:hidden; }
+
+  /* ---------- Knopf: Pfeil wandert ---------- */
+  .btn .icon{ transition:transform .18s var(--bew-kurve); }
+  .btn:hover .icon{ transform:translateX(2px); }
+
+  /* ---------- Springen zu Ankern ------------------------------------
+     Ohne weiches Scrollen (Verbot 3.13). Das Polster oben sorgt dafuer,
+     dass die feste Kopfzeile das Ziel nicht verdeckt. */
+  html{ scroll-padding-top:96px; }
+
+  /* ---------- Alles aus, wenn gewuenscht ---------- */
+  @media (prefers-reduced-motion:reduce){
+    .reveal, .reveal[data-rev], .staffel > *{
+      opacity:1 !important; transform:none !important; transition:none !important;
+    }
+    .fortschritt{ display:none; }
+    .shop-card:hover{ transform:none; }
+    .btn:hover .icon{ transform:none; }
+  }
+
+  /* ---------- Tagesfilter im Trainingsplan ---------- */
+  .plan-filter{ display:flex; flex-wrap:wrap; gap:var(--s1); margin:0 0 var(--s2); }
+  .plan-filter button{
+    font:inherit; font-size:.88rem; font-weight:600; cursor:pointer;
+    min-height:44px; padding:0 16px;
+    border:1px solid var(--line); border-radius:var(--radius);
+    background:#fff; color:var(--ink);
+    transition:background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);
+  }
+  .plan-filter button:hover{ border-color:var(--ink); }
+  .plan-filter button[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .plan-zaehler{ margin:0 0 var(--s3); font-size:.86rem; color:var(--ink-soft); }
+
+  /* ---------- Bild vergroessern ---------- */
+  .zoombar{ cursor:zoom-in; }
+  .zoombar:focus-visible{ outline:3px solid var(--copper); outline-offset:3px; }
+  dialog.lupe{
+    width:min(1100px,calc(100vw - 32px)); max-height:calc(100svh - 40px);
+    padding:0; border:0; background:transparent; overflow:visible;
+  }
+  dialog.lupe::backdrop{ background:rgba(10,10,10,.88); }
+  dialog.lupe .lupe-flaeche{ display:block; }
+  dialog.lupe .lupe-flaeche img{
+    width:100%; height:auto; max-height:calc(100svh - 110px);
+    object-fit:contain; display:block; background:var(--ink-deep);
+  }
+  .lupe-text{ margin:10px 2px 0; color:var(--paper); font-size:.85rem; line-height:1.5; }
+  .lupe-zu{
+    position:absolute; top:-46px; right:0; z-index:2;
+    width:44px; height:44px; display:grid; place-items:center; cursor:pointer;
+    background:none; border:1px solid rgba(245,245,244,.35); border-radius:var(--radius); color:var(--paper);
+  }
+  .lupe-zu:hover{ border-color:var(--paper); }
+  .lupe-zu .icon{ width:18px; height:18px; }
+
+  /* ---------- Zurück nach oben ----------------------------------------
+     Runde 16 B4. 40 x 40 px, 16 px Abstand, kein Schatten - eine
+     Haarlinie reicht. Er erscheint erst nach zwei Bildschirmhoehen und
+     verschwindet, sobald der Seitenfuss kommt.
+
+     Der Knopf schwebt nur dort, wo neben der Inhaltsspalte Platz fuer
+     ihn ist: 40 px Knopf plus 16 px Abstand brauchen 56 px freien Rand,
+     den gibt es ab 1120 px Fensterbreite (--rand ist dort 5vw = 56 px).
+     Darunter, also auf Handy und Tablet, wuerde er zwangslaeufig ueber
+     dem Text liegen - genau der Befund 2.1. Dort gibt es ihn deshalb
+     nicht; stattdessen steht im Seitenfuss der Textlink "Nach oben"
+     (.foot-oben), und der liegt ueber gar nichts. */
+  .nach-oben{
+    position:fixed; z-index:50;
+    inset-block-end:16px;
+    inset-inline-end:max(16px, calc((100vw - var(--max)) / 2 - 56px));
+    width:44px; height:44px; display:none; place-items:center; cursor:pointer;
+    background:var(--ink); color:var(--paper);
+    border:1px solid var(--ink); border-radius:var(--radius);
+    opacity:0; transform:translateY(var(--bew-weg)); pointer-events:none;
+    transition:opacity var(--bew-dauer) var(--bew-kurve),
+               transform var(--bew-dauer) var(--bew-kurve),
+               background .18s var(--bew-kurve);
+  }
+  @media (min-width:1120px){
+    .nach-oben{ display:grid; }
+  }
+  .nach-oben.sichtbar{ opacity:1; transform:none; pointer-events:auto; }
+  .nach-oben:hover{ background:var(--copper-dim); }
+  /* Das Sprite-Chevron zeigt nach unten, 180 Grad machen daraus einen Pfeil nach oben. */
+  .nach-oben .icon{ width:18px; height:18px; transform:rotate(180deg); }
+
+  /* ---------- Kopieren-Knopf ---------- */
+  .kopieren{
+    font:inherit; font-size:.72rem; font-weight:600; cursor:pointer;
+    margin-left:8px; padding:3px 9px; vertical-align:middle;
+    background:none; color:var(--ink-soft);
+    border:1px solid var(--line); border-radius:var(--radius);
+    transition:border-color .18s var(--ease), color .18s var(--ease);
+  }
+  .kopieren:hover{ border-color:var(--ink); color:var(--ink); }
+  .kopieren.fertig{ border-color:var(--copper); color:var(--copper-dim); }
+  /* Abschlusspruefung, I-007: Klappt das Kopieren nicht, sagt der Knopf
+     das auch. Kein Rot, kein Warnzeichen - es ist kein Fehler des
+     Besuchers, sondern ein Hinweis. Die Adresse daneben wird markiert,
+     damit er sie von Hand nehmen kann. */
+  .kopieren.misslungen{ border-color:var(--ink-soft); color:var(--ink); }
+
+  @media (prefers-reduced-motion:reduce){
+    .nach-oben{ transition:none; }
+  }
+
+  /* Der Kopieren-Knopf bleibt klein, seine Trefferflaeche wird unsichtbar
+     auf 45 px Hoehe gezogen. So passt er neben eine Textzeile und ist
+     trotzdem mit dem Daumen zu treffen. */
+  .kopieren{ position:relative; }
+  .kopieren::after{ content:''; position:absolute; left:0; right:0; top:-9px; bottom:-9px; }
+
+}

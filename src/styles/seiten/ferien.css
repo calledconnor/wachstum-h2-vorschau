@@ -1,0 +1,168 @@
+/* Nur fuer eine Seite. Aus public/css/ferien.css. */
+@layer seiten {
+  /* ==================================================================
+     /ferienprogramm/ (Masterprompt Runde 15, P3)
+
+     Vorher: 41 KB Stile im Quelltext der Seite, eigener Kopf, eigener
+     Fussbereich, eigene Farbwerte. Jetzt nur noch das, was es sonst
+     nirgends gibt. Alles andere kommt aus styles.css, bausteine.css und
+     bewegung.css.
+     ================================================================== */
+
+  /* ---------- Seitenkopf ------------------------------------------
+     Links der Text, rechts das Foto. Die rechte Haelfte stand vorher
+     leer (Befund 2.4), und das Vier-Kasten-Raster darunter klebte am
+     Knopf (Verbot 3.1).                                              */
+  .ferien-kopf-raster{ display:grid; gap:var(--s5); align-items:center; }
+  .ferien-einstiege{
+    display:flex; flex-wrap:wrap; gap:var(--s2);
+    margin:var(--s4) 0 0;
+  }
+  .ferien-kopf-bild{ margin:0; display:none; }
+  .ferien-kopf-bild img{
+    display:block; width:100%; height:auto;
+    aspect-ratio:4/5; object-fit:cover;
+    filter:saturate(.94) contrast(1.06);
+  }
+  .ferien-kennzeile{ margin-top:48px; }
+
+  @media (min-width:900px){
+    .ferien-kopf-raster{
+      grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:var(--s6);
+    }
+    .ferien-kopf-bild{ display:block; }
+  }
+
+  /* ---------- Ferienzeiten ---------------------------------------- */
+  .ferien-band{ margin-top:var(--s5); }
+  .ferien-merken{
+    margin:var(--s4) 0 0; max-width:58ch;
+    font-size:.94rem; color:var(--ink-soft);
+  }
+  .ferien-merken a{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* ---------- Filterschalter -------------------------------------- */
+  .ferien-schalter-reihe{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin:0 0 clamp(24px,3vw,40px);
+  }
+  .ferien-schalter{
+    min-height:44px; padding:10px 18px;
+    border:1px solid var(--line); border-radius:var(--radius);
+    background:#fff; color:var(--ink-soft);
+    font:inherit; font-size:.9rem; font-weight:600;
+    cursor:pointer;
+    transition:border-color .2s var(--ease), color .2s var(--ease);
+  }
+  .ferien-schalter:hover{ border-color:var(--ink); color:var(--ink); }
+  .ferien-schalter[aria-pressed="true"]{
+    border-color:var(--copper-dim); color:var(--copper-dim);
+  }
+
+  /* ---------- Angebote -------------------------------------------- */
+  .ferien-gruppe{
+    display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+    margin:clamp(32px,4vw,56px) 0 var(--s3);
+    font-size:clamp(1.15rem,2vw,1.45rem); letter-spacing:-.02em;
+  }
+  .ferien-gruppe:first-of-type{ margin-top:0; }
+  .ferien-anzahl{ font-size:.86rem; font-weight:400; color:var(--ink-soft); }
+
+  .ferien-angebot summary{
+    list-style:none; cursor:pointer;
+  }
+  .ferien-angebot summary::-webkit-details-marker{ display:none; }
+  .ferien-angebot summary::marker{ content:""; }
+  .ferien-angebot[open] summary .index-pfeil{ transform:rotate(90deg); }
+  .ferien-angebot[open] summary{ background:var(--paper-soft); }
+  /* Der Pfeil zeigt hier nach unten: er klappt auf, er fuehrt nicht
+     weiter. */
+  .ferien-pfeil{ transform:rotate(90deg); transition:transform .2s var(--ease); }
+  .ferien-angebot[open] summary .ferien-pfeil{ transform:rotate(-90deg); }
+  .ferien-einheit{ font-weight:400; color:var(--ink-soft); }
+  .ferien-liste{ margin-block-start:0; }
+  .ferien-angebot-text{
+    padding:0 clamp(10px,1.4vw,18px) clamp(20px,2.6vw,32px);
+    max-width:66ch;
+  }
+  .ferien-angebot-text > p{ margin:0 0 var(--s3); line-height:1.7; }
+  .ferien-leitung{ margin:0 0 var(--s3); font-size:.92rem; color:var(--ink-soft); }
+  .ferien-meta{ margin:0 0 var(--s3); }
+  .ferien-meta dd{
+    margin:0; padding:8px 0; border-top:1px solid var(--line-2);
+    font-size:.9rem; line-height:1.45; color:var(--ink-soft);
+  }
+  .ferien-angebot-knopf{ margin:var(--s3) 0 0; }
+
+  /* ---------- Was erwartet dein Kind ------------------------------
+     Drei Saetze, gross, ohne Aufzaehlungszeichen. Sie tragen den
+     Abschnitt allein; eine Liste haette aus drei Bildern drei
+     Stichpunkte gemacht.                                             */
+  .ferien-erwartung-raster{ display:grid; gap:var(--s5); align-items:start; }
+  .ferien-szenen{ margin:0; max-width:34ch; }
+  .ferien-szenen p{
+    margin:0 0 var(--s4);
+    font-size:clamp(1.15rem,1rem + .9vw,1.6rem); line-height:1.4;
+    letter-spacing:-.02em; color:rgba(245,245,244,.92);
+    text-wrap:pretty;
+  }
+  .ferien-szenen p:last-child{ margin-bottom:0; }
+  @media (min-width:820px){
+    .ferien-erwartung-raster{
+      grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:var(--s6);
+    }
+  }
+
+  /* ---------- Bilder ---------------------------------------------- */
+  .ferien-bild{ margin:0; }
+  .ferien-bild img{
+    display:block; width:100%; height:auto;
+    filter:saturate(.94) contrast(1.06);
+    transition:filter .3s var(--ease);
+  }
+  .ferien-bild:hover img{ filter:none; }
+  .ferien-bild figcaption{
+    margin-top:6px; font-size:.78rem; line-height:1.45; color:var(--ink-soft);
+  }
+  .auf-dunkel .ferien-bild figcaption{ color:rgba(245,245,244,.66); }
+
+  /* ---------- Anmeldung ------------------------------------------- */
+  .ferien-form{ margin-top:var(--s4); }
+  .ferien-form .field-group{ margin:0 0 var(--s3); }
+  .ferien-form .feldpaar .field-group{ margin:0; }
+  .ferien-bestaetigung{
+    margin:calc(-1 * var(--s2)) 0 var(--s3);
+    padding:10px 14px;
+    border-top:1px solid var(--copper-dim);
+    background:var(--paper-soft);
+    font-size:.9rem; color:var(--ink);
+  }
+  .ferien-bestaetigung[hidden]{ display:none; }
+  /* Die Kinderfelder blendet ferienprogramm.js ein und aus. Ohne
+     JavaScript bleiben sie sichtbar und freiwillig — dann fehlt nichts. */
+  #kind-felder[hidden]{ display:none; }
+
+  .ferien-neben h3{
+    margin:0 0 var(--s2);
+    font-size:1.08rem; letter-spacing:-.02em;
+  }
+  .ferien-neben h3 + p + h3{ margin-top:var(--s4); }
+  .ferien-neben p{ margin:0 0 var(--s3); line-height:1.7; }
+  .ferien-neben a{ text-decoration:underline; text-underline-offset:3px; }
+  .ferien-neben a:hover{ color:var(--copper-dim); }
+
+  /* ---------- Schmale Fenster ------------------------------------- */
+  @media (max-width:820px){
+    .ferien-stimme .split--5-7,
+    .ferien-anmeldung .split--7-5{ grid-template-columns:minmax(0,1fr); }
+    .ferien-stimme .ferien-bild{ order:-1; }
+  }
+  @media (max-width:600px){
+    .ferien-einstiege .btn{ flex:1 1 100%; justify-content:center; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ferien-bild img,
+    .ferien-schalter,
+    .ferien-angebot[open] summary .index-pfeil{ transition:none; }
+  }
+}

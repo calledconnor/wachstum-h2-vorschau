@@ -1,0 +1,12 @@
+{
+  "_hinweis": "Lange deutsche Woerter, die ohne Hilfe mitten im Wort umbrechen. Der Ersatz enthaelt weiche Trennstriche (&shy;) oder Umbruchstellen ohne Zeichen (<wbr>). Beides sieht man nur, wenn die Zeile wirklich zu eng wird. Die Liste stammt aus Masterprompt Runde 16, Abschnitt B2.",
+  "woerter": [
+    { "wort": "Fußbodenheizung", "ersatz": "Fuß&shy;boden&shy;heizung" },
+    { "wort": "Schleswig-Holstein", "ersatz": "Schleswig-<wbr>Holstein" },
+    { "wort": "Selbstbehauptung", "ersatz": "Selbst&shy;behauptung" },
+    { "wort": "Persönlichkeitsentwicklung", "ersatz": "Persön&shy;lich&shy;keits&shy;entwicklung" },
+    { "wort": "Eingliederungshilfe", "ersatz": "Ein&shy;glie&shy;derungs&shy;hilfe" },
+    { "wort": "Gewaltprävention", "ersatz": "Gewalt&shy;prävention" },
+    { "wort": "Vertiefungsmodul", "ersatz": "Vertiefungs&shy;modul" }
+  ]
+}
