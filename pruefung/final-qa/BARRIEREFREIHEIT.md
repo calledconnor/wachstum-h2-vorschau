@@ -43,6 +43,27 @@ Alles Weitere unten ist von Hand geprüft.
 führt eine andere Reihe B-1 bis B-9 (Entscheidungsfragen an Connor).
 Keine Überschneidung beabsichtigt.
 
+**Der Stand hat sich während der Prüfung bewegt.** Die Hauptsitzung hat
+parallel an `src/` gearbeitet und `dist/` neu gebaut (`komponenten.css`
+10:38:49, Neubau 10:39:30 UTC). Ich habe meine Befunde danach gegen den
+**neuen** Stand nachgeprüft:
+
+| Befund | gegen den neuen Stand |
+|---|---|
+| B-001 Untermenü mausgebunden | **behoben**, nachgemessen, Restbefund zum Tastaturtempo bleibt |
+| B-002 Video ohne Steuerung | besteht (`public/js/hrt.js:69` unverändert `film.play()`) |
+| B-005 Feldrand 1,77:1 | besteht (`komponenten.css:554` unverändert `rgba(20,20,20,.26)`) |
+| B-006 `.nach-oben` unsichtbar fokussierbar | besteht (`komponenten.css:1526` unverändert) |
+| B-007 `aria-describedby` | besteht (0 Vorkommen in `/kontakt/` und `/raeume/`) |
+| B-011 Statusmeldungen | besteht (0 × `role="status"` in `/ferienprogramm/` und `/raeume/`) |
+
+Die übrigen Befunde beruhen auf Messungen am Stand vor dem Neubau und
+sollten nach Abschluss der Fixrunde noch einmal durchlaufen werden.
+Die Messskripte liegen unter
+`/home/user/wachstum-h2-vorschau/pruefung/final-qa/messwerte/barrierefreiheit/`
+(Rohwerte) und die Fokusaufnahmen unter
+`/home/user/wachstum-h2-vorschau/pruefung/final-qa/screenshots/fokus/`.
+
 ---
 
 ## 1. WCAG 2.2 AA — Kriterium für Kriterium
@@ -73,13 +94,13 @@ Stufe A und AA vollständig. AAA nur dort, wo gemessen wurde.
 | 1.4.10 | Reflow | AA | BESTANDEN | 29 Routen bei 320 px in Chromium **und** WebKit: `scrollWidth == clientWidth == 320` auf jeder Seite, 0 abgeschnittene Textkästen. Zusätzlich 320 × 256 px (= 1280 × 1024 bei 400 %): ebenfalls kein waagerechter Überlauf |
 | 1.4.11 | Nicht-Text-Kontrast | AA | **FEHLGESCHLAGEN** | B-005 (Feldränder 1,77:1). Fokusringe dagegen bestanden, s. 2.4.7 |
 | 1.4.12 | Textabstand | AA | BESTANDEN | mit `line-height:1.5`, `letter-spacing:.12em`, `word-spacing:.16em`, `margin-bottom:2em` auf allen 29 Routen: weiterhin `scrollWidth == 320`, 0 abgeschnittene Kästen |
-| 1.4.13 | Inhalt bei Hover oder Fokus | AA | **FEHLGESCHLAGEN** | B-001: Untermenü „Leistungen" öffnet nur bei `:hover`, kein Fokus-Äquivalent, kein Escape |
+| 1.4.13 | Inhalt bei Hover oder Fokus | AA | BESTANDEN (nachgeprüft) | B-001 war fehlgeschlagen und wurde während meiner Prüfung behoben: Untermenü öffnet jetzt auch bei `:focus-within`, Escape schließt es und gibt den Fokus zurück. Restbefund zum Tastaturtempo s. B-001 |
 
 ### Bedienbar
 
 | Nr. | Kriterium | Stufe | Status | Beleg |
 |---|---|---|---|---|
-| 2.1.1 | Tastatur | A | **FEHLGESCHLAGEN** | B-001: 11 Links im Untermenü mit der Tastatur nicht erreichbar |
+| 2.1.1 | Tastatur | A | BESTANDEN (nachgeprüft) | B-001 war fehlgeschlagen (11 Links unerreichbar) und wurde während meiner Prüfung behoben. Nachgemessen: **11 von 11** Untermenülinks in 22 Tabs erreicht. Restbefund: bei 0 ms Tastenabstand wird das Untermenü übersprungen (B-001) |
 | 2.1.2 | Keine Tastaturfalle | A | BESTANDEN | 1604 Fokusstopps (1280 px) + 1378 (390 px) durchlaufen, keine Falle; die eine gewollte Falle im Mobilmenü ist sauber (B-010) |
 | 2.1.4 | Tastenkürzel aus Einzelzeichen | A | NICHT ANWENDBAR | kein `accesskey`, keine Einzeltastenbindung |
 | 2.2.1 | Zeiteinteilung anpassbar | A | NICHT ANWENDBAR | keine Zeitbegrenzung |
@@ -99,7 +120,7 @@ Stufe A und AA vollständig. AAA nur dort, wo gemessen wurde.
 | 2.5.2 | Zeigerabbruch | A | BESTANDEN | kein `mousedown`-, `pointerdown`- oder `touchstart`-Handler im ausgelieferten JavaScript |
 | 2.5.3 | Beschriftung im Namen | A | BESTANDEN | sichtbarer Text ist überall im zugänglichen Namen enthalten |
 | 2.5.4 | Bewegungsaktivierung | A | NICHT ANWENDBAR | keine Geräte-Bewegungssteuerung |
-| 2.5.7 | Ziehbewegungen | AA | BESTANDEN | keine ziehpflichtige Bedienung; Wischleisten sind mit Tab erreichbar und scrollen beim Fokussieren mit |
+| 2.5.7 | Ziehbewegungen | AA | BESTANDEN | keine ziehpflichtige Bedienung. Wischleiste `/hrt/` bei 320 px gemessen: der letzte von 6 Punkten liegt bei x = 617 außerhalb des 320 px breiten Bandes; nach `focus()` scrollt das Band auf `scrollLeft: 456`, der Punkt steht bei x = 161 **vollständig im Bild**. Bildlupe über Enter bedienbar (B-016) |
 | 2.5.8 | Zielgröße (Minimum) | AA | BESTANDEN | Projektwerkzeug: alle Klickflächen ≥ 44 × 44 px; axe `target-size` (wcag22aa) zusätzlich ohne Treffer. Bekannte Ausnahme Cookie-Tabelle 24 px (Runde 17, abgenommen) |
 
 ### Verständlich
@@ -112,7 +133,7 @@ Stufe A und AA vollständig. AAA nur dort, wo gemessen wurde.
 | 3.2.2 | Bei Eingabe | A | BESTANDEN | `change` am Ferien-Auswahlfeld blendet nur Zusatzfelder ein, kein Kontextwechsel |
 | 3.2.3 | Konsistente Navigation | AA | BESTANDEN | identische Kopf- und Fußnavigation auf allen 29 Routen, identische Tabfolge der ersten 11 Stopps |
 | 3.2.4 | Konsistente Erkennung | AA | BESTANDEN | gleiche Bauteile tragen gleiche Namen |
-| 3.2.6 | Konsistente Hilfe | A | BESTANDEN | Telefon und E-Mail stehen auf allen 29 Routen an derselben Stelle der Fußzeile, Kontaktlink an derselben Stelle der Kopfzeile |
+| 3.2.6 | Konsistente Hilfe | A | BESTANDEN | Reihenfolge der Hilfsangebote auf allen 29 Routen erhoben: 28 Seiten tragen exakt `Kopf:/kontakt/ > Kopf:/kontakt/?thema=probetraining > Fuss:/kontakt/ > Fuss:mailto > Fuss:tel`. `/hrt/` **ergänzt** eine Rufnummer in der Kopfzeile, ändert aber die relative Reihenfolge der wiederkehrenden Angebote nicht — das Kriterium bleibt erfüllt |
 | 3.3.1 | Fehlererkennung | A | BESTANDEN mit Vorbehalt | Browser-eigene Prüfung greift auf allen 4 Formularen (gemessen über `validity` und `validationMessage`). Vorbehalt: B-007, nach Wegklicken der Blase bleibt nur Farbe |
 | 3.3.2 | Beschriftungen oder Anweisungen | A | BESTANDEN mit Vorbehalt | alle 42 Felder mit `<label for>`. Vorbehalt: B-009 (Pflichtfelder optisch nicht gekennzeichnet) |
 | 3.3.3 | Fehlerempfehlung | AA | BESTANDEN | Browsertexte nennen die nötige Korrektur |
@@ -124,63 +145,88 @@ Stufe A und AA vollständig. AAA nur dort, wo gemessen wurde.
 
 | Nr. | Kriterium | Stufe | Status | Beleg |
 |---|---|---|---|---|
-| 4.1.2 | Name, Rolle, Wert | A | BESTANDEN | Barrierebaum aller 29 Routen: **kein** Knoten mit Rolle `link`, `button`, `checkbox`, `textbox`, `combobox`, `option` ohne zugänglichen Namen. Genau 29 × `banner`, 29 × `main`, 29 × `contentinfo` — keine doppelte Landmark |
+| 4.1.2 | Name, Rolle, Wert | A | BESTANDEN mit Vorbehalt | Barrierebaum aller 29 Routen: **kein** Knoten mit Rolle `link`, `button`, `checkbox`, `textbox`, `combobox`, `option` ohne zugänglichen Namen. Genau 29 × `banner`, 29 × `main`, 29 × `contentinfo` — keine doppelte Landmark. Klappelemente korrekt: 12 × `DisclosureTriangle` mit Namen und `expanded=false` auf `/hrt/`. Vorbehalt: B-016 (Lupendialog ohne Namen) |
 | 4.1.3 | Statusmeldungen | AA | **FEHLGESCHLAGEN** | B-011: `/ferienprogramm/` und `/raeume/` schreiben die Bestätigung in einen stillen `<p>` |
 
-**Bilanz Stufe A und AA:** 8 Kriterien fehlgeschlagen
-(1.1.1, 1.2.1/1.2.3/1.2.5, 1.4.1, 1.4.11, 1.4.13, 2.1.1, 2.2.2, 2.4.7, 4.1.3),
-davon 3 aus einer einzigen Ursache (das Video auf `/hrt/`).
+**Bilanz Stufe A und AA:** 7 Kriterien noch fehlgeschlagen —
+1.1.1, 1.2.1 / 1.2.3 / 1.2.5, 1.4.1, 1.4.11, 2.2.2, 2.4.7, 4.1.3.
+Drei davon (1.2.1, 1.2.3, 1.2.5) und zusätzlich 2.2.2 gehen auf **eine
+einzige Ursache** zurück: den Markenfilm auf `/hrt/`. Ein sichtbarer
+Abspiel- und Pausenknopf dort — wie ihn `/gewaltpraevention/` bereits
+hat — schließt vier der sieben auf einmal.
+
+2.1.1 und 1.4.13 standen zu Prüfungsbeginn ebenfalls auf
+fehlgeschlagen und sind während der Prüfung behoben und von mir
+nachgemessen worden.
 
 ---
 
 ## 2. Befunde
 
-### B-001 · Untermenü „Leistungen" öffnet nur mit der Maus — 11 Links sind mit der Tastatur nicht erreichbar
+### B-001 · Untermenü „Leistungen" war mausgebunden — während meiner Prüfung behoben, nachgeprüft, ein Rest bleibt
 
 | | |
 |---|---|
-| Priorität | P1 hoch |
+| Priorität | P1 hoch → **Rest P3** |
 | Seite | alle 29 Routen (Kopfzeile) |
-| Komponente | `src/styles/komponenten.css:91`, `src/layouts/Grundlayout.astro:100–126` |
+| Komponente | `src/styles/komponenten.css:98, 118–119` (vormals `:91`), `src/layouts/Grundlayout.astro:100–126` |
 | Browser | Chromium, Firefox, WebKit |
 | Bildschirm | ≥ 1000 px (Schreibtischnavigation) |
 | Kriterien | 2.1.1 Tastatur (A), 1.4.13 Inhalt bei Hover oder Fokus (AA) |
-| Status | FEHLGESCHLAGEN |
+| Status | **BEHOBEN UND ERNEUT GETESTET**, mit Restbefund |
 
-**Schritte zum Nachstellen**
-1. `/` bei 1280 px öffnen.
-2. Vom Seitenanfang Tab drücken, bis der Fokus auf „Leistungen" steht (6. Stopp).
-3. Weiter Tab drücken.
+> **Zum Ablauf, der Ehrlichkeit halber.** Ich habe diesen Befund an
+> einem Stand gemessen, an dem er bestand. Während meiner Prüfung hat
+> die Hauptsitzung `src/` geändert und `dist/` neu gebaut
+> (`komponenten.css` 10:38:49, Neubau 10:39:30). Ich habe danach
+> nachgeprüft. Was unten als Befund steht, ist nach dem Neubau erneut
+> gemessen.
 
-**Erwartet** Der Fokus geht in das Untermenü und erreicht die elf
-Angebotsseiten; oder das Untermenü öffnet sich beim Fokussieren von
-„Leistungen".
+**Ursprünglicher Befund (jetzt behoben)**
+`.site-nav .has-sub:hover .sub-menu{…}` war die einzige Öffnungsregel.
+Tabkette von `/` bei 1280 px, Stopps 0–10: Sprunglink, Logo, Home,
+Über uns, Räume mieten, Leistungen, Shop, Aktuelle Seminare, Kontakt,
+Warenkorb, Probetraining — **kein** Untermenülink darin, in Chromium
+wie in Firefox. 11 Links waren mit der Tastatur nicht erreichbar.
 
-**Tatsächlich** Das Untermenü bleibt zu. Der nächste Tabstopp ist
-„Shop". Die elf Links sind aus der Kopfzeile heraus mit der Tastatur
-nicht erreichbar.
+**Nachprüfung am neuen Stand — bestanden**
 
-**Gemessen**
-- Fokus liegt auf `.has-sub > a`; `getComputedStyle('.sub-menu')`
-  liefert dabei `visibility: hidden`, `opacity: 0`,
-  `pointer-events: none`. Höhe des Kastens 406 px, 11 Links darin.
-- Vollständige Tabkette von `/` bei 1280 px, Stopps 0–10:
-  Sprunglink, Logo, Home, Über uns, Räume mieten, Leistungen, Shop,
-  Aktuelle Seminare, Kontakt, Warenkorb, Probetraining. **Kein**
-  Untermenülink darin. Gleiches Ergebnis in Firefox.
-- Der Knopf trägt weder `aria-expanded` noch `aria-haspopup` noch
-  `aria-controls` (gemessen: alle drei `null`).
+| Punkt | Messung |
+|---|---|
+| Öffnungsregel | `komponenten.css:118–119` öffnet jetzt bei `:hover` **und** `:focus-within` |
+| Untermenü bei Fokus auf „Leistungen" | nach 600 ms `visibility: visible`, `opacity: 1` |
+| Nächster Tabstopp | „Wh2-next Level Fortbildung" — **im Untermenü** |
+| Alle Links erreichbar | **11 von 11** in 22 Tabs |
+| Escape (1.4.13 Abweisbarkeit) | schließt das Untermenü (`data-untermenue-zu` wird gesetzt, `visibility: hidden`) und gibt den Fokus an „Leistungen" zurück |
 
-**Vermutete Ursache** `src/styles/komponenten.css:91`:
-`.site-nav .has-sub:hover .sub-menu{ opacity:1; visibility:visible; pointer-events:auto; … }`
-— es gibt nur die `:hover`-Regel, kein `:focus-within`, kein `:focus`.
+2.1.1 und 1.4.13 sind damit erfüllt.
 
-**Abmilderung, die den Befund nicht aufhebt** Der Elternlink führt auf
-`/#leistungen`, wo dieselben elf Seiten als Liste stehen; die Fußzeile
-führt sie ebenfalls vollständig. Der Besucher kommt also ans Ziel —
-das Bedienelement selbst bleibt trotzdem mausgebunden, und 2.1.1
-verlangt die Bedienbarkeit der Funktion, nicht nur einen Umweg.
-Zusätzlich fehlt 1.4.13 die Abweisbarkeit per Escape.
+**Restbefund (P3): bei sehr schnellem Tabben wird das Untermenü übersprungen**
+
+`.sub-menu` trägt `transition: opacity .2s, transform .2s,
+**visibility 0s linear 0.2s**`. Die Sichtbarkeit springt also erst
+**200 ms nach** dem Fokussieren um. Solange sie `hidden` ist, sind die
+Links nicht fokussierbar, und der nächste Tabdruck geht daran vorbei.
+
+Gemessen, Pause zwischen den beiden Tastendrücken:
+
+| Pause | nächster Stopp nach „Leistungen" |
+|---|---|
+| **0 ms** | „Shop" — **Untermenü übersprungen** |
+| 50 ms | „Wh2-next Level Fortbildung" ✓ |
+| 100 / 150 / 200 / 300 / 500 ms | „Wh2-next Level Fortbildung" ✓ |
+
+**Einordnung** Einzelne, bewusste Tastendrücke liegen über 100 ms
+auseinander — da greift es. Kritisch ist die **gedrückt gehaltene
+Tabtaste**: die Tastenwiederholung vieler Systeme liegt bei etwa
+30 ms und damit unter der Schwelle. Wer sich so durch die Seite
+bewegt, läuft am Untermenü vorbei.
+
+**Vorschlag** `visibility` aus der Verzögerung herausnehmen, also
+`transition: opacity .2s, transform .2s;` und `visibility` entweder
+ohne Verzögerung schalten oder ganz weglassen und das Schließen über
+`opacity` plus `pointer-events` lösen. Die Einblendung sieht
+unverändert aus, die Fokussierbarkeit ist aber sofort da.
 
 ---
 
@@ -782,6 +828,45 @@ den Layout-Viewport nicht (`scrollWidth` blieb 1280). Gültig ist allein
 die Messung über die Fenstergröße 320 × 256.
 
 ---
+### B-016 · Die Bildlupe ist sauber gebaut, trägt aber keinen Namen
+
+| | |
+|---|---|
+| Priorität | P3 klein |
+| Seite | `/hrt/` (3 ×), `/aktuelle-kurse/` (4 ×) |
+| Komponente | `dist/js/interaktiv.js` (`.zoombar`, `dialog.lupe`) |
+| Browser | Chromium |
+| Bildschirm | 1280 × 900 |
+| Kriterien | 4.1.2 Name, Rolle, Wert (A) |
+| Status | im Kern BESTANDEN, ein Punkt offen |
+
+Das ist der zweite Dialog der Seite neben dem Mobilmenü. Jeder Punkt
+einzeln gemessen:
+
+| Punkt | Messung | Urteil |
+|---|---|---|
+| Auslöser mit Tastatur erreichbar | `<img>` mit `tabindex="0"`, von `interaktiv.js` zur Laufzeit mit `role="button"` versehen — im Barrierebaum **`role=button`, `focusable=true`** | BESTANDEN |
+| Name des Auslösers | „Bild vergrößern: Schulungsraum mit Stuhlreihen und Leinwand" — nennt das Bild, nicht nur die Funktion | BESTANDEN |
+| Öffnen mit Enter | ja | BESTANDEN |
+| Modal | `dialog.open = true`, `:modal` trifft zu → `showModal()`, also Fokusfalle und Escape vom Browser | BESTANDEN |
+| Fokus geht hinein | `button.lupe-zu` „Schließen" | BESTANDEN |
+| Fokusfalle | 8 × Tab: wechselt zwischen `button.lupe-zu` und dem Umlauf über `body`, verlässt den Dialog nie | BESTANDEN |
+| Escape schließt | ja | BESTANDEN |
+| Fokus kommt zurück | auf `img.zoombar`, also den auslösenden Knopf | BESTANDEN |
+| Bild im Dialog | behält seinen `alt` | BESTANDEN |
+| **Name des Dialogs** | `aria-label` **leer**, `aria-labelledby` **leer** | **fehlt** |
+
+**Der eine offene Punkt** Ein modaler Dialog ohne Namen sagt nicht,
+worin man gelandet ist. `aria-label` mit demselben Text wie der
+Auslöser würde reichen.
+
+**Nebenbei** Auslöser und Dialog entstehen erst durch JavaScript; im
+ausgelieferten HTML kommt weder `zoombar` noch `<dialog>` vor. Ohne
+JavaScript fehlt die Vergrößerung, das Bild selbst bleibt sichtbar —
+saubere schrittweise Verbesserung, kein Mangel.
+
+---
+
 
 ## 3. Was gemessen wurde — Umfang
 
@@ -794,6 +879,10 @@ die Messung über die Fenstergröße 320 × 256.
 | Überschriften, Landmarks, Bilder, SVG, Tabellen | 29 Routen × 2 Breiten | DOM-Erhebung |
 | Formulare | 4 Formulare, 42 Felder, Validierung ausgelöst | `page.route()`-Sperre, nichts versandt |
 | Mobilmenü | 10 Einzelpunkte | je Punkt eigene Messung |
+| Bildlupe (`dialog.lupe`) | 10 Einzelpunkte | je Punkt eigene Messung |
+| Klappelemente | 14 `<details>` auf `/hrt/` | DOM + Barrierebaum |
+| Wischleiste mit der Tastatur | `/hrt/` bei 320 px | Scrollposition vor und nach `focus()` |
+| Konsistente Hilfe (3.2.6) | 29 Routen | Reihenfolge der Hilfsangebote je Seite verglichen |
 | Reflow 320 px | 29 Routen × Chromium, WebKit | `scrollWidth`, abgeschnittene Kästen |
 | Reflow 320 × 256 px | 29 Routen | wie oben |
 | Textabstand 1.4.12 | 29 Routen | CSS eingespritzt, dann gemessen |
@@ -818,4 +907,4 @@ die Messung über die Fenstergröße 320 × 256.
 
 ---
 
-Zusammenfassung: 15 Befunde (P0: 0, P1: 2, P2: 6, P3: 7). Geprüft: Tastaturnavigation und Fokusreihenfolge auf 29 Routen in drei Engines, Fokussichtbarkeit an Bildpunkten, Fokusverdeckung an 4086 Stopps, Barrierebaum aller 29 Routen, die gestapelte HRT-Tabelle, 4 Formulare mit ausgelöster Validierung, das Mobilmenü in 10 Einzelpunkten, Reflow bei 320 und 320 × 256 px, Textabstand nach 1.4.12, reduzierte Bewegung, 482 Nicht-Text-Kontraste, 104 Textstellen auf Fotos. Nicht geprüft: das Verhalten echter Vorleseprogramme und der Barrierebaum von Firefox und WebKit, weil beides in dieser Umgebung nicht läuft — davon hängt das offene Restrisiko von B-004 ab.
+Zusammenfassung: 16 Befunde (P0: 0, P1: 1, P2: 6, P3: 9 — B-001 war P1 und ist während der Prüfung behoben worden, geblieben ist davon ein P3-Rest). Geprüft: Tastaturnavigation und Fokusreihenfolge auf 29 Routen in drei Engines, Fokussichtbarkeit an Bildpunkten, Fokusverdeckung an 4086 Stopps, Barrierebaum aller 29 Routen, die gestapelte HRT-Tabelle, 4 Formulare mit ausgelöster Validierung, Mobilmenü und Bildlupe in je 10 Einzelpunkten, Klappelemente, Wischleiste mit der Tastatur, Reflow bei 320 und 320 × 256 px, Textabstand nach 1.4.12, reduzierte Bewegung, 482 Nicht-Text-Kontraste, 104 Textstellen auf Fotos, konsistente Hilfe über alle 29 Routen. Nicht geprüft: das Verhalten echter Vorleseprogramme und der Barrierebaum von Firefox und WebKit, weil beides in dieser Umgebung nicht läuft — davon hängt das offene Restrisiko von B-004 ab.

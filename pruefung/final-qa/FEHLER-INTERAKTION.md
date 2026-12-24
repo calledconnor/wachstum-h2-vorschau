@@ -100,7 +100,7 @@ auf das Nachprüfbare beschränken: „Wir haben eine Mail für dich vorbereitet
 | Priorität | P2 mittel |
 | Seite | `/kontakt/`, `/raeume/`, `/ferienprogramm/` |
 | Komponente | `public/js/formular.js:88–139` |
-| Browser | Chromium (in Firefox/WebKit nicht messbar, siehe unten) |
+| Browser | Chromium und WebKit bestätigt, Firefox nicht messbar |
 | Bildschirm | 390 × 844 und 1440 × 900 |
 | Status | FEHLGESCHLAGEN |
 
@@ -112,13 +112,24 @@ auf das Nachprüfbare beschränken: „Wir haben eine Mail für dich vorbereitet
 Betätigungen laufen ins Leere.
 **Tatsächlich** Jeder Klick baut eine neue `mailto:`-Nachricht und ruft sie auf.
 Der Knopf bleibt `disabled: false` und behält seine Beschriftung.
-**Gemessen** `/raeume/` 5 Auslösungen bei 5 Klicks, `/ferienprogramm/` 5 bei 5
-(Chromium, beide Breiten). Auf `/kontakt/` fällt es nicht auf, weil dort das
-Formular nach der ersten Absendung ausgeblendet wird (siehe I-002) — der Knopf ist
-danach nicht mehr erreichbar.
-**Messgrenze** Firefox und WebKit melden `mailto:`-Navigationen nicht als
-`request`-Ereignis an Playwright. Dort ist die Zahl der Auslösungen nicht zählbar;
-der Code ist aber derselbe und engine-unabhängig.
+**Gemessen** Gezählt wurde nicht die `mailto:`-Navigation, sondern das eigene
+Ereignis `formular:gesendet`, das `public/js/formular.js:138` am Ende jeder
+Absendung auslöst — das ist engine-unabhängig messbar.
+
+| Formular | Chromium | WebKit | Firefox |
+|---|---|---|---|
+| `/kontakt/` | 1 von 5 | 1 von 5 | 1 von 5 |
+| `/raeume/` | **5 von 5** | **5 von 5** | 0 (nichts ausgelöst) |
+| `/ferienprogramm/` | **5 von 5** | **5 von 5** | 0 (nichts ausgelöst) |
+
+Der Knopf bleibt in allen Fällen `disabled: false` und behält seine Beschriftung.
+Auf `/kontakt/` fällt es nur deshalb nicht auf, weil dort das Formular nach der
+ersten Absendung ausgeblendet wird (siehe I-002) — der Knopf ist danach nicht mehr
+erreichbar. Das ist kein Schutz, sondern eine Nebenwirkung.
+**Messgrenze** In Firefox löste in meinem Aufbau überhaupt keine Absendung aus
+(0 von 5), obwohl `form.checkValidity()` vorher `true` meldete. Der Lauf ist dort
+also unentschieden, nicht bestanden. Zwei von drei Engines zeigen den Fehler
+übereinstimmend; der Code ist derselbe.
 **Vermutete Ursache** `public/js/formular.js` sperrt den Absendeknopf nach dem
 Absenden nicht.
 
@@ -215,6 +226,13 @@ Dasselbe Muster bei `/widerruf/` (verlinkt, 20 104 Zeichen) und
 **Hinweis** Der fehlende Handler des Widerrufsformulars selbst ist als
 `NACHPRUEFUNG.md` B-001 bekannt und wird hier nicht wiederholt. Neu ist, dass die
 Seite zusätzlich unerreichbar ist.
+**Nachgemessen (zur Vervollständigung, kein neuer Befund)** Das Formular trägt
+`method="post"` und **kein** `action`; es postet also auf die eigene statische
+Adresse. Mein Testaufbau fing den POST ab, der Rumpf lautete
+`withdrawal-form-order-ident=…&withdrawal-form-email=…&…`. Drei verborgene Felder
+stammen aus der alten WordPress-Installation: `withdrawal-form-time`
+(fester Wert `1796046615`), `german-market-withdrawal-form`, `_wp_http_referer`.
+Geprüft in allen drei Engines, beide Breiten.
 
 ---
 
@@ -326,6 +344,138 @@ diese Meldung herausgefiltert.
 
 ---
 
+### I-010 — „Nach oben" in der Fußzeile führt nicht nach oben, sondern weiter nach unten
+
+| | |
+|---|---|
+| Priorität | **P1 hoch** |
+| Seite | alle 30 Seiten (`href="#oben"` steht 30-mal im Build, einmal je Seite) |
+| Komponente | `src/layouts/Grundlayout.astro:248` → `src/layouts/Grundlayout.astro:93` |
+| Browser | Chromium, Firefox, WebKit — alle drei |
+| Bildschirm | jede Breite unter 1120 px (390 und 768 gemessen) |
+| Status | offen |
+
+**Schritte zum Nachstellen**
+1. `/` am Handy (390 × 844) öffnen.
+2. Bis zur Fußzeile scrollen, etwa auf `scrollY = 6000`.
+3. In der Fußzeile auf „Nach oben" tippen.
+
+**Erwartet** Die Seite springt an den Anfang, `scrollY` wird 0.
+
+**Tatsächlich** Die Seite springt **weiter nach unten**. Die Adresszeile zeigt
+danach `#oben`, aber der Anfang der Seite wird nie erreicht.
+
+**Gemessen** (je `scrollY` vorher → nachher, 390 px, Startseite)
+
+| Engine | Tippen auf „Nach oben" | `location.hash = '#oben'` | `scrollIntoView()` |
+|---|---|---|---|
+| Chromium | 6000 → **6916** | 6000 → **6000** | 6000 → 5904 |
+| Firefox | 6000 → **7109** | 6000 → **6000** | 6000 → **6000** |
+| WebKit | 6000 → **6915** | 6000 → **6000** | 6000 → 5904 |
+
+Der Zustand der Kopfzeile dabei, in allen drei Engines gleich:
+`position: sticky`, `top: 0px`, `getBoundingClientRect().top = 0`,
+`offsetTop = 5904` (also gleich der momentanen Scrollhöhe),
+`scroll-padding-top: 96px`.
+
+**Vermutete Ursache — bestätigt** Das Sprungziel ist die Kopfzeile selbst:
+`<header class="site-header" id="oben">` steht auf `position: sticky; top: 0`
+(`src/styles/komponenten.css:63-64`). Ein klebendes Element ist aus Sicht des
+Browsers **immer schon ganz oben im Bild**. Darum hat der Sprung nichts zu tun:
+`location.hash` bewegt gar nichts, und `scrollIntoView` zielt auf die aktuelle
+Klebeposition, also auf die Stelle, an der man ohnehin steht — bei einem Tippen
+auf den Link sogar auf eine Stelle weiter unten, weil der Link vorher in die
+Bildmitte gerollt wurde.
+
+**Warum das wiegt** Unter 1120 px ist dieser Link die **einzige** Rückkehr an den
+Seitenanfang. Der schwebende Knopf `.nach-oben` steht erst ab 1120 px auf
+`display: grid` (`src/styles/komponenten.css:1539`), die Fußzeilenfassung
+`.foot-oben` verschwindet ab 1120 px (`:519`). Auf Handy und Tablet, also dort, wo
+die Seiten 6000 bis 9000 px lang sind, gibt es damit keinen funktionierenden Weg
+zurück nach oben. Auf dem Schreibtisch arbeitet der schwebende Knopf einwandfrei
+(44 × 44 px, `scrollY` 0 nach Klick und nach Enter, verdeckt keinen
+Fußzeilenlink — in allen drei Engines geprüft).
+
+**Betrifft außerdem** Denselben Grund hatte der Fehlschlag „Ankersprung `#oben`"
+aus dem Desktop-Navigationslauf, den ich zuerst für einen Messartefakt gehalten
+hatte. Er war keiner.
+
+---
+
+### I-011 — `.nach-oben` trägt die Klasse `sichtbar`, obwohl der Knopf nicht dargestellt wird
+
+| | |
+|---|---|
+| Priorität | **P3 klein** |
+| Seite | alle |
+| Komponente | `public/js/interaktiv.js` (Nach-oben-Knopf) |
+| Browser | Chromium, Firefox, WebKit |
+| Bildschirm | jede Breite unter 1120 px |
+| Status | offen |
+
+**Schritte zum Nachstellen** Bei 390 px zwei Bildschirmhöhen weit scrollen, dann
+`document.querySelector('.nach-oben').className` lesen.
+
+**Erwartet** Entweder der Knopf wird dargestellt, oder er bekommt die Klasse
+nicht.
+
+**Tatsächlich** Er bekommt `sichtbar` gesetzt, während das Stilblatt ihn bei
+dieser Breite auf `display: none` hält.
+
+**Gemessen** 390 px: `classList.contains('sichtbar') = true`, zugleich
+`display: none`, `getBoundingClientRect() = 0 × 0`, nicht antippbar, nicht
+fokussierbar. 1440 px: `display: grid`, 44 × 44, alles in Ordnung.
+
+**Auswirkung** Für den Benutzer keine: ein Element mit `display: none` wird weder
+dargestellt noch vorgelesen noch angesprungen. Es bleibt aber eine Mechanik, die
+Zustand für ein Element führt, das es bei dieser Breite nicht gibt — und es hat
+mich beim Messen zweimal auf eine falsche Fährte geführt. Sauberer wäre, die
+Sichtbarkeitslogik an dieselbe Breitenschwelle zu binden wie das Stilblatt.
+
+---
+
+### I-012 — Cookie-Tabelle: englische Beschriftungen und Namen der alten WordPress-Installation
+
+| | |
+|---|---|
+| Priorität | **P3 klein** |
+| Seite | `/cookie-richtlinie-eu/` |
+| Komponente | Cookie-Tabelle, die sechs Haken in den `<summary>`-Zeilen |
+| Browser | Chromium, Firefox, WebKit (Markup, also überall gleich) |
+| Bildschirm | 390 und 1440 |
+| Status | offen |
+
+**Schritte zum Nachstellen** `/cookie-richtlinie-eu/` öffnen und die Beschriftung
+der Haken lesen.
+
+**Erwartet** Deutsche Beschriftungen auf einer deutschen Rechtsseite.
+
+**Tatsächlich** Alle sechs heißen `Consent to service …`, und die genannten
+Dienste sind die der alten Installation: `wordpress`, `woocommerce`,
+`automattic`, `elementor`, `sourcebuster`, `sonstiges`.
+
+**Gemessen** Sechs `input[type=checkbox]`, alle mit `disabled: true`,
+`checked: false`, ohne `name`, je innerhalb eines `<summary>`. Beschriftungen
+wörtlich: „Consent to service wordpress", „Consent to service woocommerce",
+„Consent to service automattic", „Consent to service elementor", „Consent to
+service sourcebuster", „Consent to service sonstiges".
+
+**Nicht** der Befund: dass die Haken nicht schalten. Sie sind `disabled`, also
+bewusst gesperrt und reine Anzeige — das ist in Ordnung und erklärt die 18
+Fehlschläge „Auswahlfeld schaltet um" aus dem Elementlauf (6 Haken × 3 Engines).
+Die bewusst kleinere Trefferfläche der Tabelle ist eine geschützte Entscheidung
+und wird hier nicht angefasst.
+
+**Vermutete Ursache** Die Tabelle stammt unverändert aus dem Export der alten
+WordPress-Seite. Dass `elementor` und `wordpress` auf der neuen, mit Astro
+gebauten Seite als „Dienst" geführt werden, stimmt sachlich nicht mehr.
+
+**Hinweis zur Zuständigkeit** Inhalt und Rechtstext gehören nicht in meinen
+Prüfumfang; ich melde es, weil es Beschriftungen von Bedienelementen sind und
+weil es in `OFFEN.md` und `pruefung/r19/RESTPUNKTE.md` nicht steht.
+
+---
+
 ## Noch offen in dieser Prüfung
 
 Diese Punkte sind angefangen, aber zum Zeitpunkt dieses Zwischenstands noch nicht
@@ -333,8 +483,15 @@ belastbar belegt. Sie stehen hier als Merkposten, **nicht** als Befund:
 
 - Trefferflächen aller 2 400 antippbaren Elemente mit Berücksichtigung der
   unsichtbaren Vergrößerung durch `::before`/`::after` — Messung läuft.
-- Fokusrahmen der Datums- und Uhrzeitfelder auf `/raeume/` (`outline-style: none`
-  gemessen, Gegenprüfung auf Ersatzdarstellung steht aus).
+- ~~Fokusrahmen der Datums- und Uhrzeitfelder auf `/raeume/`~~ — **geklärt, kein
+  Befund.** Beim Fokussieren wechselt `outline` auf `solid 2px rgb(168, 68, 19)`;
+  geprüft für `#raum-termin`, `#raum-zeit`, `#raum-bis`, `#raum-gruppe`,
+  `#raum-name` in allen drei Engines, beide Breiten. Der frühere Fehlschlag war
+  ein Messfehler meinerseits (Stil vor dem Fokussieren gelesen).
+- ~~Einwilligungshaken auf `/raeume/` und `/ferienprogramm/`~~ — **geklärt, kein
+  Befund.** Setzen per Maus/Touch und per Leertaste funktioniert in allen drei
+  Engines; der Haken misst zwar nur 20 × 20 px, das zugehörige `<label>` ist aber
+  44 px hoch am Schreibtisch und 65 px am Handy und schaltet mit.
 - SVG ohne Textalternative auf `/ferienprogramm/` (`ferienprogramm-124`).
 - Vollständiger Element-für-Element-Durchlauf aller 29 Seiten in allen drei
   Engines bei 390 px und 1440 px.

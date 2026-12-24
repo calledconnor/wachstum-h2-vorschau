@@ -46,6 +46,18 @@ const HOEHE = 9;      // Dicke einer Platte
    dieser Versatz groesser ist als die Grundflaeche breit ist, gibt
    die obere Platte die Raeume darunter ganz frei. */
 const SPREIZUNG = 95;
+/* Wie weit die Etagen schon im Ruhezustand auseinanderstehen.
+   Abschlusspruefung, W-001: Vorher war der Ruhezustand ganz geschlossen.
+   Die Etagen lagen dann HOEHE + 2 = 11 Einheiten auseinander, die Raeume
+   sind HOEHE = 9 hoch - sie verschwanden also fast vollstaendig zwischen
+   den Platten. Sichtbar war ein Stapel aus drei grauen Platten und genau
+   ein Raum, Fuellgrad der Buehne 13,5 Prozent. Gleichzeitig wurde die
+   isometrische Zeichnung ausgeblendet, die alle drei Etagen aufgefahren
+   und beschriftet zeigt. Die Szene zeigte damit im ersten Bild weniger
+   als die Grafik, die sie ersetzt. Jetzt beginnt sie teilweise
+   aufgefahren: die Raeume sind vom ersten Bild an zu sehen, und das
+   Scrollen faehrt sie vollends auseinander. */
+const GRUNDSPREIZUNG = 0.35;
 
 export async function starteHaus(wurzel: HTMLElement, raeume: RaumDaten[]) {
   const THREE = (await import('three')) as typeof THREE_NS;
@@ -124,6 +136,37 @@ export async function starteHaus(wurzel: HTMLElement, raeume: RaumDaten[]) {
     gruppe.add(platte);
     gruppe.add(new THREE.LineSegments(new THREE.EdgesGeometry(platte.geometry), kantenStoff)
       .translateY(-HOEHE / 2 - 1.5));
+
+    /* Etagenschild.
+       Abschlusspruefung, W-002: Die isometrische Zeichnung beschriftet
+       ihre drei Etagen mit EG, OG und DG; die Szene, die sie verdeckt,
+       tat es nicht. Wer drei graue Platten sieht, weiss sonst nicht,
+       welche das Erdgeschoss ist - besonders am Handy, wo das Haus
+       von Anfang an offen steht. Ein Schild je Etage ist ein Sprite
+       mit einer kleinen selbst gezeichneten Textur: keine Schriftdatei,
+       kein weiteres Paket, drei zusaetzliche Draw Calls. Die
+       Beschriftung steht auch im Text neben der Grafik, das Schild
+       ist also kein Traeger von Information, die sonst fehlt. */
+    const schild = document.createElement('canvas');
+    schild.width = 128;
+    schild.height = 64;
+    const stift = schild.getContext('2d');
+    if (stift) {
+      stift.fillStyle = '#141414';
+      stift.font = '600 44px Archivo, system-ui, sans-serif';
+      stift.textAlign = 'center';
+      stift.textBaseline = 'middle';
+      stift.fillText(kuerzel, 64, 34);
+      const textur = new THREE.CanvasTexture(schild);
+      textur.anisotropy = 2;
+      const marke = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: textur, transparent: true, depthTest: false }),
+      );
+      marke.scale.set(26, 13, 1);
+      marke.position.set(-74, -HOEHE / 2, 54);
+      marke.renderOrder = 2;
+      gruppe.add(marke);
+    }
 
     for (const r of raeume) {
       if (r.etage !== kuerzel || !r.lage) continue;
@@ -209,7 +252,8 @@ export async function starteHaus(wurzel: HTMLElement, raeume: RaumDaten[]) {
 
   function anwenden() {
     welt.rotation.y = THREE.MathUtils.degToRad(-18 + zustand.drehung);
-    const stufe = HOEHE + 2 + SPREIZUNG * zustand.spreizung;
+    const offen = GRUNDSPREIZUNG + (1 - GRUNDSPREIZUNG) * zustand.spreizung;
+    const stufe = HOEHE + 2 + SPREIZUNG * offen;
     stockwerke.forEach((s) => {
       s.gruppe.position.y = s.index * stufe;
     });
@@ -289,6 +333,18 @@ export async function starteHaus(wurzel: HTMLElement, raeume: RaumDaten[]) {
             duration: 0.4, ease: 'power2.out', onUpdate: zeichnen,
           });
         });
+        /* Abschlusspruefung, W-003: Die Etagen fuhren auseinander, der
+           Schwerpunkt blieb aber auf dem Wert des geschlossenen Hauses
+           stehen. Das Modell wuchs dadurch nur nach oben und wurde am
+           oberen Buehnenrand abgeschnitten, waehrend unten die halbe
+           Flaeche leer blieb - gemessen 633 Modellbildpunkte in den
+           obersten drei Zeilen, vorher 0. anwenden() haelt das Haus mit
+           genau dieser Rechnung in der Mitte; zeigen() hat sie nur nicht
+           mitgezogen. Dieselbe Stufe wie dort bei voller Spreizung. */
+        gsap.to(welt.position, {
+          y: -((ETAGEN.length - 1) * (HOEHE + 2 + SPREIZUNG)) / 2,
+          duration: 0.4, ease: 'power2.out', onUpdate: zeichnen,
+        });
       }
       hervorheben(id);
     };
@@ -350,10 +406,59 @@ export async function starteHaus(wurzel: HTMLElement, raeume: RaumDaten[]) {
   });
 
   let messTimer = 0;
-  window.addEventListener('resize', () => {
+  /* Benannt, damit aufraeumen() den Zuhoerer wieder loesen kann. */
+  const nachmessen = () => {
     window.clearTimeout(messTimer);
     messTimer = window.setTimeout(messen, 150);
+  };
+  window.addEventListener('resize', nachmessen);
+
+  /* --- Kontextverlust ------------------------------------------------
+     Abschlusspruefung, W-005: Zieht der Browser die Grafikressourcen ein
+     - auf Mobilgeraeten keine Seltenheit, etwa bei Speicherdruck oder
+     nach laengerer Zeit im Hintergrund -, blieb an der Stelle des Hauses
+     ein leerer Kasten von 420 x 525 px stehen. Grund war nicht der
+     Verlust selbst, sondern dass niemand ihn bemerkte: data-haus-bereit
+     blieb auf "ja", und die isometrische Zeichnung darunter blieb
+     deshalb auf visibility:hidden. Gemessen liefen danach noch 13
+     render()-Aufrufe ins Leere, ohne einen einzigen Konsolenfehler.
+     Jetzt nimmt der Verlust das Attribut weg: die Zeichnung kommt
+     zurueck, und sie zeigt ohnehin mehr als die Szene (W-001, W-002).
+     Kommt der Kontext zurueck, uebernimmt wieder die Szene. */
+  leinwand.addEventListener('webglcontextlost', (ev) => {
+    ev.preventDefault();          /* ohne dies gibt es kein restored */
+    imBild = false;               /* haelt zeichnen() an */
+    wurzel.removeAttribute('data-haus-bereit');
   });
+  leinwand.addEventListener('webglcontextrestored', () => {
+    imBild = true;
+    messen();
+    anwenden();
+    wurzel.setAttribute('data-haus-bereit', 'ja');
+  });
+
+  /* --- Aufraeumen -----------------------------------------------------
+     Abschlusspruefung, W-015: Beim Seitenwechsel blieben Geometrien,
+     Materialien, der WebGL-Kontext, drei Zuhoerer und der
+     IntersectionObserver stehen. Bei aktivierten View Transitions wird
+     dieselbe Seite nicht neu geladen, also raeumt niemand hinterher.    */
+  const aufraeumen = () => {
+    waechter.disconnect();
+    window.removeEventListener('resize', nachmessen);
+    window.clearTimeout(messTimer);
+    zeitleiste?.scrollTrigger?.kill();
+    zeitleiste?.kill();
+    szene.traverse((o: THREE_NS.Object3D) => {
+      const m = o as THREE_NS.Mesh;
+      m.geometry?.dispose?.();
+      const stoff = m.material as THREE_NS.Material | THREE_NS.Material[] | undefined;
+      if (Array.isArray(stoff)) stoff.forEach((x) => x.dispose());
+      else stoff?.dispose?.();
+    });
+    renderer.dispose();
+  };
+  window.addEventListener('pagehide', aufraeumen, { once: true });
+  document.addEventListener('astro:before-swap', aufraeumen, { once: true });
 
   messen();
   anwenden();

@@ -19,8 +19,16 @@
   .shop-sprung a{ font-weight:600; color:var(--copper-dim); text-decoration:underline; text-underline-offset:3px; }
   .shop-sprung a:hover{ color:var(--ink); }
 
-  /* Bereichsleiste. Haarlinien statt Pillen, klebt am oberen Rand. */
-  .shop-catnav{ position:sticky; top:0; z-index:20; margin:0 0 var(--s5);
+  /* Bereichsleiste. Haarlinien statt Pillen, klebt unter der Kopfzeile.
+
+     Abschlusspruefung, D-001: Sie klebte mit top:0 und z-index:20 gegen
+     eine deckende Kopfzeile mit z-index:50 - also exakt dahinter. 77 von
+     78 Bildpunkten waren verdeckt, ein Klick auf einen Kategorielink traf
+     das Logo. Die Abschnittsleiste auf den Kursseiten macht es seit Runde
+     17 richtig vor: top:var(--kopfhoehe), z-index unter 50. Der Shop hat
+     16 Produkte in 5 Kategorien; diese Leiste ist der einzige schnelle Weg
+     zwischen ihnen. */
+  .shop-catnav{ position:sticky; top:var(--kopfhoehe); z-index:40; margin:0 0 var(--s5);
     padding:var(--s2) 0; background:var(--paper); border-bottom:1px solid var(--line); }
   .shop-catnav ul{
     list-style:none; margin:0; padding:0; display:flex; gap:var(--s1);
@@ -41,8 +49,14 @@
   .shop-catnav a:hover{ background:var(--paper-soft); border-color:var(--ink); }
   .shop-catnav a[aria-current="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
 
-  /* Abschnitte */
-  .shop-sec{ padding-top:var(--s6); scroll-margin-top:80px; }
+  /* Abschnitte
+     Der Anker eines Abschnitts muss unter Kopfzeile UND Bereichsleiste
+     landen. Beide Hoehen misst public/js/interaktiv.js, Block 0; die
+     Rueckfallwerte stehen in tokens.css, falls kein JavaScript laeuft. */
+  .shop-sec{ padding-top:var(--s6); }
+  html:has(.shop-catnav){
+    scroll-padding-top:calc(var(--kopfhoehe) + var(--leistenhoehe) + var(--s2));
+  }
   /* Runde 17 C: Am Handy lagen zwischen der Bereichsleiste und der
      ersten Vorzeile 120 px leere Flaeche - der Abstand der Leiste und
      der Innenabstand des Abschnitts addierten sich. */

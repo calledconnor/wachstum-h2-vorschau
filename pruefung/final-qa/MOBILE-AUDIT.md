@@ -4,9 +4,14 @@ Stand: 24.12.2026 · Zweig `claude/relaxed-euler-00lcsx` · Commit `293e559`
 Prüfer: Mobile-UX- und Frontend-Agent
 Aufnahmen: `pruefung/final-qa/screenshots/mobil/`
 
-> **Dieser Bericht wird fortlaufend ergänzt.** Alles unter „Geprüft und
-> bestanden" und „Befunde" ist abgeschlossen und belegt. Was noch
-> aussteht, steht unten unter „Noch nicht geprüft".
+> **Abgeschlossen.** Alles unter „Geprüft und bestanden" und „Befunde"
+> ist gemessen und belegt. Was ich nicht prüfen konnte, steht mit Grund
+> unter „Nicht geprüft" — ein nicht durchgeführter Test ist dort als
+> solcher benannt, nicht als bestanden.
+>
+> Gemessenes und Beurteiltes sind getrennt: Tabellen unter **Gemessen**
+> enthalten Zahlen aus dem Browser, Absätze unter **Beurteilung** oder
+> **Einordnung** sind mein Urteil nach Ansicht der Aufnahmen.
 
 ---
 
@@ -80,11 +85,11 @@ eine Inhaltsseite angemessen.
 
 ## Befunde
 
-### M-001 · Der Menüknopf verlässt bei 200 % Seitenzoom das Fenster — die Navigation ist dann nicht erreichbar
+### M-001 · Der Menüknopf verlässt bei 200 % Seitenzoom das Fenster
 
 | | |
 |---|---|
-| Priorität | P1 hoch |
+| Priorität | P2 mittel |
 | Seite | alle 29 Routen (Kopfzeile) |
 | Komponente | `src/styles/komponenten.css` ~Z. 60–80, `a.brand` / `header#oben .wrap` |
 | Browser | Chromium **und** WebKit |
@@ -100,8 +105,8 @@ eine Inhaltsseite angemessen.
 **Erwartet** Der Menüknopf bleibt erreichbar. WCAG 2.2 · 1.4.4 „Textgröße
 ändern" verlangt 200 % ohne Verlust von Inhalt **oder Funktion**.
 **Tatsächlich** Der Knopf liegt vollständig außerhalb des Fensters und wird
-von `html{overflow-x:clip}` verdeckt. Die Seite hat dann **keine**
-Navigation mehr — nur noch die Fußzeile.
+von `html{overflow-x:clip}` verdeckt. Die Kopfzeile hat dann keine
+Navigation mehr.
 **Gemessen**
 
 | Fensterbreite | Knopf links / rechts | innerhalb? |
@@ -127,10 +132,17 @@ Abhilfeansatz (nicht umgesetzt, Abschnitt 1 des Briefings): `a.brand`
 `min-width:0` geben und `.site-header .brand img { max-width:100%;
 height:auto }` oder unterhalb ~280 px auf die kurze Bildmarke wechseln.
 
-**Einordnung, ehrlich:** bei keiner realen Gerätebreite (320–430 px) tritt
-das auf. Es betrifft ausschließlich den Fall „Seitenzoom", den iOS Safari
-und Chrome für Android aber beide anbieten und der bei der Zielgruppe
-(Eltern, Fachkräfte, ältere Besucher) tatsächlich benutzt wird.
+**Einordnung, ehrlich — darum P2 und nicht P1:**
+Bei keiner realen Gerätebreite (320–430 px) tritt das auf; es betrifft
+ausschließlich den Seitenzoom, den iOS Safari und Chrome für Android
+beide anbieten und den die Zielgruppe (Eltern, Fachkräfte, ältere
+Besucher) tatsächlich benutzt.
+Entschärfend kommt hinzu — nachgemessen bei 195 px: die **Fußzeile
+trägt 28 sichtbare Navigationslinks** („Ferienprogramm", „Defence",
+„Selfness", „Kindertanz & Yoga", „Coaching", „Next Level",
+„Gewaltprävention", „Sozialkompetenz" und weitere). Jede Seite bleibt
+also erreichbar, nur eben über den Seitenfuß statt über das Menü.
+Das ist ein Funktionsverlust nach WCAG 1.4.4, aber keine Sackgasse.
 
 ---
 
@@ -481,3 +493,464 @@ Dreimal auf derselben Seite. Erst ab der Tablet-Schwelle greift das
 zweispaltige Raster, in dem das Maß gedacht war.
 
 ---
+### M-012 · `/shop/`: ein Absatz läuft am Telefon als 25 px schmale Buchstabensäule über 918 px
+
+| | |
+|---|---|
+| Priorität | **P0 kritisch** |
+| Seite | `/shop/` |
+| Komponente | das **einzige** verbliebene `<a class="index-zeile">` der Site, Zeile „Online-Akademie – im Aufbau" (`href="/kontakt/?thema=akademie"`) · Regel `src/styles/komponenten.css:1124` |
+| Browser | Chromium **und** WebKit, bis auf Rundungsstellen identisch |
+| Bildschirm | 320, 360, 390, 400, 430, 500, 600, 700 px — überall kaputt, nur unterschiedlich stark |
+| Status | FEHLGESCHLAGEN |
+| Aufnahme | `screenshots/mobil/shop-index-zeile-defekt-390.png` und `-360.png` |
+
+**Schritte zum Nachstellen**
+1. `/shop/` bei 390 × 844 öffnen.
+2. Bis `y ≈ 11 080 px` scrollen (Abschnitt „Weitere Artikel", direkt nach
+   „Schlüsselband Wachstum").
+3. Die Zeile „Online-Akademie – im Aufbau" ansehen.
+
+**Erwartet** Ein Satz über die volle Spaltenbreite, wie in den beiden
+Zeilen direkt darüber („Becher WACHSTUM-DEFENCE", „Schlüsselband
+Wachstum"), die 350 px breit und 109 px hoch sind.
+**Tatsächlich** Der Satz „Kurse zum Nachlernen zwischen den Trainings.
+Sag uns Bescheid, wenn du dabei sein willst." steht als senkrechte
+Buchstabensäule: `Ku / rse / zu / m / Na / chl / er / ne / n / zw / …`
+
+**Gemessen** `p.index-nutzen`:
+
+| Fensterbreite | Breite | Höhe | Zeilen | Zeichen je Zeile |
+|---|---|---|---|---|
+| 320 px | **0 px** | **1 938 px** | 76 | — unsichtbar/unlesbar |
+| 360 px | **7 px** | **1 938 px** | 76 | 1,2 |
+| **390 px** | **25 px** | **918 px** | **36** | **2,5** |
+| 400 px | 30 px | 740 px | 29 | 3,1 |
+| 430 px | 46 px | 485 px | 19 | 4,7 |
+| 500 px | 83 px | 281 px | 11 | 8,3 |
+| 700 px | 183 px | 128 px | 5 | 18 |
+| 844 px | 251 px | 66 px | 3 | 30 — erst hier brauchbar |
+
+Bei 360 px sind das **1 938 px = 2,3 Bildschirmhöhen** unleserliche
+Buchstabensäule. In WebKit dieselben Werte (bei 430 px 459 statt 485 px).
+
+**Ursache — belegt, nicht vermutet**
+
+`src/styles/komponenten.css:1124` setzt
+`.index-zeile { display:grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr) auto; column-gap: clamp(16px,2.6vw,40px) }`.
+Das Kindelement `p.index-titel` wird jedoch mit
+**`grid-column: titel`** platziert — eine **benannte Rasterlinie, die es
+in dieser Vorlage nicht gibt**. Sie existiert nur in der neueren Regel
+`.index-feld`, die für die umgebaute Fassung `li.index-zeile > a.index-feld`
+gedacht ist. Eine unbekannte benannte Linie erzeugt eine **implizite
+Spur am Ende des Rasters**. Gemessen bei 390 px:
+
+```
+grid-template-columns:  24,5px  17,5px  16,8px  |  0px  227,2px
+                        (7fr)   (5fr)   (auto)  |  implizit, dorthin
+                                                    rutscht der Titel
+```
+
+Die 227 px für den Titel und 16,8 px für den Pfeil gehen vom 370 px
+breiten Behälter ab; für `7fr + 5fr` bleiben 42 px — daher 24,5 px für
+den Fließtext.
+
+`grafik.css:29–45` beschreibt genau diese Übergangslage:
+„Die Regeln sprechen `li.index-zeile` an, nicht `.index-zeile` … Solange
+noch nicht jede Seite umgebaut ist, stehen beide Fassungen nebeneinander
+… Fällt mit den letzten alten Index-Listen weg (P7)."
+
+**Es ist genau eine Stelle übrig.** Gezählt über alle 29 gebauten Seiten:
+
+| Seite | `<a class="index-zeile">` (alt) | `<li class="index-zeile">` (neu) |
+|---|---|---|
+| `/shop/` | **1** | 2 |
+| `/ferienprogramm/` | 0 | 8 |
+| `/hrt/` | 0 | 11 |
+| `/raeume/` | 0 | 12 |
+| `/ueber-uns/` | 0 | 2 |
+| `/` | 0 | 0 |
+
+Die Zeile auf `/shop/` auf dieselbe Struktur umzustellen wie ihre beiden
+Nachbarzeilen (`<li class="index-zeile"><a class="index-feld">…`) behebt
+es und schließt zugleich den in `grafik.css` angekündigten Umbau ab.
+
+---
+
+### M-013 · Das Widerrufsformular ist am Telefon eine Treppe aus sechs verschieden eingerückten Feldern
+
+| | |
+|---|---|
+| Priorität | P2 mittel |
+| Seite | `/vertrag-widerrufen/` |
+| Komponente | das eingebettete Widerrufsformular |
+| Browser | Chromium **und** WebKit, unterschiedlich kaputt |
+| Bildschirm | 390 × 844 |
+| Status | FEHLGESCHLAGEN |
+| Aufnahme | `screenshots/mobil/vertrag-widerrufen-390-chromium.png` / `-webkit.png` |
+
+> Dass dieses Formular ungestaltet ist, steht bereits in
+> `pruefung/r19/RESTPUNKTE.md` R-01. **Neu ist hier allein die
+> Vermessung am Telefon** — und der Umstand, dass Chromium und WebKit
+> es verschieden falsch darstellen.
+
+**Erwartet** Beschriftung über dem Feld, Feld über die volle Breite,
+Felder links bündig.
+**Tatsächlich** Jede Beschriftung steht **in derselben Zeile** vor ihrem
+Feld. Weil die Beschriftungen verschieden lang sind, beginnt jedes Feld
+an einer anderen Stelle.
+
+**Gemessen** Linke Kanten der sechs Eingabefelder bei 390 px:
+
+| Feld | Chromium x | WebKit x |
+|---|---|---|
+| `order-ident` | 20 | 20 |
+| `email` | **168** | **168** |
+| `first-name` | **92** | **92** |
+| `last-name` | **202** | 20 |
+| `cc-site-url` | **192** | 20 |
+| `comments` (Textfeld) | **169** | **169** |
+
+Chromium: **sechs Felder, sechs verschiedene linke Kanten**
+(20/92/168/169/192/202). Feldbreite durchgehend **161 px** von 350 px
+Spaltenbreite (46 %). Schriftgröße in allen sechs Feldern **13,33 px** —
+das ist Chromiums Vorgabewert für ungestaltete `input`-Elemente, also
+**unter** den 16 px, die auf einem Telefon lesbar sind.
+WebKit: Felder **192 px** breit, Schriftgröße **16 px** in allen sechs
+(WebKit-Vorgabe) — dort also kein Lesbarkeitsproblem, aber dieselbe
+Treppe.
+Der Absendeknopf „Widerruf bestätigen" ist vorhanden und funktioniert
+strukturell; ein Einwilligungs-Kästchen gibt es in diesem Formular nicht.
+
+**Vermutete Ursache** Das Formular trägt keine der Projektklassen
+(`.field-group`, `.field-input`) und erbt deshalb nichts von
+`komponenten.css`. Reine Gestaltungsarbeit — der **Rechtstext** bleibt
+unberührt, es geht nur um `label { display:block }` und
+`input { width:100%; font-size:1rem }`.
+
+---
+
+### M-014 · Zustimmungskästchen sind 20 × 20 px
+
+| | |
+|---|---|
+| Priorität | P3 klein |
+| Seite | `/raeume/`, `/ferienprogramm/` |
+| Komponente | `input#raum-ok`, `input#f-ok` in `.feld-einwilligung` |
+| Browser | Chromium und WebKit |
+| Bildschirm | 390 × 844 |
+| Status | FEHLGESCHLAGEN — aber entschärft |
+
+**Gemessen** Beide Kästchen sind **20 × 20 px**, beide `required`.
+WCAG 2.2 · 2.5.8 „Zielgröße (Minimum)" verlangt 24 × 24 px.
+**Entschärfung, geprüft:** Die zugehörige `label[for=…]` ist
+**313 × 65 px** groß und **schaltet das Kästchen** — nachgestellt mit
+einem echten Klick auf die Beschriftungsmitte: `checked` wechselt von
+`false` auf `true`, `elementFromPoint` trifft das `LABEL`. Die wirksame
+Trefferfläche ist damit 313 × 65 px; der Abstand zum nächsten
+Bedienelement beträgt 26 px. **Kein WCAG-Verstoß**, aber wer auf das
+Kästchen selbst zielt, hat 20 px. 24 px wären einen Zeilenumbruch wert.
+(Die 24-px-Kästchen auf `/cookie-richtlinie-eu/` sind eine abgenommene
+Entscheidung aus Runde 17 und hier kein Befund.)
+
+---
+
+### M-015 · „kopieren"-Knöpfe sind 66 × 27 px
+
+| | |
+|---|---|
+| Priorität | P3 klein |
+| Seite | `/kontakt/`, `/impressum/`, `/coaching/`, `/aktuelle-kurse/`, `/hrt/`, `/raeume/`, `/sozialkompetenz/`, `/deeskalation-amt/`, `/ferienprogramm/` |
+| Komponente | `button.kopieren` (`komponenten.css:1510`) |
+| Browser | Chromium |
+| Bildschirm | 390 × 844 |
+| Status | FEHLGESCHLAGEN |
+
+**Gemessen** Breite durchgehend **66 px**, Höhe **26–28 px** je nach
+Seite. Über 44 px liegt die Empfehlung für Daumenziele; über 24 × 24 px
+liegt die WCAG-2.2-Mindestgröße, die eingehalten ist. Gezählt über alle
+29 Routen: **17 Knöpfe auf 9 Seiten** (`/kontakt/` 3, `/raeume/` 3,
+`/aktuelle-kurse/`, `/ferienprogramm/`, `/hrt/`, `/impressum/` je 2,
+`/coaching/`, `/deeskalation-amt/`, `/sozialkompetenz/` je 1). Sie stehen jeweils direkt neben einer Telefonnummer
+oder E-Mail-Adresse, die selbst ein 44 px hohes Ziel ist — die Gefahr
+ist eher der Fehlgriff auf den Nachbarn als das Nichttreffen.
+
+---
+
+### M-016 · `env(safe-area-inset-*)` wird nirgends benutzt
+
+| | |
+|---|---|
+| Priorität | P3 klein |
+| Seite | alle |
+| Komponente | `src/styles/*` |
+| Browser | nicht in einem Browser prüfbar — siehe unten |
+| Bildschirm | iPhone mit Home-Indikator / Notch |
+| Status | **TEILWEISE GEPRÜFT** |
+
+**Gemessen** `grep` über `src/` und das gebaute CSS: **null** Treffer für
+`env(` oder `safe-area-inset`.
+Feste Elemente am Telefon, vollständig erhoben über alle 29 Routen:
+
+| Element | Position | relevant für Safe Area? |
+|---|---|---|
+| `header#oben.site-header` | `sticky; top:0` | oben — Notch nur im Querformat relevant |
+| `div#mobilmenue.mobile-menu` | **`fixed; inset:0`**, `padding:32px`, `overflow-y:auto` | **ja**, unten und seitlich |
+| `div.fortschritt` | `fixed; top:0`, 3 px hoch | nein |
+| `nav.abschnitte`, `nav.shop-catnav` | `sticky; top:77px` bzw. `0` | nein |
+| `.nach-oben` | `fixed; bottom:16px` — aber **`display:none` unter 1120 px** | **nein**, am Telefon gibt es ihn nicht |
+
+**Beurteilung** Weil `.nach-oben` am Telefon gar nicht erscheint
+(`komponenten.css:1490–1504`, bewusste Entscheidung F-10), gibt es unten
+**kein schwebendes Bedienelement**, das der Home-Indikator verdecken
+könnte. Es bleibt das Vollbildmenü: sein unterer Innenabstand von 32 px
+liegt 2 px unter den 34 pt des Home-Indikators im Hochformat, und im
+Querformat eines Geräts mit Notch läge der seitliche Innenabstand von
+32 px unter den 44 pt Seiteneinzug. Das Menü ist scrollbar, der Schaden
+also begrenzt.
+**Warum nicht abschließend geprüft:** Weder Playwright/Chromium noch
+Playwright/WebKit bilden Notch oder Home-Indikator nach; `env()` löst
+dort immer zu `0px` auf. Das ist nur an einem echten iPhone zu sehen.
+Empfehlung ohne Messung: `padding: var(--s4)` des Menüs um
+`max(32px, env(safe-area-inset-*))` ergänzen — kostet nichts, wo es
+keine Safe Area gibt.
+
+---
+### M-017 · Das Fortbildungsprogramm 2026 steht nur als Bild da — am Telefon 4 bis 5 px hohe Schrift, auch in der Lupe
+
+| | |
+|---|---|
+| Priorität | P2 mittel |
+| Seite | `/aktuelle-kurse/` |
+| Komponente | `img.zoombar` → `/assets/.../fortbildungsplan-2026.webp`, Lupe `dialog.lupe` |
+| Browser | Chromium **und** WebKit, identische Werte |
+| Bildschirm | 390 × 844 |
+| Status | FEHLGESCHLAGEN |
+
+**Schritte zum Nachstellen**
+1. `/aktuelle-kurse/` bei 390 × 844 öffnen, bis zum Plakat
+   „Fortbildungsprogramm 2026" scrollen.
+2. Versuchen, einen Kurstermin zu lesen.
+3. Auf das Bild tippen, damit die Lupe aufgeht, und es noch einmal
+   versuchen.
+
+**Erwartet** Termine, Module und Preise sind am Telefon lesbar — zur Not
+nach dem Antippen.
+**Tatsächlich** Beides nicht.
+
+**Gemessen**
+
+| | Wert |
+|---|---|
+| Datei | 595 × 842 px |
+| Anzeige auf der Seite | 350 × 340 px, `object-fit: cover`, `object-position: 50% 50%` → **31 % des Plakats abgeschnitten** |
+| Schrifthöhe in der Datei (gemessen über die dunklen Zeilen im Kursblock) | min **7 px**, Median **9 px** |
+| Maßstab bei 350 CSS px | 350 / 595 = **0,588** |
+| **Schrifthöhe auf dem Schirm** | **min 4,1 px, Median 5,3 px** |
+
+Die Lupe funktioniert (geprüft, in beiden Engines: `dialog.lupe` öffnet,
+`object-fit: contain`, Schließknopf vorhanden, nichts mehr abgeschnitten
+— 350 × 495 px). Sie **vergrößert aber nicht**: das Bild ist in der Lupe
+**genauso 350 px breit** wie auf der Seite, Faktor **1,00**. Die Schrift
+bleibt bei 5,3 px.
+
+**Der Inhalt steht nirgends sonst.** Im Seitentext gesucht:
+
+| gesucht | Treffer im Seitentext |
+|---|---|
+| Moduldatum „04.02.26" aus dem Plakat | **0** |
+| Kurstitel „Traumasensibles Arbeiten" | **0** |
+| Preis „190" | **0** |
+
+Der Alternativtext lautet nur „Fortbildungsprogramm 2026 der
+Wachstum²-Akademie" und gibt nichts davon wieder. Wer am Telefon
+wissen will, wann Modul 1 stattfindet und was es kostet, erfährt es auf
+dieser Seite nicht.
+
+**Vermutete Ursache** Ein für den Ausdruck gemachtes A4-Plakat wurde als
+Bild eingebunden. Zwei Wege, die beide ohne neue Fakten auskommen:
+die Lupe über die Fensterbreite hinaus zoombar machen **und** eine
+höher aufgelöste Datei hinterlegen (das Original dürfte als PDF
+vorliegen) — oder die acht Kurse als normale Textliste setzen, wie es
+die Abschnitte darunter bereits tun.
+
+---
+
+## Safari-Runde (WebKit 26.6) — vollständiger Durchgang über alle 29 Routen bei 390 px
+
+`pruefung/r19/RESTPUNKTE.md` R-09 sagt: „WebKit nicht installiert — Safari
+ist ungetestet." **Das stimmt nicht mehr.** In dieser Umgebung läuft
+Playwright 1.63.0 mit WebKit 26.6. Ich habe damit alle 29 Routen bei
+390 × 844 durchlaufen, Aufnahmen gemacht und mit Chromium verglichen.
+
+### Ergebnis: keine Safari-eigenen Fehler
+
+| Prüfung | Chromium | WebKit | Unterschied |
+|---|---|---|---|
+| Waagerechter Überlauf, 29 Routen | 0 | **0** | keiner |
+| JavaScript-Fehler, 29 Routen | 0 | **0** | keiner |
+| Mobiles Menü (öffnen, scrollen, Hintergrundsperre, Trefferflächen) | in Ordnung | **in Ordnung** | keiner, Zahlen identisch |
+| Wischleisten (Maske, Schnappen, Vorschau des Folgebildes) | in Ordnung | **in Ordnung** | keiner |
+| Verzögertes Laden in der Bildergalerie `/raeume/` | lädt bei echter Wischgeste | **lädt bei echter Wischgeste** | keiner |
+| Menüknopf bei 200 % Zoom | fällt unter 255 px heraus | fällt unter **232 px** heraus | nur die Schwelle, siehe M-001 |
+| Defekte Zeile `/shop/` (M-012) | 25 × 918 px | **25 × 918 px** | keiner |
+| Silbentrennung | `hyphens:auto`, 3 Zeilen, 82 px | **`hyphens:auto`, 3 Zeilen, 82 px** | nur die Stelle des Umbruchs innerhalb derselben 3 Zeilen |
+
+### Scrollhöhe je Route, beide Engines
+
+WebKit baut durchweg etwas höher — Schriftmetrik, nicht Layout:
+
+| Route | Chromium | WebKit | Δ |
+|---|---|---|---|
+| `/datenschutz/` | 79 951 | 82 938 | +3,7 % |
+| `/vertrag-widerrufen/` | 1 905 | 1 969 | +3,4 % |
+| `/allgemeine_geschaeftsbedingungen/` | 16 751 | 17 300 | +3,3 % |
+| `/widerruf_fuer_digitale_inhalte/` | 4 638 | 4 753 | +2,5 % |
+| `/versand__lieferung/` | 3 040 | 3 098 | +1,9 % |
+| alle übrigen 24 Routen | — | — | **unter 1,7 %** |
+| `/bestellung_bestaetigen__absenden/`, `/teamberatung/`, `/zahlungsweisen/` | — | — | **0** |
+
+Größte Abweichung 3,7 %, kein Ausreißer. Kein Hinweis auf ein anderes
+Layout.
+
+### Elementvergleich
+
+Position, Breite, Höhe und Schrift von rund 5 000 Elementen je Route
+gegenübergestellt. Die 389 gemeldeten Abweichungen sind restlos
+Messrauschen:
+
+* **Schriftart** (240 ×): `"Bricolage Grotesque"` gegen
+  `Bricolage Grotesque` — Chromium gibt den Familiennamen in
+  Anführungszeichen zurück, WebKit nicht. Dieselbe Schrift.
+* **Schriftgröße** (47 ×): `17.28px` gegen `17.280001px` — Rundung.
+* **`span`-Breite** (29 ×): `7` gegen `350` beim Trennpunkt `·` in
+  `span.foot-kontakt`. Dieselbe Darstellung: Chromium gibt für ein
+  umbrechendes Inline-Element das letzte Bruchstück zurück, WebKit das
+  umschließende Rechteck.
+* **`input#f-ort`** auf `/ferienprogramm/`: 13,33 px / 161 px gegen
+  16 px / 192 px. Das ist die **Honigfalle** `p.feld-falle` — geprüft:
+  `position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden`,
+  im gerenderten Zustand bei `x = −9999`, für Menschen unsichtbar.
+  Kein Befund.
+
+**Einzige echte Abweichung:** die Formularfelder auf
+`/vertrag-widerrufen/` (M-013) — 161 px/13,33 px in Chromium gegen
+192 px/16 px in WebKit. Ursache ist, dass das Formular keinerlei eigene
+Gestaltung hat und beide Engines ihre jeweilige Vorgabe anwenden.
+**Für Safari ist das die bessere Darstellung**, weil 16 px dort kein
+Zoom beim Hineintippen auslöst.
+
+### Pixelvergleich der Aufnahmen
+
+`compare -metric AE -fuzz 8%` über alle 29 Routenpaare bei 390 × 844:
+1,65 % (`/wh2-selfness-b2b/`) bis 12,68 % (`/vertrag-widerrufen/`)
+abweichende Bildpunkte. Drei Paare mit den größten Abweichungen von Hand
+angesehen (`/vertrag-widerrufen/`, `/datenschutz/`, `/zahlungsweisen/`):
+in allen drei Fällen Kantenglättung der Schrift und andere
+Zeilenumbruchstellen in langen Texten — **kein verschobenes, fehlendes
+oder falsch dargestelltes Bauteil**.
+
+**Fazit zur Safari-Runde:** R-09 kann geschlossen werden. Safari zeigt
+die Seite so wie Chromium. Alle Befunde dieses Berichts treten in beiden
+Engines auf; keiner ist Safari-spezifisch.
+
+---
+
+## Weitere Messwerte ohne Befund
+
+### Kopfbereich bis zum ersten Inhalt (Prüfpunkt 4, 390 × 844)
+
+Gemessen wurde nicht die Höhe des `<header>`, sondern der Weg bis zum
+ersten echten Fließtextabsatz (≥ 80 Zeichen) — die Überschrift ist
+Inhalt, kein Vorspann.
+
+| Seitentyp | `h1` bei | erster Absatz bei | Anteil der Fensterhöhe |
+|---|---|---|---|
+| Rechts-/Infoseiten (11 Routen) | 185 px | 224–386 px | **27–46 %** |
+| Fotoseiten `.seitenkopf--foto` (12 Routen) | **453 px (54 %)** | 506–581 px | **60–69 %** |
+| `/ueber-uns/`, `/raeume/`, `/ferienprogramm/` | 201 px | 269–382 px | 32–45 % |
+| `/hrt/` | 185 px | 303 px | 36 % (trotz 988 px hohem Kopf) |
+| `/` (Startbild, geschützt) | 101 px | 267 px | 32 % (trotz 1 088 px hohem Kopf) |
+| `/wh2-selfness-b2b/` | 453 px | **1 403 px** | **166 %** → M-004 |
+
+**Kein Befund für die Fotoseiten:** Das 260 px hohe Foto, die 77 px hohe
+Kopfleiste und die Brotkrumen ergeben zusammen, dass die Überschrift bei
+453 px = **54 %** steht — innerhalb der 60-%-Grenze. Der erste
+Fließtextabsatz liegt knapp darüber, aber zwischen Überschrift und
+Absatz steht bei allen diesen Seiten noch der Vorspannsatz, also
+Inhalt. Einzige Ausnahme ist `/wh2-selfness-b2b/` (M-004).
+
+### Abgeschnittene Gesichter und Motive (Prüfpunkt 6)
+
+Alle 176 geladenen Bilder vermessen (echte Dateimaße gegen Anzeigebox).
+13 Bilder mit über 25 % Beschnitt → M-010. **15 Bilder mit Personen
+darauf habe ich einzeln bei 390 px aufgenommen und angesehen**: die drei
+Porträts auf `/ueber-uns/` jeweils für sich, dazu zwölf weitere aus
+`/kindertanz-yoga/`, `/selfness/` (2×), `/defence/`,
+`/gewaltpraevention/` (2×), `/sozialkompetenz/`, `/deeskalation-amt/`,
+`/aktuelle-kurse/`, `/nextlevel/`, `/wh2-selfness-b2b/` und
+`/coaching/`. Ergebnis: **kein angeschnittenes Gesicht.** Bei den drei
+Porträts auf `/ueber-uns/` fällt zwar 47 % der Bildbreite weg, der
+mittige Zuschnitt trifft aber alle drei Gesichter vollständig. Verzerrte Bilder (`object-fit:fill`
+oder `none` bei abweichendem Seitenverhältnis): **0**.
+
+### Textspalten bei Zwischenbreiten
+
+340, 400, 500, 600 und 700 px über alle 29 Routen auf zu schmale
+Rasterspalten (< 130 px) und zu enge Textspalten (< 22 Zeichen je Zeile)
+geprüft. Einziger wiederkehrender Treffer ist die Brotkrumenleiste
+(`ol`, 2 Spalten, schmalste 28 px — das ist der Link „Start", korrekt).
+Dazu der Fund M-012 auf `/shop/`. **Sonst nichts.**
+
+### Querformat 844 × 390
+
+Aufnahmen von `/`, `/defence/`, `/kontakt/`, `/hrt/`, `/shop/`,
+`/ferienprogramm/` angesehen. Das Startbild wechselt sauber in zwei
+Spalten („Geschäftskunden" links, „Privatkunden" rechts), die Fotoköpfe
+legen die Überschrift aufs Bild, die Kopfleiste bleibt bei 844 px noch
+beim Menüknopf. Scrollhöhe und Überlauf: unauffällig (`scrollWidth = 844`
+auf allen 29 Routen). **Kein Befund.**
+
+---
+## Nicht geprüft
+
+| Punkt | Grund |
+|---|---|
+| Echtes Verhalten von `env(safe-area-inset-*)` am iPhone | Weder Chromium noch WebKit unter Playwright bilden Notch oder Home-Indikator nach; `env()` liefert dort immer `0px`. Die statische Lage ist in M-016 erhoben. |
+| Ein-/Ausblenden der Browserleiste beim Scrollen am echten Telefon | In Playwright gibt es keine Browserleiste, deren Höhe sich ändert. Ersatzweise geprüft: die Seite benutzt **kein** `100vh`, nur `100svh` — damit kann die Leiste nichts abschneiden. |
+| `*.pages.dev`-Vorschau | Im Netz dieser Umgebung gesperrt (bekannt, R-08). Alle Messungen laufen gegen den lokalen Server auf `dist/`. |
+| Echte Fingerbedienung (Zweifingerzoom, Trägheitsscrollen, Gummiband) | Mit Playwright nicht nachstellbar. Programmatische Wischgesten (`mouse.down/move/up`) wurden benutzt, wo es auf das Ergebnis ankam (Bildergalerie `/raeume/`). |
+| Firefox | Nicht im Auftrag; Firefox ist in dieser Umgebung vorhanden, aber Abschnitt 13 nennt Chromium und WebKit. |
+| Vollbildaufnahmen von `/datenschutz/` und `/allgemeine_geschaeftsbedingungen/` in WebKit | Bei `deviceScaleFactor 2` überschreiten 82 938 bzw. 17 300 px die 32 767-px-Grenze einer PNG-Aufnahme. Fensteraufnahmen und alle Messwerte liegen vor. |
+
+---
+
+## Zusammenfassung
+
+Zusammenfassung: 17 Befunde (P0: 1, P1: 1, P2: 6, P3: 9). Geprüft: 29 Routen auf 11 Breiten von 320 bis 844 px in Chromium und eine vollständige Runde über alle 29 Routen bei 390 px in WebKit 26.6, dazu 200-%-Seitenzoom (195 × 422 @2), Querformat 844 × 390, 123 Bildschirmaufnahmen (alle bei 390 px einzeln angesehen), waagerechter Überlauf, überstehende Elemente, Zeilenlängen, Kopfbereichshöhen, Scrollstrecken, Wischleisten, Tabellen, 176 Bilder auf Auflösung und Beschnitt, das mobile Menü, Trefferflächen, Formularfelder und JavaScript-Fehler. Nicht geprüft: Safe-Area-Verhalten am echten iPhone (von keiner Engine nachgebildet), das Ein- und Ausblenden der Browserleiste, die gesperrte `*.pages.dev`-Vorschau und echte Fingergesten — jeweils mit Begründung oben.
+
+**Die drei wichtigsten Befunde**
+
+1. **M-012 (P0)** — Auf `/shop/` läuft der Satz der Zeile „Online-Akademie –
+   im Aufbau" als 25 px schmale Buchstabensäule über 918 px (bei 360 px
+   Fensterbreite: 7 px breit, 1 938 px hoch). Ursache belegt: die letzte
+   verbliebene alte `<a class="index-zeile">`-Zeile der Site trifft auf
+   eine benannte Rasterlinie, die es in ihrer Vorlage nicht gibt.
+2. **M-004 (P1)** — `/wh2-selfness-b2b/` ist nie auf das Gestaltungssystem
+   umgestellt worden: rohe Punktliste mit Links im Fließtext, zwei Fotos
+   ohne Abstand und mit ungleicher Breite, erster Fließtext erst bei
+   166 % der Fensterhöhe, E-Mail-Adresse ohne Verknüpfung.
+3. **M-005 (P2)** — `/allgemeine_geschaeftsbedingungen/` und `/widerruf/`
+   sind je rund 20 Bildschirme lang und haben **genau eine** Überschrift;
+   das zwölfzeilige Inhaltsverzeichnis der AGB ist ein Absatz mit `<br>`
+   statt verlinkter Sprungmarken. Knapp dahinter **M-001 (P2)**: bei
+   200 % Seitenzoom verlässt der Menüknopf das Fenster (WCAG 2.2 · 1.4.4).
+
+**Was gut ist und ausdrücklich bestanden hat:** kein einziger
+waagerechter Überlauf auf 29 Routen × 11 Breiten in zwei Engines; WCAG
+1.4.10 bei 320 px vollständig erfüllt; null JavaScript-Fehler; kein
+`100vh` im ganzen Projekt; alle Wischleisten mit sichtbarem Hinweis; die
+HRT-Tabelle vorbildlich in Zeilen umgebaut; Zeilenlängen mit einem
+Median von 34 Zeichen genau richtig; kein angeschnittenes Gesicht; und
+**Safari zeigt die Seite wie Chromium** — R-09 aus Runde 19 kann
+geschlossen werden.

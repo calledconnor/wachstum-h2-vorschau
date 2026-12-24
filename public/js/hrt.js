@@ -67,9 +67,51 @@
   if (film && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var ab = function () {
       var v = film.play();
-      if (v && typeof v.catch === 'function') v.catch(function () {});
+      if (v && typeof v.then === 'function') v.then(stand, function () { stand(); });
     };
+
+    /* Abschlusspruefung, B-002: Der Film laeuft 6,4 Sekunden und startete
+       ohne Zutun, ohne jede Steuerung. WCAG 2.2.2 ist Stufe A und
+       verlangt bei bewegtem Inhalt, der von selbst anlaeuft und laenger
+       als fuenf Sekunden dauert, einen Weg ihn anzuhalten. Dass er
+       tonlos ist, einmalig laeuft und bei reduzierter Bewegung stehen
+       bleibt, ist sauber gebaut - die Ausnahme "reduzierte Bewegung
+       eingestellt" kennt 2.2.2 aber nicht, und die Mehrheit der
+       Besucher hat sie nicht gesetzt.
+
+       Der Knopf entsteht erst hier, nicht im Markup: ohne JavaScript
+       laeuft der Film gar nicht, dann waere er ein Knopf ohne Aufgabe.
+       Schlicht und eckig, Text statt Sinnbild - wie die uebrigen
+       Schaltflaechen der Seite. */
+    var halt = document.createElement('button');
+    halt.type = 'button';
+    halt.className = 'film-halt';
+    halt.textContent = 'Film anhalten';
+    var stand = function () {
+      var laeuft = !film.paused && !film.ended;
+      halt.textContent = laeuft ? 'Film anhalten' : 'Film abspielen';
+    };
+    halt.addEventListener('click', function () {
+      if (film.paused || film.ended) ab(); else film.pause();
+      stand();
+    });
+    film.addEventListener('play', stand);
+    film.addEventListener('pause', stand);
+    film.addEventListener('ended', stand);
+    /* Nicht in den Film-Behaelter: der traegt aria-hidden="true", weil
+       der Film nur den Schriftzug zeigt, der als Text daneben steht. Ein
+       fokussierbarer Knopf darin ist ein Verstoss (axe: aria-hidden-focus,
+       schwerwiegend) - gemessen, nachdem der Knopf zuerst dort sass.
+       Er kommt deshalb direkt dahinter, als Geschwister. */
+    var behaelter = film.closest('[aria-hidden]') || film;
+    if (behaelter.parentNode) behaelter.parentNode.insertBefore(halt, behaelter.nextSibling);
+
+    /* Erst jetzt starten, wenn Knopf und Zuhoerer stehen. Vorher lief
+       ab() noch vor ihnen, das play-Ereignis kam also an keinem Ohr an
+       und der Knopf trug "Film abspielen", waehrend der Film lief
+       (gemessen in der Abschlusspruefung). */
     if (film.readyState >= 2) ab(); else film.addEventListener('loadeddata', ab, { once: true });
+    stand();
   }
 
   /* --- 1b. Die fuenf Distanzen ---

@@ -47,7 +47,13 @@ function seiten() {
         // Nur echte Verstoesse, keine unvollstaendigen Pruefungen.
         (await window.axe.run(document, {
           resultTypes: ['violations'],
-          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] },
+          // Abschlusspruefung: wcag22a und wcag22aa fehlten hier. Der
+          // Auftrag verlangt WCAG 2.2 AA; geprueft wurde bis dahin nur
+          // bis 2.1. Damit lief jeder "keine Verstoesse"-Befund dieses
+          // Werkzeugs auf schmalerem Grund als angenommen - unter
+          // anderem fehlten target-size und focus-not-obscured.
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa',
+                                           'wcag22a', 'wcag22aa', 'best-practice'] },
         })).violations.map((v) => ({ id: v.id, wirkung: v.impact, n: v.nodes.length,
                                      wo: v.nodes[0] && v.nodes[0].html.slice(0, 90) })));
       laeufe++;

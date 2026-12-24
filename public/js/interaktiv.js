@@ -10,18 +10,30 @@
    was unter ihr einrastet - die Abschnittsleiste, der Abstand ueber einem
    angesprungenen Anker - lag dann daneben. Hier wird einmal gemessen und
    bei jeder Aenderung nachgemessen. Ohne JavaScript bleibt der Rueckfall
-   aus tokens.css stehen, und der stimmt im Normalfall. */
+   aus tokens.css stehen, und der stimmt im Normalfall.
+
+   Abschlusspruefung, D-001: Dieselbe Rechnung braucht die Bereichsleiste
+   im Shop. Sie klebt unter der Kopfzeile, und der Anker eines Abschnitts
+   muss unter beiden landen. Statt ihre Hoehe im Stilblatt festzuschreiben
+   wird sie hier mitgemessen - eine Mechanik fuer beide Leisten. */
 (function () {
   'use strict';
-  var kopf = document.querySelector('.site-header');
-  if (!kopf || typeof ResizeObserver === 'undefined') return;
-  var letzte = 0;
-  new ResizeObserver(function () {
-    var h = Math.round(kopf.getBoundingClientRect().height);
-    if (!h || h === letzte) return;
-    letzte = h;
-    document.documentElement.style.setProperty('--kopfhoehe', h + 'px');
-  }).observe(kopf);
+  if (typeof ResizeObserver === 'undefined') return;
+
+  function miss(wahl, name) {
+    var el = document.querySelector(wahl);
+    if (!el) return;
+    var letzte = 0;
+    new ResizeObserver(function () {
+      var h = Math.round(el.getBoundingClientRect().height);
+      if (!h || h === letzte) return;
+      letzte = h;
+      document.documentElement.style.setProperty(name, h + 'px');
+    }).observe(el);
+  }
+
+  miss('.site-header', '--kopfhoehe');
+  miss('.shop-catnav', '--leistenhoehe');
 })();
 
 (function () {

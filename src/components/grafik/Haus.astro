@@ -76,11 +76,28 @@ const daten = JSON.stringify(
   /* Die Szene wird nur geladen, wenn sie etwas bringt und das Geraet
      sie tragen kann. Jede dieser Pruefungen hat einen Grund:
        - kein WebGL2: es gaebe nichts zu rendern
-       - wenig Speicher: ein altes Geraet soll nicht einbrechen
-       - saveData: wer Daten spart, bekommt keine 150 KB Szene
+       - schmaler Bildschirm: dort bewegt sich die Szene gar nicht
+       - schwaches Geraet: ein altes Geraet soll nicht einbrechen
+       - saveData: wer Daten spart, bekommt keine Szene
        - reduzierte Bewegung: die Szene IST die Bewegung
      In allen Faellen bleibt die Zeichnung stehen, die ohnehin schon
-     da ist. Geladen wird erst nach dem ersten Bildaufbau.           */
+     da ist. Geladen wird erst nach dem ersten Bildaufbau.
+
+     Abschlusspruefung, W-007: Unter 900 px gibt es bewusst keine
+     Scroll-Zeitleiste (haus.ts 234). Die Szene zeichnete dort gemessen
+     genau ein Bild und danach nichts mehr - fuer dieses eine Standbild
+     wurden three.js, GSAP und ScrollTrigger geladen: 842 KB roh,
+     227 KB gzip, 96,8 Prozent des JavaScripts dieser Seite. Dasselbe
+     Bild steht bereits als SVG im Dokument, mit Etagenschildern und
+     ohne Beschnitt. Die Breite wird hier geprueft, nicht erst in
+     haus.ts, wo sie zu spaet kaeme. Dieselbe Schwelle wie dort.
+
+     Abschlusspruefung, W-006: deviceMemory und connection.saveData
+     gibt es nur in Chromium. Auf jedem iPhone und in Firefox blieben
+     beide Pruefungen wirkungslos - genau die Geraete, die sie schuetzen
+     sollen, hat sie nie erreicht. hardwareConcurrency gibt es in allen
+     drei Engines und auf iOS seit Jahren; vier Kerne oder weniger ist
+     ein brauchbarer Hinweis auf ein Geraet, dem die Szene wehtut. */
   const wurzel = document.querySelector<HTMLElement>('[data-haus]');
   if (wurzel) {
     const nav = navigator as Navigator & {
@@ -95,10 +112,15 @@ const daten = JSON.stringify(
       }
     })();
     const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const wenigSpeicher = typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4;
+    const schmal = window.matchMedia('(max-width: 899px)').matches;
+    const wenigSpeicher =
+      (typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4) ||
+      (typeof navigator.hardwareConcurrency === 'number' &&
+        navigator.hardwareConcurrency > 0 &&
+        navigator.hardwareConcurrency <= 4);
     const sparsam = nav.connection?.saveData === true;
 
-    if (kannWebGL2 && !ruhig && !wenigSpeicher && !sparsam) {
+    if (kannWebGL2 && !ruhig && !schmal && !wenigSpeicher && !sparsam) {
       const los = () => {
         let raeume: unknown = [];
         try {

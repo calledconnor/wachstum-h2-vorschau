@@ -1,0 +1,1445 @@
+{
+ "reduce": {
+  "/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/agb/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/aktuelle-kurse/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/allgemeine_geschaeftsbedingungen/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/bestellung_bestaetigen__absenden/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/coaching/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/cookie-richtlinie-eu/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/datenschutz/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/deeskalation-amt/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/defence/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/ferienprogramm/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/gewaltpraevention/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/hrt/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 1,
+   "animiert": [
+    {
+     "el": "ul.abschnitte-band",
+     "name": "bandRand",
+     "dauer": "1e-06s",
+     "iter": "1"
+    }
+   ],
+   "videos": [
+    {
+     "src": "marke.mp4",
+     "paused": true,
+     "autoplay": false,
+     "loop": false,
+     "controls": false
+    }
+   ]
+  },
+  "/impressum/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/kindertanz-yoga/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/kontakt/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/nextlevel/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/raeume/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/selfness/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/shop/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/sozialkompetenz/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/teamberatung/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/ueber-uns/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/versand__lieferung/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/vertrag-widerrufen/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/wh2-selfness-b2b/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/widerruf/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/widerruf_fuer_digitale_inhalte/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/zahlungsweisen/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  }
+ },
+ "no-preference": {
+  "/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 4930
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 4930
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 4930
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 4930
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 4930
+    }
+   ],
+   "nAnimiert": 2,
+   "animiert": [
+    {
+     "el": "h1.",
+     "name": "heroTitel",
+     "dauer": "1.1s",
+     "iter": "1"
+    },
+    {
+     "el": "p.claim",
+     "name": "claimZeile",
+     "dauer": "0.4s",
+     "iter": "1"
+    }
+   ],
+   "videos": []
+  },
+  "/agb/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 3994
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 3994
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 3994
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 3994
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 3994
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/aktuelle-kurse/": {
+   "nUnsichtbar": 29,
+   "unsichtbar": [
+    {
+     "el": "div.themen",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Fachkraft für systemische Gewalt­prävent",
+     "oben": 978
+    },
+    {
+     "el": "article.thema",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Fachkraft für systemische Gewalt­prävent",
+     "oben": 990
+    },
+    {
+     "el": "article.thema",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Fort- und Weiterbildungsprogramm 2026 Fü",
+     "oben": 1131
+    },
+    {
+     "el": "article.thema",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Körpereinklang Achtsamkeitsübungen & Kla",
+     "oben": 1271
+    },
+    {
+     "el": "article.angebot",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Wh2-Weiterbildung in der Akademie in Büd",
+     "oben": 1522
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/allgemeine_geschaeftsbedingungen/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 8660
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 8660
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 8660
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 8660
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 8660
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/bestellung_bestaetigen__absenden/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/coaching/": {
+   "nUnsichtbar": 8,
+   "unsichtbar": [
+    {
+     "el": "article.angebot",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Systemische Teamberatung Konflikte im Te",
+     "oben": 1317
+    },
+    {
+     "el": "article.angebot",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Werde Wachstum² Coach Du möchtest Kinder",
+     "oben": 1885
+    },
+    {
+     "el": "div.hinweis",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Wichtiger Hinweis zu unserem Beratungsan",
+     "oben": 2406
+    },
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 3040
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 3040
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/cookie-richtlinie-eu/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 4132
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 4132
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 4132
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 4132
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 4132
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/datenschutz/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 39597
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 39597
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 39597
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 39597
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 39597
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/deeskalation-amt/": {
+   "nUnsichtbar": 8,
+   "unsichtbar": [
+    {
+     "el": "div.referenzen",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "„Die Verwaltung des Amtes Mittelholstein",
+     "oben": 1441
+    },
+    {
+     "el": "figure.referenz",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "„Die Verwaltung des Amtes Mittelholstein",
+     "oben": 1453
+    },
+    {
+     "el": "p.reveal",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Konzept anfragen",
+     "oben": 1669
+    },
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 2438
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 2438
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/defence/": {
+   "nUnsichtbar": 60,
+   "unsichtbar": [
+    {
+     "el": "div.entscheidung-zeile",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Defence für Kinder und Jugendliche Minis",
+     "oben": 1027
+    },
+    {
+     "el": "div.entscheidung-zeile",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Muay Thai für Kinder und Jugendliche Min",
+     "oben": 1130
+    },
+    {
+     "el": "div.entscheidung-zeile",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Defence für Erwachsene Wing Chun, Selbst",
+     "oben": 1254
+    },
+    {
+     "el": "div.entscheidung-zeile",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Muay Thai für Frauen Eine reine Frauengr",
+     "oben": 1379
+    },
+    {
+     "el": "div.entscheidung-zeile",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Selbstverteidigungskurse Kurse für Fraue",
+     "oben": 1504
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/ferienprogramm/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 5697
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 5697
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 5697
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 5697
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 5697
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/gewaltpraevention/": {
+   "nUnsichtbar": 6,
+   "unsichtbar": [
+    {
+     "el": "div.video",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Gewalt­prävention im Film Video abspiele",
+     "oben": 1479
+    },
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 3069
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 3069
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 3069
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 3069
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/hrt/": {
+   "nUnsichtbar": 8,
+   "unsichtbar": [
+    {
+     "el": "li.eskalation-satz",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 8)",
+     "text": "Ein Gespräch wird lauter.",
+     "oben": 1508
+    },
+    {
+     "el": "li.eskalation-satz",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 8)",
+     "text": "Jemand kommt zu nah.",
+     "oben": 1575
+    },
+    {
+     "el": "li.eskalation-satz",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 8)",
+     "text": "Und keiner weiß, wer eingreift.",
+     "oben": 1642
+    },
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 16323
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 16323
+    }
+   ],
+   "nAnimiert": 5,
+   "animiert": [
+    {
+     "el": "div.hrt-hero-text",
+     "name": "hrtTextWeg",
+     "dauer": "auto",
+     "iter": "1"
+    },
+    {
+     "el": "ul.abschnitte-band",
+     "name": "bandRand",
+     "dauer": "0.001s",
+     "iter": "1"
+    },
+    {
+     "el": "li.eskalation-satz",
+     "name": "eskalationSatz",
+     "dauer": "0.001s",
+     "iter": "1"
+    },
+    {
+     "el": "li.eskalation-satz",
+     "name": "eskalationSatz",
+     "dauer": "0.001s",
+     "iter": "1"
+    }
+   ],
+   "videos": [
+    {
+     "src": "marke.mp4",
+     "paused": false,
+     "autoplay": false,
+     "loop": false,
+     "controls": false
+    }
+   ]
+  },
+  "/impressum/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 1799
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 1799
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 1799
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 1799
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 1799
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/kindertanz-yoga/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 1843
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 1843
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 1843
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 1843
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 1843
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/kontakt/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 1096
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 1096
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 1096
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 1096
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 1096
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/nextlevel/": {
+   "nUnsichtbar": 26,
+   "unsichtbar": [
+    {
+     "el": "li.",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Systemische Gewalt­prävention",
+     "oben": 1053
+    },
+    {
+     "el": "li.",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Mobbingprävention & Mobbingintervention",
+     "oben": 1098
+    },
+    {
+     "el": "li.",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Umgang mit herausforderndem Verhalten",
+     "oben": 1142
+    },
+    {
+     "el": "li.",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Kommunikative Deeskalation & Selbstschut",
+     "oben": 1187
+    },
+    {
+     "el": "li.",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Konfliktmanagement",
+     "oben": 1231
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/raeume/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 9389
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 9389
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 9389
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 9389
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 9389
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/selfness/": {
+   "nUnsichtbar": 37,
+   "unsichtbar": [
+    {
+     "el": "article.angebot",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Yoga, Klang und Entspannung Neben Yoga-K",
+     "oben": 1547
+    },
+    {
+     "el": "div.plan-tag",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Montag NeuKreativer Kindertanz & Kindery",
+     "oben": 2341
+    },
+    {
+     "el": "li.",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "NeuKreativer Kindertanz & Kinderyoga mit",
+     "oben": 2395
+    },
+    {
+     "el": "li.",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Defence-Minis – Fockbek Sportlerheim Foc",
+     "oben": 2520
+    },
+    {
+     "el": "li.",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Kreativer Kindertanz & Kinderyoga mit Ti",
+     "oben": 2617
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/shop/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 9475
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 9475
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 9475
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 9475
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 9475
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/sozialkompetenz/": {
+   "nUnsichtbar": 13,
+   "unsichtbar": [
+    {
+     "el": "div.themen",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Selbst­behauptung In den Selbstbehauptun",
+     "oben": 1251
+    },
+    {
+     "el": "article.thema",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Selbst­behauptung In den Selbstbehauptun",
+     "oben": 1263
+    },
+    {
+     "el": "article.thema",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Anti-Gewalt-Training Die Frage wie die T",
+     "oben": 1361
+    },
+    {
+     "el": "article.thema",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Mobbing-Workshop In der Mobbingpräventio",
+     "oben": 1459
+    },
+    {
+     "el": "div.reveal",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Im Zentrum aller Trainings steht der Umg",
+     "oben": 1570
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/teamberatung/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 2256
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 2256
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 2256
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 2256
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 2256
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/ueber-uns/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 5804
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 5804
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 5804
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 5804
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 5804
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/versand__lieferung/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 1394
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 1394
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 1394
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 1394
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 1394
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/vertrag-widerrufen/": {
+   "nUnsichtbar": 0,
+   "unsichtbar": [],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/wh2-selfness-b2b/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 3151
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 3151
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 3151
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 3151
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 3151
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/widerruf/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 8783
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 8783
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 8783
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 8783
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 8783
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/widerruf_fuer_digitale_inhalte/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 2209
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 2209
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 2209
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 2209
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 2209
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  },
+  "/zahlungsweisen/": {
+   "nUnsichtbar": 5,
+   "unsichtbar": [
+    {
+     "el": "div.footer-brand",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Die Akademie für Selbst­behauptung: Kamp",
+     "oben": 1897
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Privatpersonen Ferienprogramm Defenc",
+     "oben": 1897
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Für Einrichtungen Next Level Gewalt­präv",
+     "oben": 1897
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Unternehmen Über uns Räume mieten Aktuel",
+     "oben": 1897
+    },
+    {
+     "el": "div.footer-col",
+     "op": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 12)",
+     "text": "Rechtliches Impressum Datenschutz AGB Co",
+     "oben": 1897
+    }
+   ],
+   "nAnimiert": 0,
+   "animiert": [],
+   "videos": []
+  }
+ }
+}

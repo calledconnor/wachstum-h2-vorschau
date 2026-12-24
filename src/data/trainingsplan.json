@@ -1,0 +1,161 @@
+[
+  {
+    "tag": "Montag",
+    "kurse": [
+      {
+        "kurs": "Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf",
+        "ort": "Wh2-Akademie",
+        "zeit": "14:15 – 15:15 Uhr",
+        "neu": true
+      },
+      {
+        "kurs": "Defence-Minis – Fockbek",
+        "ort": "Sportlerheim Fockbek",
+        "zeit": "14:30 – 15:30 Uhr"
+      },
+      {
+        "kurs": "Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf",
+        "ort": "Wh2-Akademie",
+        "zeit": "15:30 – 16:30 Uhr"
+      },
+      {
+        "kurs": "Defence-Maxis – Fockbek",
+        "ort": "Sportlerheim Fockbek",
+        "zeit": "15:30 – 16:30 Uhr"
+      },
+      {
+        "kurs": "Defence-Minis – Büdelsdorf",
+        "ort": "Astrit-Lindgren Schule Halle A",
+        "zeit": "16:00 – 17:00 Uhr"
+      },
+      {
+        "kurs": "Defence-Maxis – Büdelsdorf",
+        "ort": "Astrit-Lindgren Schule Halle A",
+        "zeit": "17:00 – 18:00 Uhr"
+      }
+    ]
+  },
+  {
+    "tag": "Dienstag",
+    "kurse": [
+      {
+        "kurs": "Defence-Minis – Westerrönfeld",
+        "ort": "Sportzentrum Westerrönfeld",
+        "zeit": "15:00 – 16:00 Uhr"
+      },
+      {
+        "kurs": "Defence-Maxis – Westerrönfeld",
+        "ort": "Sportzentrum Westerrönfeld",
+        "zeit": "16:00 – 17:00 Uhr"
+      },
+      {
+        "kurs": "Defence-Minis – Büdelsdorf",
+        "ort": "Astrit-Lindgren Schule Halle E",
+        "zeit": "16:00 – 17:00 Uhr"
+      },
+      {
+        "kurs": "Defence-Maxis – Büdelsdorf",
+        "ort": "Astrit-Lindgren Schule Halle E",
+        "zeit": "17:00 – 18:00 Uhr"
+      },
+      {
+        "kurs": "Defence-Erwachsene – Büdelsdorf",
+        "ort": "Astrit-Lindgren Schule Halle A",
+        "zeit": "18:45 – 20:15 Uhr"
+      }
+    ]
+  },
+  {
+    "tag": "Mittwoch",
+    "kurse": [
+      {
+        "kurs": "Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf",
+        "ort": "Wh2-Akademie",
+        "zeit": "14:15 – 15:15 Uhr",
+        "neu": true
+      },
+      {
+        "kurs": "Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf",
+        "ort": "Wh2-Akademie",
+        "zeit": "15:30 – 16:30 Uhr"
+      },
+      {
+        "kurs": "Defence-Minis – Osterrönfeld",
+        "ort": "Aula Aukamp Schule",
+        "zeit": "17:00 – 18:00 Uhr"
+      },
+      {
+        "kurs": "Defence-Maxis – Osterrönfeld",
+        "ort": "Aula Aukamp Schule",
+        "zeit": "18:00 – 19:00 Uhr"
+      }
+    ]
+  },
+  {
+    "tag": "Donnerstag",
+    "kurse": [
+      {
+        "kurs": "Defence-Minis – Schacht-Audorf",
+        "ort": "Sporthalle Vineta Audorf",
+        "zeit": "15:00 – 16:00 Uhr"
+      },
+      {
+        "kurs": "Defence-Minis – Selk",
+        "ort": "Kreisstraße 32",
+        "zeit": "15:00 – 16:00 Uhr",
+        "neu": true
+      },
+      {
+        "kurs": "Muay Thai Kids Minis – Büdelsdorf",
+        "ort": "Wh2-Akademie",
+        "zeit": "15:00 – 16:00 Uhr"
+      },
+      {
+        "kurs": "Defence-Maxis – Schacht-Audorf",
+        "ort": "Sporthalle Vineta Audorf",
+        "zeit": "16:00 – 17:00 Uhr"
+      },
+      {
+        "kurs": "Defence-Maxis – Selk",
+        "ort": "Kreisstraße 32",
+        "zeit": "16:00 – 17:00 Uhr",
+        "neu": true
+      },
+      {
+        "kurs": "Muay Thai Kids Maxis – Büdelsdorf",
+        "ort": "Wh2-Akademie",
+        "zeit": "16:00 – 17:00 Uhr"
+      },
+      {
+        "kurs": "Muay Thai – Punch & Kick für Frauen – Büdelsdorf",
+        "ort": "Wh2-Akademie",
+        "zeit": "17:30 – 19:00 Uhr"
+      }
+    ]
+  },
+  {
+    "tag": "Freitag",
+    "kurse": [
+      {
+        "kurs": "Defence-Minis – Rendsburg",
+        "ort": "Waldorfschule Rendsburg",
+        "zeit": "15:30 – 16:30 Uhr"
+      },
+      {
+        "kurs": "Defence-Minis – Owschlag",
+        "ort": "Dorfgemeinschaftshaus",
+        "zeit": "16:00 – 17:00 Uhr"
+      },
+      {
+        "kurs": "Defence-Maxis – Rendsburg",
+        "ort": "Waldorfschule Rendsburg",
+        "zeit": "16:30 – 17:30 Uhr"
+      },
+      {
+        "kurs": "Defence-Maxis – Owschlag",
+        "ort": "Dorfgemeinschaftshaus",
+        "zeit": "17:00 – 18:00 Uhr"
+      }
+    ]
+  }
+]

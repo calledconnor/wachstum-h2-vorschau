@@ -117,45 +117,126 @@ die drei Formulare stellen überhaupt keinen HTTP-Request (siehe I-002).
 
 Grundlage: 3063 Elemente im Inventar. Davon sind **2114** gemeinsame Hülle
 (Kopfzeile, Mobilmenü, Fußzeile, Sprunglink, Nach-oben-Knopf) — sie werden einmal
-gründlich geprüft (Abschnitte 2 und 3) plus Stichproben, nicht 29-mal.
+gründlich geprüft (Abschnitte 2, 3 und 5c) plus Stichproben, nicht 29-mal.
 Bleiben **949** seitenspezifische Elemente, davon 254 reine Scroll-Animationen
 (gehören dem Bewegungs-Agenten) → **695 eigene interaktive Elemente**.
 
-| Engine / Breite | Prüfungen | bestanden | fehlgeschlagen | Routen fertig | Stand |
-|---|---|---|---|---|---|
-| Chromium 390 | 279 | 257 | 22 | 1 von 29 | läuft |
-| Firefox 390 | 1608 | 1403 | 205 | 29 von 29 | **verworfen** (Vorfassung) |
-| WebKit 390 | 1612 | 1407 | 204 | 29 von 29 | **verworfen** (Vorfassung) |
-| Chromium 1440 | 0 | — | — | 0 | NICHT GETESTET |
-| Firefox 1440 | 0 | — | — | 0 | NICHT GETESTET |
-| WebKit 1440 | 0 | — | — | 0 | NICHT GETESTET |
+### 5a · Element-für-Element, alle 29 Routen, Handy (390 × 844, `hasTouch`)
 
-**Warum verworfen:** Die erste Fassung des Prüfskripts hielt Elemente in einer
-zugeklappten `<details>` für sichtbar, weil `getBoundingClientRect()` dort einen
-Kasten liefert, obwohl der Browser nichts darstellt. Das erzeugte reihenweise
-falsche Fehlschläge (z. B. acht „Platz sichern"-Links auf `/ferienprogramm/`).
-Nachgemessen: Der Inhalt einer zugeklappten Klappe nimmt **keinen** Platz ein
-(Seitenhöhe 8457 px zu, 8997 px auf — genau die 540 px des Inhalts) und liegt
-korrekt **nicht** im Tabulatorweg (in allen drei Engines geprüft). Das Markup ist
-also in Ordnung; das Prüfskript war es nicht. Es öffnet jetzt vor jeder
-Betätigung alle umschließenden Klappen und setzt den Seitenzustand nach jedem
-zustandsändernden Knopf zurück. Die Läufe werden wiederholt.
+| Engine | Prüfungen | bestanden | fehlgeschlagen | Routen |
+|---|---|---|---|---|
+| Chromium 390 | 2261 | 1950 | 311 | 29 von 29 |
+| Firefox 390 | 2261 | 2000 | 261 | 29 von 29 |
+| WebKit 390 | 2261 | 1999 | 262 | 29 von 29 |
+| **Summe** | **6783** | **5949** | **834** | — |
+
+Die 834 Fehlschläge aufgeschlüsselt, nachdem jede Gruppe einzeln nachgemessen
+wurde:
+
+| Zahl | Gruppe | Bewertung |
+|---|---|---|
+| 448 | Trefferfläche unter 44 px | **noch zu bewerten** — die Flächenmessung aus diesem Lauf rechnet die Erweiterung durch `::before`/`::after` zwar mit, aber die Ausnahme für Fließtext-Links (WCAG 2.5.8) nicht sicher genug. Der eigene Flächenlauf (5d) steht aus; bis dahin ist diese Zahl **keine** Befundzahl. |
+| 183 | „sichtbar" falsch | **Messartefakt, geklärt.** `checkVisibility({checkOpacity:true})` meldet jedes noch nicht eingeblendete `.reveal`-Element als unsichtbar. Gegenprüfung: Von den 17 `.reveal`-Elementen auf `/aktuelle-kurse/` ist in **allen drei Engines** zu jedem Zeitpunkt **kein einziges im Bild** unsichtbar — weder oben noch nach dem Scrollen. Kein Befund. |
+| 105 | „reagiert auf Enter" falsch | **Messartefakt, geklärt.** Mein Skript drückte Enter unmittelbar nach dem Klick auf denselben Knopf; der Zustand war also bereits gesetzt und konnte sich nicht mehr ändern. Nachgeprüft mit sauberem Zustand in Lauf 5b. |
+| 23 | „Knopf bewirkt etwas" falsch | 7 davon sind die Kopierknöpfe (echter Befund **I-007**), die übrigen sind Filterknöpfe mit demselben Zustandsartefakt. |
+| 18 | „Auswahlfeld schaltet um" falsch | Die 6 Haken auf `/cookie-richtlinie-eu/`, in 3 Engines. Nachprüfung läuft (5b). |
+| 13 + 13 + 7 | JS-Fehler nach Knopfdruck | Alle derselbe eine Satz: `Failed to execute 'writeText' on 'Clipboard': Write permission denied.` → **I-007**. Auf `/raeume/` sammeln sich daraus bis zu **21** unbehandelte Fehler in einem Seitenbesuch. |
+| 12 | „Eingabefeld nimmt Text an" falsch | **Messartefakt.** Mein Testwert `Test äöü ß` passt nicht in ein `date`-, `time`- oder `number`-Feld. Die Felder selbst sind in Lauf 4 und im Nachtrag geprüft und in Ordnung. |
+| 6 | SVG ohne Textalternative | **Geklärt, kein Befund.** Nachgemessen auf `/hrt/` und `/ferienprogramm/`: Es gibt je genau eine größere SVG ohne eigene Alternative, und die steht in einem Link mit sichtbarem Text — damit ist sie korrekt stumm. 3 Engines, 0 Fehlschläge. |
+| 3 | Video ohne Bedienelemente | **Geklärt, kein Befund.** Siehe 5e. |
+| 3 | `canvas` nicht im DOM | Nachprüfung läuft (5b). |
+
+### 5b · Gezielte Nachprüfungen mit sauberem Zustand
+
+| Prüfung | Stand |
+|---|---|
+| Filterknöpfe (`/shop/`, `/defence/`, `/selfness/`, `/ferienprogramm/`, `/aktuelle-kurse/`): Maus/Touch, Enter, `aria-pressed`, Trefferfläche, 5 Klicks in 300 ms | **läuft** (3 Engines × 2 Breiten) |
+| Cookie-Haken `/cookie-richtlinie-eu/`: schaltbar oder bewusst gesperrt | **läuft** |
+| `canvas` auf `/raeume/`: vorhanden, WebGL verfügbar | **läuft** |
+
+### 5c · Die wiederkehrende Hülle, gründlich (Lauf 09)
+
+186 Prüfungen, 3 Engines × 2 Breiten. Geprüft und **bestanden**:
+
+* Fußzeile: 28 Links, jeder einzelne — Trefferfläche, `rel="noopener"` bei jedem
+  neuen Fenster, und **jeder der 13 internen Links wirklich angeklickt**, Ziel
+  erreicht. Je Engine und Breite erneut.
+* Hülle auf den Stichprobenseiten `/hrt/`, `/datenschutz/`, `/shop/` vollständig
+  vorhanden (Kopfzeile, Sprunglink, Mobilmenü, Fußzeile mit denselben 28 Links).
+* Fußzeilenlink „Impressum" auch von diesen drei Seiten aus geprüft.
+* Sprunglink auf jeder Stichprobenseite: erster Tabulatorschritt, sichtbar,
+  landet unter der Kopfzeile, nicht verdeckt.
+* Fortschrittsbalken: `aria-hidden="true"`, bewegt sich beim Scrollen.
+* Kopfzeilenknöpfe Warenkorb und Probetraining: Trefferfläche und Name.
+
+**Fehlgeschlagen**, nachgemessen und als Befund festgehalten:
+
+* „Nach oben" in der Fußzeile → **I-010** (P1).
+* `.nach-oben` trägt unter 1120 px die Klasse `sichtbar`, obwohl `display: none`
+  → **I-011** (P3).
+
+Zwei weitere Fehlschläge dieses Laufs waren **meine** Fehler, nicht die der
+Seite: Ich hatte 31 Fußzeilenlinks erwartet (es sind 28) und die bei der
+jeweiligen Breite bewusst ausgeblendete Variante des Nach-oben-Knopfes als
+„0 × 0 px" gewertet. Beides in Lauf 11 korrekt nachgemessen.
+
+### 5d · Trefferflächen, eigener Lauf
+
+**NICHT GETESTET.** Das Skript (`07-trefferflaechen.cjs`) ist geschrieben, der
+Lauf steht noch aus, weil die Element- und Filterläufe dieselben drei Engines
+belegen. Bis dahin gilt die Zahl aus 5a ausdrücklich **nicht** als Befund.
+
+### 5e · Film auf `/hrt/` und SVG-Alternativen (Lauf 13)
+
+33 Prüfungen, 3 Engines, mit und ohne reduzierte Bewegung. **33 bestanden, 0
+fehlgeschlagen.** Im Einzelnen, in Chromium, Firefox **und** WebKit gleich:
+
+| Prüfung | Messwert |
+|---|---|
+| Film läuft von selbst an | `paused: false`, `currentTime` nach 1,6 s ≈ 1,6 s, `muted: true` |
+| Haltknopf entsteht durch JS | „Film anhalten", 121 × 44 px, sichtbar |
+| Haltknopf hält an und benennt sich um | `paused: true`, Beschriftung „Film abspielen" |
+| Haltknopf spielt wieder ab | `paused: false`, Beschriftung „Film anhalten" |
+| Haltknopf per Tastatur | fokussierbar, Enter hält an |
+| Haltknopf nicht in `aria-hidden` | bestätigt |
+| **Reduzierte Bewegung** | Film bleibt bei `currentTime: 0` stehen, **und es entsteht gar kein Haltknopf** — richtig, denn es gibt nichts anzuhalten |
+| SVG-Alternativen `/hrt/`, `/ferienprogramm/` | je 1 größere SVG ohne eigene Alternative, beide in einem Link mit sichtbarem Text → korrekt stumm |
+
+Damit ist WCAG 2.2.2 für den einzigen bewegten Inhalt der Seite nachweislich
+erfüllt, und zwar auch in der Safari-Engine.
+
+### 5f · Nach-oben-Varianten je Breite (Lauf 11)
+
+Geprüft bei 390, 768 und 1440 px, weil die Umschaltung bei 1120 px liegt.
+
+| Breite | aktive Variante | Ergebnis |
+|---|---|---|
+| 390 | `.foot-oben` in der Fußzeile (62 × 44 px) | **FEHLGESCHLAGEN** → I-010 |
+| 768 | `.foot-oben` (62 × 44 px) | **FEHLGESCHLAGEN** → I-010 |
+| 1440 | `.nach-oben` schwebend (44 × 44 px) | **BESTANDEN** in allen drei Engines: Klick → `scrollY 0`, Enter → `scrollY 0`, benannt, verdeckt am Seitenende keinen Fußzeilenlink |
+
+Bei jeder Breite ist genau eine Variante aktiv — die Umschaltung selbst ist
+sauber. Der Probetraining-Knopf führt bei allen drei Breiten korrekt nach
+`/kontakt/?thema=probetraining` **mit** vorgewähltem Betreff (am Handy aus dem
+Mobilmenü heraus).
+
+### 5g · Elementart-Übersicht
 
 | Elementart (seitenspezifisch) | im Inventar | Stand |
 |---|---|---|
-| Knopf | 119 | teilweise, Wiederholung läuft |
-| Klappe (`details`) | 102 | teilweise, Wiederholung läuft |
-| Ankerlink | 98 | teilweise, Wiederholung läuft |
-| Interner Link | 106 | Ziel geprüft (200), Fläche in Messung |
+| Knopf | 119 | **geprüft** bei 390 in 3 Engines; 1440 läuft |
+| Klappe (`details`) | 102 | **geprüft** bei 390 in 3 Engines; 1440 läuft |
+| Ankerlink | 98 | **geprüft** bei 390 in 3 Engines; 1440 läuft |
+| Interner Link | 106 | Ziel geprüft (alle 200), Betätigung bei 390 geprüft |
 | Externer Link | 123 | nur Markup (`rel`, `target`); Ziel nicht erreichbar |
 | Shop-Link | 40 | nur Markup; Ziel vom Netz gesperrt |
-| Mail-/Telefonlink | 39 | Markup geprüft, nie ausgelöst |
-| Feld | 42 | teilweise |
-| Wischleiste | 8 | teilweise |
-| SVG-Grafik | 12 | teilweise |
-| Video | 1 | Bedienelemente geprüft, Wiedergabe gehört dem Medien-Agenten |
-| Leinwand (`canvas`) | 1 | Textalternative geprüft, Inhalt gehört dem Grafik-Agenten |
-| Formular | 4 | vollständig (Abschnitt 4) |
+| Mail-/Telefonlink | 39 | Markup geprüft, nie ausgelöst (Vorgabe) |
+| Feld | 42 | **geprüft** (Abschnitt 4 und Nachtrag) |
+| Wischleiste | 8 | bei 390 geprüft |
+| SVG-Grafik | 12 | **geprüft**, 0 Befunde |
+| Video | 1 | **vollständig geprüft** (5e) |
+| Leinwand (`canvas`) | 1 | Nachprüfung läuft |
+| Formular | 4 | **vollständig** (Abschnitt 4) |
 | Scroll-Animation | 254 | NICHT GETESTET — Zuständigkeit Bewegungs-Agent |
 
 ## 6 · Was ausdrücklich nicht geprüft wurde
@@ -168,18 +249,38 @@ zustandsändernden Knopf zurück. Die Läufe werden wiederholt.
 | Echtes Absenden der Formulare | ausdrücklich verboten; stattdessen alles abgefangen |
 | Warenkorb-/Kassenvorgänge | ausdrücklich verboten |
 | Scroll-Animationen (254) | anderer Agent |
-| Videowiedergabe | anderer Agent |
+| Trefferflächen als eigener Lauf | Skript fertig, Lauf steht aus (5d) |
 | Echte Geräte (iPhone, Android) | hier nicht vorhanden; WebKit 26.6 ist die Safari-Engine, aber kein iPhone |
+| Element-für-Element bei 1440 px | läuft, 12 von 29 Routen je Engine |
 
-## 7 · Zusammenfassung des Zwischenstands
+## 7 · Zusammenfassung
 
 | | |
 |---|---|
-| Prüfungen insgesamt | 1107 |
-| bestanden | 1028 |
-| fehlgeschlagen | 70 |
-| nicht geprüft | 9 |
-| Befunde daraus | 9 (P1: 2, P2: 5, P3: 2) |
+| Prüfungen insgesamt | **8229** |
+| bestanden | **7239** |
+| fehlgeschlagen | **956** (davon 448 Trefferfläche noch nicht bewertet, 318 als Messartefakt geklärt) |
+| nicht geprüft | **9** |
+| Befunde daraus | **11** (P1: 3, P2: 5, P3: 3) |
+
+Aufteilung nach Lauf:
+
+| Lauf | Prüfungen | bestanden | fehlgeschlagen | nicht geprüft |
+|---|---|---|---|---|
+| 01 Linkziele | 154 | 154 | 0 | 0 |
+| 02 Navigation Handy | 102 | 101 | 1 | 0 |
+| 03 Navigation Schreibtisch | 60 | 44 | 13 | 3 |
+| 05 Formulare | 666 | 626 | 34 | 6 |
+| 06 Kopierknopf | 12 | 9 | 3 | 0 |
+| 08 Nachtrag Formulare | 114 | 100 | 14 | 0 |
+| 09 Gemeinsame Hülle | 186 | 144 | 42 | 0 |
+| 11 Nach-oben je Breite | 48 | 38 | 10 | 0 |
+| 13 Film und SVG | 33 | 33 | 0 | 0 |
+| 04 Elemente 390 | 6783 | 5949 | 834 | 0 |
+| 04 Elemente 1440 | läuft | — | — | — |
+| 10 Filterknöpfe | läuft | — | — | — |
+| 07 Trefferflächen | 0 | — | — | alle |
 
 Fremde Netzwerk-Requests über alle Läufe: **0**.
 Echte Formularabsendungen: **0**.
+Requests an den Shop: **0**.

@@ -11,6 +11,9 @@
        scroll-margin der Anker), sonst daneben liegt (Runde 19, E15).
        ---------------------------------------------------------------- */
     --kopfhoehe:76px;
+    /* Hoehe der Bereichsleiste im Shop. Wie --kopfhoehe gemessen, siehe
+       public/js/interaktiv.js Block 0. Rueckfall fuer den Fall ohne JavaScript. */
+    --leistenhoehe:78px;
 
     /* ----------------------------------------------------------------
        TINTE UND PAPIER

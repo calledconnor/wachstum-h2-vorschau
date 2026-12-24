@@ -74,9 +74,21 @@
       'angabe';
     align-items:start;
   }
-  .index-titel{ grid-area:titel; min-width:0; }
-  .index-satz{ grid-area:satz; margin:0; color:var(--ink-soft); }
-  .index-angabe{
+  /* Abschlusspruefung, M-012: Diese drei Regeln standen ohne Bezug auf
+     .index-feld und trafen damit jedes .index-titel der Seite - auch die
+     der aelteren Zeilenvorlage in komponenten.css:1147, die mit
+     minmax(0,7fr) minmax(0,5fr) auto arbeitet und gar keinen Bereich
+     "titel" kennt. grid-area:titel legte dort eine zusaetzliche,
+     implizite Spur an; fuer 7fr und 5fr blieben bei 360 px Fensterbreite
+     42 Bildpunkte. Auf /shop/ lief der Satz "Online-Akademie - im Aufbau"
+     dadurch als 7 px schmale Buchstabensaeule ueber 1938 px Hoehe, bei
+     320 px auf 0 px Breite. Es ist die letzte Zeile der Website, die
+     noch die alte Vorlage benutzt - darum fiel es nur dort auf. Die
+     Regeln gehoeren an .index-feld gebunden, wo die Bereiche definiert
+     sind. */
+  .index-feld .index-titel{ grid-area:titel; min-width:0; }
+  .index-feld .index-satz{ grid-area:satz; margin:0; color:var(--ink-soft); }
+  .index-feld .index-angabe{
     grid-area:angabe;
     display:flex; align-items:baseline; gap:10px;
     justify-content:space-between;

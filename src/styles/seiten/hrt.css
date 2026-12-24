@@ -104,6 +104,19 @@
             mask-composite:intersect;
   }
 
+  /* Knopf zum Anhalten des Films (Abschlusspruefung, B-002).
+     Steht unter dem Film auf dem dunklen Grund des Aufmachers. Eckig,
+     Text statt Sinnbild, Trefferflaeche mindestens 44 px hoch. Er wird
+     von public/js/hrt.js eingefuegt, nur wenn der Film auch laeuft. */
+  .film-halt{
+    display:block; margin:var(--s2) auto 0; min-height:44px; padding:10px 18px;
+    background:transparent; border:1px solid rgba(252,251,249,.5);
+    color:#fcfbf9; font-family:var(--font-ui); font-size:.82rem; font-weight:600;
+    letter-spacing:.01em; cursor:pointer;
+    transition:border-color .2s var(--ease), background .2s var(--ease);
+  }
+  .film-halt:hover{ border-color:#fcfbf9; background:rgba(252,251,249,.08); }
+
   @media (prefers-reduced-motion:no-preference){
     /* Aufklappen: der Film oeffnet sich aus der Mitte nach beiden
        Seiten, waehrend die erste Sekunde der Animation laeuft. */

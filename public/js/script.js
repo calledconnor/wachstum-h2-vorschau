@@ -113,3 +113,38 @@
     });
   });
 })();
+
+/* ---------- Untermenue der Kopfzeile mit Escape schliessen ----------
+   Abschlusspruefung, B-001: Das Untermenue oeffnet jetzt auch bei
+   Tastaturfokus (komponenten.css, :focus-within). WCAG 1.4.13 verlangt
+   zusaetzlich, dass ein so eingeblendeter Inhalt abweisbar ist, ohne
+   den Zeiger oder den Fokus zu bewegen. Escape setzt dafuer einen
+   Riegel; er faellt, sobald der Fokus das Untermenue verlaesst oder
+   jemand es wieder betritt. Ohne JavaScript bleibt die Bedienung per
+   Maus und Tastatur vollstaendig erhalten - nur das Abweisen fehlt. */
+(function () {
+  'use strict';
+  var RIEGEL = 'data-untermenue-zu';
+  document.querySelectorAll('.site-nav .has-sub').forEach(function (eintrag) {
+    eintrag.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      if (!eintrag.contains(document.activeElement)) return;
+      eintrag.setAttribute(RIEGEL, '');
+      /* Der Fokus wandert auf den Elternlink: von dort kommt man mit
+         Tab weiter, ohne noch einmal durch die elf Links zu laufen. */
+      var eltern = eintrag.querySelector(':scope > a');
+      if (eltern) eltern.focus();
+      ev.stopPropagation();
+    });
+    /* Riegel faellt, sobald der Fokus den Eintrag ganz verlaesst. */
+    eintrag.addEventListener('focusout', function () {
+      window.setTimeout(function () {
+        if (!eintrag.contains(document.activeElement)) eintrag.removeAttribute(RIEGEL);
+      }, 0);
+    });
+    /* Und auch, wenn jemand mit der Maus wieder hineinfaehrt. */
+    eintrag.addEventListener('mouseenter', function () {
+      eintrag.removeAttribute(RIEGEL);
+    });
+  });
+})();

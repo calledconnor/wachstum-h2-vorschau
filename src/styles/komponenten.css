@@ -69,8 +69,24 @@
     border-bottom:1px solid var(--line);
   }
   .site-header .wrap{ display:flex; align-items:center; justify-content:space-between; gap:var(--s3); height:76px; }
-  .site-header .brand{ flex:none; }
-  .site-header .brand img{ height:34px; width:auto; max-width:none; }
+  /* Abschlusspruefung, M-001: Das Logo stand mit flex:none und
+     max-width:none fest auf 177,125 px Eigenbreite. Zusammen mit den
+     40 px Innenabstand der .wrap und dem 44 px breiten Menueknopf sind
+     das rund 265 px. Darunter wuchs die Flex-Zeile ueber ihren Behaelter
+     hinaus, statt das Logo zu verkleinern - der Menueknopf lag dann
+     ganz ausserhalb des Fensters und wurde von html{overflow-x:clip}
+     verdeckt. Gemessen ab 255 px in Chromium, ab 232 px in WebKit; bei
+     195 px lieferte elementFromPoint in der Knopfmitte das Logo. Damit
+     hatte die Seite bei 200 Prozent Seitenzoom auf einem 390-pt-Telefon
+     ueberhaupt keine Navigation mehr, nur noch die Fusszeile. WCAG 1.4.4
+     verlangt 200 Prozent ohne Verlust von Inhalt oder Funktion.
+     flex:0 1 auto mit min-width:0 laesst das Logo schrumpfen, bevor der
+     Knopf weichen muss; height:auto haelt dabei das Seitenverhaeltnis. */
+  .site-header .brand{ flex:0 1 auto; min-width:0; }
+  .site-header .brand img{ height:34px; width:auto; max-width:100%; }
+  @media (max-width:300px){
+    .site-header .brand img{ height:auto; }
+  }
   .site-nav{ display:flex; align-items:center; gap:var(--s4); }
   .site-nav > ul{ display:flex; align-items:center; gap:var(--s3); list-style:none; margin:0; padding:0; }
   .site-nav > ul > li{ position:relative; }
@@ -78,7 +94,8 @@
   .site-nav a:hover{ color:var(--copper-dim); }
   .site-nav .has-sub > a{ display:flex; align-items:center; gap:5px; }
   .site-nav .has-sub > a .icon{ width:.8em; height:.8em; transition:transform .2s ease; }
-  .site-nav .has-sub:hover > a .icon{ transform:rotate(180deg); }
+  .site-nav .has-sub:hover > a .icon,
+  .site-nav .has-sub:focus-within > a .icon{ transform:rotate(180deg); }
 
   .sub-menu{
     position:absolute; top:100%; left:50%; transform:translateX(-50%) translateY(6px);
@@ -86,9 +103,28 @@
     background:#fff; border:1px solid var(--line); box-shadow:0 24px 48px -20px rgba(20,20,20,.18);
     padding:var(--s4); width:560px;
     opacity:0; visibility:hidden; pointer-events:none;
-    transition:opacity .2s ease, transform .2s ease, visibility .2s;
+    /* visibility springt, es blendet nicht. Beim Schliessen muss der
+       Sprung warten, bis das Ausblenden durch ist - beim Oeffnen darf er
+       das nicht. Stand hier nur "visibility .2s", wurde das Untermenue
+       erst 200 ms nach dem Fokus fokussierbar: wer zweimal schnell Tab
+       drueckt, sprang daran vorbei (gemessen in der Abschlusspruefung,
+       B-001). Darum hier die Verzoegerung, in der offenen Regel keine. */
+    transition:opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
   }
-  .site-nav .has-sub:hover .sub-menu{ opacity:1; visibility:visible; pointer-events:auto; transform:translateX(-50%) translateY(0); }
+  /* Abschlusspruefung, B-001: Es gab nur die :hover-Regel. Die elf
+     Angebotsseiten waren aus der Kopfzeile heraus mit der Tastatur nicht
+     erreichbar - nach "Leistungen" sprang der Fokus weiter auf "Shop",
+     gemessen in allen drei Engines. Das verletzt WCAG 2.1.1 Tastatur.
+     Dass der Elternlink auf /#leistungen fuehrt, wo dieselben Seiten
+     als Liste stehen, ist ein Umweg, keine Bedienbarkeit.
+     :focus-within haelt das Untermenue offen, solange der Fokus darin
+     steht - damit laeuft die Tabkette durch alle elf Links. Die
+     Abweisbarkeit per Escape (1.4.13) macht public/js/script.js.
+     [data-untermenue-zu] ist der Riegel, den Escape setzt. */
+  .site-nav .has-sub:hover .sub-menu,
+  .site-nav .has-sub:focus-within .sub-menu{ opacity:1; visibility:visible; pointer-events:auto; transform:translateX(-50%) translateY(0);
+    transition:opacity .2s ease, transform .2s ease, visibility 0s; }
+  .site-nav .has-sub[data-untermenue-zu] .sub-menu{ opacity:0; visibility:hidden; pointer-events:none; }
   .sub-menu-group .sub-menu-titel{ font-size:.78rem; letter-spacing:0; color:var(--ink-soft); margin-bottom:var(--s2); font-family:var(--font-ui); font-weight:700; }
   .sub-menu-group ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
   .sub-menu-group a{ display:block; padding:6px 0; font-weight:500; color:var(--ink); }
