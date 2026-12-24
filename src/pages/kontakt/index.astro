@@ -102,6 +102,19 @@ const strukturdaten: Daten[] = [
               <option value="Allgemeine Frage" data-slug="frage">Allgemeine Frage</option>
               <option value="Beratungsanfrage (Coaching)" data-slug="coaching">Beratungsanfrage (Coaching)</option>
               <option value="Fortbildung/Konzept für Einrichtung anfragen" data-slug="fortbildung">Fortbildung/Konzept für Einrichtung anfragen</option>
+              <!-- Abschlusspruefung, J-002 und J-010: Die Anfrageknoepfe auf
+                   /hrt/, /coaching/, /deeskalation-amt/ und /sozialkompetenz/
+                   waren rohe mailto:-Links. Auf einem Rechner ohne
+                   verknuepftes Mailprogramm - in einer Behoerde die Regel -
+                   geschah beim Klick sichtbar nichts, und zwar beim
+                   teuersten Angebot der Website. Sie fuehren jetzt hierher.
+                   Die Beschriftungen stammen aus den Seitentiteln. -->
+              <option value="HRT-Videokurs anfragen" data-slug="hrt-videokurs">HRT-Videokurs anfragen</option>
+              <option value="HRT-Tagesseminar anfragen" data-slug="hrt-tagesseminar">HRT-Tagesseminar anfragen</option>
+              <option value="HRT-Vertiefungsmodul anfragen" data-slug="hrt-vertiefung">HRT-Vertiefungsmodul anfragen</option>
+              <option value="HRT-Seminar für mein Team anfragen" data-slug="hrt-team">HRT-Seminar für mein Team anfragen</option>
+              <option value="Systemische Teamberatung anfragen" data-slug="teamberatung">Systemische Teamberatung anfragen</option>
+              <option value="Ausbildung zum Wachstum²-Coach" data-slug="coach-ausbildung">Ausbildung zum Wachstum²-Coach</option>
               <option value="Starterpaket anfragen" data-slug="starterpaket">Starterpaket anfragen</option>
               <option value="Frage zu einem Ausrüstungsartikel" data-slug="ausruestung">Frage zu einem Ausrüstungsartikel</option>
               <option value="Polo-Shirt vormerken" data-slug="polo">Polo-Shirt vormerken</option>
@@ -127,7 +140,11 @@ const strukturdaten: Daten[] = [
           <p class="form-note">Wie wir mit deinen Angaben umgehen, steht in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
         </form>
         <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-success" role="status" aria-live="polite">
-          <span>Fast geschafft: Dein Mailprogramm ist geöffnet und die Nachricht steht fertig darin. Schick sie ab, dann melden wir uns in der Regel innerhalb von 1–2 Werktagen.</span>
+          <!-- Abschlusspruefung, J-003: Stand hier "Dein Mailprogramm ist
+               geoeffnet und die Nachricht steht fertig darin" - eine
+               Tatsachenbehauptung, die diese Seite nicht pruefen kann.
+               Gemessen war kein Mailprogramm offen. -->
+          <span>Deine Nachricht ist für dein Mailprogramm vorbereitet. Schick sie dort ab, dann melden wir uns in der Regel innerhalb von 1–2 Werktagen. Öffnet sich kein Mailprogramm, steht dein Text unten im Formular — kopier ihn und schick ihn an <a href="mailto:info@wachstum-h2.de" data-kopieren="nein">info@wachstum-h2.de</a>.</span>
         </div>
         <div class="shop-note reveal verborgen abstand-3" id="kontakt-form-error" role="alert">
           <svg class="icon"><use href="#i-close"/></svg>

@@ -101,7 +101,16 @@
     position:absolute; top:100%; left:50%; transform:translateX(-50%) translateY(6px);
     display:grid; grid-template-columns:1fr 1fr; gap:var(--s4);
     background:#fff; border:1px solid var(--line); box-shadow:0 24px 48px -20px rgba(20,20,20,.18);
-    padding:var(--s4); width:560px;
+    /* Abschlusspruefung, J-001: Das Panel stand fest auf 560 px, und
+       .site-nav a traegt white-space:nowrap - richtig fuer die Leiste
+       oben, die nie umbrechen soll, falsch hier drinnen. Die beiden
+       laengsten Beschriftungen der rechten Spalte ragten dadurch ueber
+       die Panelkante hinaus und standen dort dunkel auf dem dunklen
+       Heldenbild: "Wh2-defence Selbstverteidigung" 23 px, "Wh2-Kindertanz
+       & Kinderyoga" 7 px daneben, bei 1280, 1440, 1600 und 1920 px
+       gleichermassen. Das Panel richtet sich jetzt nach seinem Inhalt
+       und bleibt dabei im Fenster. */
+    padding:var(--s4); width:max-content; max-width:min(680px, calc(100vw - 2 * var(--rand)));
     opacity:0; visibility:hidden; pointer-events:none;
     /* visibility springt, es blendet nicht. Beim Schliessen muss der
        Sprung warten, bis das Ausblenden durch ist - beim Oeffnen darf er
@@ -127,7 +136,7 @@
   .site-nav .has-sub[data-untermenue-zu] .sub-menu{ opacity:0; visibility:hidden; pointer-events:none; }
   .sub-menu-group .sub-menu-titel{ font-size:.78rem; letter-spacing:0; color:var(--ink-soft); margin-bottom:var(--s2); font-family:var(--font-ui); font-weight:700; }
   .sub-menu-group ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); }
-  .sub-menu-group a{ display:block; padding:6px 0; font-weight:500; color:var(--ink); }
+  .sub-menu-group a{ display:block; padding:6px 0; font-weight:500; color:var(--ink); white-space:normal; }
   .sub-menu-group a:hover{ color:var(--copper-dim); }
 
   .header-cta{ display:flex; align-items:center; gap:var(--s3); }

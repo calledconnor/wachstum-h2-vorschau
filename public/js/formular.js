@@ -112,30 +112,57 @@
 
       window.location.href = link;
 
-      /* Ein Erfolgsfeld, falls die Seite eines mitbringt — sonst nur der
-         Hinweis unter dem Formular. Beides sagt dasselbe: die Mail ist
-         vorbereitet, abgeschickt wird sie vom Mailprogramm. */
+      /* --- Rueckmeldung ------------------------------------------------
+         Abschlusspruefung, J-003 und J-004. Hier standen drei Fehler, die
+         alle einer Annahme entsprangen: dass ein gesetztes mailto: eine
+         abgeschickte Nachricht ist. Das kann diese Seite nicht wissen.
+
+         1. Das Formular wurde ausgeblendet (display:none). Damit war der
+            eingegebene Text weg - sichtbar im DOM, unerreichbar fuer den
+            Besucher; zurueck kam man nur durch Neuladen, was alles
+            loescht. Oeffnete sich kein Mailprogramm, war die Arbeit hin.
+         2. Die Meldung behauptete "Dein Mailprogramm ist geoeffnet und
+            die Nachricht steht fertig darin" als Tatsache. Gemessen war
+            kein Mailprogramm offen.
+         3. hinweis.textContent ueberschrieb das Markup des
+            Ausweichhinweises. Vorher zwei Verweise, mailto und tel;
+            nachher null, und die Telefonnummer ganz weg - genau in dem
+            Moment, in dem man sie braucht.
+
+         Jetzt: das Formular bleibt stehen, mit allem Eingetippten. Der
+         Ausweichhinweis bleibt unangetastet. Die Meldung sagt, was
+         wirklich geschehen ist - vorbereitet, nicht abgeschickt. */
       var erfolg = form.getAttribute('data-erfolg')
         ? document.querySelector(form.getAttribute('data-erfolg')) : null;
-      if (erfolg) {
-        form.style.display = 'none';
-        form.classList.add('hidden');
-        if (hinweis) hinweis.style.display = 'none';
+
+      if (!erfolg) {
+        /* Seiten ohne eigenes Meldungsfeld bekommen eins, statt dass der
+           Ausweichhinweis ueberschrieben wird. Nur einmal. */
+        erfolg = form.querySelector('.form-stand');
+        if (!erfolg) {
+          erfolg = document.createElement('p');
+          erfolg.className = 'form-note form-stand';
+          erfolg.setAttribute('role', 'status');
+          erfolg.setAttribute('aria-live', 'polite');
+          var anker = form.querySelector('.form-note');
+          if (anker) anker.parentNode.insertBefore(erfolg, anker);
+          else form.appendChild(erfolg);
+        }
+        erfolg.textContent = 'Deine Nachricht ist für dein Mailprogramm vorbereitet. ' +
+          'Öffnet sich keins, kopier den Text aus den Feldern — er steht noch da — ' +
+          'und schick ihn an ' + ziel + '.';
+      } else {
         erfolg.style.display = 'flex';
         erfolg.classList.add('show', 'in');
-        // Runde 19, B-R19-06: kein weiches Scrollen (Verbot 13), und auch
-        // sonst kein Sprung. Die Meldung steht genau dort, wo eben noch
-        // das Formular stand - der Blick ist schon da. Nur wenn sie
-        // ausserhalb des Fensters liegt, wird hingeschoben.
+        erfolg.classList.remove('verborgen');
+        /* Runde 19, B-R19-06: kein weiches Scrollen (Verbot 13). Nur wenn
+           die Meldung ausserhalb des Fensters liegt, wird hingeschoben. */
         var lage = erfolg.getBoundingClientRect();
         if (lage.bottom < 0 || lage.top > window.innerHeight) erfolg.scrollIntoView();
-        // Vorleseprogramme lesen die Meldung ueber aria-live vor; der
-        // Fokus wandert zusaetzlich hin, damit die Tastatur dort weitergeht.
+        /* Vorleseprogramme lesen ueber aria-live vor; der Fokus wandert
+           zusaetzlich hin, damit die Tastatur dort weitergeht. */
         if (!erfolg.hasAttribute('tabindex')) erfolg.setAttribute('tabindex', '-1');
         erfolg.focus({ preventScroll: true });
-      } else if (hinweis) {
-        hinweis.textContent = 'Dein Mailprogramm öffnet sich mit der fertigen Nachricht. ' +
-          'Falls nicht: schreib direkt an ' + ziel + '.';
       }
       form.dispatchEvent(new CustomEvent('formular:gesendet', { bubbles: true }));
     });
