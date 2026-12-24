@@ -22,7 +22,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const pw = require('/opt/node-tools/node_modules/playwright');
+const pw = require('./playwright-finden.cjs');
 
 const PORT = process.argv[2] || '8097';
 const BREITE = Number(process.argv[3] || 390);

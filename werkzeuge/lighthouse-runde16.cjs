@@ -10,7 +10,7 @@
  * Aufruf: node werkzeuge/lighthouse-runde16.cjs [port]
  */
 const path = require('path');
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const { chromium } = require('./playwright-finden.cjs');
 
 const WERK = process.env.LH_PFAD ||
   '/tmp/claude-0/-home-user-wachstum-h2-vorschau/b119f435-1a56-521d-95ba-73cd5a16c167/scratchpad/pruefwerkzeug/node_modules';

@@ -9,7 +9,7 @@
  *
  * Aufruf: node werkzeuge/kontrast-pruefen.cjs 8097
  */
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const { chromium } = require('./playwright-finden.cjs');
 const fs = require('fs');
 
 const BASIS = `http://127.0.0.1:${process.argv[2] || 8097}`;

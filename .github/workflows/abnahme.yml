@@ -49,8 +49,14 @@ jobs:
         run: npx astro check --minimumSeverity error
         continue-on-error: true
 
-      - name: Chromium holen
-        run: npx --yes playwright@1.63.0 install --with-deps chromium
+      # Playwright wird mit --no-save geholt: die Pruefwerkzeuge brauchen
+      # es, aber der Auftrag erlaubt keine neuen Abhaengigkeiten im
+      # Manifest. --no-save aendert weder package.json noch die
+      # Lockdatei, und ins ausgelieferte dist/ kommt davon nichts.
+      - name: Playwright und Chromium holen
+        run: |
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
 
       - name: Abnahmelauf ohne Browsermatrix
         run: bash werkzeuge/abnahme.sh --schnell
@@ -82,8 +88,10 @@ jobs:
       - name: Bauen
         run: npm run build
 
-      - name: Alle drei Engines holen
-        run: npx --yes playwright@1.63.0 install --with-deps chromium firefox webkit
+      - name: Playwright und alle drei Engines holen
+        run: |
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium firefox webkit
 
       - name: Messserver starten
         run: |

@@ -16,7 +16,7 @@
  *
  * Aufruf: node werkzeuge/wortbruch.cjs 8097
  */
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const { chromium } = require('./playwright-finden.cjs');
 const fs = require('fs');
 const BASIS = `http://127.0.0.1:${process.argv[2] || 8097}`;
 const routen = fs.readFileSync(__dirname + '/../pruefung/r19/routen.txt', 'utf8').trim().split('\n');

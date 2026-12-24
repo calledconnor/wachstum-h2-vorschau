@@ -21,7 +21,7 @@
  *
  * Aufruf: node werkzeuge/kontrast-foto.cjs 8097
  */
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const { chromium } = require('./playwright-finden.cjs');
 const fs = require('fs');
 const zlib = require('zlib');
 

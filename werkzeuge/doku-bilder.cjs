@@ -12,7 +12,7 @@
  *
  * Aufruf: node werkzeuge/doku-bilder.cjs [port] [zielordner]
  */
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const { chromium } = require('./playwright-finden.cjs');
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');

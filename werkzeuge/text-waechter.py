@@ -179,6 +179,17 @@ def pruefe_verbote_html(datei, quelle, text, frei):
             # Masterprompt an mehreren Stellen stattdessen verlangt.
             if '<div' not in leib.lower():
                 continue
+            # Abschlusspruefung: Die Regel schlug auf /defence/ Fehlalarm.
+            # Dort umschliesst <div class="entscheidung-zeile"> jedes
+            # Paar - aber "zeile" ist hier woertlich gemeint. Gemessen in
+            # Chromium bei 390 und 1280 px: display block, keine
+            # Gitterspalten, kein Rahmen, alle fuenf Eintraege
+            # untereinander auf derselben Kante, ueber die volle Breite.
+            # Das ist genau die senkrechte Liste, die der Masterprompt
+            # statt der Kacheln verlangt. Ein Umschlag, der sich Zeile
+            # nennt und sich als Zeile zeigt, ist keine Kachel.
+            if re.search(r'<div\b[^>]*class="[^"]*zeile', leib, re.I):
+                continue
             paare = re.findall(r'<dt\b[^>]*>(.*?)</dt>', leib, re.S | re.I)
             if len(paare) < 3:
                 continue

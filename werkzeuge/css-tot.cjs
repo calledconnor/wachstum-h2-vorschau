@@ -9,7 +9,7 @@
  * Pseudoklassen und Pseudoelemente werden abgeschnitten: :hover laesst
  * sich nicht abfragen, die Grundform schon.
  */
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const { chromium } = require('./playwright-finden.cjs');
 const fs = require('fs');
 
 const BASIS = `http://127.0.0.1:${process.argv[2] || 8097}`;

@@ -22,7 +22,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const { chromium } = require('./playwright-finden.cjs');
 
 const PORT = process.argv[2] || '8097';
 const BASIS = `http://127.0.0.1:${PORT}`;

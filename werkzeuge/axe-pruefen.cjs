@@ -10,7 +10,7 @@
  *
  * Aufruf: node werkzeuge/axe-pruefen.cjs [port]
  */
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const { chromium } = require('./playwright-finden.cjs');
 const fs = require('fs');
 const path = require('path');
 

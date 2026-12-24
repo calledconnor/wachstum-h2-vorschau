@@ -8,7 +8,7 @@
  *
  * Aufruf: node werkzeuge/csp-pruefen.cjs [port]
  */
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const { chromium } = require('./playwright-finden.cjs');
 const fs = require('fs');
 
 const PORT = process.argv[2] || '8097';
