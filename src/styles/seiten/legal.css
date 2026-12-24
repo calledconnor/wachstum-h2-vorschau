@@ -6,6 +6,28 @@
   .legal-doc > :first-child{ margin-top:0; }
   .legal-doc h2{ font-size:clamp(1.25rem,2.4vw,1.6rem); margin:var(--s5) 0 var(--s2); }
   .legal-doc h3{ font-size:1.08rem; margin:var(--s4) 0 var(--s1); }
+
+  /* Inhaltsverzeichnis der langen Rechtstexte.
+     Abschlusspruefung, R1-005 und R1-006: Die AGB und beide
+     Widerrufsseiten hatten keine einzige Ueberschrift - 2564 bzw. 2667
+     Woerter am Stueck, bei 320 px ueber 20 000 Bildpunkte hoch. Die
+     Abschnittstitel waren da, nur als <p><strong> und <p><em> statt als
+     Ueberschrift, also ohne Gliederung fuer ein Vorleseprogramm
+     (WCAG 1.3.1). Die AGB trugen ihr Inhaltsverzeichnis sogar schon oben
+     mit, nur unverlinkt. Jetzt sind es echte Ueberschriften mit
+     Sprungzielen. Keine Zeile Rechtstext ist dabei geaendert worden,
+     nur ausgezeichnet. */
+  .legal-inhalt{
+    margin:0 0 var(--s5); padding:var(--s4);
+    border:1px solid var(--line); background:var(--paper-soft);
+  }
+  .legal-inhalt > h2{ margin:0 0 var(--s2); font-size:1.05rem; }
+  .legal-inhalt ol{ margin:0; padding-left:1.4em; display:grid; gap:6px; }
+  .legal-inhalt li{ line-height:1.45; }
+  .legal-inhalt a{ color:var(--copper-dim); text-underline-offset:3px; }
+  .legal-inhalt a:hover{ color:var(--ink); text-decoration:underline; }
+  /* Angesprungene Abschnitte landen unter der Kopfzeile. */
+  .legal-doc :target{ scroll-margin-top:calc(var(--kopfhoehe) + var(--s3)); }
   .legal-doc h4,.legal-doc h5,.legal-doc h6{ font-size:.98rem; margin:var(--s3) 0 var(--s1); }
   .legal-doc p{ margin:0 0 var(--s2); line-height:1.7; }
   .legal-doc ul,.legal-doc ol{ margin:0 0 var(--s3); padding-left:1.4em; }

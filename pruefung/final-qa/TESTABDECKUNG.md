@@ -121,14 +121,22 @@ gründlich geprüft (Abschnitte 2, 3 und 5c) plus Stichproben, nicht 29-mal.
 Bleiben **949** seitenspezifische Elemente, davon 254 reine Scroll-Animationen
 (gehören dem Bewegungs-Agenten) → **695 eigene interaktive Elemente**.
 
-### 5a · Element-für-Element, alle 29 Routen, Handy (390 × 844, `hasTouch`)
+### 5a · Element-für-Element, alle 29 Routen, beide Breiten
 
-| Engine | Prüfungen | bestanden | fehlgeschlagen | Routen |
+| Engine / Breite | Prüfungen | bestanden | fehlgeschlagen | Routen |
 |---|---|---|---|---|
 | Chromium 390 | 2261 | 1950 | 311 | 29 von 29 |
 | Firefox 390 | 2261 | 2000 | 261 | 29 von 29 |
 | WebKit 390 | 2261 | 1999 | 262 | 29 von 29 |
-| **Summe** | **6783** | **5949** | **834** | — |
+| Chromium 1440 | 2341 | 1977 | 364 | 29 von 29 |
+| Firefox 1440 | 2353 | 2034 | 319 | 29 von 29 |
+| WebKit 1440 | 2353 | 2034 | 319 | 29 von 29 |
+| **Summe** | **13 830** | **11 994** | **1836** | — |
+
+Die Aufschlüsselung unten bezieht sich auf die 834 Fehlschläge des 390-Laufs;
+der 1440-Lauf verteilt seine 1002 Fehlschläge auf dieselben Gruppen
+(624 Trefferfläche, 156 Scroll-Einblendung, 102 Enter-Zustand, 12 Feldtyp —
+zusammen 894 Messartefakte und Flächenwerte, die Lauf 07 ersetzt).
 
 Die 834 Fehlschläge aufgeschlüsselt, nachdem jede Gruppe einzeln nachgemessen
 wurde:
@@ -146,13 +154,25 @@ wurde:
 | 3 | Video ohne Bedienelemente | **Geklärt, kein Befund.** Siehe 5e. |
 | 3 | `canvas` nicht im DOM | Nachprüfung läuft (5b). |
 
-### 5b · Gezielte Nachprüfungen mit sauberem Zustand
+### 5b · Gezielte Nachprüfungen mit sauberem Zustand (Läufe 10 und 10b)
 
-| Prüfung | Stand |
+223 Prüfungen, 3 Engines × 2 Breiten. **197 bestanden, 13 fehlgeschlagen,
+13 nicht geprüft.** Damit sind die Gruppen aus 5a abschließend geklärt:
+
+| Prüfung | Ergebnis |
 |---|---|
-| Filterknöpfe (`/shop/`, `/defence/`, `/selfness/`, `/ferienprogramm/`, `/aktuelle-kurse/`): Maus/Touch, Enter, `aria-pressed`, Trefferfläche, 5 Klicks in 300 ms | **läuft** (3 Engines × 2 Breiten) |
-| Cookie-Haken `/cookie-richtlinie-eu/`: schaltbar oder bewusst gesperrt | **läuft** |
-| `canvas` auf `/raeume/`: vorhanden, WebGL verfügbar | **läuft** |
+| Filterknöpfe auf `/shop/` (5), `/defence/` (6), `/selfness/` (6), `/ferienprogramm/` (3) — jeder einzeln aus sauberem Seitenzustand per Maus/Touch | **BESTANDEN**, 0 Fehler |
+| Dieselben Knöpfe per Tastatur (fokussieren, Enter) | **BESTANDEN**, 0 Fehler |
+| `aria-pressed` wird geführt | **BESTANDEN**: beim Laden genau einer auf `true`, nach jeder Betätigung der richtige |
+| Trefferfläche der Filterknöpfe | **BESTANDEN**: kleinster Wert 47,7 × 44 („Fr" im Trainingsplan), `/ferienprogramm/` 63,5 × 45 bis 195 × 45 |
+| 5 Filterklicks in ~300 ms | **BESTANDEN** in 11 von 12 Fällen: genau ein Knopf aktiv, keine JS-Fehler. Einmal (WebKit 390, `/ferienprogramm/`) blieb danach **kein** Knopf markiert; die Liste selbst arbeitete weiter, keine Fehler. Einzelfall, in den fünf anderen Kombinationen nicht nachstellbar. |
+| Cookie-Haken `/cookie-richtlinie-eu/` | **BESTANDEN im Sinne der Funktion**: alle sechs sind `disabled: true`, also bewusst reine Anzeige. Das erklärt die 36 Fehlschläge „Auswahlfeld schaltet um" aus 5a (6 Haken × 3 Engines × 2 Breiten). Die englischen Beschriftungen sind als **I-012** festgehalten. |
+| `canvas` auf `/raeume/` | **NICHT GETESTET**, siehe 5h |
+
+Die 13 „nicht geprüft" sind durchweg falsche Wähler in meinem eigenen Skript
+(`/aktuelle-kurse/` hat keinen Trainingsplan und darum keine Filterleiste;
+`/ferienprogramm/` nutzt `button[data-filter]`, nicht `data-ferien-filter`).
+Der `/ferienprogramm/`-Teil wurde in Lauf 10b nachgeholt und ist bestanden.
 
 ### 5c · Die wiederkehrende Hülle, gründlich (Lauf 09)
 
@@ -180,11 +200,31 @@ Seite: Ich hatte 31 Fußzeilenlinks erwartet (es sind 28) und die bei der
 jeweiligen Breite bewusst ausgeblendete Variante des Nach-oben-Knopfes als
 „0 × 0 px" gewertet. Beides in Lauf 11 korrekt nachgemessen.
 
-### 5d · Trefferflächen, eigener Lauf
+### 5d · Trefferflächen, eigener Lauf (Lauf 07) — maßgeblich
 
-**NICHT GETESTET.** Das Skript (`07-trefferflaechen.cjs`) ist geschrieben, der
-Lauf steht noch aus, weil die Element- und Filterläufe dieselben drei Engines
-belegen. Bis dahin gilt die Zahl aus 5a ausdrücklich **nicht** als Befund.
+**11 337 Messungen**, 3 Engines × 2 Breiten, jedes antippbare Element des
+Inventars, inklusive der unsichtbaren Vergrößerung durch `::before`/`::after`.
+
+| Ergebnis | Zahl |
+|---|---|
+| >= 44 × 44 px | **9979** |
+| Ausnahme „Link im Fließtext" (WCAG 2.5.8) | 763 |
+| Ausnahme „genug Abstand" (>= 24 px Ziel, >= 24 px zum Nachbarn) | 208 |
+| **tatsächlich zu klein** | **387** |
+
+Die 387 nach Gruppen — und das ist der Punkt: es sind nicht 387 Einzelfälle,
+sondern eine Handvoll Komponenten:
+
+| Gruppe | Vorkommen | Maß | Nachbar | Bewertung |
+|---|---|---|---|---|
+| Brotkrume „Start" (`.pfadleiste`, 24 Seiten) | 144 | 27,9 × 44 | 4 px | **I-013** |
+| Brotkrume „Start" (`.brotkrumen`, 3 Seiten) | 18 | 28,1 × 15 | 4 px | **I-013** |
+| Inhaltsverzeichnis `/datenschutz/` (24 Ankerlinks) | 96 | ~32 px hoch | 0–6 px | **I-014** |
+| Sprungliste `/defence/` (5 Ankerlinks) | 20 | ~22 px hoch | 0–194 px | **I-014** |
+| Brotkrume `/wh2-selfness-b2b/` („Home", „Sozialkompetenz-Training") | 12 | 46 × 32 / 196 × 32 | 0 px | **I-014** (zugleich die Links auf die alte Domain, I-005) |
+| Kontaktdaten als Link (`info@…`, Telefonnummern) auf `/kontakt/`, `/raeume/`, `/ferienprogramm/` | ~40 | 16–19 px hoch | 0–8 px | **I-014** |
+| Einwilligungshaken `/raeume/`, `/ferienprogramm/` | 12 | 20 × 20 | 26 px | entschärft: das `<label>` ist 44 px (Schreibtisch) bzw. 65 px (Handy) hoch und schaltet mit — in Lauf 08 in allen drei Engines bestätigt |
+| Fließtextlinks `/shop/`, `/ferienprogramm/` („Alle Angaben zu Versand …") | ~20 | 16–19 px hoch | 37–176 px | Grenzfall: stehen im Satz, meine Inline-Erkennung hat sie nicht erfasst |
 
 ### 5e · Film auf `/hrt/` und SVG-Alternativen (Lauf 13)
 
@@ -239,6 +279,42 @@ Mobilmenü heraus).
 | Formular | 4 | **vollständig** (Abschnitt 4) |
 | Scroll-Animation | 254 | NICHT GETESTET — Zuständigkeit Bewegungs-Agent |
 
+### 5h · Die 3-D-Szene auf `/raeume/` (Lauf 14)
+
+18 Prüfungen, 3 Engines × 2 Breiten, **18 bestanden**. Aber: **Die Szene selbst
+ist NICHT GETESTET**, und das ist eine Eigenschaft dieser Prüfumgebung, kein
+Befund.
+
+`src/components/grafik/Haus.astro:123` lässt die Szene nur laufen, wenn WebGL2 da
+ist, keine reduzierte Bewegung eingestellt ist, das Fenster mindestens 900 px breit
+ist, `saveData` aus ist **und** `navigator.hardwareConcurrency > 4`. Dieser
+Container hat **4 Kerne** (`nproc` = 4), also greift die letzte Bedingung immer.
+Firefox hat hier zusätzlich gar kein WebGL2 (`webgl2: false`). Die Szene lief
+darum in keinem einzigen Durchgang — bei 390 **und** bei 1440 px.
+
+Was dabei **nachweislich in Ordnung** ist:
+
+| Prüfung | Messwert |
+|---|---|
+| `three.module.js` (742 KB) wird nur geladen, wenn die Szene laufen soll | **BESTANDEN**: in allen sechs Durchgängen `geladen: []` — kein einziger Request auf `three` oder `haus`. Der Einstieg nutzt `import('./haus…js')`, es gibt kein `modulepreload` im HTML. Handys laden die 742 KB also nicht. |
+| An der Stelle der Szene steht ein Rückfall | **BESTANDEN**: `[data-haus]` hat 2 Kinder und 1243 px (390) bzw. 1295 px (1440) Höhe, darin ein Bild — kein leeres Loch |
+| Keine unbehandelten JS-Fehler auf `/raeume/` | **BESTANDEN** in allen sechs Durchgängen |
+
+Dass die Inventardatei unter `raeume-122` ein `<canvas>` führt, ist erklärbar:
+Im gebauten HTML gibt es keins (`grep -c canvas dist/raeume/index.html` = 0), es
+entstünde erst zur Laufzeit. Die 18 Fehlschläge „Leinwand ist vorhanden" aus den
+Läufen 10 und 10b sind deshalb **kein** Befund, sondern die Sperre bei der Arbeit.
+
+### 5i · Fehlantworten vom Server
+
+In zwei von rund 90 Seitenaufrufen meldete die Konsole eine 404-Antwort
+(Chromium 1440 auf `/ferienprogramm/`, Firefox 1440 auf `/kontakt/`). **Kein
+Befund:** In einem gezielten Nachlauf über sechs Seiten, drei Engines und beide
+Breiten trat sie nicht wieder auf, und 40 parallele `curl`-Anfragen auf
+`/kontakt/` lieferten 40 × HTTP 200. Ursache ist mit hoher Wahrscheinlichkeit mein
+einfädiger Prüfserver (`werkzeuge/mess-server.py`) unter vier gleichzeitig
+ladenden Browsern. Beide betroffenen Adressen existieren nachweislich.
+
 ## 6 · Was ausdrücklich nicht geprüft wurde
 
 | Was | Grund |
@@ -257,30 +333,60 @@ Mobilmenü heraus).
 
 | | |
 |---|---|
-| Prüfungen insgesamt | **8229** |
-| bestanden | **7239** |
-| fehlgeschlagen | **956** (davon 448 Trefferfläche noch nicht bewertet, 318 als Messartefakt geklärt) |
-| nicht geprüft | **9** |
-| Befunde daraus | **11** (P1: 3, P2: 5, P3: 3) |
+| Prüfungen insgesamt | **26 671** |
+| bestanden | **23 303** |
+| fehlgeschlagen | **2363** |
+| nicht geprüft | **34** |
+| fällt unter eine WCAG-Ausnahme | **971** (763 Link im Fließtext, 208 genug Abstand) |
+| Befunde daraus | **14** — P1: 2 offen + 1 behoben, P2: 7, P3: 3, dazu 1 reiner Messhinweis |
 
 Aufteilung nach Lauf:
 
 | Lauf | Prüfungen | bestanden | fehlgeschlagen | nicht geprüft |
 |---|---|---|---|---|
-| 01 Linkziele | 154 | 154 | 0 | 0 |
+| 01 Linkziele und Anker | 154 | 154 | 0 | 0 |
 | 02 Navigation Handy | 102 | 101 | 1 | 0 |
 | 03 Navigation Schreibtisch | 60 | 44 | 13 | 3 |
+| 04 Elemente 390 (3 Engines) | 6783 | 5949 | 834 | 0 |
+| 04 Elemente 1440 (3 Engines) | 7047 | 6045 | 1002 | 0 |
 | 05 Formulare | 666 | 626 | 34 | 6 |
-| 06 Kopierknopf | 12 | 9 | 3 | 0 |
+| 06 Kopierknopf | 18 | 16 | 2 | 0 |
+| 07 Trefferflächen | 11 337 | 9979 | 387 | 0 (+971 Ausnahmen) |
 | 08 Nachtrag Formulare | 114 | 100 | 14 | 0 |
 | 09 Gemeinsame Hülle | 186 | 144 | 42 | 0 |
+| 10 + 10b Filterknöpfe und Haken | 223 | 197 | 13 | 13 |
 | 11 Nach-oben je Breite | 48 | 38 | 10 | 0 |
 | 13 Film und SVG | 33 | 33 | 0 | 0 |
-| 04 Elemente 390 | 6783 | 5949 | 834 | 0 |
-| 04 Elemente 1440 | läuft | — | — | — |
-| 10 Filterknöpfe | läuft | — | — | — |
-| 07 Trefferflächen | 0 | — | — | alle |
+| 14 3-D-Szene und `three.js` | 18 | 18 | 0 | 0 |
+| 15 Nachkontrolle gegen den Build von 11:02 | 84 | 51 | 21 | 12 |
 
-Fremde Netzwerk-Requests über alle Läufe: **0**.
-Echte Formularabsendungen: **0**.
-Requests an den Shop: **0**.
+Von den 2363 Fehlschlägen sind **1699 nachweislich Messartefakte meiner eigenen
+Skripte** (339 Scroll-Einblendung, 207 Enter nach Klick, 24 falscher Feldtyp,
+1072 Flächenwerte aus den Elementläufen, die der eigene Flächenlauf 07 ersetzt)
+und **54 bewusste Entscheidungen** (gesperrte Cookie-Haken, gesperrte 3-D-Szene).
+Jede dieser Gruppen ist in Abschnitt 5 einzeln nachgemessen und aufgelöst.
+
+**Fremde Netzwerk-Requests über alle Läufe: 0.**
+**Echte Formularabsendungen: 0.**
+**Anfragen an `shop.wachstum-hoch-zwei.de`: 0.**
+
+### Hinweis zum Stand
+
+Die Hauptsitzung hat während meiner Läufe neu gebaut (`dist/` um 11:02 Uhr) und
+dabei I-002 behoben. Läufe 15 bis 19 prüfen gegen den frischen Stand; die Läufe
+01 bis 14 gegen den Stand davor. Wo das einen Unterschied macht, steht es am
+Befund. Die Brotkrumen-Maße aus Lauf 07 habe ich gegen den frischen Stand über
+alle 29 Routen nachgemessen — sie sind unverändert.
+
+### Reihenfolge des Auftrags
+
+Die fünf Punkte, die der Koordinator nach Wert geordnet hatte, sind alle
+abgearbeitet:
+
+| # | Auftrag | Stand |
+|---|---|---|
+| 1 | Alle internen Links: existiert das Ziel, landet der Ankersprung sichtbar unter der Kopfzeile | **erledigt** — 33 interne Ziele alle 200, 121 Fragmente alle vorhanden, Sprunglink auf vier Seiten geprüft, `#oben` als I-010 aufgedeckt |
+| 2 | Navigation mobil und Desktop vollständig, inklusive diagonaler Mausbewegung ins Untermenü | **erledigt** — 162 Prüfungen; die diagonale Bewegung über 14 Schritte hält das Untermenü in allen drei Engines offen, Lücke 0 px |
+| 3 | Formulare: leere Absendung, ungültige Eingaben, Erfolgsmeldung nur nach echtem Erfolg, Doppelabsendung | **erledigt** — 780 Prüfungen, alle Requests abgefangen; HTTP 500 und Netzabbruch bleiben NICHT GETESTET, weil die Formulare kein Backend ansprechen (`mailto:`), was selbst der Befund I-002 war |
+| 4 | `?thema=…`-Vorauswahl für alle im Markup verwendeten Werte | **erledigt** — 6 Werte im Markup, 5 treffen, `selbstverteidigungskurs` nicht → I-004 |
+| 5 | Alle Knöpfe in WebKit, weil Safari nie geprüft wurde | **erledigt** — WebKit 26.6 in jedem einzelnen Lauf mitgeführt: 4614 Elementprüfungen, 3779 Flächenmessungen, dazu Navigation, Formulare, Film, Filter und die gesamte Nachkontrolle. **Kein einziger Befund trat ausschließlich in WebKit auf.** |

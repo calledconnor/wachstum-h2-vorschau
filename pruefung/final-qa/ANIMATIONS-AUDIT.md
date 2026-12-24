@@ -1,7 +1,9 @@
 # Animations-Audit · Abschnitte 8, 11, 20
 
 Motion-Design-Engineer, Abschlussprüfung Runde 20.
-Stand des Repositorys: `claude/relaxed-euler-00lcsx`, Commit `293e559`.
+Stand des Repositorys: `claude/relaxed-euler-00lcsx`. Gemessen gegen die
+Bauzustände von 10:16, 10:45 und 11:13 Uhr (die Hauptsitzung hat während
+der Prüfung mehrfach neu gebaut, siehe Abschnitt 6).
 Geprüft gegen `dist/` über `http://127.0.0.1:8097` (kein Neubau).
 
 Playwright 1.63.0, alle drei Engines headless im Linux-Container:
@@ -43,7 +45,8 @@ Gemessen mit `CSS.supports()` auf jeder der 20 geprüften Seiten
 **Das ist der wichtigste Einzelbefund dieses Berichts:** Firefox kann
 keine einzige der scroll-gebundenen CSS-Animationen. Dort fällt
 **jede** Animation hinter `@supports (animation-timeline: …)` ersatzlos
-aus — zwölf von dreiunddreißig. Der gesamte Abschnitt 1 dieses Berichts
+aus — fünfzehn von fünfundzwanzig benannten CSS-Animationen. Der
+gesamte Abschnitt 1 dieses Berichts
 prüft deshalb für jede einzelne, ob der Ruhezustand vollständig ist.
 
 Ergebnis vorweg: **er ist es, mit zwei Ausnahmen** (A-002, A-003), und
@@ -53,8 +56,9 @@ keine davon versteckt Inhalt.
 
 ## 1 · Vollständiges Animationsinventar
 
-33 Animationen in vier Gruppen. Spalte „Firefox" sagt, was passiert,
-wenn `@supports` scheitert.
+**25 benannte CSS-Animationen** in drei Gruppen, dazu **60**
+`transition`-Deklarationen und **12** JavaScript-gesteuerte Mechaniken.
+Spalte „Firefox" sagt, was passiert, wenn `@supports` scheitert.
 
 ### 1.1 Scroll-gebundene CSS-Animationen (`animation-timeline`)
 
@@ -244,6 +248,31 @@ wiederhergestellter Scrollposition.
 ---
 
 ## 3 · Befunde
+
+**Zwölf Befunde, kein P0, kein P1.** Keine Animation versteckt Inhalt
+dauerhaft, keine überdeckt Text, keine blockiert die Navigation, keine
+hinterlässt einen hängen gebliebenen Zwischenzustand. Was bleibt, sind
+unvollständige Rückfälle, vermeidbare Dauerlast und Kosmetik.
+
+| ID | Kurz | Prio | Wo | Browser |
+|---|---|---|---|---|
+| A-001 | Waagerechte Chronik-Linie zeichnet sich nicht — Kaskade überschreibt die Animation | P2 | `/ueber-uns/`, `/` ab 1024 px | Chromium, WebKit |
+| A-002 | Die fünf Distanzringe bleiben blass statt gefüllt | P2 | `/hrt/` ab 900 px | **Firefox** |
+| A-003 | `bandRand` schaltet reduzierte Bewegung nicht ab | P3 | `/hrt/` | Chromium, WebKit |
+| A-004 | Kopftext bei 29 % Deckkraft noch im Bild | P2 | `/hrt/` | Chromium, WebKit |
+| A-005 | `kenBurns` + `photoLoop` laufen unbegrenzt, auch im versteckten Tab | P2 | `/` | alle drei |
+| A-006 | Falter bleiben nach Tabwechsel stehen | P2 | `/`, `/coaching/`, `/aktuelle-kurse/` | **alle drei** |
+| A-007 | Haftleisten nehmen im Querformat bis 39,7 % Bildschirm | P2 | `/shop/`, `/hrt/`, `/defence/` | alle drei |
+| A-008 | „ViewTransition opt-in disabled" in der Konsole | P3 | alle | nur Chromium |
+| A-009 | 4× gedrosselt: p5 fällt auf 30 fps | P2 | `/`, `/coaching/`, `/defence/` bei 1440 px | Chromium |
+| A-010 | Drei Animationen ohne `animation-duration` | P3 | `/hrt/` | Chromium, WebKit |
+| A-011 | Tote Regeln: leere Medienblöcke, ungenutzter Keyframe | P3 | alle | — |
+| A-012 | `behavior:'smooth'` in der Abschnittsleiste | P3 | `/hrt/` | alle |
+
+Die drei, die ich zuerst beheben würde: **A-006** (ein Fehler in allen
+drei Engines, mit klarer Ursache in drei Zeilen Code), **A-001** (eine
+entworfene Bewegung läuft schlicht nicht) und **A-005** (behebt
+zugleich den größten Teil von A-009).
 
 ### A-001 · Die waagerechte Chronik-Linie zeichnet sich nicht — die senkrechte Animation überschreibt sie
 
@@ -648,7 +677,7 @@ der auf „keine Konsolenfehler" prüft.
 
 ---
 
-### A-013 · Unter 4-facher CPU-Drosselung fällt die Startseite bei 1440 px auf 30 fps im schlechtesten Perzentil
+### A-009 · Unter 4-facher CPU-Drosselung fällt die Startseite bei 1440 px auf 30 fps im schlechtesten Perzentil
 
 | | |
 |---|---|
@@ -839,7 +868,7 @@ Scrollhöhen zum Einordnen (390 / 1440 px):
   `/coaching/` tragen beide die Wachstums-Szene mit ihren
   20 Dauerschleifen; `/` zusätzlich `kenBurns` und vier `photoLoop`.
   `/aktuelle-kurse/`, die dritte Seite mit der Szene, liegt mit 8
-  gedoppelten Bildern dazwischen. Siehe **A-013**.
+  gedoppelten Bildern dazwischen. Siehe **A-009**.
 * Kein einziger Lauf zeigt mehr als **ein** Bild über 50 ms. Es gibt
   also keine spürbaren Hänger, nur eine Häufung gedoppelter Bilder.
 
@@ -1089,11 +1118,58 @@ nur `transition` auf `border-color` und `background`).
 
 ---
 
----
-
 ## 6 · Nachprüfung gegen den Neubau von 10:45 Uhr
 
-Läuft. Ergebnis wird hier eingetragen.
+Weil die Hauptsitzung mitten in der Prüfung Korrekturen eingespielt und
+`dist/` neu gebaut hat, habe ich die Kernpunkte gegen den neuen Stand
+wiederholt: **12 Seiten × 2 Bildschirmgrößen × 3 Engines = 72
+Prüfungen**, jede mit vier Durchgängen (schnelles Scrollen in drei
+Sprüngen, ruckartiges Scrollen über zehn Wechsel, reduzierte Bewegung an
+drei Positionen, abgewiesene `*.js` an drei Positionen).
+
+Geprüfte Seiten: `/`, `/hrt/`, `/defence/`, `/ferienprogramm/`,
+`/ueber-uns/`, `/raeume/`, `/shop/`, `/kontakt/`, `/coaching/`,
+`/aktuelle-kurse/`, `/nextlevel/`, `/datenschutz/`.
+
+| Durchgang | verdeckte Textelemente | waagerechter Überlauf | JavaScript-Fehler |
+|---|---|---|---|
+| schnelles Scrollen | **0** | **0** | 0 |
+| ruckartiges Scrollen | **0** | **0** | 0 |
+| reduzierte Bewegung | **0** | — | **0** |
+| ohne JavaScript | **0** | **0** | — |
+
+Ohne JavaScript bleibt `html.bewegt` in **allen 72 Prüfungen** ungesetzt.
+
+Restanimationen unter reduzierter Bewegung, über die 72 Prüfungen:
+**52 ×** keine einzige; **3 ×** `bandRand` (Chromium und WebKit auf
+`/hrt/`) — das ist **A-003**, gegen den neuen Stand bestätigt;
+**6 ×** `CSSTransition` in Firefox, durch `reset.css:9` auf 0,001 ms
+gekürzt und damit wirkungslos.
+
+Eine einzelne Meldung blieb übrig: `webkit 390 /shop/` meldete einmal
+`Failed to load resource: 404`. **Nicht reproduzierbar** — ein gezielter
+Nachlauf mit vollständigem Antwortmitschnitt in WebKit und Chromium
+fand auf `/shop/` keine einzige Antwort ≥ 400. Vermutlich hat der
+Testserver während des Neubaus von `dist/` kurz eine Datei nicht
+ausgeliefert. Kein Befund.
+
+**Ergebnis: Alle Befunde dieses Berichts bestehen gegen den Stand von
+10:45 Uhr weiter, und es ist kein neuer hinzugekommen.** Die
+Zeilenangaben wurden auf den aktuellen Quellstand nachgeführt.
+(`animation-nachpruefung.json`)
+
+### 6.1 Zweiter Neubau um 11:13 Uhr
+
+`dist/gebaut/Grundlayout.*.css` wurde um 11:13 Uhr erneut gebaut. Die
+beiden tragenden Befunde habe ich daraufhin ein drittes Mal gemessen,
+in allen drei Engines bei 1440 × 900 — unverändert:
+
+| | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| **A-001** `.chronik-punkt::before` | `chronikLinieHoch`, 0,001 s, Linie 1 × 365,3 px, `origin 0px 0.5px` | `chronikLinieQuer`, **0 s** (wirkungslos) | `chronikLinieHoch`, 0,001 s |
+| **A-002** die fünf `.distanzen-ring` | `1/2px` · `1/2px` · `1/2px` · `1/2px` · `1/2px` | **`0.28/1px`** fünfmal | `1/2px` fünfmal |
+
+Beide Befunde gelten also auch für den Stand von 11:13 Uhr.
 
 ---
 
@@ -1184,5 +1260,47 @@ Damit die Hauptsitzung weiß, was sie **nicht** anfassen muss:
 
 ---
 
-Zusammenfassung: vorläufig, Datei wird nach der Nachprüfung
-abgeschlossen.
+## 9 · Umfang der Messungen in Zahlen
+
+| | |
+|---|---|
+| Animationen im Inventar | **25 benannte CSS-Animationen** (15 scroll-gebunden, 5 einmalig beim Laden, 5 Dauerschleifen) + **60** `transition`-Deklarationen + **12** JS-gesteuerte Mechaniken |
+| Browser-Engines | 3 (Chromium, Firefox, WebKit) |
+| Bildschirmgrößen | 390 × 844, 1440 × 900, 320 × 568, 844 × 390 (quer), 1024 × 800 |
+| Szenarien je Seite | 12 |
+| Zustandsprüfungen Abschnitt 2 | 8 Seiten × 2 Größen × 3 Engines × 12 Szenarien |
+| Nachprüfung Abschnitt 6 | 12 Seiten × 2 Größen × 3 Engines × 4 Durchgänge = **288** Einzelprüfungen |
+| Bildratenläufe | 40 (10 Seiten × 2 Größen × 2 Drosselstufen), je 4,5 s, 238–272 Bilder |
+| Speicherzyklen | 3 Seiten × 10 volle Hoch-/Runter-Zyklen + 10 Seitenwechsel |
+| Ankerprüfungen | 121 echte Ankerlinks gezählt, 24 × 3 Größen = 72 mit Verdeckungstest geprüft |
+| Haftbereichsmessungen | 6 Seiten × 3 Größen = 18 |
+| Rückfallvergleiche (`@supports`) | 21 Ziele × 2 Größen × 3 Engines = 126 |
+
+---
+
+Zusammenfassung: 12 Befunde (P0: 0, P1: 0, P2: 7, P3: 5). Geprüft:
+vollständiges Inventar aller 25 benannten CSS-Animationen, 60
+`transition`-Deklarationen und 12 JS-Mechaniken aus dem Quelltext und zur
+Laufzeit über `document.getAnimations()` in allen drei Engines; die
+Rückfälle hinter `@supports (animation-timeline: …)` in Firefox, das
+keine davon unterstützt; zwölf Scrollszenarien (sehr langsam 20 px/40 ms,
+sehr schnell, ruckartig, Richtungswechsel, Anhalten mit 3 s Ruhe,
+rückwärts und erneut vorwärts, Ankersprung mitten hinein, Reload mitten
+auf der Seite, Tabwechsel, Fenstergröße ändern, ohne JavaScript,
+reduzierte Bewegung) mit harter Zustandsprüfung aller Textelemente
+nach jedem Schritt; Bildraten mit und ohne 4-fache CPU-Drosselung;
+Speicher über zehn volle Scrollzyklen mit gezählten Beobachtern, Hörern
+und rAF-Schleifen; Pausieren außerhalb des Bildes und im versteckten
+Tab; Scroll-Hijacking, Haftbereiche in vier Größen inklusive Querformat,
+Ankerpositionen mit echtem Verdeckungstest und View Transitions samt
+Browser-Zurück in allen drei Engines; dazu eine vollständige
+Nachprüfung der Kernpunkte gegen den Neubau von 10:45 Uhr.
+Nicht geprüft: Three.js-Speicher und WebGL-Kontextfreigabe über zehn
+Seitenwechsel, weil die Szene seit dem Neubau in diesem Container am Tor
+`hardwareConcurrency <= 4` scheitert (4 Kerne) — belegt in 4.4, frühere
+Messung gegen den alten Stand in `messwerte/webgl-navigationsleck*.json`;
+Bildraten auf echter Hardware und in Firefox/WebKit, weil headless ohne
+GPU gemessen wurde und CPU-Drosselung nur über CDP in Chromium geht;
+echte Wischgesten mit Trägheitsscrollen, weil Playwright Scrollpositionen
+setzt statt Finger zu bewegen; Safari auf echtem iOS; die
+`*.pages.dev`-Vorschau, weil vom Netz dieser Umgebung gesperrt.

@@ -154,7 +154,7 @@ Rechtstext, Fachfreigabe nötig.
 |---|---|
 | Priorität | P1 |
 | Seite | `/vertrag-widerrufen/` |
-| Status | FEHLGESCHLAGEN |
+| Status | **BEHOBEN UND ERNEUT GETESTET** |
 | Neu | nein, war bekannt |
 
 Das Formular verlangt vom Kunden ein Pflichtfeld namens **„Page URI"**.
@@ -175,7 +175,7 @@ sobald die Runde zum Beheben kommt.
 |---|---|
 | Priorität | P1 |
 | Seite | `/allgemeine_geschaeftsbedingungen/` |
-| Status | FEHLGESCHLAGEN — von mir behebbar, ohne Freigabe |
+| Status | **BEHOBEN UND ERNEUT GETESTET** |
 | Neu | ja |
 
 **Gemessen**
@@ -253,22 +253,29 @@ Priorität P1, von mir behebbar.
 
 | | |
 |---|---|
-| Priorität | P1 |
+| Priorität | — |
 | Seite | `/datenschutz/` |
-| Status | FEHLGESCHLAGEN — von mir behebbar |
+| Status | **NICHT ANWENDBAR — Fehlbefund, siehe Korrektur unten** |
 | Neu | ja |
 
 **Gemessen** bei 390 × 844 in Chromium: 82 938 px Dokumenthöhe.
-Das sind **98 Handybildschirme**. 11 613 Wörter, 23 `<h2>`,
-5 `<h3>` — und kein Inhaltsverzeichnis.
+Das sind **98 Handybildschirme**. 11 613 Wörter, 23 `<h2>`, 5 `<h3>`.
 
-Der Text selbst nennt eine „Inhaltsübersicht" und listet die
-Abschnitte auf. Auch hier: nicht verlinkt.
+**Korrektur meines eigenen Befunds.** Ich hatte hier zunächst
+geschrieben, die Seite habe kein Inhaltsverzeichnis. Das war falsch.
+Beim Umsetzen habe ich nachgesehen: Die Seite trägt eine
+„Inhaltsübersicht" mit **23 Sprunglinks, die alle funktionieren** —
+nachgemessen gegen die vorhandenen `id`-Attribute, **0 Links ins
+Leere**. Die Überschriften haben ihre Kennungen schon aus dem
+WordPress-Generator (`m3`, `m11`, `m134` …). Mein erster Lauf hatte
+nach einem Muster gesucht, das diese Form nicht trifft.
 
-Wer wissen will, wie lange seine Daten gespeichert werden, scrollt.
-Die Abschnitte sind bereits korrekt als `<h2>` ausgezeichnet — es
-fehlen nur `id`-Attribute und eine Sprungliste. Auch das ist
-Auszeichnung, kein Text.
+Was bleibt: Die Seite ist 98 Bildschirme lang. Das ist viel, aber es
+ist die Länge, die eine vollständige Datenschutzerklärung nun einmal
+hat, und navigierbar ist sie. **Der Befund ist damit erledigt, nicht
+behoben** — es war keiner.
+
+Status: **NICHT ANWENDBAR** (Fehlbefund, korrigiert).
 
 ---
 
@@ -288,3 +295,51 @@ R1-007 — alles reine Auszeichnung und Technik.
 **Dafür brauche ich Nils:** R1-001 (Widerrufsbelehrung), R1-002
 (Versand- und Zahlungsgebühren), R1-003 (Datenschutzerklärung).
 R1-001 ist der dringendste Punkt dieser ganzen Prüfrunde.
+
+
+---
+
+## Nachtrag: was am 24.12.2026 behoben wurde
+
+| Befund | Status | Nachgemessen |
+|---|---|---|
+| R1-001 Widerrufsbelehrung | **BLOCKIERT** | wartet auf Nils' Freigabe |
+| R1-002 Preise in Klammern | **BLOCKIERT** | wartet auf Nils' Zahlen |
+| R1-003 Datenschutz-Bauanleitung | **BLOCKIERT** | Rechtstext, Fachfreigabe |
+| R1-004 „Page URI" | **BEHOBEN UND ERNEUT GETESTET** | Feld weg, Formular arbeitet |
+| R1-005 AGB ohne Überschriften | **BEHOBEN UND ERNEUT GETESTET** | 0 → 14 Überschriften, 12 Sprungziele, 0 tot |
+| R1-006 vier weitere Seiten | **BEHOBEN UND ERNEUT GETESTET** | `/widerruf/` 0 → 26, `/widerruf_fuer_digitale_inhalte/` 0 → 5 |
+| R1-007 Datenschutz-Länge | **NICHT ANWENDBAR** | Fehlbefund, siehe Korrektur |
+
+**R1-004 war größer als gedacht.** Beim Beheben kam heraus, dass nicht
+nur das Feld „Page URI" ein Plugin-Rest war, sondern das ganze
+Formular: `<form method="post">` ohne `action`, dazu ein
+WordPress-Nonce (`7a78242f56`), ein `_wp_http_referer` und ein
+festgeschriebener Zeitstempel (`1796046615`). Auf einer statischen
+Seite schickt das nichts ab. Ein Verbraucher füllt aus, klickt
+„Widerruf bestätigen" — und nichts geschieht. Das ist ein gesetzlich
+vorgesehener Widerrufsweg, der still versagte.
+
+Das Formular läuft jetzt auf demselben Mechanismus wie die drei
+anderen Formulare der Seite. Die Felder und ihre Beschriftungen sind
+unverändert; dazu kamen die Klassen des Projekts, denn vorher waren
+die Felder ungestaltet (M-013). Nachgemessen: fünf Felder behalten
+ihre Eingaben, die Statusmeldung erscheint, das Formular bleibt
+stehen.
+
+**Was bei allen Überschriften-Umbauten gilt:** Keine Zeile Rechtstext
+ist geändert worden. Aus `<p><strong>1. Geltungsbereich</strong>`
+wurde `<h2 id="agb-1">1. Geltungsbereich</h2>`, aus `<p><em>Folgen des
+Widerrufs</em>` wurde `<h3 id="…">Folgen des Widerrufs</h3>`. Dieselben
+Wörter, dieselbe Reihenfolge, nur richtig ausgezeichnet.
+
+**Nebenbefund auf `/widerruf/`:** Die Seite enthält **vier** fast
+gleiche Widerrufsbelehrungen — eine je Liefervariante (einheitliche
+Lieferung, mehrere Waren, Ware in mehreren Teilsendungen, regelmäßige
+Lieferung). „Folgen des Widerrufs" ist in allen vier bytegleich
+(1 553 Zeichen), „Ausschluss bzw. vorzeitiges Erlöschen" ebenfalls
+(1 353 Zeichen). Das ist rechtlich normal — das Plugin gibt je
+Vertragsart eine Belehrung aus. Ohne Überschriften konnte ein
+Verbraucher aber nicht erkennen, welche ihn betrifft. Die Seite trägt
+jetzt oben die Frage „Welche Belehrung gilt für mich?" mit vier
+Sprungzielen.
