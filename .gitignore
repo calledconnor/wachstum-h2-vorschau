@@ -29,3 +29,7 @@ pruefung/r19/*.png
 pruefung/r19/*.jpg
 pruefung/r19/*.zip
 
+
+# Die rohen Lighthouse-Berichte sind je 400 bis 900 KB und liegen
+# 36-fach vor. Im Bericht stehen die Werte, die daraus gerechnet sind.
+pruefung/final-qa/messwerte/lighthouse/

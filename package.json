@@ -8,7 +8,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "pruefen": "bash werkzeuge/pruefen.sh"
+    "pruefen": "bash werkzeuge/pruefen.sh",
+    "abnahme": "bash werkzeuge/abnahme.sh",
+    "abnahme:schnell": "bash werkzeuge/abnahme.sh --schnell"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
