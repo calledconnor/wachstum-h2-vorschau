@@ -1,0 +1,66 @@
+{
+  "punkte": [
+    {
+      "fortschritt": 0,
+      "datei": "folge-000.png",
+      "aktiv": null,
+      "scrollY": 4986
+    },
+    {
+      "fortschritt": 0.15,
+      "datei": "folge-015.png",
+      "aktiv": null,
+      "scrollY": 5092
+    },
+    {
+      "fortschritt": 0.3,
+      "datei": "folge-030.png",
+      "aktiv": null,
+      "scrollY": 5199
+    },
+    {
+      "fortschritt": 0.42,
+      "datei": "folge-042.png",
+      "aktiv": null,
+      "scrollY": 5284
+    },
+    {
+      "fortschritt": 0.55,
+      "datei": "folge-055.png",
+      "aktiv": null,
+      "scrollY": 5376
+    },
+    {
+      "fortschritt": 0.7,
+      "datei": "folge-070.png",
+      "aktiv": "konferenzraum",
+      "scrollY": 5483
+    },
+    {
+      "fortschritt": 0.8,
+      "datei": "folge-080.png",
+      "aktiv": "coachingraum",
+      "scrollY": 5554
+    },
+    {
+      "fortschritt": 0.92,
+      "datei": "folge-092.png",
+      "aktiv": "baumhaus",
+      "scrollY": 5568
+    },
+    {
+      "fortschritt": 1,
+      "datei": "folge-100.png",
+      "aktiv": "lagerraum",
+      "scrollY": 5568
+    }
+  ],
+  "geometrie": {
+    "kleb": 125,
+    "strecke": 710,
+    "start": 4985.671875,
+    "wurzelH": 1295,
+    "buehneH": 525,
+    "docH": 10043
+  }
+}

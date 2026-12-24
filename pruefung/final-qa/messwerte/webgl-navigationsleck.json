@@ -1,0 +1,157 @@
+{
+  "browser": "Chromium",
+  "hinweis": "Vollstaendige Seitenwechsel (kein Client-Router). Zaehlung je Dokument nach dem Laden.",
+  "reihe": [
+    {
+      "wo": "start /raeume/",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    },
+    {
+      "wo": "runde 1",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    },
+    {
+      "wo": "runde 2",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    },
+    {
+      "wo": "runde 3",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    },
+    {
+      "wo": "runde 4",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    },
+    {
+      "wo": "runde 5",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    },
+    {
+      "wo": "runde 6",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    },
+    {
+      "wo": "runde 7",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    },
+    {
+      "wo": "runde 8",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    },
+    {
+      "wo": "runde 9",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    },
+    {
+      "wo": "runde 10",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    },
+    {
+      "wo": "nach 2,5 s Ruhe",
+      "canvases": 1,
+      "hausLeinwand": 1,
+      "glKontexte": 2,
+      "getContextAufrufe": 2,
+      "usedJSHeapSize": 10000000,
+      "totalJSHeapSize": 11900000,
+      "geometrien": 20,
+      "programme": 2,
+      "renders": 1
+    }
+  ],
+  "heapUsage": {
+    "usedSize": 13654648,
+    "totalSize": 16293888,
+    "embedderHeapUsedSize": 3366000,
+    "backingStorageSize": 917597
+  },
+  "fehler": []
+}

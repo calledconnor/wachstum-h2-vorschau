@@ -1,0 +1,43 @@
+{
+  "browser": "158.0.8127.36",
+  "ausserhalbBild": {
+    "lage": {
+      "docH": 10043,
+      "ziel": 15210.453125
+    },
+    "fensterS": 3,
+    "rendersProSekunde": 0,
+    "rafProSekunde": 81.33,
+    "drawCallsProSekunde": 0,
+    "buehneLage": {
+      "top": -1941,
+      "bottom": -1416,
+      "vh": 900
+    },
+    "scrollY": 7605
+  },
+  "tabVersteckt": {
+    "hiddenVorher": false,
+    "hiddenNachher": true,
+    "fensterS": 3,
+    "rendersProSekunde": 0,
+    "rafProSekunde": 121.33,
+    "drawCallsProSekunde": 0,
+    "hinweis": "document.hidden per defineProperty erzwungen und visibilitychange ausgeloest; der echte Browser drosselt rAF zusaetzlich selbst."
+  },
+  "kontextverlust": {
+    "moeglich": true,
+    "rendersVor": 1,
+    "rendersNach": 14,
+    "r": 14,
+    "ereignisse": [
+      "lost"
+    ],
+    "canvasDa": true,
+    "canvasSichtbar": "block",
+    "svgVisibility": "hidden",
+    "bereitAttr": "ja",
+    "glVerloren": true,
+    "fehler": []
+  }
+}

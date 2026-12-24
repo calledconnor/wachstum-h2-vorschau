@@ -17,6 +17,11 @@ dist/
 # gehoeren ins Repo: ein Audit, das nur im Container liegt, ist keins.
 pruefung/*
 !pruefung/r19/
+!pruefung/final-qa/
+# Die Pruefdokumente gehoeren ins Repo, die Rohdaten nicht: Aufnahmen
+# und Traces sind gross und jederzeit neu erzeugbar.
+pruefung/final-qa/screenshots/
+pruefung/final-qa/traces/
 pruefung/r19/bilder/
 pruefung/r19/vorher-nachher/
 pruefung/r19/chatgpt/
