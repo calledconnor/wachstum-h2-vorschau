@@ -289,3 +289,102 @@ Ein Prüfwerkzeug, das freigibt, was nicht in Ordnung ist, ist schlimmer als
 keines: Es gewöhnt einem das Hinsehen ab. Dasselbe war mir in dieser Runde
 schon beim Text-Wächter passiert, nur andersherum — dort meldete er einen
 Fehler, den es nicht gab, und verdeckte dabei einen echten.
+
+---
+
+## Paket 7 · Bilder: ein echter Fehler, und eine Lücke, die ich nicht schließen kann
+
+Der Bericht nannte unter D-003/M-009 fünf Fotos ohne `srcset`-Fassungen, mit
+Faktoren von 1,23× bis 1,46×. Nachgemessen ist es schlimmer und anders: **elf
+Bilder** werden hochskaliert, bis **3,04×**, und die Ursachen sind zwei
+verschiedene.
+
+### Ein Messfehler vorweg, damit die Zahlen stimmen
+
+Mein erster Durchgang las `naturalWidth` und meldete danach 1,1× für ein Bild,
+das in Wahrheit 2,52× gestreckt war. Grund: Bei `srcset` mit `w`-Angaben rechnet
+der Browser `naturalWidth` auf die vom `sizes`-Attribut abgeleitete Anzeigedichte
+um — sie ist dann nicht mehr die Pixelbreite der Datei. Gemessen wird seither
+gegen den WebP-Kopf der wirklich gelieferten Datei.
+
+### Ursache 1 · Ein falsches `sizes` — BEHOBEN
+
+Dreizehn Bilder trugen `sizes="(max-width: 820px) 342px, …"`. Die 342 px stimmen
+genau bei einem Fenster von 390 px. Für alles andere bis 820 px waren sie falsch.
+Gemessen auf `/sozialkompetenz/`:
+
+| Fenster | Bild wird | das sind |
+|---|---|---|
+| 320 px | 280 px | 87,5vw |
+| 360 px | 320 px | 88,9vw |
+| 390 px | 350 px | 89,7vw |
+| 430 px | 387 px | 90,0vw |
+| 600 px | 540 px | 90,0vw |
+| 768 px | 691 px | 90,0vw |
+| 820 px | 738 px | 90,0vw |
+
+Die Inhaltsbreite ist also durchgehend **90vw**. Bei 768 px bekam der Browser
+„342 px" gesagt und lud die 480er Fassung für eine 691 px breite Fläche —
+**1,44× hochskaliert, obwohl die 800er Fassung danebenlag**. Betroffen waren
+`fortbildung-seminarraum-breit`, `gewaltpraevention-kindergarten` und
+`gewaltpraevention-gruppe`.
+
+Behoben in 13 Stellen in 7 Dateien: `90vw` statt der festen Zahl. Unter 430 px
+ist 90vw geringfügig großzügig (87,5 statt 90) — das ist die sichere Richtung,
+der Browser wählt dann höchstens eine Nummer zu groß. Nach dem Umbau sind alle
+drei Fälle aus der Messung verschwunden.
+
+### Ursache 2 · Kleinere Fassungen fehlten — BEHOBEN, soweit möglich
+
+`werkzeuge/bildvarianten.cjs` erzeugt die fehlenden Fassungen, **nur solche, die
+kleiner sind als die Vorlage**. Aus 631 px werden keine 1200 px, die mehr zeigen;
+das wäre nur Dateigröße. Erzeugt:
+
+| Datei | Vorlage | erzeugt |
+|---|---|---|
+| `klangschalen-anwendung.webp` | 631 px, 46 KB | 480 (28 KB) |
+| `yoga-gruppe-inklusiv.webp` | 709 px, 65 KB | 480 (32 KB) |
+| `systemische-arbeit-figuren.webp` | 850 px, 90 KB | 480 (33 KB), 800 (67 KB) |
+| `elternfortbildung.webp` | 480 px | nichts, Vorlage zu klein |
+| `b2b-team.webp` | 480 px | nichts, Vorlage zu klein |
+
+`srcset` und `sizes` in 14 Stellen über fünf Seiten ergänzt. Gemessen am Handy
+(390 px, volles Durchscrollen): `/selfness/` lädt 126 KB Bilder statt vorher der
+vollen Dateien, `/coaching/` 111 KB.
+
+`sharp` liegt ohnehin im Baum (Astro bringt es mit) und läuft nur hier beim
+Entwickeln — es wird nichts davon ausgeliefert, und es ist keine neue
+Abhängigkeit der Seite.
+
+### Was bleibt: acht Bilder, deren Vorlagen zu klein sind — RÜCKFRAGE
+
+Hier kann ich nichts beheben, ohne Pixel zu erfinden. Gemessen gegen den Build
+von 16:51 Uhr, jeweils der schlechteste Wert über 390, 768 und 1440 px:
+
+| Datei | Vorlage | gezeigt | Faktor | Seite |
+|---|---|---|---|---|
+| `b2b-team.webp` | 480 px | 1460 px | **3,04×** | `/kindertanz-yoga/` |
+| `elternfortbildung.webp` | 480 px | 1072 px | **2,23×** | `/coaching/` |
+| `yoga-gruppe-inklusiv.webp` | 709 px | 1471 px | **2,07×** | `/selfness/` |
+| `defence-training-echt.webp` | 709 px | 1463 px | **2,06×** | `/defence/` |
+| `fortbildung-wh2-weste.webp` | 850 px | 1532 px | 1,80× | `/nextlevel/` |
+| `systemische-arbeit-figuren.webp` | 850 px | 1463 px | 1,72× | `/coaching/` |
+| `team-besprechung.webp` | 1181 px | 1460 px | 1,24× | `/teamberatung/` |
+| `fortbildungsplan-2026.webp` | 595 px | 691 px | 1,16× | `/aktuelle-kurse/` |
+
+Ab etwa 1,5× ist die Unschärfe am Schreibtisch zu sehen, bei 3,04× deutlich. Die
+vier obersten Bilder stehen in voller Breite über einem Abschnitt — genau dort
+fällt es auf.
+
+Es gibt zwei Wege, und beide gehören Nils:
+
+1. **Größere Vorlagen.** Mindestens 1600 px Breite für die vier obersten. Dann
+   greifen `srcset` und das Werkzeug von selbst, und die Bilder sind scharf.
+2. **Kleiner zeigen.** Die Fläche so begrenzen, dass kein Bild über etwa 1,3×
+   gestreckt wird. Das ist eine sichtbare Gestaltungsänderung — die vier Bilder
+   stünden dann nicht mehr über die ganze Breite.
+
+Ich habe keinen der beiden Wege von mir aus gewählt: Der erste braucht Dateien,
+die ich nicht habe, der zweite eine Gestaltungsentscheidung, die nicht meine ist.
+
+**Status: BLOCKIERT, wartet auf Nils.**

@@ -27,7 +27,9 @@ const strukturdaten: Daten[] = [
   titel={"Systemisch-lösungsorientierte Beratung"}
   satz={"Wir bieten systemische Beratungen im 1:1-Setting oder für Paare und Familien an, mit Schwerpunkt auf Konfliktberatung."}
   pfad={[["Wh2-coaching", "/coaching/"]]}
-  bilder={[{ src: "/assets/bilder/systemische-arbeit-figuren.webp", breite: 850, hoehe: 478 }]}
+  bilder={[{ src: "/assets/bilder/systemische-arbeit-figuren.webp",
+      srcset: "/assets/bilder/systemische-arbeit-figuren-480.webp 480w, /assets/bilder/systemische-arbeit-figuren-800.webp 800w, /assets/bilder/systemische-arbeit-figuren.webp 850w",
+      sizes: "100vw", breite: 850, hoehe: 478, srcset: "/assets/bilder/systemische-arbeit-figuren-480.webp 480w, /assets/bilder/systemische-arbeit-figuren-800.webp 800w, /assets/bilder/systemische-arbeit-figuren.webp 850w", sizes: "100vw" }]}
 />
   <section>
     <div class="wrap">
@@ -56,7 +58,7 @@ const strukturdaten: Daten[] = [
           <p class="hinweis">Sprechen Sie uns an!</p>
           <p class="abstand-3"><a class="btn btn-outline" href="/kontakt/?thema=teamberatung">Schreiben Sie uns für eine Beratung <Glyphe art="pfeil" klasse="btn-pfeil" /></a></p>
         </div>
-        <div class="angebot-bild bild-auf"><img src="/assets/bilder/systemische-arbeit-figuren.webp" alt="Aufstellungsfiguren auf einem Tisch für systemische Arbeit" width="850" height="478" loading="lazy" decoding="async"></div>
+        <div class="angebot-bild bild-auf"><img src="/assets/bilder/systemische-arbeit-figuren.webp" alt="Aufstellungsfiguren auf einem Tisch für systemische Arbeit" width="850" height="478" loading="lazy" decoding="async" srcset="/assets/bilder/systemische-arbeit-figuren-480.webp 480w, /assets/bilder/systemische-arbeit-figuren-800.webp 800w, /assets/bilder/systemische-arbeit-figuren.webp 850w" sizes="100vw"></div>
       </article>
 
       <article class="angebot reveal">
