@@ -58,7 +58,14 @@ https://:project.pages.dev/*
   X-Frame-Options: SAMEORIGIN
 
   # Geraete-Zugriffe, die diese Seite nie braucht, werden abgeschaltet.
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()
+  # Abschlusspruefung, C-035: Neun weitere Faehigkeiten abgeschaltet, die
+  # diese Seite nie braucht - bluetooth, serial, hid, midi,
+  # xr-spatial-tracking, screen-wake-lock, idle-detection, local-fonts,
+  # clipboard-read. Bewusst NICHT abgeschaltet bleiben autoplay,
+  # encrypted-media, fullscreen und picture-in-picture: die braucht der
+  # YouTube-Rahmen. Und clipboard-WRITE bleibt an, sonst taete der
+  # Kopieren-Knopf neben den Kontaktdaten nichts mehr.
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=(), bluetooth=(), serial=(), hid=(), midi=(), xr-spatial-tracking=(), screen-wake-lock=(), idle-detection=(), local-fonts=(), clipboard-read=()
 
   # Nur noch verschluesselt, zwei Jahre lang, inklusive Subdomains.
   # Wichtig: shop.wachstum-hoch-zwei.de muss dauerhaft per HTTPS
@@ -115,7 +122,17 @@ https://:project.pages.dev/*
   Cache-Control: public, max-age=300, must-revalidate
 
 # Die Sitemap darf eingebunden werden, damit Suchmaschinen sie lesen.
+# Abschlusspruefung, C-036: /sitemap.xml gibt es als Datei nicht, die Regel
+# ist trotzdem richtig - public/_redirects schreibt sie mit Status 200 auf
+# /sitemap-index.xml um, und Cloudflare wendet _headers auf den ANGEFRAGTEN
+# Pfad an. Gefehlt hat dagegen /sitemap-0.xml: Genau diese Adresse nennt
+# sitemap-index.xml als <loc>, Suchmaschinen holen also sie. Sie fiel unter
+# /* und bekam 300 statt 3600 Sekunden.
 /sitemap.xml
+  Cache-Control: public, max-age=3600
+  Cross-Origin-Resource-Policy: cross-origin
+
+/sitemap-0.xml
   Cache-Control: public, max-age=3600
   Cross-Origin-Resource-Policy: cross-origin
 
@@ -128,5 +145,8 @@ https://:project.pages.dev/*
 /assets/og/*
   Cross-Origin-Resource-Policy: cross-origin
 
-/ferienprogramm/ferienprogramm-og-image.jpg
-  Cross-Origin-Resource-Policy: cross-origin
+# Abschlusspruefung, C-036: Hier stand eine Regel fuer
+# /ferienprogramm/ferienprogramm-og-image.jpg. Diese Datei gibt es im Build
+# nicht - sie liegt nur in _vorschau/, dem Abzug der alten Seite. Die Regel
+# traf nichts. Dieselbe Klasse Fehler wie E04 aus Runde 19: Regeln nach dem
+# erwarteten Dateinamen geschrieben, nicht nach dem erzeugten.

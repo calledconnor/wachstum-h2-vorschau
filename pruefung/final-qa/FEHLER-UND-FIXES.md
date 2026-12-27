@@ -555,3 +555,50 @@ kein Fehler. Der saubere Weg wäre ein `size-adjust` auf der Ersatzschrift, dami
 beide dieselben Maße haben. Das verschiebt aber das Satzbild auf **jeder** Seite
 ein wenig und gehört deshalb nicht in eine Runde, in der gerade mehrere Prüfer
 das Layout vermessen. Steht als Vorschlag, nicht als Behebung.
+
+---
+
+## Paket 11 · Zwei Kopfzeilen, die ins Leere zielten
+
+### C-036 · Eine Regel für eine Datei, die es nicht gibt — BEHOBEN
+
+`public/_headers` enthielt eine Regel für
+`/ferienprogramm/ferienprogramm-og-image.jpg`. Diese Datei existiert im Build
+nicht — `ls dist/ferienprogramm/` liefert genau `index.html`. Sie liegt nur unter
+`_vorschau/`, dem Abzug der alten Seite. Nichts außer `_headers` selbst erwähnt
+sie. Die Regel traf nichts und ist entfernt.
+
+Die zweite Hälfte des Befunds war **kein** Fehler, und der Bericht sagt das auch
+selbst: `/sitemap.xml` gibt es als Datei nicht, die Regel ist aber richtig, weil
+`public/_redirects` sie mit Status 200 auf `/sitemap-index.xml` umschreibt und
+Cloudflare `_headers` auf den **angefragten** Pfad anwendet.
+
+Gefehlt hat dagegen `/sitemap-0.xml`. Gegenprobe am gebauten
+`sitemap-index.xml`:
+
+```xml
+<loc>https://wachstum-hoch-zwei.de/sitemap-0.xml</loc>
+```
+
+Genau diese Adresse holen Suchmaschinen. Sie fiel unter `/*` und bekam
+`max-age=300` statt der 3 600 Sekunden der Sitemap-Regel. Jetzt steht sie mit
+denselben Kopfzeilen da.
+
+### C-035 · Neun Fähigkeiten blieben erlaubt — BEHOBEN
+
+`Permissions-Policy` schaltete neun Browserfähigkeiten nicht ab, die diese Seite
+nie braucht: `bluetooth`, `serial`, `hid`, `midi`, `xr-spatial-tracking`,
+`screen-wake-lock`, `idle-detection`, `local-fonts`, `clipboard-read`.
+Ergänzt.
+
+Bewusst **nicht** abgeschaltet: `autoplay`, `encrypted-media`, `fullscreen` und
+`picture-in-picture` — die braucht der YouTube-Rahmen. Und `clipboard-write`
+bleibt bei seinem Standardwert, sonst täte der Kopieren-Knopf neben den
+Kontaktdaten nichts mehr. Abgeschaltet ist nur das **Lesen** der Zwischenablage,
+das die Seite nirgends tut.
+
+Die Wirkung dieser Kopfzeilen lässt sich hier nicht messen: Der Prüfserver ist
+ein Python-Skript und kennt `_headers` nicht, genauso wenig wie `_redirects`.
+Geprüft ist daher die Datei selbst gegen den gebauten Stand, nicht ihre Wirkung
+im Netz. **Das ist ausdrücklich kein Nachweis** — er kann erst an der
+ausgelieferten Seite geführt werden.
