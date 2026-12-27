@@ -496,3 +496,62 @@ Nachgeprüft nach dem Löschen: Build grün (30 Seiten), Linkprüfung 30 Seiten 
 Befund, Netzprüfung ohne fremde Server, und ein eigener Lauf über **alle 29
 Routen bei 390 und 1440 px mit vollem Durchscrollen**: keine Antwort ab Status
 400, kein `<img>` mit `naturalWidth === 0`. Nichts fehlt.
+
+---
+
+## Paket 10 · Ein berichtigtes Maß, und eine Folge, die es nicht gab
+
+### C-003 · Das Negativ-Logo trug falsche Maße — BEHOBEN, aber ohne die behauptete Wirkung
+
+Die Tatsache stimmt: `logo-wachstum-h2-negativ.png` ist **300 × 135**, das Markup
+sagte an zwei Stellen in `src/layouts/Grundlayout.astro` (Mobilmenü, Fußzeile)
+`width="943" height="181"`. Das sind die Maße des hellen Logos
+(`logo-wachstum-h2.png`, wirklich 943 × 181) — sie waren mitkopiert worden.
+Nachgemessen mit `identify`:
+
+```
+logo-wachstum-h2.png               943x181
+logo-wachstum-h2-negativ.png       300x135
+```
+
+Berichtigt auf 300 × 135. Falsche Metadaten sind falsch, unabhängig von ihrer
+Wirkung.
+
+**Die behauptete Wirkung gibt es aber nicht.** Der Bericht rechnet vor, der
+Browser reserviere vor dem Laden 167 px statt 71 px und es entstehe ein Versatz
+von 96 px je Seitenaufruf, dreißigmal. Gemessen auf `/impressum/`, drei Läufe je
+Breite, bei gedrosseltem Netz (200 kbit/s, 200 ms Latenz):
+
+| | vorher (943 × 181) | nachher (300 × 135) |
+|---|---|---|
+| 390 px | CLS 0,0125 | CLS 0,0125 |
+| 1440 px | CLS 0,0009 | CLS 0,0009 |
+
+**Identisch.** Und die verschobenen Elemente sind nicht das Logo: Es sind `P` und
+`H2`. Der Grund ist, dass das Fußzeilenlogo in keinem Zusammenhang steht, in dem
+seine Breite etwas anderes verschiebt — es sitzt allein in seiner Zeile. Das
+Mobilmenü-Logo wiederum ist vor dem Öffnen nicht sichtbar.
+
+### Was dort wirklich verschiebt: die Schrift, nicht das Logo
+
+Derselbe Lauf, diesmal mit Aufzeichnung jeder einzelnen Verschiebung:
+
+```
+t = 1175 ms, Wert 0,0125
+  H2  vorher 558/24  nachher 530/22
+  H2  vorher 710/24  nachher 682/22
+  P   vorher 597/66  nachher 568/66
+  P   vorher 749/87  nachher 720/87
+```
+
+Ein einziges Ereignis nach 1,175 Sekunden: Die Überschriften schrumpfen von 24
+auf 22 px Zeilenhöhe, und alles darunter rückt 28 px nach oben. Das ist der
+Wechsel von der Ersatzschrift auf die nachgeladene — die Maße der beiden passen
+nicht zusammen.
+
+Mit 0,0125 liegt das weit unter der Grenze von 0,1 aus Abschnitt 9, und
+Lighthouse misst auf den sechs gemessenen Routen 0,000 bis 0,064. Es ist Politur,
+kein Fehler. Der saubere Weg wäre ein `size-adjust` auf der Ersatzschrift, damit
+beide dieselben Maße haben. Das verschiebt aber das Satzbild auf **jeder** Seite
+ein wenig und gehört deshalb nicht in eine Runde, in der gerade mehrere Prüfer
+das Layout vermessen. Steht als Vorschlag, nicht als Behebung.
