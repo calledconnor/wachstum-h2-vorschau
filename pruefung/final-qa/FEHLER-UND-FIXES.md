@@ -388,3 +388,64 @@ Ich habe keinen der beiden Wege von mir aus gewählt: Der erste braucht Dateien,
 die ich nicht habe, der zweite eine Gestaltungsentscheidung, die nicht meine ist.
 
 **Status: BLOCKIERT, wartet auf Nils.**
+
+---
+
+## Paket 8 · Strukturierte Daten: ein Verweis, der ins Leere ging
+
+### C-021 · Ein Betrieb ohne Namen und ohne Anschrift — BEHOBEN
+
+`/raeume/` lieferte einen `LocalBusiness` mit genau vier Schlüsseln:
+`@context`, `@type`, `@id`, `makesOffer`. Kein `name`, keine `address` — beides
+verlangt Google für diesen Typ. Nachgemessen am gebauten HTML:
+
+```
+LocalBusiness -> Schluessel: ['@context', '@id', '@type', 'makesOffer']
+```
+
+Die Ursache liegt tiefer als das fehlende Feld. Die Kennung lautete
+`https://wachstum-hoch-zwei.de/#organisation`. Das gemeinsame Modul
+`src/data/strukturdaten.ts` vergibt für denselben Betrieb aber
+`#business`. Zwei Kennungen für eine Firma — der Verweis zeigte auf nichts.
+
+Und selbst wenn er gestimmt hätte: **Ein JSON-LD-Verweis gilt nicht über
+Seitengrenzen hinweg.** Jede Seite wird für sich gelesen. `/ueber-uns/`
+definierte die Firma unter `#organisation` vollständig, aber das half
+`/raeume/` und `/ferienprogramm/` nicht.
+
+Betroffen waren zehn Stellen: einmal `/raeume/` (der Betrieb selbst) und achtmal
+`/ferienprogramm/` (acht Kurse mit einem Anbieter ohne Namen), dazu die
+abweichende Definition auf `/ueber-uns/`.
+
+Behoben: `/raeume/` übernimmt jetzt `GESCHAEFT` aus dem gemeinsamen Modul, die
+acht Kurse auf `/ferienprogramm/` teilen sich einen Anbieter, der einmal oben
+steht, und `/ueber-uns/` nennt dieselbe Kennung wie alle anderen.
+
+Nachgemessen über alle 30 gebauten Seiten, jeder JSON-LD-Block geparst und
+rekursiv durchsucht: **Alle `LocalBusiness`- und `Organization`-Einträge tragen
+einen Namen.** `/raeume/` im Einzelnen:
+
+```
+ name     = Wachstum² – Akademie für Selbstbehauptung
+ address  = Fehmarnstraße 16 24782 Büdelsdorf
+ telefon  = +49 4331 1340064
+ Angebote = 13
+```
+
+Kein Verweis zeigt mehr ins Leere.
+
+### C-022 · Sichtbar „Start", in den Daten „Home" — BEHOBEN
+
+Googles Regel für die Brotkrumen-Auszeichnung verlangt, dass die Auszeichnung
+der sichtbaren Navigation entspricht. Sichtbar hieß die erste Station auf allen
+28 Seiten „Start". In den Daten stand:
+
+| in JSON-LD | Seiten |
+|---|---:|
+| `Home` | 24 |
+| `Start` | 3 |
+| `Startseite` | 1 |
+
+Drei Schreibweisen gegen eine im Markup. Nach der Behebung, über alle gebauten
+Seiten gezählt: `{'Start': 28}`.
+

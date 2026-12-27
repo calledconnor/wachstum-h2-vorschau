@@ -15,7 +15,11 @@ const strukturdaten: Daten[] = [
     url: "https://wachstum-hoch-zwei.de/ueber-uns/",
     mainEntity: {
       "@type": "Organization",
-      "@id": "https://wachstum-hoch-zwei.de/#organisation",
+      /* Abschlusspruefung, C-021: Diese Seite definierte die Firma unter
+         "#organisation", das gemeinsame Modul unter "#business". Zwei
+         Kennungen fuer dieselbe Firma - die uebrigen Seiten verwiesen
+         damit ins Leere. */
+      "@id": "https://wachstum-hoch-zwei.de/#business",
       name: "Wachstum² – Akademie für Selbstbehauptung",
       url: "https://wachstum-hoch-zwei.de/",
       email: "info@wachstum-h2.de",

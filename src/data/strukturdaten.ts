@@ -66,7 +66,12 @@ export function brotkrumen(pfad: [name: string, weg: string][]): Daten {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${domain}/` },
+      /* Abschlusspruefung, C-022: Hier stand 'Home', sichtbar steht aber
+         auf allen 28 Seiten 'Start'. Googles Regel fuer die
+         Brotkrumen-Auszeichnung verlangt, dass die Auszeichnung der
+         sichtbaren Navigation entspricht. Es gab drei Schreibweisen in
+         den Daten gegen eine im Markup. */
+      { '@type': 'ListItem', position: 1, name: 'Start', item: `${domain}/` },
       ...pfad.map(([name, weg], i) => ({
         '@type': 'ListItem',
         position: i + 2,

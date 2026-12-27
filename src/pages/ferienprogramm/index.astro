@@ -5,7 +5,7 @@ import Jahresband from '../../components/grafik/Jahresband.astro';
 import Kennzeile from '../../components/grafik/Kennzeile.astro';
 import daten from '../../data/ferien.json';
 import fakten from '../../data/fakten.json';
-import { Daten } from '../../data/strukturdaten';
+import { Daten, GESCHAEFT } from '../../data/strukturdaten';
 import Brotkrume from '../../components/Brotkrume.astro';
 
 const foto = daten.fotos[0];
@@ -16,6 +16,18 @@ const gruppen = daten.gruppen.map((g) => ({
   ...g,
   angebote: daten.angebote.filter((a) => a.gruppe === g.id),
 }));
+
+/* Abschlusspruefung, C-021: Acht Kurse nannten als Anbieter nur eine
+   Kennung ("#organisation"), die das gemeinsame Modul gar nicht vergibt -
+   es heisst dort "#business". Ein JSON-LD-Verweis gilt ausserdem nicht
+   ueber Seitengrenzen hinweg. Acht Kurse hatten damit einen Anbieter ohne
+   Namen. Jetzt steht er einmal hier und wird achtmal benutzt. */
+const anbieter = {
+  "@type": "Organization",
+  "@id": GESCHAEFT["@id"],
+  name: GESCHAEFT.name,
+  url: GESCHAEFT.url,
+};
 
 const strukturdaten: Daten[] = [
   {
@@ -49,10 +61,7 @@ const strukturdaten: Daten[] = [
           name: "KiYo: Kindertanz und Yoga",
           description: "Bewegung, Freude und Fantasie: kreativer Kindertanz und Yoga-Elemente für Körpergefühl, Konzentration und Ausgeglichenheit, behutsam angeleitet und ohne Leistungsdruck.",
           url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-kiyo",
-          provider: {
-            "@type": "Organization",
-            "@id": "https://wachstum-hoch-zwei.de/#organisation",
-          },
+          provider: anbieter,
           offers: {
             "@type": "Offer",
             price: "35",
@@ -71,10 +80,7 @@ const strukturdaten: Daten[] = [
           name: "Mitschnacken durch Fremde",
           description: "Was tun, wenn Fremde ansprechen? Altersgerechtes Präventionstraining, das Kindern echte Handlungssicherheit gibt, ohne Angst zu erzeugen.",
           url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-mitschnacken",
-          provider: {
-            "@type": "Organization",
-            "@id": "https://wachstum-hoch-zwei.de/#organisation",
-          },
+          provider: anbieter,
           offers: {
             "@type": "Offer",
             price: "9",
@@ -93,10 +99,7 @@ const strukturdaten: Daten[] = [
           name: "Muay Thai",
           description: "Thai-Boxen für Einsteiger: Technik, Kondition und Disziplin unter Anleitung erfahrener Trainer.",
           url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-muaythai",
-          provider: {
-            "@type": "Organization",
-            "@id": "https://wachstum-hoch-zwei.de/#organisation",
-          },
+          provider: anbieter,
           offers: {
             "@type": "Offer",
             price: "10",
@@ -115,10 +118,7 @@ const strukturdaten: Daten[] = [
           name: "Selbstschutz für Frauen und Mädchen",
           description: "Klare Handlungsstrategien für den Ernstfall, vermittelt in ruhiger Atmosphäre. Keine Kampfsport-Erfahrung nötig, jede kann in ihrem eigenen Tempo einsteigen.",
           url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-selbstschutz-frauen",
-          provider: {
-            "@type": "Organization",
-            "@id": "https://wachstum-hoch-zwei.de/#organisation",
-          },
+          provider: anbieter,
           offers: {
             "@type": "Offer",
             price: "49",
@@ -137,10 +137,7 @@ const strukturdaten: Daten[] = [
           name: "Klangschalen",
           description: "Entspannung durch Klang: eine ruhige Auszeit für Körper und Geist während der hektischen Ferienzeit.",
           url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-klangschalen",
-          provider: {
-            "@type": "Organization",
-            "@id": "https://wachstum-hoch-zwei.de/#organisation",
-          },
+          provider: anbieter,
           offers: {
             "@type": "Offer",
             price: "15",
@@ -159,10 +156,7 @@ const strukturdaten: Daten[] = [
           name: "Selbstschutz für Senioren",
           description: "Sicherheit im Alltag: einfache, wirkungsvolle Techniken für ein gutes Gefühl unterwegs. Keine Eile, keine Vorführung, jeder übt so oft er mag.",
           url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-selbstschutz-senioren",
-          provider: {
-            "@type": "Organization",
-            "@id": "https://wachstum-hoch-zwei.de/#organisation",
-          },
+          provider: anbieter,
           offers: {
             "@type": "Offer",
             price: "49",
@@ -181,10 +175,7 @@ const strukturdaten: Daten[] = [
           name: "Elternworkshops",
           description: "Drei Workshops rund um Erziehung, Grenzen und Selbstbehauptung, im Austausch mit unseren Pädagogen.",
           url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-elternworkshops",
-          provider: {
-            "@type": "Organization",
-            "@id": "https://wachstum-hoch-zwei.de/#organisation",
-          },
+          provider: anbieter,
           offers: {
             "@type": "Offer",
             price: "25",
@@ -203,10 +194,7 @@ const strukturdaten: Daten[] = [
           name: "Waldbaden",
           description: "Bewusstes Innehalten im Wald: Achtsamkeit und Naturerlebnis als Ausgleich zum Alltag.",
           url: "https://wachstum-hoch-zwei.de/ferienprogramm/#angebot-waldbaden",
-          provider: {
-            "@type": "Organization",
-            "@id": "https://wachstum-hoch-zwei.de/#organisation",
-          },
+          provider: anbieter,
           offers: {
             "@type": "Offer",
             price: "49",

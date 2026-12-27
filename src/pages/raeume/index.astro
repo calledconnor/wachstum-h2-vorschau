@@ -8,7 +8,7 @@ import Kennzeile from '../../components/grafik/Kennzeile.astro';
 import Preisleiste from '../../components/grafik/Preisleiste.astro';
 import daten from '../../data/raeume.json';
 import fakten from '../../data/fakten.json';
-import { Daten } from '../../data/strukturdaten';
+import { Daten, GESCHAEFT } from '../../data/strukturdaten';
 import Brotkrume from '../../components/Brotkrume.astro';
 
 const haupt = daten.hauptraum;
@@ -101,9 +101,16 @@ const strukturdaten: Daten[] = [
     ],
   },
   {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://wachstum-hoch-zwei.de/#organisation",
+    /* Abschlusspruefung, C-021: Hier stand ein LocalBusiness mit nichts
+       ausser @id und makesOffer - ohne name, ohne address. Die Kennung
+       zeigte auf "#organisation", das gemeinsame Modul vergibt aber
+       "#business". Der Verweis ging also ins Leere, und selbst wenn er
+       gestimmt haette: Ein JSON-LD-Verweis gilt nicht ueber Seitengrenzen
+       hinweg, jede Seite wird fuer sich gelesen. Google sah hier einen
+       Betrieb ohne Namen und ohne Anschrift.
+
+       Jetzt kommen die Angaben aus kontakt.json, wie ueberall sonst. */
+    ...GESCHAEFT,
     makesOffer: [
       {
         "@type": "Offer",
