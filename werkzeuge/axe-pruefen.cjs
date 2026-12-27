@@ -77,7 +77,19 @@ function seiten() {
         const trifft = (el, x, y) => {
           const t = document.elementFromPoint(x, y);
           if (!t) return false;
-          if (t === el || el.contains(t) || t.contains(el)) return true;
+          /* Ein Treffer zaehlt nur auf dem Element selbst oder auf
+             einem seiner NACHFAHREN - ein ::after, das die Flaeche
+             dehnt, gehoert dazu.
+
+             Abschlusspruefung: Hier stand zusaetzlich "t.contains(el)",
+             also galt auch ein VORFAHR als Treffer. Ein Klick auf den
+             Absatz um einen Link herum loest den Link aber nicht aus.
+             Dadurch bestand jeder kleine Link in einem grossen Behaelter:
+             die Telefonnummer auf /kontakt/ mass 155 x 16 px und wurde
+             als 120 x 62 gemeldet. Das Werkzeug hat 24 Seiten lang
+             "alle mindestens 44 x 44 px" gesagt und dabei echte Faelle
+             verdeckt. */
+          if (t === el || el.contains(t)) return true;
           // Das Label zaehlt zum Ankreuzfeld.
           if (el.id && t.closest(`label[for="${CSS.escape(el.id)}"]`)) return true;
           const lab = el.closest('label');
@@ -118,8 +130,22 @@ function seiten() {
             // Was gerade nicht anklickbar ist, hat auch keine Klickflaeche:
             // der Knopf "Nach oben" etwa erscheint erst beim Scrollen.
             if (cs.pointerEvents === 'none' || Number(cs.opacity) === 0) return false;
-            // Links im Fliesstext und in Tabellenzellen sind ausgenommen.
-            if (el.tagName === 'A' && el.closest('p, li, figcaption, dd, dt, blockquote, td, th')) return false;
+            /* Links im Fliesstext und in Tabellenzellen sind ausgenommen -
+               WCAG 2.5.8 nimmt Verweise in einem Satz ausdruecklich aus.
+
+               Abschlusspruefung, I-013: Dieses Werkzeug meldete 24 Seiten
+               lang "alle mindestens 44 x 44 px", obwohl der erste Link der
+               Brotkrume 27,9 x 44 mass. Der Grund stand genau hier: Die
+               Brotkrume ist eine <ol> mit <li>, also fiel jeder ihrer Links
+               unter diese Ausnahme. Eine Navigationsliste ist aber kein
+               Satz. Ein <nav> schliesst die Ausnahme deshalb jetzt aus.
+
+               Ein Pruefwerkzeug, das freigibt, was nicht in Ordnung ist,
+               ist schlimmer als keines: Es gewoehnt einem das Hinsehen ab.
+               Dasselbe war mir beim Text-Waechter passiert, nur
+               andersherum. */
+            if (el.tagName === 'A' && !el.closest('nav') &&
+                el.closest('p, li, figcaption, dd, dt, blockquote, td, th')) return false;
             /* Rechtstexte: Die Cookie-Tabelle hat ueber sechzig Zeilen und
                kommt 1:1 von der Live-Seite. 44 px je Zeile waeren dort
                acht Bildschirme Luft. Diese Links halten die Schwelle aus
@@ -135,6 +161,28 @@ function seiten() {
         const raus = [];
         for (const el of kandidaten) {
           let r = el.getBoundingClientRect();
+          /* Ein Ankreuzfeld wird ueber sein <label> getroffen, und das
+             steht hier RECHTS daneben, nicht darum herum. Der Taster
+             geht nur senkrecht und waagerecht vom Mittelpunkt aus und
+             erreicht es deshalb nie: Er meldete fuer die Einwilligung
+             auf /raeume/ und /ferienprogramm/ 19 x 19 px, obwohl ein
+             Klick auf die Beschriftung den Haken setzt - in allen drei
+             Engines mit Maus, Touch und Leertaste geprueft.
+
+             Das Ziel ist also Feld UND Beschriftung zusammen. Gemessen
+             wird ihre Vereinigung. */
+          const beschriftung = el.id
+            ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`)
+            : el.closest('label');
+          if (beschriftung && beschriftung !== el) {
+            const lr = beschriftung.getBoundingClientRect();
+            if (lr.width > 0 && lr.height > 0) {
+              r = new DOMRect(
+                Math.min(r.left, lr.left), Math.min(r.top, lr.top),
+                Math.max(r.right, lr.right) - Math.min(r.left, lr.left),
+                Math.max(r.bottom, lr.bottom) - Math.min(r.top, lr.top));
+            }
+          }
           if (r.width >= MASS && r.height >= MASS) continue;
           if (r.top < MASS || r.bottom > innerHeight - MASS) {
             /* Nur das Fenster bewegen, nicht die Vorfahren:
@@ -147,7 +195,16 @@ function seiten() {
           // Wischleiste ausserhalb - der faellt in die Layoutpruefung.
           if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
           if (r.width === 0 || r.height === 0) continue;
-          const wx = weite(el, r, 'x'), wy = weite(el, r, 'y');
+          /* Der getastete Wert darf nie UNTER dem Kasten liegen: Der
+             Kasten ist in jedem Fall Teil des Ziels, der Taster kann nur
+             etwas hinzufuegen. Bei ganzzahligen Schritten vom Mittelpunkt
+             aus liefert ein genau 44,0 px breiter Kasten sonst 43 - der
+             Schritt auf d=22 landet auf der Kante, und dort antwortet
+             schon das Element dahinter. Genau das meldete das Werkzeug
+             fuer acht Links auf /hrt/, die alle einwandfrei 44 x 44
+             messen. */
+          const wx = Math.max(r.width, weite(el, r, 'x'));
+          const wy = Math.max(r.height, weite(el, r, 'y'));
           if (wx >= MASS && wy >= MASS) continue;
           raus.push(`${el.tagName.toLowerCase()}.${(el.className || '').toString().slice(0, 24)} ${Math.round(r.width)}x${Math.round(r.height)} (treffbar ${wx}x${wy})`);
         }

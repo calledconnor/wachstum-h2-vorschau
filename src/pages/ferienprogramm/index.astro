@@ -6,6 +6,7 @@ import Kennzeile from '../../components/grafik/Kennzeile.astro';
 import daten from '../../data/ferien.json';
 import fakten from '../../data/fakten.json';
 import { Daten } from '../../data/strukturdaten';
+import Brotkrume from '../../components/Brotkrume.astro';
 
 const foto = daten.fotos[0];
 
@@ -291,9 +292,7 @@ const strukturdaten: Daten[] = [
   <div class="wrap">
     <div class="ferien-kopf-raster">
       <div>
-        <nav class="brotkrumen" aria-label="Sie sind hier">
-          <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Ferienprogramm</span>
-        </nav>
+        <Brotkrume pfad={[["Ferienprogramm", "/ferienprogramm/"]]} variante="inhalt" />
         <p class="seiten-kicker">Ferien in Büdelsdorf</p>
         <h1>Ferienprogramm</h1>
         <p class="seiten-lead">Kampfkunst, Selbstbehauptung und Bewegung in kleinen Gruppen

@@ -9,6 +9,7 @@ import Preisleiste from '../../components/grafik/Preisleiste.astro';
 import daten from '../../data/raeume.json';
 import fakten from '../../data/fakten.json';
 import { Daten } from '../../data/strukturdaten';
+import Brotkrume from '../../components/Brotkrume.astro';
 
 const haupt = daten.hauptraum;
 
@@ -280,9 +281,7 @@ const strukturdaten: Daten[] = [
   <div class="wrap">
     <div class="raeume-kopf-raster">
       <div class="raeume-kopf-text">
-        <nav class="brotkrumen" aria-label="Sie sind hier">
-          <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Räume mieten</span>
-        </nav>
+        <Brotkrume pfad={[["Räume mieten", "/raeume/"]]} variante="inhalt" />
         <p class="seiten-kicker">Vermietung</p>
         <h1>Räume mieten bei Wachstum²</h1>
         <p class="seiten-lead">Kursräume und Gewerbeflächen in Büdelsdorf bei Rendsburg</p>
@@ -557,9 +556,23 @@ const strukturdaten: Daten[] = [
           Nils Hadenfeld<br>
           Fehmarnstraße 16<br>
           24782 Büdelsdorf bei Rendsburg</p>
-        <p><a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a><br>
-          <a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a><br>
-          <a href="tel:+491738858415">0173&nbsp;88&nbsp;58&nbsp;415</a> <span class="raum-mobil">mobil</span></p>
+        <!-- Abschlusspruefung: Diese drei Zeilen standen in EINEM Absatz,
+             getrennt durch <br>. Bei 1,7-facher Zeilenhoehe sind das
+             26 px je Zeile - der Kopieren-Knopf daneben zieht seine
+             Trefferflaeche aber auf 46 px. Zwei solche Flaechen muessen
+             sich dann ueberlappen: Gemessen kam der Knopf neben
+             04331 / 13 400 64 nur 5 px nach unten, weil die Zeile
+             darunter darueber lag. Und umgekehrt lag ein Stueck seiner
+             Flaeche ueber der Telefonnummer darunter - wer die antippen
+             wollte, haette kopiert.
+
+             Jede Angabe ist jetzt eine eigene Zeile mit 44 px Hoehe.
+             Damit passt jede Trefferflaeche in ihre eigene Zeile. -->
+        <ul class="raum-kontaktliste">
+          <li><a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a></li>
+          <li><a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a></li>
+          <li><a href="tel:+491738858415">0173&nbsp;88&nbsp;58&nbsp;415</a> <span class="raum-mobil">mobil</span></li>
+        </ul>
       </div>
     </div>
   </div>

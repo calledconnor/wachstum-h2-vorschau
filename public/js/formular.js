@@ -88,9 +88,33 @@
     var betreff = form.getAttribute('data-betreff') || 'Nachricht über die Webseite';
     var hinweis = form.querySelector('.form-note');
 
+    /* Abschlusspruefung, I-003: Fuenf Klicks auf "senden" binnen 300 ms
+       erzeugten fuenf Nachrichten. Gemessen auf /raeume/ in Chromium und
+       WebKit, bei 390 und 1440 px, jeweils 5 von 5. Firefox meldete 1,
+       aber nicht wegen dieses Codes - Firefox unterbindet die wiederholte
+       mailto:-Navigation von sich aus.
+
+       Beim Empfaenger kommen dann fuenf gleiche Anfragen an, und der
+       Absender weiss nicht, welche gilt. Ein zweiter Klick nach einer
+       Sekunde ist fast immer Ungeduld, kein zweites Anliegen.
+
+       Darum eine Sperre von zwei Sekunden, nicht laenger: Wer absendet
+       und bei wem sich kein Mailprogramm oeffnet, soll es gleich noch
+       einmal versuchen koennen. Ein dauerhaft totgelegter Knopf waere
+       derselbe Fehler wie das ausgeblendete Formular aus J-003. */
+    var gesperrt = false;
+
     form.addEventListener('submit', function (e) {
       if (!form.checkValidity()) return; /* Browser zeigt seine eigene Meldung */
       e.preventDefault();
+      if (gesperrt) return;
+      gesperrt = true;
+      var knopf = form.querySelector('button[type="submit"], input[type="submit"]');
+      if (knopf) knopf.disabled = true;
+      setTimeout(function () {
+        gesperrt = false;
+        if (knopf) knopf.disabled = false;
+      }, 2000);
 
       /* Honigtopf: ein Feld, das kein Mensch sieht. Ist es ausgefuellt,
          war ein Robot am Werk — dann passiert einfach nichts. */

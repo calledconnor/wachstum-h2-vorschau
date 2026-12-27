@@ -12,6 +12,7 @@ import Distanzringe from '../../components/grafik/Distanzringe.astro';
 import kontakt from '../../data/kontakt.json';
 import termineDaten from '../../data/hrt-termine.json';
 import { Daten } from '../../data/strukturdaten';
+import Brotkrume from '../../components/Brotkrume.astro';
 
 /* Offene Seminare stehen in src/data/hrt-termine.json (siehe
    docs/HRT-PFLEGE.md). Sichtbare Liste und Event-Daten fuer Google
@@ -287,7 +288,7 @@ const strukturdaten: Daten[] = [
   <button type="button" class="film-halt noch-nicht">Film anhalten</button>
   <div class="wrap hrt-hero-raster">
     <div class="hrt-hero-text">
-      <nav class="breadcrumb" aria-label="Sie sind hier"><a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">HRT</span></nav>
+      <Brotkrume pfad={[["HRT", "/hrt/"]]} variante="inhalt" />
       <span class="eyebrow">Für alle, die beruflich mit Menschen arbeiten</span>
       <h1>Sicher im Umgang mit Menschen – <em>auch wenn es schwierig wird.</em></h1>
       <p class="hrt-lead">HRT verbindet Bewegung, Gespräch und praktisches Üben. Für Teams in Ämtern und

@@ -555,6 +555,16 @@
   .contact-info-item .icon{ color:var(--copper); flex:none; margin-top:.15em; width:1.3em; height:1.3em; }
   .contact-info-item :is(h2,h3){ font-size:.82rem; font-weight:600; letter-spacing:0; color:var(--ink-mute); margin-bottom:4px; }
   .contact-info-item p, .contact-info-item a{ font-size:.96rem; color:var(--ink); }
+  /* Abschlusspruefung, I-014 Gruppe 3: Die Kontaktdaten waren als Link
+     16 bis 19 px hoch - gerade auf /kontakt/ ist das die Stelle, an der
+     ein Besucher anruft. Der Kopierknopf daneben ist mit 66 x 45 px in
+     Ordnung; der Link, den man am Handy antippt, war es nicht.
+     inline-flex statt block, damit die Zeile nicht ueber die ganze
+     Breite klickbar wird. */
+  .contact-info-item a[href^="tel:"],
+  .contact-info-item a[href^="mailto:"]{
+    display:inline-flex; align-items:center; min-height:44px;
+  }
   .field-group{ display:grid; gap:6px; }
   /* Runde 17 E: 14 px statt 12,5 px und in Tintenfarbe. Eine
      Feldbeschriftung ist keine Fussnote - am Handy war sie kleiner als
@@ -1337,7 +1347,11 @@
     font-size:.9rem; line-height:1.55; color:var(--ink-soft);
   }
   .feld-einwilligung input{ width:20px; height:20px; margin-top:2px; accent-color:var(--copper-dim); }
-  .feld-einwilligung label{ cursor:pointer; }
+  /* Abschlusspruefung: Die Beschriftung ist die Trefferflaeche des
+     Hakens - ein Klick darauf setzt ihn. Gemessen waren es aber 43,625
+     px, also drei Achtelpixel zu wenig. Das faellt niemandem auf und ist
+     trotzdem die Grenze, die wir uns selbst gesetzt haben. */
+  .feld-einwilligung label{ cursor:pointer; display:inline-block; min-height:44px; }
   .feld-einwilligung a{ text-decoration:underline; text-underline-offset:3px; }
 
   /* ---------- Gemeinsames: ruhige Flaeche ------------------------ */
@@ -1574,9 +1588,14 @@
   }
 
   /* Der Kopieren-Knopf bleibt klein, seine Trefferflaeche wird unsichtbar
-     auf 45 px Hoehe gezogen. So passt er neben eine Textzeile und ist
-     trotzdem mit dem Daumen zu treffen. */
+     nach oben und unten gezogen. So passt er neben eine Textzeile und
+     ist trotzdem mit dem Daumen zu treffen.
+
+     Abschlusspruefung: Hier stand "45 px Hoehe" und -9px. Nachgemessen
+     waren es 43 px - der Knopf selbst ist je nach Seite 26 bis 28 px
+     hoch, nicht 27. Ein Pixel zu wenig ist derselbe Fehler wie zwanzig,
+     nur schlechter zu sehen. Mit -10px sind es 46 bis 48 px. */
   .kopieren{ position:relative; }
-  .kopieren::after{ content:''; position:absolute; left:0; right:0; top:-9px; bottom:-9px; }
+  .kopieren::after{ content:''; position:absolute; left:0; right:0; top:-10px; bottom:-10px; }
 
 }

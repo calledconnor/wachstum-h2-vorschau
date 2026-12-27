@@ -18,6 +18,7 @@
  * der Kopfzeile. Das ist auch die Stelle, an der ihn jeder sucht.
  */
 import Glyphe from './grafik/Glyphe.astro';
+import Brotkrume from './Brotkrume.astro';
 
 export interface Bild {
   src: string;
@@ -47,21 +48,7 @@ const { dach, titel, satz, pfad, bilder = [], klasse = '' } = Astro.props;
 const mitFoto = bilder.length > 0;
 const letzte = pfad.length - 1;
 ---
-<nav class="pfadleiste" aria-label="Sie sind hier">
-  <div class="wrap">
-    <ol>
-      <li><a href="/">Start</a></li>
-      {pfad.map(([name, weg], i) => (
-        <li>
-          <Glyphe art="pfeil" klasse="pfad-pfeil" />
-          {i === letzte
-            ? <span aria-current="page">{name}</span>
-            : <a href={weg}>{name}</a>}
-        </li>
-      ))}
-    </ol>
-  </div>
-</nav>
+<Brotkrume pfad={pfad} variante="leiste" />
 
 <header class:list={['seitenkopf', mitFoto ? 'seitenkopf--foto' : 'seitenkopf--ruhig', klasse]}>
   {mitFoto && (

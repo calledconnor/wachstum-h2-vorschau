@@ -32,8 +32,17 @@ const strukturdaten: Daten[] = [
 <p>Die verwendeten Begriffe sind nicht geschlechtsspezifisch.</p>
 <p>Stand: <span role="note"><strong>Noch anzupassen:</strong> XX.XX.20XX</span></p>
 <p><span role="note"><strong>Noch anzupassen:</strong> Bitte geben Sie den Stand der Datenschutzerklärung an.</span></p>
-<h2>Inhaltsübersicht</h2>
-<ul>
+<!-- Abschlusspruefung, I-014 Gruppe 1: Diese Liste ist das einzige
+     Navigationsmittel einer Seite von 82 938 px Hoehe, ihre 24
+     Eintraege waren aber nur 32 px hoch und standen 0 bis 6 px
+     auseinander. Sie traegt jetzt dieselbe Klasse wie die
+     Verzeichnisse der AGB und der Widerrufsseiten, damit eine
+     einzige Regel alle drei bemasst - und damit die Regel nicht
+     zugleich die 47 Fliesstextlisten dieser Seite trifft, die
+     nach WCAG 2.5.8 ausgenommen sind. -->
+<nav class="legal-inhalt" aria-labelledby="ds-inhalt">
+      <h2 id="ds-inhalt">Inhaltsübersicht</h2>
+      <ul>
 <li><a href="#m14">Einleitung</a></li>
 <li><a href="#m3">Verantwortlicher</a></li>
 <li><a href="#mOverview">Übersicht der Verarbeitungen</a></li>
@@ -58,6 +67,7 @@ const strukturdaten: Daten[] = [
 <li><a href="#m10">Rechte der betroffenen Personen</a></li>
 <li><a href="#m42">Begriffsdefinitionen</a></li>
 </ul>
+    </nav>
 <h2 id="m3">Verantwortlicher</h2>
 <p>Vorname, Name / Firma<br />
 Straße, Hausnr.<br />

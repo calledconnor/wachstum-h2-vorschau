@@ -24,6 +24,13 @@
   .legal-inhalt > h2{ margin:0 0 var(--s2); font-size:1.05rem; }
   .legal-inhalt ol{ margin:0; padding-left:1.4em; display:grid; gap:6px; }
   .legal-inhalt li{ line-height:1.45; }
+  /* Abschlusspruefung, I-014 Gruppe 1: Die Eintraege waren 32 px hoch
+     und standen 0 bis 6 px auseinander - weder die Groessen- noch die
+     Abstandsausnahme aus WCAG 2.5.8 greift, und es ist das einzige
+     Navigationsmittel einer Seite von 82 938 px Hoehe. 44 px je Eintrag
+     kosten auf dieser Seite 290 px; das ist ein Drittel eines
+     Handybildschirms auf 98. */
+  .legal-inhalt a{ display:flex; align-items:center; min-height:44px; }
   .legal-inhalt a{ color:var(--copper-dim); text-underline-offset:3px; }
   .legal-inhalt a:hover{ color:var(--ink); text-decoration:underline; }
   /* Angesprungene Abschnitte landen unter der Kopfzeile. */

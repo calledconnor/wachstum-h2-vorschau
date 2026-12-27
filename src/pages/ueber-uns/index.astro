@@ -5,6 +5,7 @@ import Chronik from '../../components/grafik/Chronik.astro';
 import Index from '../../components/grafik/Index.astro';
 import fakten from '../../data/fakten.json';
 import { Daten } from '../../data/strukturdaten';
+import Brotkrume from '../../components/Brotkrume.astro';
 
 const strukturdaten: Daten[] = [
   {
@@ -94,9 +95,7 @@ const strukturdaten: Daten[] = [
 <main id="inhalt" tabindex="-1">
   <header class="seiten-kopf">
     <div class="wrap">
-      <nav class="brotkrumen" aria-label="Sie sind hier">
-        <a href="/">Start</a> <Glyphe art="pfeil" klasse="brot-pfeil" /> <span aria-current="page">Über uns</span>
-      </nav>
+      <Brotkrume pfad={[["Über uns", "/ueber-uns/"]]} variante="inhalt" />
       <p class="seiten-kicker">Über uns</p>
       <h1>Die Akademie für Selbstbehauptung</h1>
       <p class="seiten-lead">Wachstum² wurde 2023 aus der Idee und dem Anspruch heraus

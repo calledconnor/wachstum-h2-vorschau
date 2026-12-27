@@ -153,6 +153,20 @@
   .raum-kontakt a{ text-decoration:underline; text-underline-offset:3px; }
   .raum-kontakt a:hover{ color:var(--copper-dim); }
   .raum-mobil{ font-size:.82rem; color:var(--ink-soft); }
+  /* Jede Kontaktangabe eine Zeile von 44 px - siehe den Kommentar im
+     Markup. Der Kopieren-Knopf wird hier erst von interaktiv.js
+     eingehaengt, deshalb traegt die Zeile das Mass, nicht der Knopf. */
+  .raum-kontaktliste{ list-style:none; margin:0 0 var(--s3); padding:0; }
+  .raum-kontaktliste li{
+    display:flex; align-items:center; flex-wrap:wrap;
+    gap:0 8px;
+    /* 48 statt 44: Der Knopf sitzt mittig in der Zeile, und seine
+       unsichtbare Flaeche reicht 10 px ueber ihn hinaus. Bei genau 44 px
+       Zeilenhoehe endet sie auf der Kante zur naechsten Zeile, wo schon
+       deren Inhalt antwortet - gemessen 43 px. Vier Pixel Luft sind
+       billiger als ein Streit um einen Pixel. */
+    min-height:48px;
+  }
 
   /* ---------- Schmale Fenster --------------------------------------- */
   @media (max-width:820px){

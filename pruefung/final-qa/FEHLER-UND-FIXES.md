@@ -153,3 +153,139 @@ als bestanden.
 | **INP (Interaction to Next Paint)** | Braucht Felddaten echter Besucher. Abschnitt 9 verlangt ausdrücklich, INP ohne Felddaten **nicht** als bestanden zu werten. Gemessen wird ersatzweise TBT und die Antwortzeit einzelner Elemente |
 | Three.js-Speicher über 10 Seitenwechsel | Die Sperre greift in diesem Container mit vier Kernen. Nach der Korrektur auf zwei Kerne nachzuholen |
 | Echte Formularabsendungen | Abschnitt 15: keine echten Kundenanfragen ohne ausdrückliche Freigabe. Alle `mailto:`-Navigationen wurden über `page.route()` abgefangen |
+
+---
+
+## Paket 6 · Doppelsendungen, Trefferflächen und ein Werkzeug, das gelogen hat
+
+Stand 27. Dezember, gegen den Build von 16:35 Uhr. Alle Messungen in diesem
+Abschnitt sind ausgeführt, keine ist geschätzt.
+
+### I-003 · Fünf Klicks, fünf Nachrichten — behoben und erneut getestet
+
+`public/js/formular.js` sperrte den Absendeknopf nach dem Absenden nicht. Fünf
+Klicks binnen 300 ms erzeugten fünf `mailto:`-Navigationen; beim Empfänger
+kommen dann fünf gleiche Anfragen an, und der Absender weiß nicht, welche gilt.
+
+Behoben mit einer Sperre von **zwei Sekunden**, nicht länger: Wer absendet und
+bei wem sich kein Mailprogramm öffnet, soll es gleich noch einmal versuchen
+können. Ein dauerhaft totgelegter Knopf wäre derselbe Fehler wie das
+ausgeblendete Formular aus J-003.
+
+Nachgemessen in **allen drei Engines**, bei 390 und 1440 px, jede
+`mailto:`-Navigation per `page.route()` abgefangen — **keine echte Absendung**:
+
+| Engine | `/raeume/` 390 | `/raeume/` 1440 | `/ferienprogramm/` 390 | `/kontakt/` 1440 |
+|---|---|---|---|---|
+| Chromium | 1 | 1 | 1 | 1 |
+| Firefox | 1 | 1 | 1 | 1 |
+| WebKit | 1 | 1 | 1 | 1 |
+
+Jeweils bei fünf Klicks. Der Knopf ist danach gesperrt und nach 2,2 Sekunden
+wieder frei — auch das in allen zwölf Läufen geprüft. `/kontakt/` war in der
+ersten Nachkontrolle als NICHT GETESTET vermerkt, weil der Testaufbau das
+Pflichtfeld `#betreff` nicht füllte; dieser Lauf füllt Auswahlfelder und Haken
+mit und misst die Seite mit.
+
+**Status: BEHOBEN UND ERNEUT GETESTET.**
+
+### I-013 · Eine Komponente, die dreimal gebaut war — behoben
+
+Die Brotkrume gab es unter drei Klassennamen mit drei Bemaßungen:
+`.pfadleiste` (24 Seiten, „Start" 27,9 × 44), `.brotkrumen` (3 Seiten,
+28,1 × 15) und `.breadcrumb` (1 Seite, 44 × 44). 27 von 28 lagen unter 44 × 44.
+
+Es waren nicht 27 Einzelfehler, sondern eine Komponente, die dreimal gebaut
+wurde. Jetzt gibt es `src/components/Brotkrume.astro` und `src/styles/brotkrume.css`
+einmal, mit zwei Varianten für die zwei Einbauorte. Nachgemessen über alle
+Routen: **28 Seiten, zwei Klassennamen, 0 unter 44 × 44** bei 390 und 1440 px.
+
+Der Umbau hat dabei zwei Fehler **erzeugt** und sofort sichtbar gemacht, beide
+behoben und nachgemessen:
+
+- Die aktuelle Seite stand auf `rgba(245,245,244,.5)`. Auf dem dunklen Kopf von
+  `/hrt/` riss das den Kontrast (axe: `color-contrast`, serious, 1280 px).
+- Danach stand sie auf `.88` — weiß. Auf `/ueber-uns/` ergab das **1:1**,
+  weiße Schrift auf Papier. Gemessen, worauf die Fassung wirklich steht:
+  `/ueber-uns/`, `/raeume/`, `/ferienprogramm/` erben `#141414` auf `#f5f5f4`,
+  nur `/hrt/` `#f5f5f4` auf `#081517`. Drei von vier auf Papier. Jetzt wird
+  die Farbe **geerbt**, die Deckkraft wirkt auf `currentColor` und trägt auf
+  beiden Gründen. Kontrastlauf danach: keine Unterschreitungen.
+
+Auf `/wh2-selfness-b2b/` stand die Brotkrume **zweimal**: oben die richtige aus
+`SeitenKopf`, weiter unten ein nacktes `<ul>` aus dem alten CMS mit zwei Links
+von 46 × 32 und 196 × 32 px, die auf die alte Live-Domain zeigten und einen
+anderen Weg nannten. Der CMS-Block ist weg.
+
+**Status: BEHOBEN UND ERNEUT GETESTET.**
+
+### I-014 · Die übrigen Trefferflächen — zwei behoben, eine war eine Falschmeldung
+
+**Gruppe 1, Inhaltsverzeichnis `/datenschutz/`:** bestätigt. 24 Einträge, 32 px
+hoch, 0 bis 6 px auseinander, einziges Navigationsmittel einer Seite von
+82 938 px Höhe. Die Liste trägt jetzt `.legal-inhalt` wie die Verzeichnisse der
+AGB und der Widerrufsseiten, und eine Regel bemaßt alle drei. Die Klasse war
+nötig, damit die Regel nicht zugleich die 47 Fließtextlisten derselben Seite
+trifft, die nach WCAG 2.5.8 ausgenommen sind. Kosten: 290 px auf 82 938.
+
+**Gruppe 2, Sprungliste `/defence/`: FALSCHMELDUNG, zurückgezogen.** Der Bericht
+nennt fünf Links von 22 px Höhe. Der Kasten misst das auch — die wirkliche
+Trefferfläche nicht. Ein `::after` mit `position:absolute; inset:0` dehnt sie
+über die ganze Zeile. Streng nachgetastet (nur das Element selbst und seine
+Nachfahren zählen): **120 × 95 px** bei allen fünf, bei 390 px. Ich hatte
+bereits eine `min-height` gesetzt und habe sie wieder entfernt.
+
+**Gruppe 3, Kontaktdaten:** bestätigt. `/kontakt/` 155 × 16 und 121 × 16,
+`/raeume/` 171 × 19 und 115 × 19 — streng getastet 120 × 16 bzw. 120 × 19.
+Das ist die Stelle, an der ein Besucher anruft. `a[href^="tel:"]` und
+`a[href^="mailto:"]` im Kontaktblock haben jetzt 44 px Mindesthöhe.
+
+**Gruppe 4, `/wh2-selfness-b2b/`:** mit dem CMS-Block entfallen (siehe I-013).
+
+### Der eigentliche Fund dieses Pakets: mein eigenes Prüfwerkzeug
+
+`werkzeuge/axe-pruefen.cjs` meldete über Wochen **„Klickflächen: alle mindestens
+44 × 44 px"**. Das war falsch, aus drei Gründen, alle in meinem Code:
+
+1. **Vorfahren zählten als Treffer.** `trifft()` gab auch dann wahr zurück, wenn
+   der getastete Punkt auf einem *Vorfahren* des Links landete (`t.contains(el)`).
+   Ein Klick auf den Absatz um einen Link herum löst den Link aber nicht aus.
+   Dadurch bestand **jeder kleine Link in einem großen Behälter**: die
+   Telefonnummer auf `/kontakt/` maß 155 × 16 px und wurde als 120 × 62 gemeldet.
+2. **Navigationslisten galten als Fließtext.** Jedes `<a>` in einem `<li>` fiel
+   unter die Ausnahme für Verweise im Satz. Eine Brotkrume ist eine `<ol>` mit
+   `<li>` — und damit waren alle 28 vom Prüfen ausgenommen. Jetzt schließt ein
+   `<nav>` die Ausnahme aus.
+3. **Der Kasten war keine Untergrenze.** Bei ganzzahligen Schritten vom
+   Mittelpunkt liefert ein genau 44,0 px breiter Kasten 43: Der Schritt auf
+   d = 22 landet auf der Kante, wo schon das Element dahinter antwortet. Acht
+   einwandfreie Links auf `/hrt/` wurden so gemeldet. Der getastete Wert ist
+   jetzt nie kleiner als der Kasten.
+4. **Beschriftungen neben dem Feld wurden nie erreicht.** Der Taster geht nur
+   senkrecht und waagerecht vom Mittelpunkt aus; ein `<label>` *rechts* neben
+   einem Ankreuzfeld liegt außerhalb beider Achsen. Gemeldet wurden 19 × 19 px,
+   obwohl ein Klick auf die Beschriftung den Haken setzt. Gemessen wird jetzt
+   die Vereinigung aus Feld und Beschriftung.
+
+Nach der Schärfung meldete dasselbe Werkzeug gegen denselben Build **27
+Unterschreitungen**. Davon waren echt und sind behoben:
+
+| Fall | gemessen | Ursache | behoben |
+|---|---|---|---|
+| Kopieren-Knopf, 13 Vorkommen | treffbar 43 px | Kommentar behauptete 45 px, `::after` reichte ±9 px bei 26–28 px Knopfhöhe | ±10 px → 46–48 px |
+| Einwilligungshaken, `/raeume/` und `/ferienprogramm/` | Vereinigung 43,625 px | `<label>` drei Achtelpixel zu kurz | `min-height:44px` |
+| Kopieren-Knopf neben `04331 / 13 400 64` | nach unten nur **5 px** | drei Kontaktangaben in **einem** Absatz, durch `<br>` getrennt; bei 26 px Zeilenhöhe überlappen zwei 46-px-Flächen einander — und ein Stück der Knopffläche lag **über der Telefonnummer darunter** | eigene Zeile je Angabe, `min-height:48px` |
+
+Die letzte war die schlimmste: Wer die Nummer darunter antippen wollte, hätte
+kopiert. Sie war mit dem alten Werkzeug nicht zu finden, weil der Absatz als
+Vorfahr jeden Treffer bestätigte.
+
+Danach: **87 axe-Läufe, keine Verstöße, alle Klickflächen mindestens 44 × 44 px.**
+Dazu Layout (29 Seiten × 6 Breiten, 0 Befunde), Kontrast (29 × 2, keine
+Unterschreitungen), Links (30 Seiten, keine Befunde) und der volle Abnahmelauf
+über alle 14 Schritte: **alles bestanden.**
+
+Ein Prüfwerkzeug, das freigibt, was nicht in Ordnung ist, ist schlimmer als
+keines: Es gewöhnt einem das Hinsehen ab. Dasselbe war mir in dieser Runde
+schon beim Text-Wächter passiert, nur andersherum — dort meldete er einen
+Fehler, den es nicht gab, und verdeckte dabei einen echten.
