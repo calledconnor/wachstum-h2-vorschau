@@ -449,3 +449,50 @@ der sichtbaren Navigation entspricht. Sichtbar hieß die erste Station auf allen
 Drei Schreibweisen gegen eine im Markup. Nach der Behebung, über alle gebauten
 Seiten gezählt: `{'Start': 28}`.
 
+
+---
+
+## Paket 9 · 35 Bilder, die niemand anfordert
+
+### C-005 · Totes Gewicht im Auslieferungsverzeichnis — TEILWEISE BEHOBEN
+
+Eigene Zählung gegen den Build von 17:16 Uhr: **288 Bilder in `dist/`, davon 81
+in keiner Datei erwähnt** (2 591 KB). Durchsucht wurden das gebaute HTML, das
+gebaute CSS und JavaScript, alle JSON-Daten, die Sitemap, `_headers` und der
+gesamte Quelltext.
+
+**Erst prüfen, dann löschen.** Die Durchsicht hätte beinahe 45 Dateien
+mitgenommen, die sehr wohl gebraucht werden: `src/data/shop.json` speichert bei
+den Starterpaketen nur den **Stamm** (`"bild": "starter-klein"`), die
+Dateinamen `starter-klein-560.webp` und so fort entstehen erst beim Rendern. Ein
+Dateiname, der nirgends steht, muss also nicht tot sein. Diese 45 bleiben.
+
+Nebenbei beantwortet: Die drei Starterpakete stehen sehr wohl auf `/shop/` — als
+Vergleichstabelle mit 29,00 €, 41,00 € und 72,99 € und einer ehrlichen Fußnote,
+dass die Bestellung bis auf Weiteres über das Kontaktformular läuft. Nur Fotos
+zeigt diese Darstellung nicht. Kein Inhaltsfehler.
+
+Gelöscht wurden die **35** Dateien, die weder direkt noch über einen Stamm
+erreichbar sind, **1 220 KB**. Die größten:
+
+| KB | Datei |
+|---:|---|
+| 217 | `assets/fotos/kind-thumbs-up.webp` |
+| 120 | `assets/shop/faustschoner.png` |
+| 104 | `assets/shop/sport-shorts.png` |
+| 94 | `assets/bilder/hintergrund-struktur.webp` |
+| 69 | `assets/bilder/portrait-sw-werkstatt.webp` |
+| 67 | `assets/bilder/kiyo-trainerin.webp` |
+| 49 | `assets/hrt/hrt-logo.webp` |
+| 41 | `assets/hrt/hrt-logo-1200.webp` |
+
+Die sieben Dateien unter `assets/hrt/` (`hrt-logo` in vier Größen,
+`hrt-schriftzug` in zwei, `signet.webp`) sind Überreste einer verworfenen
+Gestaltung: `/hrt/` lädt gemessen nur `marke-poster.webp`, `marke.mp4` und die
+beiden Wachstum²-Logos. Die weiße Karte hinter dem HRT-Logo war in Runde 17
+abgelehnt worden; die Dateien dazu lagen seither herum.
+
+Nachgeprüft nach dem Löschen: Build grün (30 Seiten), Linkprüfung 30 Seiten ohne
+Befund, Netzprüfung ohne fremde Server, und ein eigener Lauf über **alle 29
+Routen bei 390 und 1440 px mit vollem Durchscrollen**: keine Antwort ab Status
+400, kein `<img>` mit `naturalWidth === 0`. Nichts fehlt.
