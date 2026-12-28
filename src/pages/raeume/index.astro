@@ -347,12 +347,14 @@ const strukturdaten: Daten[] = [
             <source
               type="image/avif"
               srcset={`/assets/raeume/${f.datei}-480.avif 480w, /assets/raeume/${f.datei}-800.avif 800w`}
-              sizes={i === 0 ? '(min-width: 900px) 44vw, 82vw' : '(min-width: 900px) 21vw, 82vw'}
+              sizes={i === 0 ? '(min-width: 1280px) 700px, (min-width: 900px) 59vw, 74vw'
+                     : '(min-width: 1280px) 350px, (min-width: 900px) 30vw, 74vw'}
             />
             <img
               src={`/assets/raeume/${f.datei}-800.webp`}
               srcset={`/assets/raeume/${f.datei}-480.webp 480w, /assets/raeume/${f.datei}-800.webp 800w`}
-              sizes={i === 0 ? '(min-width: 900px) 44vw, 82vw' : '(min-width: 900px) 21vw, 82vw'}
+              sizes={i === 0 ? '(min-width: 1280px) 700px, (min-width: 900px) 59vw, 74vw'
+                     : '(min-width: 1280px) 350px, (min-width: 900px) 30vw, 74vw'}
               alt={f.alt}
               width="1050"
               height="1400"
@@ -387,7 +389,7 @@ const strukturdaten: Daten[] = [
     <figure class="raeume-bild">
       <picture>
         <source type="image/avif" srcset="/assets/raeume/konferenzraum-480.avif 480w, /assets/raeume/konferenzraum-800.avif 800w" sizes="(min-width: 900px) 44vw, 90vw" />
-        <img src="/assets/raeume/konferenzraum-800.webp" srcset="/assets/raeume/konferenzraum-480.webp 480w, /assets/raeume/konferenzraum-800.webp 800w" sizes="(min-width: 900px) 44vw, 90vw" alt="Konferenzraum mit langem Holztisch, Bildschirm, Leinwand und Holzwand" width="1050" height="1400" decoding="async" loading="lazy" />
+        <img src="/assets/raeume/konferenzraum-800.webp" srcset="/assets/raeume/konferenzraum-480.webp 480w, /assets/raeume/konferenzraum-800.webp 800w" sizes="(min-width: 520px) 420px, 90vw" alt="Konferenzraum mit langem Holztisch, Bildschirm, Leinwand und Holzwand" width="1050" height="1400" decoding="async" loading="lazy" />
       </picture>
       <figcaption>Der Konferenzraum im Obergeschoss.</figcaption>
     </figure>
@@ -447,7 +449,7 @@ const strukturdaten: Daten[] = [
     <figure class="raeume-bild">
       <picture>
         <source type="image/avif" srcset="/assets/raeume/akademie-aussen-480.avif 480w, /assets/raeume/akademie-aussen-800.avif 800w" sizes="(min-width: 900px) 54vw, 90vw" />
-        <img src="/assets/raeume/akademie-aussen-800.webp" srcset="/assets/raeume/akademie-aussen-480.webp 480w, /assets/raeume/akademie-aussen-800.webp 800w" sizes="(min-width: 900px) 54vw, 90vw" alt="Akademie Wachstum² von außen mit Parkplätzen und Carport" width="1024" height="768" decoding="async" loading="lazy" />
+        <img src="/assets/raeume/akademie-aussen-800.webp" srcset="/assets/raeume/akademie-aussen-480.webp 480w, /assets/raeume/akademie-aussen-800.webp 800w" sizes="(min-width: 520px) 420px, 90vw" alt="Akademie Wachstum² von außen mit Parkplätzen und Carport" width="1024" height="768" decoding="async" loading="lazy" />
       </picture>
       <figcaption>Die Akademie in der Fehmarnstraße 16 – Parkplätze direkt am Haus, rechts das Carport.</figcaption>
     </figure>

@@ -748,3 +748,210 @@ Beides behoben, bevor ich committet habe.
 | `fakten-pruefen.py` | alle Preise belegt, keine neuen Widersprüche |
 | `csp-pruefen.cjs` | keine Verstöße |
 | `abnahme.sh --schnell` | **alle 14 Schritte bestanden** |
+
+---
+
+## Paket 13 · `sizes` beschrieb nicht, was wirklich gezeigt wird
+
+### Der Befund, und warum ihn kein Werkzeug fand
+
+C-027 meldete „13 Bilder tragen 1031 KB bei übertriebener Qualitätsstufe",
+gemessen in Byte pro Pixel. Die Messung stimmt — aber die Schlussfolgerung
+war falsch: Wegen `srcset` wird die große Fassung meist gar nicht
+ausgeliefert. Die eigentliche Ursache steckt woanders, und sie wirkt in
+**beide** Richtungen:
+
+* **`sizes` verspricht zu wenig** → der Browser holt eine zu kleine
+  Fassung → das Bild ist **sichtbar weich**. Das ist genau die Sorte
+  Mangel, die „nach Baukasten" aussehen lässt.
+* **`sizes` verspricht zu viel** → der Browser holt eine zu große
+  Fassung → **verschwendete Bytes**.
+
+Keines der bestehenden Werkzeuge prüft das: Dateigrößenzähler sehen nur
+die Datei, Lighthouse meldet nur grob „properly size images".
+
+### Das neue Werkzeug
+
+`werkzeuge/bildgroessen-pruefen.cjs` vergleicht für jede Einbindung, was
+`sizes` dem Browser verspricht, mit der wirklich gemessenen Kastenbreite —
+über sieben Fensterbreiten, alle 29 Routen, 399 Einbindungen.
+
+Ein Detail, das es brauchbar macht: Dasselbe Bild steht oft zweimal auf
+einer Seite, einmal breit im Streifen und einmal schmal in einer Karte.
+Der Browser holt die Datei dann nur einmal, in der Größe des größten
+Vorkommens — eine zu große Angabe am kleinen Vorkommen kostet **kein
+einziges Byte**. Ohne diese Unterscheidung meldete das Werkzeug 106
+Befunde, von denen die meisten keine waren.
+
+### Gemessen und behoben
+
+**87 Befunde** vor dem Eingriff, verteilt über alle Breiten (1× @320,
+4× @390, 17× @600, 17× @768, 16× @1024, 14× @1440, 17× @1920) — also
+nicht nur am breiten Schreibtisch, sondern mitten im Tabletbereich.
+**11 davon „zu klein", also sichtbar unscharf.**
+
+Statt 42 Einzelfälle zu raten, habe ich jede Einbindung über vierzehn
+Fensterbreiten vermessen und die `sizes`-Kette aus den Messwerten
+abgeleitet. Dabei traten wenige wiederkehrende Formen zutage:
+
+| Form | gemessen | neue Angabe |
+|---|---|---|
+| Inhaltsbild, zwei Spalten | bis 768: 90vw · 820–1279: 39vw · ab 1280: 460 px | `(min-width: 1280px) 460px, (min-width: 820px) 39vw, 90vw` |
+| Inhaltsbild, drei Spalten | bis 430: 90vw · 520–768: 44vw · 820–1279: 29vw · ab 1280: 350 px | `(min-width: 1280px) 350px, (min-width: 820px) 29vw, (min-width: 520px) 44vw, 90vw` |
+| Streifen (`.photo-loop`) | **111,6 % der Fensterbreite** bei neun von zehn Breiten | `112vw` |
+| Räume, Hauptbild | bis 768: 74vw · 900–1024: 59vw · ab 1280: 700 px | `(min-width: 1280px) 700px, (min-width: 900px) 59vw, 74vw` |
+
+Der Streifen war der schwerste Fall: Er ist **breiter als das Fenster**,
+und `100vw` versprach damit durchgehend zu wenig. Bei 1024 px Fenster
+holte der Browser 1024 px für ein Bild, das 1143 px breit gezeigt wird.
+
+**Nach dem Eingriff: 0 Befunde** bei 399 geprüften Einbindungen.
+
+### Was es an Bytes bringt — und wo es mehr wird
+
+Echtes Vorher/Nachher, zwei Builds, 24 Messungen (8 Seiten × 3 Breiten),
+alle verzögerten Bilder erzwungen geladen:
+
+| | vorher | nachher | Diff |
+|---|---:|---:|---:|
+| Summe aller 24 Messungen | 2623 KB | 2371 KB | **−252 KB (−9,6 %)** |
+
+Es wird **nicht überall weniger**, und das ist richtig so:
+
+| Seite | Diff | warum |
+|---|---:|---|
+| `/aktuelle-kurse/` @1440 | −281 KB | vorher 597 px versprochen für 347 px |
+| `/gewaltpraevention/` @1440 | −145 KB | vorher 1136 px versprochen für 347 px |
+| `/nextlevel/` @768 | −138 KB | dito |
+| `/nextlevel/` @1440 | **+233 KB** | der Streifen war **unscharf** und ist es jetzt nicht mehr |
+| `/defence/` @768 | **+68 KB** | dito |
+| `/aktuelle-kurse/` @390 | **+48 KB** | dito |
+
+Wo die Zahl steigt, wird ein vorher weiches Bild scharf. Das ist eine
+Verbesserung, keine Verschlechterung — nur eine, die man nicht an der
+Byte-Zahl ablesen kann.
+
+### Drei Messfehler von mir auf dem Weg dorthin
+
+1. **Ich hielt den Befund zuerst für falsch.** Mein erster Griff las
+   `i.src` statt `i.currentSrc` und meldete, `/hrt/` liefere die volle
+   Fassung. Das Bild war wegen `loading="lazy"` nur noch nicht geladen.
+   Es hat sehr wohl ein `srcset`.
+2. **Mein Suchskript meldete 0 Einbindungen ohne `srcset`** — und hatte
+   recht; ich hatte den Fall im Kopf falsch erinnert.
+3. **Zweimal habe ich beim Setzen das falsche Vorkommen getroffen.** Auf
+   `/sozialkompetenz/`, `/deeskalation-amt/`, `/nextlevel/` und
+   `/gewaltpraevention/` steht dieselbe Datei zweimal mit derselben alten
+   Angabe; mein Patch nahm beide Male das erste Vorkommen statt des
+   gemeinten. Beim ersten Versuch fiel es durch den Nachlauf auf (neue
+   „zu klein"-Befunde), beim zweiten ebenso. Erst die Zuordnung über die
+   **vollständige** DOM-Reihenfolge je Dateiname — nicht nur über die
+   beanstandeten Vorkommen — traf richtig. Beide Fehlversuche habe ich
+   mit `git checkout` zurückgenommen, nicht nachgebessert.
+
+### Prüfläufe
+
+| Lauf | Ergebnis |
+|---|---|
+| `bildgroessen-pruefen.cjs` | 399 Einbindungen × 7 Breiten, **0 Befunde** (vorher 87) |
+| `layout-pruefen.cjs` | 29 Seiten × 6 Breiten, **0 Befunde** |
+| 362 Bilder auf allen Routen @390+1440 | **kein 404, kein leeres Bild** |
+
+---
+
+## Paket 14 · 23-mal „Noch anzupassen" auf der Datenschutzerklärung
+
+### Wie der Befund entstand — und wie ich ihn zuerst verfehlt habe
+
+Der Agent für die Nutzerreisen meldete, `/datenschutz/` zeige **23-mal**
+„Noch anzupassen". Ich hatte in Paket 12 selbst gezählt und **6** notiert,
+und die Sache damit für klein gehalten.
+
+Der Agent hatte recht. Mein Fehler: `grep -c` zählt **Zeilen, nicht
+Treffer.** Das gebaute HTML ist minimiert, also liegen 23 Vorkommen auf 6
+Zeilen. Im Quelltext stehen sie einzeln — `grep -c` auf die `.astro`-Datei
+hätte 23 gemeldet.
+
+**Das ist mein dritter Messfehler derselben Familie in dieser Runde**
+(nach `naturalWidth` statt der gelieferten Datei und `i.src` statt
+`i.currentSrc`): Das Werkzeug beantwortete eine andere Frage als die, die
+ich gestellt hatte.
+
+### Was dort stand
+
+Alle 22 Hinweisblöcke waren Anweisungen des Textgenerators **an den
+Betreiber**, keiner an den Leser:
+
+> „Bitte geben Sie den Stand der Datenschutzerklärung an."
+> „Bitte verwenden Sie bei Einzelunternehmern die Bezeichnung
+> ‚Inhaber/in' und nicht ‚Geschäftsführer/in'."
+> „Bitte streichen Sie den Passus Newsletter, wenn Sie keine Newsletter
+> versenden."
+> „Entfernen Sie die Passage zur Bonitätsprüfung, falls Sie keine
+> Bonitätsprüfung durchführen."
+
+Darin steckten auch die beiden unaufgelösten Marker `[Shortcode]` und
+`[Link]Datenschutzerklärung[/Link]` sowie ein Mustertext zur
+Bonitätsprüfung samt Einwilligungssatz („Ich erkläre mich damit
+einverstanden, dass eine Bonitätsüberprüfung durchgeführt wird …").
+
+Dazu im zweiten Absatz, noch vor der Inhaltsübersicht:
+„Stand: **Noch anzupassen:** XX.XX.20XX".
+
+Die Seite ist unter **jedem der drei Formulare** verlinkt — also genau
+dort, wo Schule und Amt vor dem Absenden hinsehen.
+
+### Behoben
+
+Dieselbe Klasse Rest hatte ich in Paket 12 auf `/versand__lieferung/`
+entfernt und auf `/datenschutz/` übersehen. Jetzt konsistent:
+
+* **22 Hinweisblöcke entfernt** und als nummerierte Prüfliste nach
+  `OFFEN.md` übertragen, damit nichts verlorengeht. Gemessen danach:
+  „Noch anzupassen" 23 → **0**, `[Shortcode]` 1 → 0, `[Link]` 2 → 0.
+* **„Stand: XX.XX.20XX"** → „Stand: wird nach der fachlichen Prüfung
+  eingetragen." Das ist wahr und sieht nicht nach einem Fehler aus.
+* **Der Block „Kontakt Datenschutzbeauftragter"** zeigte weiterhin die
+  Feldliste der Vorlage. Jetzt steht dort, dass die Angabe nach der
+  Prüfung ergänzt wird, dass sich die Pflicht nach § 38 BDSG richtet und
+  dass Datenschutzfragen bis dahin über die oben genannten Kontaktdaten
+  gehen. **Kein erfundener Name, keine erfundene Pflicht.**
+
+**Das Entfernen macht die Erklärung nicht richtig**, und so steht es auch
+in `OFFEN.md` (H-8): Mehrere der entfernten Hinweise verweisen auf
+Passagen, die womöglich gar nicht zutreffen — Bonitätsprüfung, Newsletter,
+Webanalyse, Onlinemarketing, Plugins, Kundenkonto. Gemessen setzt die
+Seite **0 Cookies** und ruft **keinen fremden Server** auf, vier dieser
+Passagen beschreiben also Dinge, die nicht stattfinden. Welche davon
+weichen, kann nur der Kunde entscheiden.
+
+### Zwei Fehlalarme meines eigenen Suchlaufs
+
+Mein erster Sweep meldete „Bitte beachten" auch auf `/coaching/` und
+`/datenschutz/`. Nachgesehen:
+
+* `/coaching/`: „Bitte beachten Sie, dass diese Beratung keine
+  Psychotherapie oder medizinische Behandlung darstellt" — **echter
+  Inhalt**, und ein wichtiger Hinweis obendrein.
+* `/datenschutz/`: „Bitte beachten Sie, dass zusätzlich zu den Regelungen
+  der DSGVO die nationalen Datenschutzvorgaben …" — **echter Rechtstext**.
+
+Mein Muster war zu grob. Das Werkzeug sucht jetzt nur noch Sätze, die sich
+wirklich an den Betreiber richten.
+
+### Neu: eine ständige Prüfung dafür
+
+`werkzeuge/vorlagenreste-pruefen.py` sucht auf allen 30 Seiten nach
+Anweisungen an den Betreiber, unausgefüllten Platzhaltern, Pseudo-Tags des
+Baukastens, Feldnamen der Vorlage und erfundenen Angaben (Demoshop,
+Musterstadt, die ungültige IBAN).
+
+Was nur der Kunde beantworten kann, ist namentlich geduldet und wird
+gezählt statt zu scheitern — derzeit 5 Angaben, alle in `OFFEN.md` unter
+H-5 bis H-7.
+
+Der Lauf hängt als Schritt 5 im Abnahmelauf, `bildgroessen-pruefen.cjs`
+als Schritt 9. Damit hat `abnahme.sh --schnell` jetzt **16 Schritte** statt
+14.
+
+Ergebnis: **30 Seiten geprüft, keine Befunde, 5 geduldet.**
