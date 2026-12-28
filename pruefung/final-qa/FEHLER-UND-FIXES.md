@@ -602,3 +602,149 @@ ein Python-Skript und kennt `_headers` nicht, genauso wenig wie `_redirects`.
 Geprüft ist daher die Datei selbst gegen den gebauten Stand, nicht ihre Wirkung
 im Netz. **Das ist ausdrücklich kein Nachweis** — er kann erst an der
 ausgelieferten Seite geführt werden.
+
+---
+
+## Paket 12 · Die Rechtstexte, die nie ausgefüllt wurden
+
+Die Rechtsseiten stammen aus dem alten WordPress-Shop. Ein Agent der
+dritten Runde hat sie Satz für Satz gelesen; ich habe jeden Befund selbst
+nachgemessen, bevor ich etwas angefasst habe. Einer davon war falsch
+gemeldet, fünf waren echt und zwei davon schwerer als gemeldet.
+
+### C-001 · Ein Bankkonto, das es nicht gibt — BEHOBEN · P0
+
+`/zahlungsweisen/` forderte zur Vorkasse auf:
+
+> Kontoinhaber: **Demoshop GmbH & Co.KG** · Kontonummer: 10000000 ·
+> BLZ: 222 22 222 · Kreditinstitut: **Bank Demostadt** ·
+> SWIFT: DELE944834 · IBAN: **DE12345678910111213**
+
+Die IBAN hat 21 statt 22 Zeichen, ist also nicht einmal formal gültig.
+Darunter eine Abholadresse „**Demoshop, Demostraße 13, 12345
+Musterstadt**" mit Öffnungszeiten, die nirgends sonst auf der Seite
+stehen. Beides als normaler Fließtext, in Tinte auf Papier, 17 px —
+für einen Leser nicht von echten Angaben zu unterscheiden.
+
+**Gegenprobe vor dem Eingriff:** `grep` im gebauten HTML fand alle fünf
+Zeichenfolgen. Das war kein Vorschautext und keine Testdatei.
+
+Ein Kunde hätte Geld auf ein nicht existierendes Konto überweisen oder
+zu einer nicht existierenden Adresse fahren können. Entfernt. Die
+Anschrift der Akademie kommt jetzt aus `kontakt.json`.
+
+**Was ich NICHT entschieden habe:** welche Zahlarten gelten. Die Seite
+listet sieben, den vollständigen Katalog des Generators. Das ist eine
+geschäftliche Angabe — sie steht als H-5 in `OFFEN.md`.
+
+### C-002 · Anweisungen an den Händler als Fließtext — BEHOBEN · P0
+
+`/versand__lieferung/` **begann** mit zwei fett gesetzten Absätzen, die
+nicht an den Besucher gerichtet sind:
+
+> **Bitte beachten Sie, dass die Versandkosten oder zumindest die
+> Berechnungsmethoden (z.B. nach Gewicht) für alle belieferten Länder
+> angegeben werden sollen.**
+>
+> **Wenn Sie nur in bestimmte Länder liefern, müssen Sie dies den Kunden
+> mitteilen. Zudem sollten Sie in den Einstellungen von WooCommerce nur
+> diese Länder als „Erlaubte Länder" auswählen. …**
+
+Dazu mitten im Text ein „**[Hinweis an Händler: Der folgende Passus ist
+notwendig, wenn Sie eine Versandkostenpauschale angeben …]**".
+
+Alle drei entfernt. Gegenprobe im Build: „WooCommerce" 1 → **0**,
+„Hinweis an Händler" 1 → **0**.
+
+Die Versandpauschale stand zweimal in eckigen Klammern und widersprach
+sich dabei auf 70 px Abstand selbst: „pauschal [6,90 Euro pro
+Bestellung]" gegen „beträgt [Wert Versandkostenpauschale angeben] Euro".
+Der Wert ist auf `/shop/` längst veröffentlicht — „6,90 € Versandkosten
+pro Bestellung nach Deutschland & Österreich" — also beide Klammern auf
+diesen belegten Wert gesetzt. **Keine neue Zahl.**
+
+### C-003 · Widerruf ohne Pflichtangaben — BEHOBEN · P0
+
+Art. 246a § 1 Abs. 2 EGBGB verlangt Name, Anschrift, Telefonnummer und
+E-Mail. Stattdessen stand an **zehn** Stellen die Anweisung des
+Generators (Runde 1 hatte zwei gezählt):
+
+* 4× auf `/widerruf/` in der Belehrung, 4× im Muster-Widerrufsformular
+* 1× + 1× auf `/widerruf_fuer_digitale_inhalte/`
+
+Bemerkenswert: Name und Anschrift standen **schon in der Klammer** —
+jemand hatte die Daten eingesetzt, ohne den Anweisungssatz zu entfernen.
+Telefon und E-Mail fehlten ganz. Beide stehen im Impressum.
+
+Alle zehn ersetzt, aus `kontakt.json`, damit sie nicht auseinanderlaufen.
+Gemessen danach: 0 Anweisungen übrig, die Belehrung nennt
+
+> Nils Hadenfeld, Wachstum² Akademie für Selbstbehauptung,
+> Fehmarnstraße 16, 24782 Büdelsdorf, Telefon: 04331 / 13 400 64,
+> E-Mail: info@wachstum-h2.de
+
+### C-004 · Die Datenschutzerklärung nannte niemanden — BEHOBEN · P0
+
+Unter „Verantwortlicher" stand die Feldliste der Vorlage: „Vorname, Name
+/ Firma · Straße, Hausnr. · PLZ, Ort · Land · E-Mail-Adresse: **Ihre
+E-Mailadresse** · Telefon: **Ihre Telefonnumer**" (so geschrieben) ·
+„Impressum: **URL Ihres Impressums**". Art. 13 Abs. 1 lit. a DSGVO
+verlangt genau diese Angabe.
+
+Eingesetzt, aus denselben Daten wie das Impressum. **Keine neuen Fakten.**
+
+Der zweite Block derselben Art, unter „Kontakt Datenschutzbeauftragter",
+bleibt offen: ob einer bestellt ist, hängt nach § 38 BDSG an der Zahl
+der Beschäftigten. Das darf ich nicht einsetzen → H-6 in `OFFEN.md`.
+
+### C-005 · Eine Mailadresse, die so nicht existiert — BEHOBEN · P1
+
+Die Cookie-Richtlinie zeigte als einzige Kontaktadresse
+`info@ex.comwachstum-hoch-zwei.de`.
+
+**Hier habe ich mich zuerst selbst geirrt:** `grep 'ex\.com'` auf dem
+gebauten HTML fand **0 Treffer**, und ich hätte den Befund um ein Haar
+als falsch abgetan. Die Zeichenfolge steckt in HTML-Entities und über
+Tags verteilt:
+
+```html
+E-Mail: <span>&#105;nf&#111;@<span>ex&#046;&#099;om</span>w&#097;…</span>
+```
+
+Erst der aus dem HTML gelöste Text zeigte es. Ursache ist der Spamschutz
+von WordPress: Er setzt einen Lockvogel-`<span>` mitten in die Adresse,
+damit Sammler Müll ernten, und blendet ihn per CSS aus. Die Regel kam
+beim Umzug nie mit. Und selbst bereinigt wäre es die falsche Domain
+gewesen — `wachstum-hoch-zwei.de` statt `wachstum-h2.de`.
+
+Jetzt die richtige Adresse aus `kontakt.json`, als Link wie überall
+sonst, und die Telefonnummer daneben in der Schreibweise der Seite.
+
+### C-006 · Nicht bestätigt
+
+Der Bericht nennt die Cookie-Richtlinie auch deshalb mangelhaft, weil sie
+„~60 Cookies" listet, während die Seite gemessen **0** setzt. Das stimmt
+als Messung, ist aber kein Fehler, den ich beheben darf: Welche Dienste
+im Shop laufen, der auf einem fremden Host liegt, kann ich von hier aus
+nicht prüfen. Steht als Frage in `OFFEN.md`, nicht als Befund.
+
+### Mein eigener Fehler dabei
+
+Die eingesetzte Telefonnummer brach `html-validate` (`tel-non-breaking`,
+8 Fehler): Ich hatte sie mit normalen Leerzeichen interpoliert, während
+die Fußzeile sie längst mit `&nbsp;` setzt. Astro maskiert Entities in
+`{…}`, also musste das echte Zeichen `\u00A0` hinein. Und auf den
+Widerrufsseiten stand meine Hilfsvariable hinter ihrer Verwendung →
+`ReferenceError: Cannot access 'telefonFest' before initialization`.
+Beides behoben, bevor ich committet habe.
+
+### Prüfläufe nach dem Paket
+
+| Lauf | Ergebnis |
+|---|---|
+| `npm run build` | 30 Seiten, fehlerfrei |
+| `html-validate` über alle 30 Seiten | **0 Fehler** (vorher 8, von mir) |
+| `links-pruefen.py` | 30 Seiten, keine Befunde |
+| `fakten-pruefen.py` | alle Preise belegt, keine neuen Widersprüche |
+| `csp-pruefen.cjs` | keine Verstöße |
+| `abnahme.sh --schnell` | **alle 14 Schritte bestanden** |

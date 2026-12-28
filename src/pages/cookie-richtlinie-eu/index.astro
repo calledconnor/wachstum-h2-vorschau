@@ -3,6 +3,17 @@ import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, brotkrumen } from '../../data/strukturdaten';
 import SeitenKopf from '../../components/SeitenKopf.astro';
+import kontakt from '../../data/kontakt.json';
+
+/* Abschlusspruefung, C-005: Die einzige Kontaktadresse dieser Seite las
+   sich "info@ex.comwachstum-hoch-zwei.de". Ursache war der Spamschutz
+   von WordPress: Er setzt einen Lockvogel-span ("ex.com") mitten in die
+   Adresse, den eine CSS-Regel ausblenden soll - die Regel kam beim Umzug
+   nie mit, also stand der Lockvogel sichtbar im Text. Und selbst
+   bereinigt waere es die falsche Domain gewesen (wachstum-hoch-zwei.de
+   statt wachstum-h2.de). Jetzt die richtige Adresse aus kontakt.json,
+   als anklickbarer Link wie ueberall sonst. */
+const telefonFest = kontakt.telefon_anzeige.replace(/ /g, '\u00A0');
 
 const strukturdaten: Daten[] = [
   brotkrumen([["Cookie-Richtlinie (EU)", "/cookie-richtlinie-eu/"]]),
@@ -684,8 +695,8 @@ const strukturdaten: Daten[] = [
 24782 Büdelsdorf</span><br>
                       <span>Deutschland</span><br>
                       <span>Website: <a href="https://wachstum-hoch-zwei.de">https://wachstum-hoch-zwei.de</a></span><br>
-                      <span>E-Mail: <span>&#105;nf&#111;@<span>ex&#046;&#099;om</span>w&#097;&#099;h&#115;tum&#045;ho&#099;h-z&#119;e&#105;&#046;&#100;&#101;</span></span><br>
-                    <span>Telefonnummer: 04331-1340064</span></p><p>Diese Cookie-Richtlinie wurde mit <a href="https://cookiedatabase.org/" target="_blank" rel="noopener noreferrer">cookiedatabase.org</a> am 27. September 2025 synchronisiert.</p></div>
+                      <span>E-Mail: <a href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a></span><br>
+                    <span>Telefonnummer: <a href={`tel:${kontakt.telefon_link}`}>{telefonFest}</a></span></p><p>Diese Cookie-Richtlinie wurde mit <a href="https://cookiedatabase.org/" target="_blank" rel="noopener noreferrer">cookiedatabase.org</a> am 27. September 2025 synchronisiert.</p></div>
       </div>
     </div>
   </section>

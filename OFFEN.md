@@ -987,3 +987,84 @@ werden (erreichbar bleibt sie in beiden Faellen).
 
 Beides sind Kleinigkeiten, aber sie fallen auf, sobald jemand genau
 hinsieht. Sag Bescheid, dann vereinheitliche ich sie in einem Zug.
+
+---
+
+## Aus der Abschlussprüfung: die übernommenen Rechtstexte
+
+Die Rechtsseiten stammen aus dem alten WordPress-Shop und sind nie
+fertig ausgefüllt worden. Ich habe alles korrigiert, wofür die Angaben
+schon belegt waren, und dabei nichts erfunden. Was übrig ist, kann nur
+Nils entscheiden.
+
+### H-5 Welche Zahlarten gelten wirklich? *(dringend)*
+
+`/zahlungsweisen/` listet **sieben** Zahlarten: Nachnahme, Lastschrift,
+Auf Rechnung, Kreditkarte, PayPal, Vorkasse, Barzahlung. Das ist der
+vollständige Katalog des Textgenerators — ausgewählt hat ihn niemand.
+
+Dazu zwei Gebühren in eckigen Klammern, die sich widersprechen:
+
+| Seite | Angabe |
+|---|---|
+| `/zahlungsweisen/` | Nachnahme: „[6,50 EUR Nachnahmegebühren]" |
+| `/versand__lieferung/` | Nachnahme: „[2,- Euro]" |
+| `/zahlungsweisen/` | Lastschrift und Auf Rechnung: „[Plus 2 Euro Gebühr]" |
+
+Und ein Widerspruch beim Versand: `/zahlungsweisen/` schreibt unter
+Vorkasse „Kostenloser Versand innerhalb Deutschlands", `/shop/` und
+`/versand__lieferung/` nennen 6,90 Euro pro Bestellung.
+
+**Frage an Nils:** Welche Zahlarten bietet ihr an, und zu welchen
+Gebühren? Alles, was nicht angeboten wird, nehme ich heraus.
+
+### H-6 Ist ein Datenschutzbeauftragter bestellt?
+
+Unter „Kontakt Datenschutzbeauftragter" steht noch die Feldliste der
+Vorlage. Nach § 38 BDSG ist eine Bestellung erst ab 20 Beschäftigten
+nötig, die personenbezogene Daten verarbeiten. Ob das zutrifft und wer
+es gegebenenfalls ist, weiß ich nicht — das darf ich nicht einsetzen.
+
+**Frage an Nils:** Bestellt oder nicht? Wenn nicht, nehme ich den
+Abschnitt heraus; wenn doch, brauche ich Name und E-Mail.
+
+### H-7 Zwei Sätze, die eine Zusicherung sind
+
+* `/versand__lieferung/`: „[Weitere Steuern oder Kosten fallen nicht
+  an.]" — der Generator bietet den Satz an, wenn er stimmt. Ob er
+  stimmt, ist eine Aussage über euer Geschäft, keine über den Text.
+* `/datenschutz/`: „Stand: Noch anzupassen: XX.XX.20XX".
+
+**Frage an Nils:** Den ersten Satz stehen lassen oder streichen? Und
+welches Datum trägt die Datenschutzerklärung?
+
+### Was ich dabei selbst berichtigt habe
+
+Belegt war, also eingesetzt:
+
+* **Widerrufsbelehrung und Muster-Widerrufsformular** trugen an zehn
+  Stellen die Anweisung „[Einsetzen: Namen/Firma, Anschrift,
+  Telefonnummer und E-Mailadresse …]". Art. 246a § 1 Abs. 2 EGBGB
+  verlangt genau diese vier Angaben; Name und Anschrift standen schon
+  in der Klammer, Telefon und E-Mail fehlten ganz. Jetzt stehen alle
+  vier da, aus `kontakt.json`, also dieselben wie im Impressum.
+* **Die Datenschutzerklärung nannte keinen Verantwortlichen**, sondern
+  „Vorname, Name / Firma … E-Mail-Adresse: Ihre E-Mailadresse …
+  Telefon: Ihre Telefonnumer" (so geschrieben). Art. 13 Abs. 1 lit. a
+  DSGVO verlangt den Verantwortlichen. Eingesetzt, aus denselben Daten.
+* **Ein erfundenes Bankkonto** stand auf `/zahlungsweisen/`:
+  „Kontoinhaber: Demoshop GmbH & Co.KG, Kreditinstitut: Bank Demostadt,
+  IBAN: DE12345678910111213" — 21 statt 22 Zeichen, also nicht einmal
+  formal gültig. Dazu eine Abholadresse „Demoshop, Demostraße 13, 12345
+  Musterstadt" mit Öffnungszeiten. Beides als normaler Text, für einen
+  Leser nicht von echten Angaben zu unterscheiden. Entfernt.
+* **`/versand__lieferung/` begann mit zwei Anweisungen an den Händler**,
+  fett als Fließtext gesetzt, dazu mitten im Text ein „[Hinweis an
+  Händler: …]". Entfernt. Die Versandpauschale stand zweimal in
+  Klammern und widersprach sich dabei selbst; der Wert 6,90 Euro steht
+  auf `/shop/` längst veröffentlicht, also habe ich beide darauf gesetzt.
+* **Die Cookie-Richtlinie zeigte `info@ex.comwachstum-hoch-zwei.de`.**
+  Ursache: der Spamschutz von WordPress setzt einen Lockvogel mitten in
+  die Adresse, den eine CSS-Regel ausblenden soll — die Regel kam beim
+  Umzug nie mit. Und selbst bereinigt wäre es die falsche Domain
+  gewesen. Jetzt die richtige Adresse, als Link.

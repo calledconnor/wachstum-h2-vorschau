@@ -3,6 +3,22 @@ import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, brotkrumen } from '../../data/strukturdaten';
 import SeitenKopf from '../../components/SeitenKopf.astro';
+import kontakt from '../../data/kontakt.json';
+
+/* Abschlusspruefung, C-004: Unter "Verantwortlicher" stand die Feldliste
+   der Vorlage - "Vorname, Name / Firma, Strasse, Hausnr., PLZ, Ort, Land,
+   E-Mail-Adresse: Ihre E-Mailadresse, Telefon: Ihre Telefonnumer" (sic),
+   "Impressum: URL Ihres Impressums". Die Datenschutzerklaerung nannte
+   also niemanden. Art. 13 Abs. 1 lit. a DSGVO verlangt genau das.
+   Eingesetzt sind dieselben Angaben, die im Impressum stehen, aus
+   kontakt.json - keine neuen Fakten.
+
+   OFFEN fuer Nils: Unter "Kontakt Datenschutzbeauftragter" steht
+   dieselbe Feldliste. Ob ein Datenschutzbeauftragter bestellt ist, weiss
+   ich nicht, und nach Paragraf 38 BDSG haengt die Pflicht an der Zahl der
+   Beschaeftigten. Das ist keine Angabe, die ich einsetzen darf.
+   Siehe OFFEN.md. */
+const telefonFest = kontakt.telefon_anzeige.replace(/ /g, '\u00A0');
 
 const strukturdaten: Daten[] = [
   brotkrumen([["Datenschutz", "/datenschutz/"]]),
@@ -69,13 +85,14 @@ const strukturdaten: Daten[] = [
 </ul>
     </nav>
 <h2 id="m3">Verantwortlicher</h2>
-<p>Vorname, Name / Firma<br />
-Straße, Hausnr.<br />
-PLZ, Ort<br />
-Land</p>
-<p><strong>E-Mail-Adresse:</strong> Ihre E-Mailadresse</p>
-<p><strong>Telefon:</strong> Ihre Telefonnumer (optional)</p>
-<p><strong>Impressum:</strong> URL Ihres Impressums (optional, aber empfohlen)</p>
+<p>{kontakt.inhaber}<br />
+{kontakt.firma_kurz} Akademie für Selbstbehauptung<br />
+{kontakt.strasse}<br />
+{kontakt.plz} {kontakt.ort}<br />
+Deutschland</p>
+<p><strong>E-Mail-Adresse:</strong> <a href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a></p>
+<p><strong>Telefon:</strong> <a href={`tel:${kontakt.telefon_link}`}>{telefonFest}</a></p>
+<p><strong>Impressum:</strong> <a href="/impressum/">{kontakt.domain.replace('https://', '')}/impressum/</a></p>
 <p><span role="note"><strong>Noch anzupassen:</strong> Hinweise: Bitte verwenden Sie bei Einzelunternehmern die Bezeichnung &#8222;Inhaber/in&#8220; und nicht &#8222;Geschäftsführer/in&#8220;. </span></p>
 <h2 id="m11">Kontakt Datenschutzbeauftragter</h2>
 <p>Vorname, Name / Firma<br />

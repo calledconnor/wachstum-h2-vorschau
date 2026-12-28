@@ -3,7 +3,24 @@ import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, brotkrumen } from '../../data/strukturdaten';
 import SeitenKopf from '../../components/SeitenKopf.astro';
+import kontakt from '../../data/kontakt.json';
 
+/* Abschlusspruefung, C-001: Hier stand ein Bankkonto, das es nicht gibt -
+   "Kontoinhaber: Demoshop GmbH & Co.KG, Kreditinstitut: Bank Demostadt,
+   IBAN: DE12345678910111213" (21 statt 22 Zeichen, also nicht einmal
+   formal gueltig), dazu eine Abholadresse "Demoshop, Demostrasse 13,
+   12345 Musterstadt" samt Oeffnungszeiten. Beides als normaler Text,
+   fuer einen Leser nicht von echten Angaben zu unterscheiden. Ein Kunde
+   haette Geld auf ein nicht existierendes Konto ueberweisen koennen.
+   Entfernt. Die Anschrift der Akademie kommt aus kontakt.json.
+
+   OFFEN fuer Nils: Welche Zahlarten gelten wirklich? Diese Seite listet
+   sieben Stueck - Nachnahme, Lastschrift, Auf Rechnung, Kreditkarte,
+   PayPal, Vorkasse, Barzahlung -, also den vollstaendigen Katalog des
+   Textgenerators, den niemand ausgewaehlt hat. Dazu die Gebuehren in
+   eckigen Klammern und der Widerspruch zum Shop: hier "Kostenloser
+   Versand innerhalb Deutschlands", dort 6,90 Euro pro Bestellung.
+   Siehe OFFEN.md. */
 const strukturdaten: Daten[] = [
   brotkrumen([["Zahlungsweisen", "/zahlungsweisen/"]]),
 ];
@@ -41,19 +58,12 @@ Einfach bestellen und im Anschlu&szlig; erst bezahlen. [Plus 2 Euro Geb&uuml;hr]
 <p>Noch schneller und sicherer bezahlen mit ihrem PayPal-Konto.</p>
 <p><em>Vorkasse</em></p>
 <p>Kostenloser Versand innerhalb Deutschlands (Au&szlig;er Express-Versand)</p>
-<p>Bitte &uuml;berweisen Sie den Gesamtbetrag Ihrer Bestellung auf unser Konto:</p>
-<p>Kontoinhaber: Demoshop GmbH &amp; Co.KG<br />
-Kontonummer: 10000000<br />
-BLZ: 222 22 222<br />
-Kreditinstitut: Bank Demostadt<br />
-SWIFT: DELE944834<br />
-IBAN: DE12345678910111213</p>
+<p>Die Bankverbindung für die Überweisung teilen wir dir mit der Bestellbestätigung mit.</p>
 <p><em>Barzahlung</em></p>
-<p>Bestellen Sie online und holen Sie Ihre Bestellung bei uns im Laden einfach ab:</p>
-<p>Demoshop, Demostra&szlig;e 13<br />
-12345 Musterstadt, Deutschland<br />
-Mo &#8211; Fr 8:30 &#8211; 13:00, 14:30 &#8211; 18:00<br />
-Sa 9:00 &#8211; 13:00</p>
+<p>Du kannst deine Bestellung auch bei uns in der Akademie abholen und vor Ort bezahlen. Den Termin dafür stimmen wir vorher ab.</p>
+<p>{kontakt.firma_kurz} Akademie für Selbstbehauptung<br />
+{kontakt.strasse}<br />
+{kontakt.plz} {kontakt.ort}</p>
       </div>
     </div>
   </section>
