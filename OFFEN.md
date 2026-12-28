@@ -1068,3 +1068,58 @@ Belegt war, also eingesetzt:
   die Adresse, den eine CSS-Regel ausblenden soll — die Regel kam beim
   Umzug nie mit. Und selbst bereinigt wäre es die falsche Domain
   gewesen. Jetzt die richtige Adresse, als Link.
+
+
+### H-8 Welche Passagen der Datenschutzerklärung treffen überhaupt zu?
+
+Die Erklärung zeigte **23-mal** „Noch anzupassen" als sichtbaren Text —
+durchweg Anweisungen des Textgenerators an dich, nicht an den Leser. Ich
+habe sie von der Seite genommen (sie stand unter jedem der drei Formulare,
+also genau dort, wo Schule und Amt vor dem Absenden hinsehen) und sie hier
+abgelegt, damit nichts verlorengeht.
+
+**Das Entfernen macht die Erklärung nicht richtig.** Mehrere dieser
+Hinweise verweisen auf Passagen, die vermutlich gar nicht zutreffen. Genau
+das muss jemand durchgehen:
+
+1. Bitte geben Sie den Stand der Datenschutzerklärung an.
+2. Hinweise: Bitte verwenden Sie bei Einzelunternehmern die Bezeichnung „Inhaber/in“ und nicht „Geschäftsführer/in“.
+3. Hinweis: Verpflichtend ist nur die Angabe der E-Mailadresse, die anderen Angaben sind optional. Datenschutzbeauftragte müssen nur angegeben werden, sofern sie bestellt sind. Eine Bestellung ist gem. § 38 BDSG-Neu bereits ab 20 Mitarbeitern, die personenbezogene Daten verarbeiten (wozu praktisch schon ein E-Mail-Postfach ausreicht), notwendig.
+4. Hinweis: Die folgenden Angaben umfassen die typischen verarbeiteten Daten und Betroffenenkategorien (diese selbst sowie die Erläuterungen in den Klammern dienen nur der Verdeutlichung und können angepasst oder gelöscht werden).
+5. Hinweis: Entfernen Sie den Hinweis auf die Verschlüsselung, falls Ihr Angebot nicht verschlüsselt ist. Eine Auslieferung der Website per https ist jedoch als Pflicht zu betrachten.
+6. Falls Sie ein Cookie-Einwilligung-Banner nutzen (was zu empfehlen ist), können Sie an dieser Stelle die Möglichkeit zu dessen Aufruf eintragen (z.B. Link oder ein sog. [Shortcode], der von Ihrer Software automatisch in eine Schaltfläche/Link umgewandelt wird).
+7. Hinweise zur Verarbeitung von Cookie-Daten auf Grundlage einer Einwilligung: Diese Option sollten Sie nur dann belassen (und sonst streichen), wenn Sie ein „echtes“ Opt-In, d.h., eine Einwilligung der Nutzer in den Einsatz von Cookies einholen (z.B. mit sogenannten „Cookie-Einwilligungs-/ Consent/ Opt-In-Bannern“ oder im Rahmen eines Registrierungsverfahrens).
+8. Da eine Cookie-Opt-In lt. EuGH beim Einsatz von im E-Commerce häufig verwendeten Marketingtools (z.B. Google Analytics oder Facebook-Pixel) in der Regel notwendig ist, ist diese Option vorausgewählt.
+9. D.h., bevor die Nutzer ihre Einwilligung nicht erteilt haben, setzen Sie keine Cookies ein (und nutzen keine fremden Dienste innerhalb Ihrer Webseiten, die selbst wiederum Cookies einsetzen). Zulässig ist allenfalls der Einsatz notwendiger Cookies, die von den Nutzern erwartet werden, wie z.B. einer Warenkorbfunktion im Onlineshop oder lokale Reichweitenmessung mit dem Tool Matomo.
+10. Hinweis: Bitte entfernen Sie die Passage zum Kundenkonto oder Analyse der Kundendaten, falls Sie kein Kundenkonto anbieten oder die Daten Ihrer Kunden nicht wie beschrieben analysieren.
+11. Passen Sie ansonsten die Liste der Dienste und Anbieter bei Bedarf an.
+12. Hinweis: Entfernen Sie die Passage zur Bonitätsprüfung, falls Sie keine Bonitätsprüfung durchführen. Prüfen und Ändern Sie bei Bedarf die Liste der Dienstleister. Die Prüfung der Bonität eines Kunden ist dann zulässig, wenn ansonsten die Gefahr des Zahlungsausfalls droht, d.h. wenn die Ware geliefert wird, ohne dass die Zahlung eingetroffen ist (d.h. wenn der Kunde den Kauf auf Rechnung wählt). Kein Zahlungsausfall droht dagegen, wenn der Kunden z.B. die Option Vorkasse wählt oder die Zahlung über Drittanbieter, wie z.B. Paypal durchführt.
+13. Zu beachten ist ferner, dass die Einholung einer automatischen Bonitätsauskunft eine „Automatisierte Entscheidungen im Einzelfall“ gem. Art. 22 DSGVO, d.h. eine rechtliche Entscheidung ohne menschliche Mitwirkung, darstellt. Diese ist zulässig, wenn der Kunde eingewilligt hat oder diese Entscheidung für den Vertragsschluss erforderlich ist. Ob die Entscheidung erforderlich ist, ist noch nicht abschließend geklärt, wird jedoch vielfach als gegeben vertreten, auch von dem Autor dieses Musters.
+14. Wenn Sie jedoch jegliches Risiko ausschließen möchten, sollten Sie eine Einwilligung einholen. Eine Einwilligung wird auch dann notwendig, wenn die Bonitätsauskunft schon bereits dann eingesetzt wird, um überhaupt zu entscheiden, ob die Option „auf Rechnung“ eingeblendet werden soll. Denn es hätte sein können, dass der Kunde sich ohnehin für die Vorkasse oder Paypal entschieden hätte und die Bonitätsprüfung nicht erforderlich gewesen wäre. Eine solche Einwilligung könne z.B. wie folgt lauten:
+15.  Ich erkläre mich damit einverstanden, dass eine Bonitätsüberprüfung durchgeführt wird, um in einem automatisierten Verfahren (Art. 22 DSGVO) zu entscheiden, ob die Option des Kaufs auf Rechnung angeboten wird. Weitere Informationen zur Bonitätsprüfung, den eingesetzten Wirtschaftsauskunfteien und dem Verfahren sowie den Widerspruchsmöglichkeiten, erhalten Sie in unserer [Link]Datenschutzerklärung[/Link].
+16. Hinweis: Sofern noch nicht geschehen: Bitte fragen Sie bei den jeweiligen Webhostern nach einem sog. „Auftragsverarbeitungsvertrag“ (bzw. „Data Processing Agreement“). Dieser ist gesetzlich erforderlich, weil der Hoster für Sie personenbezogene Daten der Websitebesucher erfasst.
+17. Hinweis: Sofern fremde CRM-Systeme verwendet werden, sollten deren Anbieter genannt werden. Passen Sie diese Angabe an oder entfernen den angegebenen Dienstleister. Ferner müssen Auftragsverarbeitungsverträge (bzw. „Data Processing Agreement“) mit den Anbietern geschlossen werden. Falls die Anbieter die Daten der Nutzer im Drittland verarbeiten, müssen spezielle Garantien vorliegen (z.B. Standardvertragsklauseln).
+18. Bitte streichen Sie den Passus Newsletter, wenn Sie keine Newsletter versenden. Passen Sie ansonsten die Liste der Dienste und Anbieter sowie die Angaben zu den Inhalten des Newsletters und der Erfolgsmessung bei Bedarf an.
+19. Bitte streichen Sie den Passus Webanalyse, Monitoring und Optimierung, wenn Sie keine Webanalyse-, Monitoring- und Optimierungs-Tools auf Ihrer Webseite einsetzen. Passen Sie die Liste der Dienste und Anbieter bei Bedarf an.
+20. Bitte streichen Sie den Passus Onlinemarketing, wenn Sie keine Onlinemarketing-Tools auf Ihrer Webseite einsetzen. Passen Sie die Liste der Dienste und Anbieter bei Bedarf an. Bitte bedenken Sie, dass der Einsatz von Marketingdiensten auf der Webseite in der Regel ein Cookie-Opt-In erfordert.
+21. Passen Sie die Liste der sozialen Netzwerke bei Bedarf an.
+22. Bitte streichen Sie den Passus Plugins und eingebettete Funktionen sowie Inhalte, wenn Sie keine Plugins oder eingebettete Funktionen sowie Inhalte innerhalb Ihrer Webseite nutzen. Passen Sie ansonsten die Liste der Dienste und Anbieterbei Bedarf an.
+
+Die wichtigsten Entscheidungen daraus, in meinen Worten:
+
+* **Bonitätsprüfung** — die Erklärung beschreibt eine automatisierte
+  Bonitätsauskunft samt Einwilligungssatz. Führt ihr so etwas durch? Wenn
+  nein, muss die ganze Passage weg.
+* **Newsletter** — versendet ihr einen? Auf der Seite gibt es kein
+  Anmeldeformular dafür.
+* **Webanalyse, Monitoring, Onlinemarketing, Plugins, soziale Netzwerke** —
+  gemessen setzt die Seite **0 Cookies** und ruft **keinen fremden Server**
+  auf. Diese vier Passagen beschreiben also Dinge, die nicht stattfinden.
+* **Kundenkonto** — bietet der Shop eines an?
+* **Verschlüsselung** — die Seite läuft über HTTPS, der Hinweis bleibt also.
+* **Auftragsverarbeitungsvertrag mit dem Webhoster** — liegt der vor?
+
+**Stand-Datum:** Dort stand „Stand: Noch anzupassen: XX.XX.20XX". Ich habe
+daraus „Stand: wird nach der fachlichen Prüfung eingetragen." gemacht —
+das ist wahr und sieht nicht nach einem Fehler aus. Sobald die Prüfung
+durch ist, gehört dort ein Datum hin.
