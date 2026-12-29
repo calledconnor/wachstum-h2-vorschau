@@ -1760,3 +1760,63 @@ Voll deckend, solange der Text ganz im Bild steht; die mittleren Werte sind
 der gewollte Abgangsverlauf, denselben haben Film- und Grundebene.
 
 Abnahmelauf 18 Schritte, alle bestanden.
+
+---
+
+## Paket 32 · R3-05 · Ein Kommentar, der zwei Dinge behauptete, die nicht stimmten
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+In `grafik.css` stand ueber der Regel, die die isometrische Zeichnung
+zuruecktreten laesst, sobald die Echtzeitszene laeuft:
+
+> Sie bleibt im Dokument: beim Drucken und fuer Vorlesegeraete ist sie der
+> Inhalt.
+
+Gemessen war **beides falsch**, und zwar wegen derselben Zeile:
+`visibility:hidden`.
+
+1. **Barrierebaum.** `visibility:hidden` nimmt ein Element heraus. Ohne
+   laufende Szene stand die Zeichnung dort als Knoten
+   `image: "Das Haus in der Fehmarnstraße 16, auseinandergezogen…"`; mit
+   laufender Szene war der Knoten weg. Die Leinwand traegt
+   `aria-hidden="true"`. Es gab also gar keine barrierefreie Entsprechung
+   des Hauses mehr, nur noch die Bildunterschrift.
+2. **Druck.** Einen `@media print`-Zweig gab es im ganzen Projekt nur in
+   `hilfen.css` und `legal.css`, beide fuer etwas anderes. Im Druckmedium
+   blieb die Zeichnung verborgen, und eine WebGL-Leinwand druckt nicht mit:
+   an der Stelle stand nichts.
+
+**Behebung** — statt den Kommentar zurueckzunehmen, habe ich den Satz wahr
+gemacht:
+
+```css
+[data-haus-bereit] .haus-schnitt .hausschnitt-svg{ opacity:0; }
+@media print{
+  [data-haus-bereit] .haus-schnitt .hausschnitt-svg{ opacity:1; }
+  .haus-leinwand{ display:none; }
+}
+```
+
+`opacity` statt `visibility` laesst die Zeichnung im Barrierebaum; zu sehen
+ist sie trotzdem nicht, die Leinwand deckt sie ab.
+
+**Nachgemessen:**
+
+| | Bildschirm | Druckmedium |
+|---|---|---|
+| Zeichnung | `opacity 0`, verdeckt | **`opacity 1`, sichtbar** |
+| Leinwand | `display block` | **`display none`** |
+
+| Barrierebaum (CDP `Accessibility.getFullAXTree`) | Knoten fuer die Zeichnung |
+|---|---|
+| 1440 px, Szene laeuft | **`image: "Das Haus in der Fehmarnstraße 16, auseinandergezogen…"`** |
+| 800 px, Szene laeuft nicht | `image: "Das Haus in der Fehmarnstraße 16, auseinandergezogen…"` |
+
+Vorher fehlte der Knoten in der ersten Zeile.
+
+**Werkzeugnotiz:** `page.accessibility.snapshot()` gibt es in Playwright
+1.63 nicht mehr. Die Messung laeuft ueber eine CDP-Sitzung mit
+`Accessibility.enable` und `Accessibility.getFullAXTree`.
+
+Abnahmelauf 18 Schritte, alle bestanden.

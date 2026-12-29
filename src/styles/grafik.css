@@ -941,10 +941,30 @@
      ueber der Bildunterschrift darunter, die sich dann nicht markieren
      und am Handy nicht antippen laesst. */
   .haus-leinwand{ display:block; pointer-events:none; }
-  /* Sobald die Szene laeuft, tritt die Zeichnung zurueck. Sie bleibt
-     im Dokument: beim Drucken und fuer Vorlesegeraete ist sie der
-     Inhalt. */
-  [data-haus-bereit] .haus-schnitt .hausschnitt-svg{ visibility:hidden; }
+  /* Sobald die Szene laeuft, tritt die Zeichnung zurueck.
+
+     Abschlusspruefung, R3-05: Hier stand "Sie bleibt im Dokument: beim
+     Drucken und fuer Vorlesegeraete ist sie der Inhalt." Gemessen war
+     beides falsch.
+
+     visibility:hidden nimmt ein Element aus dem Barrierebaum. Vor dem
+     Laden der Szene stand die Zeichnung dort als Knoten "image: Das Haus
+     in der Fehmarnstrasse 16, auseinandergezogen ..."; mit laufender
+     Szene war der Knoten weg - und die Leinwand traegt aria-hidden. Es
+     gab also gar keine barrierefreie Entsprechung mehr.
+
+     Einen Druckzweig gab es ausserdem nirgends. Im Druckmedium blieb die
+     Zeichnung verborgen, eine WebGL-Leinwand druckt nicht mit: an der
+     Stelle stand nichts.
+
+     Jetzt stimmt der Satz. opacity statt visibility laesst die Zeichnung
+     im Barrierebaum - sichtbar ist sie trotzdem nicht, die Leinwand deckt
+     sie ab. Im Druck tritt die Leinwand zurueck und die Zeichnung vor. */
+  [data-haus-bereit] .haus-schnitt .hausschnitt-svg{ opacity:0; }
+  @media print{
+    [data-haus-bereit] .haus-schnitt .hausschnitt-svg{ opacity:1; }
+    .haus-leinwand{ display:none; }
+  }
 
   .haus-liste{ list-style:none; margin:0; padding:0; }
   .haus-eintrag{ border-block-start:1px solid var(--line); }
