@@ -1114,3 +1114,36 @@ Marke nie, und der Link bleibt stehen.
 
 Nachher: **0 von 29** bei 390, 1120, 1440 und 1920 px.
 
+---
+
+## Paket 18 · Der Messaufbau, der eine Fehlerseite fuer eine Seite hielt
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+Die Nachpruefung wies nach, dass `dist/` mitten in einem Messdurchgang neu
+gebaut wurde (alle 29 Seiten mit derselben Aenderungszeit). In diesem
+Fenster lieferte der Messserver die Fehlerseite von Pythons `http.server` —
+und **kein Werkzeug des Projekts prueft, ob es ueberhaupt die Seite gemessen
+hat**. Eine Messung gegen eine Fehlerseite meldet keine Befunde, und das
+sieht aus wie "bestanden". Zwei Befunde der Nachpruefung gingen darauf
+zurueck und wurden von ihr selbst zurueckgezogen.
+
+Statt zwanzig Werkzeuge einzeln abzusichern, ist die Ursache beseitigt:
+`werkzeuge/mess-server.py` legt beim Start eine Momentaufnahme ueber harte
+Verweise an und liefert diese aus. Sie ist sofort da, belegt keinen
+zusaetzlichen Platz, und ein Neubau kann sie nicht mehr erreichen, weil
+Astro `dist` loescht und neu anlegt, statt Dateien zu ueberschreiben. Fehlt
+`index.html`, startet der Server gar nicht erst.
+
+**Gegenprobe gemacht:** `npm run build` bei laufendem Server, danach
+dreimal `/raeume/` abgerufen — dreimal 200 und `<html lang="de">`.
+
+Die Folge, die man wissen muss: Nach einem Neubau misst man gegen die alte
+Aufnahme, bis der Server neu startet. `werkzeuge/abnahme.sh` macht es in der
+richtigen Reihenfolge (Schritt 0 bauen, dann Server starten). Lieber eine
+bekannt alte Fassung messen als eine unbekannt gemischte.
+
+### Abnahmelauf
+
+`werkzeuge/abnahme.sh --schnell` hat jetzt **17 Schritte** (Trefferflaechen
+als Schritt 10).

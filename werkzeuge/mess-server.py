@@ -17,8 +17,19 @@ Aufruf aus der Repo-Wurzel:
     python3 werkzeuge/mess-server.py public 8098
 
 Danach misst man gegen `http://127.0.0.1:8098/<pfad>/`.
+Seit der Abschlusspruefung liefert er eine MOMENTAUFNAHME aus, keine
+Live-Sicht auf das Verzeichnis. Grund: Waehrend eines Messdurchgangs wurde
+`dist` neu gebaut (nachgewiesen: alle 29 Seiten mit derselben Aenderungszeit
+mitten im Durchgang). In diesem Fenster lieferte der Server die Fehlerseite
+von Pythons http.server — und kein Werkzeug des Projekts prueft, ob es
+ueberhaupt die Seite gemessen hat. Eine Messung gegen eine Fehlerseite
+meldet keine Befunde, und das sieht aus wie "bestanden".
+
+Die Aufnahme entsteht ueber harte Verweise: Sie ist sofort da, belegt keinen
+zusaetzlichen Platz, und ein spaeterer Neubau kann sie nicht mehr erreichen,
+weil Astro `dist` loescht und neu anlegt, statt Dateien zu ueberschreiben.
 """
-import gzip, os, sys
+import atexit, gzip, os, shutil, sys, tempfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 PACKBAR = ('text/', 'application/javascript', 'application/json',
@@ -59,5 +70,19 @@ class H(SimpleHTTPRequestHandler):
         pass
 
 
-os.chdir(sys.argv[1])
+quelle = os.path.abspath(sys.argv[1])
+if not os.path.isfile(os.path.join(quelle, 'index.html')):
+    sys.exit(f'mess-server: {quelle}/index.html fehlt - erst bauen.')
+
+# Momentaufnahme ueber harte Verweise, damit ein Neubau sie nicht erreicht.
+aufnahme = tempfile.mkdtemp(prefix='mess-aufnahme-')
+os.rmdir(aufnahme)
+try:
+    shutil.copytree(quelle, aufnahme, copy_function=os.link)
+except OSError:
+    # Harte Verweise gehen nicht ueber Dateisystemgrenzen - dann kopieren.
+    shutil.copytree(quelle, aufnahme)
+atexit.register(shutil.rmtree, aufnahme, True)
+
+os.chdir(aufnahme)
 ThreadingHTTPServer(('127.0.0.1', int(sys.argv[2])), H).serve_forever()
