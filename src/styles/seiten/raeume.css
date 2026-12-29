@@ -130,7 +130,7 @@
   .raeume-schritte{
     list-style:none; margin:var(--s4) 0 0; padding:0;
     display:grid; gap:0;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
   }
   .raeume-schritte li{
     padding:var(--s3) var(--s3) var(--s3) 0;

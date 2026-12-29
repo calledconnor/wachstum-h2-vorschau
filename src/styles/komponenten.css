@@ -836,7 +836,7 @@
      Das spart rund 1.300px Hoehe und man sieht die Woche auf einen Blick. */
   .plan{
     display:grid; gap:var(--s3) var(--s4);
-    grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));
     align-items:start;
   }
   .plan-tag{ break-inside:avoid; }
@@ -866,7 +866,7 @@
   }
 
   /* ---------- Referenz / Zitat ---------- */
-  .referenzen{ display:grid; gap:var(--s3); grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+  .referenzen{ display:grid; gap:var(--s3); grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); }
   /* Runde 16 P7, Verbot 6: Das Zitat stand in einem weissen Kasten mit
      kupferfarbenem Seitenstrich. Jetzt traegt es die Schrift: groesser
      als der Fliesstext, darueber eine Haarlinie, darunter der Name. */
@@ -977,7 +977,7 @@
   /* ---------- Bilderband: zwei bis vier Bilder nebeneinander ---------- */
   .bilderband{
     display:grid; gap:var(--s2);
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
     margin:var(--s3) 0 0;
   }
   .bilderband figure{ margin:0; overflow:hidden; }
@@ -1352,7 +1352,7 @@
      seit /ferienprogramm/ dieselben Teile benutzt, gehoeren sie hierher. */
   .feldpaar{
     display:grid; gap:var(--s3);
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));
     margin:0 0 var(--s3);
   }
   .raum-form .field-group{ margin:0 0 var(--s3); }
@@ -1442,7 +1442,7 @@
 
   /* ---------- Zaehlwerk ---------- */
   .zahlen{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));
     gap:var(--s3); margin:var(--s4) 0 0;
   }
   .zahl{ padding:var(--s3) 0; border-top:2px solid var(--copper); }

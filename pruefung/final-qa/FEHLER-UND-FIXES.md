@@ -1477,3 +1477,111 @@ Dafuer brauche ich die Originale aus der Kamera. Als Frage an Nils in
 `OFFEN.md` abgelegt, mit der Tabelle der fuenf schlimmsten Faelle und dem
 Angebot, sonst die Anzeigegroesse zu begrenzen, statt ein unscharfes Bild
 gross zu zeigen.
+
+---
+
+## Paket 26 · C-007 war mit W-007 schon erledigt
+
+**Status** BESTANDEN (nachgemessen, keine Aenderung noetig)
+
+Der Befund: ScrollTrigger wird am Handy geladen und nie benutzt. Das stimmte
+zum Zeitpunkt der Pruefung, ist aber durch W-007 bereits behoben — seither
+prueft `Haus.astro` die Breite, **bevor** irgendetwas geladen wird.
+
+Ich hatte den Import in `haus.ts` zunaechst zusaetzlich abgesichert und das
+wieder zurueckgenommen: Die Schwelle dort (`max-width:899px`) ist dieselbe
+wie in der Komponente, `handy` kann innerhalb von `starteHaus` also nie wahr
+sein. Ein dritter toter Zweig haette nichts verbessert.
+
+**Nachgemessen, fuenf Breiten, Netzwerkmitschnitt:**
+
+| Breite | three | gsap | ScrollTrigger | Canvas |
+|---|---|---|---|---|
+| 390 | nein | nein | nein | keins |
+| 768 | nein | nein | nein | keins |
+| 899 | nein | nein | nein | keins |
+| 900 | ja | ja | ja | da |
+| 1440 | ja | ja | ja | da |
+
+Die Schwelle greift auf den Pixel genau.
+
+**Zwei eigene Fehlmessungen auf dem Weg dorthin**, beide notiert, weil sie
+beinahe zu falschen Schluessen gefuehrt haetten:
+
+1. `readPixels` auf dem Canvas gab durchweg **null** Pixel zurueck. Das sah
+   aus wie "die Szene steht still", ist aber nur der geleerte Zeichenpuffer
+   nach dem Compositing (`preserveDrawingBuffer` ist aus). Mit
+   Bildschirmfotos statt `readPixels` gemessen: **vier verschiedene Bilder**
+   ueber die Scrollstrecke (`82adbcb7dd88`, `27fe47a8946a`, `eca15cad9b8f`,
+   `6668eb4851a6`) — die Szene bewegt sich.
+2. Mein erster Mitschnitt meldete am Handy "kein Canvas" und ich hielt das
+   kurz fuer einen Fehler. Es ist das gewollte Verhalten aus W-007.
+
+---
+
+## Paket 27 · B-8 · Die 6 px, die der Agent nicht erklaeren konnte
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+WebKit meldete auf `/deeskalation-amt/`, `/nextlevel/` und
+`/sozialkompetenz/` bei 320 px eine Inhaltsbreite von **326** statt 320. Der
+Agent fuehrte den Befund auf, ohne ein verantwortliches Element benennen zu
+koennen.
+
+**Die Suche.** Mein erster Durchlauf von oben folgte `div.mobile-menu` — ein
+Ablenker, das ausgefahrene Menue liegt bewusst bei `right 640`. Die Spur
+laeuft ueber `main` (scrollWidth 326):
+
+```
+main                         client 320  scroll 326
+  header.seitenkopf--foto    client 320  scroll 326   overflow clip
+  div.referenzen.reveal      client 280  scroll 306   (+26)
+    figure.referenz          client 300  scroll 306
+      blockquote             client 300  scroll 306
+```
+
+Der Text selbst war unschuldig: Die breiteste Zeile im `blockquote` endet bei
+306,1 bei einer Kastenkante von 320. Es ist der **Kasten**, der zu breit ist.
+
+**Die Ursache** steht in `komponenten.css` Zeile 869:
+
+```css
+.referenzen{ grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+```
+
+`minmax(300px, 1fr)` setzt eine Spur-**Mindestbreite** von 300 px. Bei 320 px
+Fensterbreite ist der Behaelter nach Seitenrand nur 280 px breit — die Spur
+schrumpft trotzdem nicht unter 300. `min-width:0` auf den Kindern (Zeile 972)
+hilft dagegen nicht, das betrifft die Kinder, nicht die Spur.
+
+**Die Behebung** ist die Standardform, die an einer Stelle im Projekt
+(`grafik.css` Zeile 1055) schon richtig stand:
+
+```css
+grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));
+```
+
+Angewandt auf **alle acht** `auto-fit`-Raster mit fester Mindestbreite (290,
+300, 220 x3, 200, 160) — derselbe Fehler, nur nicht ueberall sichtbar. Die
+feste Beschriftungsspalte `minmax(104px,auto)` in `hrt.css` blieb, ebenso
+`minmax(40px,1fr)` dort: kein `auto-fit`-Raster.
+
+**Nachher** in WebKit bei 320 px:
+
+| Seite | vorher | nachher |
+|---|---|---|
+| `/deeskalation-amt/` | 326 | **320** |
+| `/nextlevel/` | 326 | **320** |
+| `/sozialkompetenz/` | 326 | **320** |
+
+Gegengeprueft, dass die Raster weiter richtig umbrechen — 4 Breiten:
+
+| | 1440 | 768 | 390 | 320 |
+|---|---|---|---|---|
+| `.referenzen` | 1 Sp. | 1 | 1 | 1 |
+| `.hrt-kompass` | 2 Sp. | 2 | 1 | 1 |
+| `.hrt-wissen` | 4 Sp. | 2 | 1 | 1 |
+| `.raeume-schritte` | 3 Sp. | 3 | 1 | 1 |
+
+Kein Raster laeuft bei irgendeiner Breite ueber seinen Kasten. Abnahmelauf
+18 Schritte, alle bestanden.

@@ -278,7 +278,7 @@
      Eine Karte, die aussieht wie das Blatt, das sie beschreibt: Nummer,
      Thema, und rechts eine gepunktete Zeile zum Eintragen. */
   .hrt-kompass{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));
     gap:var(--s4); margin-top:var(--s5); align-items:start;
   }
   .hrt-kompass p{ margin-top:var(--s2); line-height:1.65; color:var(--ink-soft); }
@@ -429,7 +429,7 @@
      den Zielgruppen. Die Regeln zielten frueher auf h4, im Markup steht
      h3 - deshalb waren die Ueberschriften ungestaltet. */
   .hrt-wissen{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
     gap:0; margin-top:var(--s3);
     border-top:1px solid var(--line);
   }
