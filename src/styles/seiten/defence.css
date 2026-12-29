@@ -190,7 +190,17 @@
       background:var(--line-stark);
     }
     .altersleiter-einheit{
-      left:auto !important; right:0;
+      /* Abschlusspruefung, C-012: Hier stand `left:auto !important`. Probe
+         gemacht und gemessen - ohne das Ausrufezeichen kommt an allen drei
+         Breiten derselbe Wert heraus (390 px auto, 768 px 655,5 px,
+         1440 px 1036,28 px). Es war ueberfluessig, also weg.
+
+         Die drei uebrigen im Projekt sind es NICHT. Dieselbe Probe:
+         .hrt-kompass-kopf bekommt ohne das Ausrufezeichen 16 px Abstand
+         nach OBEN dazu, .hrt-ergebnis verliert seinen oberen und bekommt
+         einen unteren, und .altersleiter-einheit::before zeigt ab 768 px
+         wieder seinen 1x7-px-Strich. Sie bleiben stehen. */
+      left:auto; right:0;
     }
     .altersleiter-einheit::before{ content:none !important; }
   }

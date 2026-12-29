@@ -2140,3 +2140,61 @@ noch. Alle drei sind aus Messdaten geschrieben, nicht aus Absichten:
   steht jetzt als Frage an Nils im Blatt.
 
 Abnahmelauf 19 Schritte, alle bestanden.
+
+---
+
+## Paket 37 · C-018 und C-012 — und zwei eigene Fehlzaehlungen
+
+**Status** BEHOBEN, in kleinerem Umfang als gemeldet
+
+### C-018 · Tote Sprite-Symbole: 4, nicht 10
+
+Gemeldet waren 10 ungenutzte Symbole. Meine erste Zaehlung sagte sogar 11
+— und war **falsch**: Sie suchte nach `#name`, aber die sechs `h-*`-Glyphen
+werden auf `/hrt/` als Eigenschaft uebergeben, nicht als Verweis
+geschrieben, und `i-search` steht in `404.astro`. Nach der Suche ohne
+Raute bleiben vier:
+
+| Symbol | gesucht in `src/`, `public/`, `dist/` |
+|---|---|
+| `i-calendar` | nirgends |
+| `i-check` | nirgends |
+| `i-info` | nirgends |
+| `i-users` | nirgends |
+
+Wichtig fuer die Einordnung: **Ausgeliefert wurden sie nie.**
+`Sprite.astro` nimmt je Seite nur die wirklich angeforderten auf — gemessen
+20 von damals 25 ueber alle Seiten. Es sind also keine Bytes, sondern tote
+Zeilen, die benutzt aussehen. Entfernt.
+
+**Gegenprobe:** `dist/index.html` nach dem Entfernen **byteidentisch** mit
+vorher. 21 Symbole bleiben, 20 davon werden auf mindestens einer Seite
+ausgeliefert, das 21. (`i-search`) auf `404.html`.
+
+### C-012 · Drei unnoetige `!important`: eines, nicht drei
+
+Gemeldet waren drei unnoetige. Statt sie zu zaehlen, habe ich alle vier
+fraglichen probeweise entfernt, neu gebaut und die errechneten Werte bei
+390, 768 und 1440 px verglichen:
+
+| Stelle | mit `!important` | ohne | Urteil |
+|---|---|---|---|
+| `.hrt-kompass-kopf` margin | `0 0 16px 0` | **`16px 0 16px 0`** | noetig |
+| `.hrt-ergebnis` margin | `24px 0 0 0` | **`0 0 24px 0`** | noetig |
+| `.altersleiter-einheit` left | `auto` / `655,5px` / `1036,28px` | **gleich** | **ueberfluessig** |
+| `.altersleiter-einheit::before` content | `none` ueberall | **`""` ab 768 px** | noetig |
+
+Ohne das Ausrufezeichen bekaeme `.hrt-kompass-kopf` 16 px Abstand nach
+oben dazu, `.hrt-ergebnis` verschoebe seinen Abstand von oben nach unten,
+und der 1×7-px-Strich an der Altersleiter kaeme ab 768 px wieder. Drei
+bleiben also stehen, mit der Messung als Begruendung im Code. Entfernt
+wurde das eine, das wirklich nichts tat.
+
+Im Projekt stehen jetzt 10 `!important`, jedes mit Grund: sieben in
+Ruhe-, Druck- und Rueckfallregeln, drei die oben belegten.
+
+**Was ich daraus mitnehme:** Beide Befunde waren echt, beide Zahlen zu
+hoch — und meine eigene erste Zahl war noch hoeher. Zaehlen ist keine
+Messung.
+
+Abnahmelauf 19 Schritte, alle bestanden.
