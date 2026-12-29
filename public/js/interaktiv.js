@@ -144,6 +144,15 @@
     var hoch = document.createElement('button');
     hoch.type = 'button';
     hoch.className = 'nach-oben';
+    /* Nachpruefung: Der Textlink im Seitenfuss verschwand ab 1120 px immer,
+       dieser Knopf entsteht aber erst ueber dreifacher Fensterhoehe.
+       Dazwischen klaffte eine Luecke: Gemessen hatten 7 von 29 Seiten ab
+       1120 px GAR KEINEN Weg zurueck nach oben - /impressum/,
+       /kindertanz-yoga/ und /zahlungsweisen/ bei 2,7- bis 2,8-facher
+       Fensterhoehe, also nach langem Scrollen. Diese Marke sagt dem
+       Stylesheet, dass es den Link nun wirklich ersetzen darf. Ohne
+       JavaScript entsteht sie nie, und der Link bleibt stehen. */
+    document.documentElement.classList.add('hat-oben-knopf');
     hoch.setAttribute('aria-label', 'Zurück nach oben');
     hoch.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>';
     document.body.appendChild(hoch);
@@ -219,7 +228,23 @@
         zurueck();
       }
       if (!navigator.clipboard || !navigator.clipboard.writeText) { vonHand(); return; }
-      navigator.clipboard.writeText(wert).then(function () {
+      /* Nachpruefung: Das .then(ok, vonHand) oben faengt eine ABGELEHNTE
+         Zusage ab - aber nicht den Fall, dass writeText schon beim Aufruf
+         wirft. Das tut es, wenn das Dokument die Berechtigung fuer die
+         Zwischenablage per Permissions-Policy nicht hat oder der Aufruf
+         nicht als Nutzergeste gilt. Dann blieb die Beschriftung auf
+         "kopieren" stehen und je Klick blieben ein bis zwei unbehandelte
+         Seitenfehler zurueck - gemessen in allen drei Engines. Derselbe
+         Fehler wie vorher, nur eine Ebene frueher. */
+      var zusage;
+      try {
+        zusage = navigator.clipboard.writeText(wert);
+      } catch (e) {
+        vonHand();
+        return;
+      }
+      if (!zusage || typeof zusage.then !== 'function') { vonHand(); return; }
+      zusage.then(function () {
         b.textContent = 'kopiert';
         b.classList.add('fertig');
         zurueck();

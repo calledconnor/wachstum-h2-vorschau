@@ -93,7 +93,16 @@
   .shop-card .thumb img{ width:100%; height:100%; object-fit:contain; display:block; }
   .shop-card .body{ padding:var(--s3); display:flex; flex-direction:column; gap:8px; flex:1; }
   .shop-card h3{ font-size:.98rem; line-height:1.3; margin:0; letter-spacing:-.015em; }
-  .shop-card h3 a{ color:inherit; text-decoration:none; }
+  /* Abschlusspruefung: Der Titel ist der Weg ins Produkt - gemessen war er
+     19 px hoch (einzeilig) beziehungsweise 39 px (zweizeilig). Mein eigenes
+     Pruefwerkzeug hatte ihn durchgelassen, weil es die ganze Karte (Preis,
+     Groessen, Hinweise) als Textumgebung las und ihn deshalb fuer einen
+     Verweis im Fliesstext hielt. Eine Ueberschrift ist aber kein Satz.
+     flex statt padding, damit die Kartenhoehe gleich bleibt. */
+  .shop-card h3 a{
+    color:inherit; text-decoration:none;
+    display:flex; align-items:center; min-height:44px;
+  }
   .shop-card h3 a:hover{ text-decoration:underline; text-underline-offset:3px; }
   .shop-card .preis strong{ color:var(--copper-dim); }
   .shop-card .preis .ust{ margin:0; }

@@ -41,7 +41,7 @@ function seiten() {
   const quelle = fs.readFileSync(AXE, 'utf8');
   const b = await chromium.launch(browserOptionen());
   const befunde = [];
-  const klein = [];
+  let klein = [];
   let laeufe = 0;
 
   for (const breite of BREITEN) {
@@ -121,6 +121,11 @@ function seiten() {
 
            Jetzt wird jeder Knopf erst in die Mitte gescrollt und dann
            gemessen. Das prueft ihn so, wie man ihn antippt. */
+        /* Fliesstext-Links sind von der 44-px-Regel ausgenommen, aber
+           NICHT von WCAG 2.5.8 (AA), das 24 x 24 px verlangt. Genau
+           diese Luecke hatte das Werkzeug: ausgenommen hiess "gar nicht
+           geprueft". */
+        const unter24 = [];
         const kandidaten = Array.from(document.querySelectorAll('a[href], button, [role="button"], input, select, summary'))
           .filter((el) => {
             const r = el.getBoundingClientRect();
@@ -144,8 +149,64 @@ function seiten() {
                ist schlimmer als keines: Es gewoehnt einem das Hinsehen ab.
                Dasselbe war mir beim Text-Waechter passiert, nur
                andersherum. */
-            if (el.tagName === 'A' && !el.closest('nav') &&
-                el.closest('p, li, figcaption, dd, dt, blockquote, td, th')) return false;
+            if (el.tagName === 'A' && !el.closest('nav')) {
+              /* Abschlusspruefung, zweiter Anlauf. Die urspruengliche
+                 Ausnahme war ZU WEIT: Sie liess jeden Link in einem p oder
+                 li durch - und damit genau die Kontaktzeilen, um die es
+                 geht (/raeume/ 27 px, /ferienprogramm/ 19 px,
+                 /cookie-richtlinie-eu/ 33 px). Das Werkzeug meldete
+                 trotzdem "alle Klickflaechen mindestens 44 x 44 px".
+
+                 Mein erster Nachbesserungsversuch - "es muss vor UND nach
+                 dem Link Text stehen" - war dann ZU ENG: Er beanstandete
+                 "inkl. MwSt., zzgl. <a>Versand</a>" und "Passend dazu:
+                 <a>Deeskalation im Amt</a>". Das sind Links am Satzende,
+                 und die nimmt WCAG 2.5.8 zu Recht aus.
+
+                 Jetzt die Unterscheidung, auf die es wirklich ankommt:
+                 Was der Besucher TREFFEN muss, haelt 44 px ein - also
+                 jeder tel:- und mailto:-Link und jeder Link, der allein in
+                 seinem Block steht. Ein Verweis mitten im Fliesstext gilt
+                 als "inline with text" und wird weiter unten gegen die
+                 24 px aus AA geprueft, nicht gegen 44. */
+              const ziel = el.getAttribute('href') || '';
+              const istKontakt = /^(tel:|mailto:)/i.test(ziel);
+              const block = el.closest('p, li, figcaption, dd, dt, blockquote, td, th');
+              /* Eine UEBERSCHRIFT ist nie "ein Link im Satz". Der Titel einer
+                 Produktkarte auf /shop/ steckt in einem h3 und mass 19 px;
+                 weil die Karte als Ganzes (Preis, Groessen, Hinweise) als
+                 Umgebung zaehlte, hielt das Werkzeug ihn fuer Fliesstext und
+                 nahm ihn aus. Er ist aber der Weg ins Produkt. */
+              const inUeberschrift = !!el.closest('h1, h2, h3, h4, h5, h6');
+              if (block && !istKontakt && !inUeberschrift) {
+                /* Text des Blocks ohne den Link selbst und ohne andere
+                   Bedienelemente - ein "kopieren"-Knopf macht aus einer
+                   Beschriftung keinen Satz. */
+                const sammeln = (knoten) => {
+                  let t = '';
+                  for (const k of knoten.childNodes) {
+                    if (k.nodeType === 3) { t += k.textContent; continue; }
+                    if (k.nodeType !== 1) continue;
+                    if (k === el) continue;
+                    if (k.matches('button, input, select, textarea, [role="button"]')) continue;
+                    t += k.textContent;
+                  }
+                  return t;
+                };
+                /* 15 Zeichen: "oder anrufen:" (13) und "E-Mail:" (7) sind
+                   Beschriftungen, "inkl. MwSt., zzgl." (18) und "Passend
+                   dazu:" samt der uebrigen Verweise sind Fliesstext.
+                   Gemessen an den tatsaechlichen Stellen dieser Seite. */
+                if (sammeln(block).trim().length >= 15) {
+                  const rr = el.getBoundingClientRect();
+                  if (rr.height < 24 || rr.width < 24) {
+                    unter24.push(`${el.tagName.toLowerCase()} "${(el.textContent || '').trim().slice(0, 26)}" `
+                      + `${Math.round(rr.width)}x${Math.round(rr.height)} (Fliesstext, Schwelle 24 px aus AA)`);
+                  }
+                  return false;
+                }
+              }
+            }
             /* Rechtstexte: Die Cookie-Tabelle hat ueber sechzig Zeilen und
                kommt 1:1 von der Live-Seite. 44 px je Zeile waeren dort
                acht Bildschirme Luft. Diese Links halten die Schwelle aus
@@ -209,7 +270,7 @@ function seiten() {
           raus.push(`${el.tagName.toLowerCase()}.${(el.className || '').toString().slice(0, 24)} ${Math.round(r.width)}x${Math.round(r.height)} (treffbar ${wx}x${wy})`);
         }
         window.scrollTo(0, 0);
-        return raus;
+        return raus.concat(unter24);
       });
       for (const k of new Set(zuKlein)) klein.push(`${pfad} @${breite}: ${k}`);
 
@@ -264,6 +325,21 @@ function seiten() {
     console.log(`Verstoesse: ${befunde.length}`);
   } else {
     console.log('Verstoesse: keine.');
+  }
+  /* WCAG 2.5.8 nimmt Links, die IN EINEM SATZ stehen, ausdruecklich aus
+     ("Inline: The target is in a sentence or its size is otherwise
+     constrained by the line-height of non-target text"). Diese Links
+     halten die Schwelle also ein - aber sie sollen nicht stillschweigend
+     verschwinden, sondern gezaehlt und benannt werden. Vorher waren sie
+     gar nicht geprueft, und genau darunter versteckten sich der Titel
+     einer Produktkarte und sechs Kontaktzeilen. */
+  const imSatz = [...new Set(klein.filter((f) => f.includes('(Fliesstext')))];
+  klein = klein.filter((f) => !f.includes('(Fliesstext'));
+  if (imSatz.length) {
+    console.log(`Links im Satz unter 24 px: ${imSatz.length} - ausgenommen nach`
+      + ' WCAG 2.5.8 (Inline). Geprueft, nicht uebersehen:');
+    imSatz.slice(0, 6).forEach((f) => console.log('    ' + f));
+    if (imSatz.length > 6) console.log(`    ... und ${imSatz.length - 6} weitere`);
   }
   if (klein.length) {
     [...new Set(klein)].slice(0, 30).forEach((f) => console.log('  klein: ' + f));

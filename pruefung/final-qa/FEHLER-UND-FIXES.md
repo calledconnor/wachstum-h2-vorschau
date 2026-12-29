@@ -955,3 +955,162 @@ als Schritt 9. Damit hat `abnahme.sh --schnell` jetzt **16 Schritte** statt
 14.
 
 Ergebnis: **30 Seiten geprüft, keine Befunde, 5 geduldet.**
+
+---
+
+## Paket 15 · Ein Pruefwerkzeug, das "alle 44 px" meldete, waehrend 42 Ziele kleiner waren
+
+**Gemeldet von** der unabhaengigen Nachpruefung (Runde 3), bestaetigt durch
+eigene Messung.
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+### Der Befund
+
+`werkzeuge/axe-pruefen.cjs` schloss mit "Klickflaechen: alle mindestens
+44 x 44 px". Gemessen waren gleichzeitig:
+
+| Seite | Element | sichtbar |
+|---|---|---|
+| `/ferienprogramm/` | Telefon und Mail im Textblock | **19 px** |
+| `/raeume/` | drei Kontaktzeilen | **27 px** |
+| `/kontakt/` | Mail im Formularhinweis | **14 px** |
+| `/cookie-richtlinie-eu/` | Mail und Telefon | **33 px** |
+| Startseite, `/ueber-uns/` | "oder anrufen: ..." | **16 px** |
+| `/shop/` | Sprunglink, Produkttitel | **19 px** |
+
+Ursache: eine Ausnahme fuer Fliesstext, die jeden `<a>` ausserhalb der
+Navigation durchliess, sobald er in einem `p`, `li`, `td` oder `figcaption`
+stand. Das sind aber genau die Elemente, in denen Kontaktzeilen stehen.
+
+### Warum das schlimmer ist als die Ziele selbst
+
+Die kleinen Ziele sind ein Mangel. Ein Werkzeug, das sie fuer in Ordnung
+erklaert, ist ein Mangel an der Pruefung — und davon haengt alles ab, was
+dieses Dokument behauptet. Es ist in dieser Runde der dritte Fall derselben
+Art: Das Werkzeug beantwortete eine andere Frage als die gestellte.
+
+### Zwei Anlaeufe, davon einer falsch
+
+**Erster Versuch:** "Es muss vor UND nach dem Link Text stehen." Das war zu
+eng — es beanstandete `inkl. MwSt., zzgl. <a>Versand</a>` und `Passend
+dazu: <a>Deeskalation im Amt</a>`. Links am Satzende, und die nimmt WCAG
+2.5.8 zu Recht aus. 64 Befunde, davon 22 keine.
+
+**Zweiter Versuch, jetzt gueltig:** Was der Besucher treffen MUSS, haelt
+44 px — jeder `tel:`- und `mailto:`-Link und jeder Link, der allein in
+seinem Block steht. Ein Verweis im Satz faellt unter die Ausnahme "Inline"
+("The target is in a sentence or its size is otherwise constrained by the
+line-height of non-target text") und wird gegen die 24 px aus AA geprueft,
+nicht gegen 44.
+
+Dabei fiel eine zweite Luecke auf: Eine UEBERSCHRIFT ist nie "ein Link im
+Satz". Der Titel einer Produktkarte auf `/shop/` steckt in einem `h3` und
+mass 19 px (einzeilig) beziehungsweise 39 px (zweizeilig) — weil die ganze
+Karte mit Preis, Groessen und Hinweisen als Umgebung zaehlte, hielt das
+Werkzeug ihn fuer Fliesstext. Er ist aber der Weg ins Produkt.
+
+### Die Behebung
+
+Eine Regel statt zwoelf Einzelfaellen, in `komponenten.css`:
+
+```css
+main a[href^="tel:"]:not(.legal-doc *),
+main a[href^="mailto:"]:not(.legal-doc *){
+  display:inline-flex; align-items:center; min-height:44px;
+}
+```
+
+`inline-flex` statt `padding`, damit die Grundlinie des Satzes bleibt, wo
+sie ist. Die Rechtstexte bleiben ausgenommen: Dort gilt seit Runde 17
+bewusst die Schwelle 24 px, weil die Cookie-Tabelle ueber sechzig Zeilen
+hat. Dazu `.shop-sprung a`, `.textweg a` und `.shop-card h3 a`.
+
+Ein allein stehender Link auf `/ferienprogramm/` bekam die Klasse
+`.textweg`: CSS kann "kein Text daneben" nicht pruefen, weil
+`p > a:only-child` auch `Text <a>link</a>` trifft.
+
+### Nachher, gemessen
+
+- Klickflaechen: **alle mindestens 44 x 44 px** (vorher behauptet, jetzt zutreffend)
+- axe-core: **87 Laeufe, keine Verstoesse**
+- 23 Links im Satz unter 24 px werden jetzt **gezaehlt und benannt** statt
+  stillschweigend uebergangen. Sie sind nach der Inline-Ausnahme erlaubt —
+  aber sie stehen im Bericht, denn genau unter dieser Ausnahme hatten sich
+  der Produkttitel und sechs Kontaktzeilen versteckt.
+
+---
+
+## Paket 16 · Der Kopieren-Knopf, der die falsche Nummer kopierte
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+Auf `/cookie-richtlinie-eu/` und `/impressum/` stehen zwei Kopieren-Knoepfe
+mit 5 px Abstand uebereinander. Beide waren per `::after` um 10 px nach oben
+und unten gedehnt, um die 44 px zu erreichen — also ueberlappten sie
+einander, und weil der zweite spaeter im Dokument steht, gewann er.
+
+Gemessen, Spalte x = 305, nachdem der Block in die Mitte gescrollt war:
+
+```
+   y  447- 479 (33 px)  Knopf 1 (Mail)
+   y  480- 525 (46 px)  Knopf 2 (Telefon)
+```
+
+Knopf 1 ist **sichtbar** y 456-484, antwortet aber nur bis 479. Wer auf
+seine unteren fuenf Pixel tippt, kopiert die **Telefonnummer**. Gross genug
+war er; richtig war er nicht. Eine Groessenpruefung sieht so etwas nie.
+
+Behebung: In den Rechtstexten braucht es die Dehnung nicht. Die Knoepfe
+messen sichtbar 28 px und halten damit die dort geltende Schwelle von 24 px
+ein. `.legal-doc .kopieren::after{ top:0; bottom:0; }` — danach gehoert
+jedem Knopf genau seine eigene Flaeche (456-483 und 489-516).
+
+### Neues Werkzeug: `werkzeuge/trefferflaechen-pruefen.cjs`
+
+Tastet die sichtbare Flaeche jedes Bedienelements ab und meldet, wenn dort
+ein fremdes Bedienelement antwortet. Zwei Fallen, die beim ersten Anlauf
+Fehlalarme erzeugt haben und jetzt umgangen sind:
+
+1. `elementFromPoint` kennt nur das Sichtfenster. Die Kontaktzeilen liegen
+   bei y 5615 — fuer jeden Punkt kam "nichts" zurueck, und das sah aus wie
+   "in Ordnung". Jedes Element wird jetzt erst in die Mitte gescrollt.
+2. Ein Link ueber mehrere Zeilen hat einen Umriss, der die Zeilenenden
+   daneben einschliesst; dort liegt zu Recht anderer Inhalt. Getastet
+   werden die Zeilenkaesten aus `getClientRects()`, nicht der Umriss.
+
+**Gegenprobe gemacht:** Mit wiederhergestelltem Fehler meldet das Werkzeug
+ihn — und fand dabei **mehr** als die Nachpruefung: `/impressum/` ist
+genauso betroffen, in beiden Breiten, und die Links selbst ebenso, nicht nur
+die Knoepfe. Nach der Behebung: keine Befunde.
+
+---
+
+## Paket 17 · Sieben Seiten ohne Weg zurueck nach oben
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+Der schwebende Knopf entsteht erst ueber dreifacher Fensterhoehe
+(`interaktiv.js:143`), der Textlink im Seitenfuss verschwindet ab 1120 px
+(`komponenten.css`). Dazwischen klaffte eine Luecke.
+
+Gemessen, alle 29 Seiten:
+
+| Breite | ohne Weg nach oben |
+|---|---|
+| 390 px | 0 von 29 |
+| 1120 px | **7 von 29** |
+| 1440 px | **7 von 29** |
+| 1920 px | **7 von 29** |
+
+Betroffen: `/impressum/` (2,8x Fensterhoehe), `/kindertanz-yoga/` (2,8x),
+`/zahlungsweisen/` (2,7x), `/kontakt/` (2,0x), `/versand__lieferung/`
+(1,9x), `/vertrag-widerrufen/` (1,9x), `/bestellung_bestaetigen__absenden/`
+(1,3x). Also gerade die langen Rechtstexte.
+
+Behebung: Das Skript setzt `hat-oben-knopf` auf `<html>`, wenn es den Knopf
+wirklich anlegt; nur dann weicht der Textlink. Ohne JavaScript entsteht die
+Marke nie, und der Link bleibt stehen.
+
+Nachher: **0 von 29** bei 390, 1120, 1440 und 1920 px.
+

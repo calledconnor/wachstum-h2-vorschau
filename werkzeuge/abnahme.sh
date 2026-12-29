@@ -66,20 +66,21 @@ schritt "6. eingefrorene Zeitleisten" node werkzeuge/zeitleisten-pruefen.cjs "$P
 schritt "7. axe-core (WCAG 2.2 AA)"   node werkzeuge/axe-pruefen.cjs "$PORT"
 schritt "8. Layout und Ueberlauf"     node werkzeuge/layout-pruefen.cjs "$PORT"
 schritt "9. Bildgroessen"             node werkzeuge/bildgroessen-pruefen.cjs "$PORT"
-schritt "10. Kontrast"                 node werkzeuge/kontrast-pruefen.cjs "$PORT"
-schritt "11. Schriftgroessen"          node werkzeuge/schrift-pruefen.cjs "$PORT"
-schritt "12. CSP"                     node werkzeuge/csp-pruefen.cjs "$PORT"
-schritt "13. fremde Server"           node werkzeuge/netz-pruefen.cjs "$PORT"
-schritt "14. Bewegung"                node werkzeuge/bewegung-pruefen.cjs "$PORT"
-schritt "15. Bedienung"               node werkzeuge/bedienung-pruefen.cjs "$PORT"
-schritt "16. Suchmaschinen"           node werkzeuge/seo-pruefen.cjs "$PORT"
+schritt "10. Trefferflaechen" node werkzeuge/trefferflaechen-pruefen.cjs "$PORT"
+schritt "11. Kontrast"                 node werkzeuge/kontrast-pruefen.cjs "$PORT"
+schritt "12. Schriftgroessen"          node werkzeuge/schrift-pruefen.cjs "$PORT"
+schritt "13. CSP"                     node werkzeuge/csp-pruefen.cjs "$PORT"
+schritt "14. fremde Server"           node werkzeuge/netz-pruefen.cjs "$PORT"
+schritt "15. Bewegung"                node werkzeuge/bewegung-pruefen.cjs "$PORT"
+schritt "16. Bedienung"               node werkzeuge/bedienung-pruefen.cjs "$PORT"
+schritt "17. Suchmaschinen"           node werkzeuge/seo-pruefen.cjs "$PORT"
 
 if [ "$SCHNELL" = 0 ]; then
   # Browsermatrix: Chromium, Firefox und WebKit ueber alle Routen.
   # Braucht die drei Engines; fehlen sie, scheitert der Schritt sichtbar,
   # statt stillschweigend uebersprungen zu werden.
   for breite in 390 1280; do
-    schritt "17. Browsermatrix $breite px" node werkzeuge/browsermatrix.cjs "$PORT" "$breite"
+    schritt "18. Browsermatrix $breite px" node werkzeuge/browsermatrix.cjs "$PORT" "$breite"
   done
 fi
 

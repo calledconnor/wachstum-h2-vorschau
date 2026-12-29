@@ -526,7 +526,9 @@
      ueber dem Text laege. Ab 1120 px uebernimmt wieder .nach-oben. */
   footer[aria-label="Seitenfuß"] .foot-oben{ display:inline-flex; align-items:center; min-height:44px; color:rgba(245,245,244,.82); }
   footer[aria-label="Seitenfuß"] .foot-oben:hover{ color:var(--copper-light); }
-  @media (min-width:1120px){ footer[aria-label="Seitenfuß"] .foot-oben{ display:none; } }
+  @media (min-width:1120px){
+    .hat-oben-knopf footer[aria-label="Seitenfuß"] .foot-oben{ display:none; }
+  }
 
   /* ============================================================
      SHOP — Produktraster (Optik, keine Kauf-Funktion in Stufe 1)
@@ -1597,5 +1599,54 @@
      nur schlechter zu sehen. Mit -10px sind es 46 bis 48 px. */
   .kopieren{ position:relative; }
   .kopieren::after{ content:''; position:absolute; left:0; right:0; top:-10px; bottom:-10px; }
+
+  /* Nachpruefung: In den Rechtstexten stehen zwei Kopieren-Knoepfe
+     uebereinander mit nur 5 px Abstand. Die Dehnung um 10 px nach oben und
+     unten liess sie einander ueberlappen - und weil der zweite spaeter im
+     Dokument steht, gewann er. Gemessen: Der Knopf der Mailadresse ist
+     sichtbar y 456-484, antwortete aber nur bis 479. Wer auf seine unteren
+     fuenf Pixel tippte, kopierte die TELEFONNUMMER. Das ist kein zu
+     kleines Ziel, sondern das falsche - und eine Groessenpruefung allein
+     sieht so etwas nie.
+
+     Hier braucht es die Dehnung auch nicht: Die Knoepfe messen sichtbar
+     28 px und halten damit die Schwelle von 24 px ein, die in den
+     Rechtstexten seit Runde 17 bewusst gilt. Ohne Dehnung gehoert jedem
+     Knopf genau seine eigene Flaeche. */
+  .legal-doc .kopieren::after{ top:0; bottom:0; }
+
+  /* Abschlusspruefung: Eine Telefonnummer und eine Mailadresse sind das,
+     was ein Besucher treffen MUSS. Gemessen waren sie es nicht:
+     /ferienprogramm/ 19 px, /raeume/ 27 px, /cookie-richtlinie-eu/ 33 px,
+     /ueber-uns/ und die Startseite 16 px, /kontakt/ 14 px. Mein eigenes
+     Pruefwerkzeug hat das nicht gemeldet, weil seine Fliesstext-Ausnahme
+     jeden Link in einem p oder li durchliess.
+
+     Statt zwoelf Einzelregeln eine: Jeder tel:- und mailto:-Link im
+     Inhalt haelt 44 px. Die Rechtstexte bleiben ausgenommen - dort gilt
+     seit Runde 17 bewusst die Schwelle 24 px aus WCAG 2.5.8, weil die
+     Cookie-Tabelle ueber sechzig Zeilen hat und 44 px je Zeile dort acht
+     Bildschirme Luft waeren.
+
+     inline-flex statt padding, damit die Grundlinie des Satzes bleibt,
+     wo sie ist. */
+  main a[href^="tel:"]:not(.legal-doc *),
+  main a[href^="mailto:"]:not(.legal-doc *){
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+  }
+
+  /* Ein Link, der allein in seinem Absatz steht, ist kein Verweis im
+     Fliesstext, sondern ein Weg - gemessen 19 px auf /shop/ und auf
+     /ferienprogramm/. CSS kann "kein Text daneben" nicht pruefen
+     (p > a:only-child trifft auch "Text <a>link</a>"), deshalb traegt so
+     ein Absatz die Klasse .textweg. */
+  .shop-sprung a,
+  .textweg a{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+  }
 
 }
