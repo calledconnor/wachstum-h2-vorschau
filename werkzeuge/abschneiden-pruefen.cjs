@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+/* Findet Text, der ueber den Bildschirmrand hinaussteht und dort
+   abgeschnitten wird.
+   ---------------------------------------------------------------------
+   Die uebliche Pruefung `documentElement.scrollWidth > innerWidth` kann auf
+   dieser Seite NIE anschlagen: `html, body { overflow-x: clip }` sorgt
+   dafuer, dass scrollWidth nicht ueber clientWidth waechst. Sie meldet auf
+   jeder Seite, bei jeder Breite, in jeder Engine "sauber" - auch wenn Text
+   abgeschnitten wird. Nachgewiesen von der unabhaengigen Nachpruefung
+   (Runde 3, W-4) und hier nachgemessen.
+
+   Dieses Werkzeug misst stattdessen die Kanten der Textelemente selbst.
+
+   Warum das ueberhaupt passiert: Die Ueberschriften brechen seit Runde 19
+   bewusst NUR mit Trennstrich (`overflow-wrap: normal`), weil ein Bruch
+   ohne Strich "Selbstverteidigun / g" ergab. Chromium und Firefox trennen
+   deutsche Komposita selbst; WebKit tut es nicht. Dort stand deshalb
+   /defence/ bei 320 px 60 px ueber dem Rand und die Ueberschrift endete
+   sichtbar als "Selbstverteidigungsku". Die Trennstellen der haeufigen
+   Woerter stehen deshalb fest im HTML (src/data/trennungen.json,
+   src/integrationen/trennungen.js) - belegt, dass WebKit weiche
+   Trennstriche befolgt: derselbe Kasten 1 Zeile ohne, 3 Zeilen mit.
+
+   Geprueft werden nur Elemente, die Text TRAGEN. Der Bildstreifen ist mit
+   112vw absichtlich breiter als das Fenster - das ist der Grund, warum es
+   `overflow-x: clip` ueberhaupt gibt, und kein Befund.                  */
+
+const fs = require('fs');
+const path = require('path');
+const pw = require(path.join(__dirname, 'playwright-finden.cjs'));
+const { browserOptionen } = require(path.join(__dirname, 'pfade-finden.cjs'));
+
+const PORT = process.argv[2] || '8097';
+const WURZEL = path.join(__dirname, '..', 'dist');
+const BREITEN = [320, 360, 375, 390];
+const ENGINES = ['chromium', 'firefox', 'webkit'];
+
+function seiten() {
+  const raus = ['/'];
+  for (const e of fs.readdirSync(WURZEL, { withFileTypes: true })) {
+    if (e.isDirectory() && fs.existsSync(path.join(WURZEL, e.name, 'index.html'))) raus.push(`/${e.name}/`);
+  }
+  return raus.sort();
+}
+
+async function pruefen(p, weg) {
+  await p.goto(`http://127.0.0.1:${PORT}${weg}`, { waitUntil: 'domcontentloaded' });
+  await p.waitForTimeout(120);
+  return p.evaluate(() => {
+    const raus = [];
+    const q = 'h1, h2, h3, h4, h5, h6, p, li, dt, dd, td, th, a, button, label, figcaption, blockquote, summary';
+    for (const el of document.querySelectorAll(q)) {
+      /* Nur Elemente mit eigenem Text, nicht blosse Huellen. */
+      const eigen = [...el.childNodes].some((k) => k.nodeType === 3 && k.textContent.trim());
+      if (!eigen) continue;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if (el.closest('[hidden], [aria-hidden="true"]')) continue;
+      /* Ein eigener Rollbehaelter darf breiter sein - dort kommt man hin. */
+      let roller = false;
+      for (let a = el; a && a !== document.body; a = a.parentElement) {
+        const s = getComputedStyle(a);
+        if (s.overflowX === 'auto' || s.overflowX === 'scroll') { roller = true; break; }
+      }
+      if (roller) continue;
+      const b = el.getBoundingClientRect();
+      if (b.width < 2 || b.height < 2) continue;
+      const ueber = Math.round(b.right - innerWidth);
+      if (ueber <= 1) continue;
+      raus.push({
+        marke: el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ')[0] : ''),
+        text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 34),
+        ueber,
+      });
+    }
+    return raus;
+  });
+}
+
+(async () => {
+  const alle = [];
+  for (const name of ENGINES) {
+    const b = await pw[name].launch(name === 'chromium' ? browserOptionen() : {});
+    for (const breite of BREITEN) {
+      const p = await b.newPage({ viewport: { width: breite, height: 568 }, deviceScaleFactor: 1 });
+      for (const weg of seiten()) {
+        for (const f of await pruefen(p, weg)) alle.push({ name, breite, weg, ...f });
+      }
+      await p.close();
+    }
+    await b.close();
+    process.stdout.write(`  ${name} geprueft\n`);
+  }
+
+  if (!alle.length) {
+    console.log(`\nAbschneiden: ${ENGINES.length} Engines x ${BREITEN.length} Breiten x ${seiten().length} Seiten,`
+      + ' kein Text ueber dem Rand.');
+    process.exit(0);
+  }
+  console.log(`\nText ueber dem Rand: ${alle.length}`);
+  for (const f of alle.slice(0, 30)) {
+    console.log(`  ${f.name} @${f.breite} ${f.weg}: ${f.marke} +${f.ueber} px  "${f.text}"`);
+  }
+  if (alle.length > 30) console.log(`  ... und ${alle.length - 30} weitere`);
+  process.exit(1);
+})();

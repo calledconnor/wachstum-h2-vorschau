@@ -409,7 +409,7 @@
      nichts, gibt dem Abschnitt aber einen Einstieg. */
   .prose > p:first-of-type{
     font-size:1.16em; line-height:1.55; color:var(--ink);
-    hyphens:manual; text-wrap:pretty;
+    -webkit-hyphens:manual; hyphens:manual; text-wrap:pretty;
   }
   .prose strong{ color:var(--ink); font-weight:700; }
   /* Runde 16 P7: Diese Listen hingen am Haken-Symbol vor jedem Punkt.
@@ -446,7 +446,7 @@
     border-top:1px solid var(--line-2); font-size:.9rem;
   }
   .info-card dl > div:first-child{ border-top:0; padding-top:0; }
-  .info-card dt{ color:var(--ink-soft); hyphens:none; }
+  .info-card dt{ color:var(--ink-soft); -webkit-hyphens:none; hyphens:none; }
   .info-card dd{ margin:0; font-weight:600; text-align:right; }
 
   /* ---------- Testimonial-Zitat (aus echten Kundenstimmen) ---------- */
@@ -597,7 +597,7 @@
   .form-note{ font-size:.8rem; color:var(--ink-mute); margin-top:var(--s2); }
   /* Mailadresse und Rufnummer im Hinweis duerfen nicht umbrechen: der
      Bindestrich in wachstum-h2 saehe sonst wie eine Worttrennung aus. */
-  .form-note a{ hyphens:none; white-space:nowrap; }
+  .form-note a{ -webkit-hyphens:none; hyphens:none; white-space:nowrap; }
 
   /* Warenkorb – fuehrt direkt in den WooCommerce-Warenkorb, ohne Zaehler.
      btn-ghost ist fuer dunkle Flaechen gedacht, im hellen Kopf braucht es Tintenfarbe. */

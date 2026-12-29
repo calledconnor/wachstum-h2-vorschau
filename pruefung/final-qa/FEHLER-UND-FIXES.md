@@ -1147,3 +1147,89 @@ bekannt alte Fassung messen als eine unbekannt gemischte.
 
 `werkzeuge/abnahme.sh --schnell` hat jetzt **17 Schritte** (Trefferflaechen
 als Schritt 10).
+
+---
+
+## Paket 19 · Text, der auf dem iPhone abgeschnitten ist — und eine Pruefung, die das nie sehen konnte
+
+**Gemeldet von** `R3-GERAETEMATRIX.md` (B-1, B-5, W-4), eigenstaendig
+nachgemessen und auf weitere Seiten ausgedehnt.
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+### Warum keine Pruefung das finden konnte
+
+Die uebliche Pruefung auf waagerechten Ueberlauf lautet
+`documentElement.scrollWidth > innerWidth`. Die Seite setzt
+`html, body { overflow-x: clip }` — damit waechst `scrollWidth` **nie** ueber
+`clientWidth` hinaus. Diese Pruefung meldet auf jeder Seite, bei jeder
+Breite, in jeder Engine "sauber", auch wenn Text abgeschnitten wird.
+
+Die Layoutpruefung des Projekts misst `scrollWidth` je ELEMENT, war also
+nicht pauschal blind — aber die Aussage "0 waagerechte Ueberlaeufe" aus §9
+des Auftrags war damit nicht belegt.
+
+### Was wirklich abgeschnitten war
+
+Gemessen, **nur WebKit** (iOS und iPadOS Safari); Chromium und Firefox
+sauber:
+
+| Seite | Breite | gemessen |
+|---|---|---|
+| `/defence/` | 320 px | `body.scrollWidth` **380** bei `clientWidth` 320; `h2` bis x = 360, also 40 px ueber dem Rand |
+| `/defence/` | 360, 375 px | `body.scrollWidth` 380 |
+| `/allgemeine_geschaeftsbedingungen/` | 320 px | `h1` bis x = **329** |
+| `/coaching/` | 320 px | `h1` 10 px ueber dem Rand (im Bericht nicht enthalten, selbst gefunden) |
+
+Wegen `overflow-x: clip` laesst sich der abgeschnittene Teil **nicht
+wegscrollen**. Die Ueberschrift endet sichtbar als "Selbstverteidigungsku".
+
+### Die Ursache, nach einem falschen Anlauf
+
+Mein erster Verdacht war der fehlende `-webkit-hyphens`-Praefix. Ich habe
+ihn an allen sechs Stellen ergaenzt — **und gemessen, dass es nichts
+aendert**. Die Annahme war falsch.
+
+Die wirkliche Ursache: Runde 19 hat fuer Ueberschriften bewusst
+`overflow-wrap: normal` gesetzt, damit nie OHNE Trennstrich gebrochen wird
+(vorher entstand "Selbstverteidigun / g"). Chromium und Firefox trennen
+deutsche Komposita selbst, WebKit nicht. Dort bricht also gar nichts.
+
+Dafuer hat das Projekt bereits einen Mechanismus: `trennungen.json` setzt
+die Trennstellen fest ins HTML. Nur enthielt die Liste **7 Woerter**. Darin
+stand "Selbstbehauptung", aber nicht "Selbstverteidigung" — das Wort, das in
+den Ueberschriften der Kernseite steht.
+
+**Belegt, dass der Mechanismus traegt:** derselbe Kasten in WebKit,
+`overflow-wrap: normal`, Schrift 28 px, Breite 120 px — ohne Trennstrich
+1 Zeile (33 px, steht ueber), mit `&shy;` 3 Zeilen (99 px), mit `<wbr>`
+2 Zeilen (66 px). WebKit befolgt weiche Trennstriche.
+
+### Die Behebung
+
+Nicht geraten, sondern gezaehlt: 69 verschiedene Woerter ab 14 Zeichen
+stehen in `h1` bis `h4` ohne Trennstelle. Alle 69 sind mit Trennstellen an
+echten Morphemgrenzen in die Liste aufgenommen, jetzt **76 Woerter**.
+Ueberschriften sind der richtige Zuschnitt: Dort steht grosse Schrift in
+schmaler Spalte, und nur dort schneidet es ab. (Im Fliesstext stehen
+weitere 704 lange Woerter; sie brechen normal um.)
+
+Die geschuetzte Entscheidung aus Runde 19 bleibt unangetastet:
+`overflow-wrap: normal` steht weiter, es wird weiter nur mit Trennstrich
+gebrochen. `-webkit-hyphens` bleibt ergaenzt — es schadet nicht und ist
+richtig, auch wenn es diesen Fall nicht geloest hat.
+
+### Neues Werkzeug: `werkzeuge/abschneiden-pruefen.cjs`
+
+Misst die Kanten der Textelemente selbst statt `scrollWidth`, in **drei
+Engines** x 4 schmalen Breiten x 29 Seiten. Der Bildstreifen mit 112vw ist
+absichtlich breiter als das Fenster und kein Befund — das ist der Grund,
+warum es `overflow-x: clip` ueberhaupt gibt.
+
+**Gegenprobe gemacht:** Mit zurueckgenommener Wortliste meldet es 9 Stellen
+in WebKit, darunter `/coaching/`, das im Agentenbericht fehlte. Mit der
+Liste: **kein Text ueber dem Rand.**
+
+Text-Waechter und Faktenpruefung laufen mit den 69 neuen Trennstrichen
+unveraendert durch.
+

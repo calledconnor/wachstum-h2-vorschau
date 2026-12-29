@@ -11,7 +11,7 @@
     line-height:var(--zeile-text);
     /* Lange deutsche Woerter duerfen trennen statt ueber den Rand zu
        laufen. Behebt "Fussbodenhei/zung" und "Schleswig-Hol/stein". */
-    hyphens:auto;
+    -webkit-hyphens:auto; hyphens:auto;
     /* Runde 17 A1: Trennen ja, aber nicht in jeder zweiten Zeile.
        Chromium bringt ein deutsches Woerterbuch mit und trennte bisher
        auch "an-deren" oder "Unter-nehmen". Am Handy endete dadurch fast
@@ -55,7 +55,7 @@
      Strich ausdruecklich. */
   h1,h2,h3,h4{
     font-family:var(--font-display); letter-spacing:-.02em; text-wrap:balance;
-    hyphens:auto;
+    -webkit-hyphens:auto; hyphens:auto;
     hyphenate-limit-chars:14 6 5;
     -webkit-hyphenate-limit-before:6;
     -webkit-hyphenate-limit-after:5;
@@ -92,7 +92,7 @@
      Satzfehler. */
   .btn, button, nav a, .eyebrow, .kicker, blockquote, blockquote p,
   figcaption, th, label, summary, time, .person-rolle{
-    hyphens:manual;
+    -webkit-hyphens:manual; hyphens:manual;
   }
 
   /* Zahlen, die untereinander stehen sollen: Preise, Uhrzeiten,
