@@ -1902,3 +1902,79 @@ nicht mehr gibt. **Gegenprobe:** 0 leere Bloecke, und von 26 Keyframes im
 Projekt sind jetzt 0 ohne Verwendung.
 
 Abnahmelauf 18 Schritte, alle bestanden.
+
+---
+
+## Paket 34 · R3-08, R3-09, R3-10 — die Szene im Leerlauf, der Kontext, die Zeichnung
+
+**Status** ZWEI BEHOBEN, EINER TEILS BEHOBEN MIT BEGRUENDUNG
+
+### R3-08 · Leerlauf: der Befund stimmt, die Ursache nicht
+
+Gemeldet waren 193 `requestAnimationFrame` in drei Sekunden bei null
+Zeichenaufrufen, als Ursache `haus.ts:211-220`. Die Zahl stimmt, die
+Ursache nicht: `zeichnen()` ist keine Dauerschleife, sondern ein einzelner
+`requestAnimationFrame` mit Sperre (`angefordert`).
+
+Ich habe `requestAnimationFrame` umhuellt und die Aufrufe nach Herkunft
+gezaehlt, drei Sekunden bei stehendem Bild:
+
+| Herkunft | Aufrufe |
+|---|---|
+| ScrollTrigger | 181 |
+| gsap | 47 |
+| **`zeichnen()`** | **0** |
+
+Es ist der Taktgeber von GSAP. Drei Anlaeufe, jeder gemessen — Aufrufe
+ausserhalb des Sichtbereichs und verschiedene Bilder ueber die
+Scrollstrecke:
+
+| Weg | rAF | Bilder |
+|---|---|---|
+| `disable()` am einzelnen Ausloeser | 240 (von 239) | 4 |
+| `ScrollTrigger.disable()` + `ticker.sleep()` | **0** | **2** |
+| `gsap.ticker.sleep()` | 192 | 4 |
+
+Der zweite Weg nimmt alles — aber er kostet die Szene: ueber die
+Scrollstrecke kamen nur noch zwei verschiedene Bilder statt vier, auch mit
+`ScrollTrigger.refresh()` beim Wecken. Gegengeprueft, dass die vier Bilder
+ohne meine Aenderung da sind (`82adbcb7dd88`, `27fe47a8946a`,
+`f99768358dd6`, `aca99cc41b30`) — sie sind es.
+
+**Entscheidung:** Die Scroll-Animation der Szene ist eine zugesagte
+Gestaltung. Ein Leerlauf von 192 Aufrufen ohne jede Zeichenarbeit ist sie
+nicht wert. Eingebaut ist der Taktgeber, der ein Fuenftel spart und nichts
+kostet. Der Rest bleibt als bekannter Leerlauf stehen, mit der Rechnung im
+Code.
+
+### R3-09 · Der GL-Kontext wurde nicht freigegeben
+
+| | vorher | nachher |
+|---|---|---|
+| `isContextLost()` nach `pagehide` | **false** | **true** |
+
+`renderer.dispose()` entsorgt Geometrien und Materialien, gibt aber den
+Kontext nicht frei. `forceContextLoss()` dahinter ist der vorgesehene Weg.
+
+### R3-10 · Die Zeichnung kann jetzt, was die Szene kann
+
+Mit laufender Szene hob das Zeigen auf einen Listeneintrag den Raum hervor;
+in jedem Rueckfall — unter 900 px, reduzierte Bewegung, Sparmodus,
+schwaches Geraet, kein WebGL2 — passierte nichts. Dabei trug die SVG je
+Raum bereits `data-raum`, und `.hausschnitt-raum--aktiv` gab es im CSS
+auch schon.
+
+Jetzt verdrahtet die Komponente das in der Rueckfallebene selbst, ohne
+Drei-D und ohne Bibliothek, und auch dann, wenn das Laden der Szene
+scheitert. `pointerenter` gibt es am Handy nicht, `click` schon — beide
+sind angemeldet, dazu `focusin` fuer die Tastatur.
+
+**Nachher, neun Kombinationen:**
+
+| | 800 px (Rueckfall) | 390 px (Rueckfall) | 1440 px (Szene) |
+|---|---|---|---|
+| Chromium | hervorgehoben | hervorgehoben | hervorgehoben |
+| Firefox | hervorgehoben | hervorgehoben | hervorgehoben |
+| WebKit | hervorgehoben | hervorgehoben | hervorgehoben |
+
+Abnahmelauf 18 Schritte, alle bestanden.

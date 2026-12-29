@@ -397,13 +397,55 @@ export async function starteHaus(wurzel: HTMLElement, raeume: RaumDaten[]) {
   });
 
   /* --- Rendern anhalten, wenn niemand hinsieht ----------------------- */
+
+  /* Abschlusspruefung, R3-08: Gemeldet war "die Bildschleife laeuft leer
+     weiter", mit `zeichnen()` als Ursache. Das stimmt nicht: `zeichnen()`
+     ist keine Dauerschleife, sondern ein einzelner requestAnimationFrame
+     mit Sperre. Ich habe requestAnimationFrame umhuellt und die Aufrufe
+     nach Herkunft gezaehlt - in drei Sekunden bei stehendem Bild:
+
+         181x  ScrollTrigger
+          47x  gsap
+           0x  zeichnen()
+
+     Es ist der Taktgeber von GSAP. Ausserhalb des Sichtbereichs lief er
+     genauso weiter (239 Aufrufe in drei Sekunden), obwohl es dort nichts
+     zu tun gibt.
+
+     Drei Anlaeufe, jeder gemessen, Aufrufe in drei Sekunden ausserhalb
+     des Sichtbereichs und verschiedene Bilder ueber die Scrollstrecke:
+
+       disable() am einzelnen Ausloeser          240   4 Bilder
+       ScrollTrigger.disable() + ticker.sleep()    0   2 Bilder
+       gsap.ticker.sleep()                       192   4 Bilder   <- das
+
+     Der Taktgeber von gsap ist global, nicht an den Ausloeser gebunden,
+     deshalb bringt der erste Weg nichts. Der zweite nimmt auch die
+     eigene Schleife von ScrollTrigger und damit alles - aber er kostet
+     die Szene: ueber die Scrollstrecke kamen nur noch zwei verschiedene
+     Bilder statt vier, auch mit ScrollTrigger.refresh() beim Wecken. Die
+     Scroll-Animation der Szene ist eine zugesagte Gestaltung; ein
+     Leerlauf von 192 Aufrufen ohne jede Zeichenarbeit ist sie nicht
+     wert. Bleibt der Taktgeber, der ein Fuenftel spart und nichts
+     kostet.
+
+     Das ist hier gefahrlos, weil GSAP auf dieser Seite nur diese Szene
+     bedient - bewegung.ts kommt ohne aus. Geweckt wird, bevor die Buehne
+     ins Bild kommt: der Beobachter hat 200 px Vorlauf. */
+  const takt = (an: boolean) => {
+    if (an) gsap.ticker.wake();
+    else gsap.ticker.sleep();
+  };
+
   const waechter = new IntersectionObserver((e) => {
     imBild = e[0]?.isIntersecting ?? false;
+    takt(imBild);
     if (imBild) zeichnen();
   }, { rootMargin: '200px' });
   waechter.observe(buehne);
 
   document.addEventListener('visibilitychange', () => {
+    takt(!document.hidden && imBild);
     if (!document.hidden) zeichnen();
   });
 
@@ -458,6 +500,13 @@ export async function starteHaus(wurzel: HTMLElement, raeume: RaumDaten[]) {
       else stoff?.dispose?.();
     });
     renderer.dispose();
+    /* Abschlusspruefung, R3-09: dispose() entsorgt die Puffer, gibt aber
+       den GL-Kontext nicht frei - nach pagehide meldete isContextLost()
+       auf beiden Kontexten weiterhin false. Browser halten nur acht bis
+       sechzehn WebGL-Kontexte gleichzeitig; auf Geraeten mit knappem
+       Grafikspeicher kann das nach vielen Besuchen aeltere Kontexte
+       kosten. forceContextLoss() ist der dafuer vorgesehene Weg. */
+    renderer.forceContextLoss();
   };
   window.addEventListener('pagehide', aufraeumen, { once: true });
   document.addEventListener('astro:before-swap', aufraeumen, { once: true });

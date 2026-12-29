@@ -130,19 +130,57 @@ const daten = JSON.stringify(
         navigator.hardwareConcurrency <= 2);
     const sparsam = nav.connection?.saveData === true;
 
+    /* Abschlusspruefung, R3-10: Die Zeichnung konnte nicht, was die Szene
+       kann. Mit laufender Szene hebt das Zeigen auf einen Listeneintrag den
+       zugehoerigen Raum hervor (gemessen: 37,6 Prozent der Bildpunkte
+       aendern sich); in jedem Rueckfall - unter 900 px, bei reduzierter
+       Bewegung, Sparmodus, schwachem Geraet, ohne WebGL2 - passierte
+       nichts. Dabei traegt die SVG je Raum bereits ein `data-raum`, und
+       `.hausschnitt-raum--aktiv` gibt es im CSS auch schon.
+
+       Diese paar Zeilen reichen. Kein Drei-D, keine Bibliothek. */
+    const einfachHervorheben = () => {
+      const schnitt = wurzel.querySelector('.haus-schnitt');
+      const eintraege = Array.from(
+        wurzel.querySelectorAll<HTMLElement>('[data-raum-eintrag]'),
+      );
+      if (!schnitt || !eintraege.length) return;
+      const raeume = Array.from(schnitt.querySelectorAll<SVGElement>('[data-raum]'));
+      const setze = (id: string) => {
+        for (const g of raeume) {
+          g.classList.toggle('hausschnitt-raum--aktiv', g.getAttribute('data-raum') === id);
+        }
+        for (const e of eintraege) {
+          if (e.dataset.raumEintrag === id) e.setAttribute('data-aktiv', 'ja');
+          else e.removeAttribute('data-aktiv');
+        }
+      };
+      for (const e of eintraege) {
+        const id = e.dataset.raumEintrag || '';
+        /* pointerenter gibt es am Handy nicht, click schon. */
+        e.addEventListener('pointerenter', () => setze(id));
+        e.addEventListener('click', () => setze(id));
+        e.addEventListener('focusin', () => setze(id));
+      }
+      wurzel.addEventListener('pointerleave', () => setze(''));
+    };
+
     if (kannWebGL2 && !ruhig && !schmal && !wenigSpeicher && !sparsam) {
       const los = () => {
         let raeume: unknown = [];
         try {
           raeume = JSON.parse(wurzel.dataset.raeume || '[]');
         } catch {
+          einfachHervorheben();
           return;
         }
         import('../../scripts/haus')
           .then((m) => m.starteHaus(wurzel, raeume as never))
           .catch(() => {
             /* Faellt das Laden aus, bleibt die Zeichnung stehen.
-               Kein Hinweis, kein Platzhalter — es fehlt nichts. */
+               Kein Hinweis, kein Platzhalter — es fehlt nichts.
+               Das Hervorheben uebernimmt dann die Zeichnung selbst. */
+            einfachHervorheben();
           });
       };
       if ('requestIdleCallback' in window) {
@@ -151,6 +189,8 @@ const daten = JSON.stringify(
       } else {
         window.setTimeout(los, 800);
       }
+    } else {
+      einfachHervorheben();
     }
   }
 </script>
