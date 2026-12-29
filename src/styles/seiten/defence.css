@@ -137,6 +137,33 @@
     }
     .altersleiter-bahn--offen::after{ border-right:0; }
 
+    /* Abschlusspruefung, B-7: Die Bahn "Erwachsene" ist nur 14,3 Prozent
+       breit (von 18 Jahren bis zum offenen Ende), die Beschriftung mit
+       white-space:nowrap aber breiter. Gemessen mit einer Range ueber die
+       tatsaechlichen Zeichen - nicht ueber den Kasten, der auf die
+       Bahnbreite geklemmt ist und deshalb immer "passt" - stand der Text
+       bei 768x1024 25 px und bei 844x390 16 px ueber das Ende der Achse
+       hinaus, in allen drei Engines. Abgeschnitten wurde nichts, er lief in
+       den rechten Seitenrand.
+
+       text-align:right laesst ihn stattdessen nach LINKS ueberstehen, ueber
+       den leeren Teil seiner eigenen Zeile - die anderen beiden Bahnen
+       liegen auf eigenen Zeilen, dort stoesst er an nichts. Das Wort endet
+       jetzt buendig mit der Spalte. */
+    .altersleiter-bahn--offen{ padding-left:0; }
+    .altersleiter-bahn--offen .altersleiter-name,
+    .altersleiter-bahn--offen .altersleiter-spanne{
+      /* text-align:right half hier NICHT: Eine ueberlaufende nowrap-Zeile
+         wird davon nicht verschoben, sie laeuft weiter rechts heraus
+         (gemessen: Kasten 631..730, Zeile 631..745). Der Hebel ist die
+         UEBERLAUFRICHTUNG: In einem rechtslaeufigen Block liegt der
+         Zeilenanfang rechts, der Ueberlauf geht also nach links. Reine
+         Buchstabenfolgen wie "Erwachsene" und "jedes Alter" behalten dabei
+         ihre Reihenfolge - die Zweirichtungsregeln kehren nur die Abfolge
+         ganzer Laufrichtungsabschnitte um, und hier gibt es nur einen. */
+      direction:rtl;
+    }
+
     .altersleiter-name,
     .altersleiter-spanne{
       display:block;

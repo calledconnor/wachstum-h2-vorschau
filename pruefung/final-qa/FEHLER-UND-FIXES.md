@@ -1385,3 +1385,41 @@ tatsaechlichen Zeichen:
 Das ist der Unterschied zwischen Ursache und Symptom: Eine Behebung an der
 Wortliste hat drei gemeldete Befunde an drei anderen Seiten miterledigt.
 
+---
+
+## Paket 24 · B-7 · Die Beschriftung, die ueber das Ende der Achse lief
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+Die Bahn "Erwachsene" der Altersleiter auf `/defence/` ist nur 14,3 Prozent
+breit (von 18 Jahren bis zum offenen Ende), die Beschriftung mit
+`white-space:nowrap` aber breiter.
+
+**Erst die Messung richtig stellen:** `getBoundingClientRect()` gibt den
+KASTEN, und der ist auf die Bahnbreite geklemmt — er "passt" immer. Mein
+erster Nachmessversuch meldete deshalb 0 px Ueberhang und haette den Befund
+faelschlich entkraeftet. Eine Range ueber die tatsaechlichen Zeichen zeigt
+es: Kasten 631..730, Zeile 631..**745**. Der gemeldete Wert stimmte.
+
+| Groesse | Ueberhang vorher |
+|---|---|
+| 768x1024 | **25 px** |
+| 844x390 | **16 px** |
+
+Abgeschnitten wurde nichts, der Text lief in den rechten Seitenrand.
+
+**Zwei Anlaeufe:** `text-align:right` half nicht — eine ueberlaufende
+`nowrap`-Zeile wird davon nicht verschoben, sie laeuft weiter rechts heraus.
+Die scheinbare Verbesserung von 25 auf 15 px kam allein vom weggefallenen
+`padding-left`.
+
+Der Hebel ist die **Ueberlaufrichtung**: `direction:rtl` legt den
+Zeilenanfang nach rechts, der Ueberlauf geht also nach links — ueber den
+leeren Teil der eigenen Zeile, denn die anderen beiden Bahnen liegen auf
+eigenen Zeilen. Reine Buchstabenfolgen wie "Erwachsene" und "jedes Alter"
+behalten dabei ihre Reihenfolge; nachgeprueft, der Text steht unveraendert.
+
+**Nachher:** Text endet bei **730** statt 745 und bei **802** statt 817 —
+buendig mit der Spalte, in Chromium und WebKit. Bildschirmfoto geprueft: Der
+Strich laeuft weiter nach rechts aus, die Beschriftung endet an der
+Spaltenkante, nichts stoesst an.
