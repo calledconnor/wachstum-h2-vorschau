@@ -1123,3 +1123,42 @@ Die wichtigsten Entscheidungen daraus, in meinen Worten:
 daraus „Stand: wird nach der fachlichen Prüfung eingetragen." gemacht —
 das ist wahr und sieht nicht nach einem Fehler aus. Sobald die Prüfung
 durch ist, gehört dort ein Datum hin.
+
+---
+
+## Aus der Abschlussprüfung: zu kleine Fotodateien
+
+**Für Nils. Es geht um Bildschärfe auf großen Monitoren, nicht um Technik
+auf meiner Seite — die habe ich ausgereizt.**
+
+Fünfzehn Fotos werden auf großen Bildschirmen über ihre eigene Pixelbreite
+gezogen. Das Bild wird dann vom Browser hochgerechnet und sieht weich und
+matschig aus. Die fünf schlimmsten Fälle:
+
+| Foto | Datei ist | wird gezeigt bis | hochgerechnet auf |
+|---|---|---|---|
+| `b2b-team.webp` (Kindertanz & Yoga) | 480 px breit | 2560 px | **533 %** |
+| `klangschalen-anwendung.webp` (Selfness) | 631 px | 2560 px | **406 %** |
+| `defence-training-echt.webp` (defence) | 709 px | 2560 px | **361 %** |
+| `yoga-gruppe-inklusiv.webp` (Selfness) | 709 px | 2560 px | **361 %** |
+| `systemische-arbeit-figuren.webp` (Coaching) | 850 px | 2560 px | **301 %** |
+
+Auf Handy und Laptop faellt das nicht auf. Auf einem 27-Zoll-Monitor schon.
+
+**Was ich selbst gemacht habe:** Vier Fotos hatten ueberhaupt keine
+kleineren Fassungen, es wurde also auch ans Handy immer die volle Datei
+geschickt. Die habe ich erzeugt und eingebaut — gemessen am Handy mit
+390 px Breite spart das jetzt 15 KB auf `/defence/`, 18 KB auf
+`/nextlevel/` und 33 KB auf `/aktuelle-kurse/`.
+
+**Was ich nicht machen kann:** Ein 480 px breites Foto auf 2560 px
+vergroessern bringt keine Schaerfe dazu, die nicht in der Datei steckt. Es
+macht die Datei nur groesser. Dafuer brauche ich die **Originale in voller
+Aufloesung** — so, wie sie aus der Kamera oder vom Handy kamen, vor dem
+Verkleinern fuers alte WordPress.
+
+**Meine Frage an dich:** Hast du die Originale dieser Fotos noch? Wenn ja,
+schick sie mir in der groessten Fassung, die du hast; ich erzeuge daraus
+alle Groessen selbst. Wenn nicht, sag mir bei welchen — dann verkleinere ich
+die Anzeige an den betroffenen Stellen so, dass nichts mehr hochgerechnet
+wird. Das ist die ehrlichere Loesung als ein unscharfes grosses Bild.

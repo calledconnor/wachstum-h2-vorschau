@@ -1423,3 +1423,57 @@ behalten dabei ihre Reihenfolge; nachgeprueft, der Text steht unveraendert.
 buendig mit der Spalte, in Chromium und WebKit. Bildschirmfoto geprueft: Der
 Strich laeuft weiter nach rechts aus, die Beschriftung endet an der
 Spaltenkante, nichts stoesst an.
+
+---
+
+## Paket 25 · B-4 · Vier Fotos ohne kleinere Fassungen, und was ich nicht loesen kann
+
+**Status** ZUR HAELFTE BEHOBEN, der Rest ist eine Frage an Nils
+
+Der Befund meldet 15 Fotos, die ueber ihre eigene Pixelbreite gezogen
+werden, bis zum 5,33fachen. Nachgemessen stimmt beides, aber es sind **zwei
+verschiedene Probleme** in einem Befund.
+
+### Was ich beheben konnte
+
+Vier Dateien hatten **gar kein `srcset`** — der Browser konnte also gar
+nichts Kleineres waehlen und bekam auch am Handy die volle Datei. Mit
+`werkzeuge/bildvarianten.cjs` erzeugt und eingebaut (`elternfortbildung` ist
+mit 480 px schon die kleinste Stufe, dort gibt es nichts zu erzeugen):
+
+| Datei | Vorlage | erzeugt |
+|---|---|---|
+| `defence-training-echt.webp` | 709 px | 480 |
+| `fortbildung-wh2-weste.webp` | 850 px | 480, 800 |
+| `fortbildungsplan-2026.webp` | 595 px | 480 |
+| `elternfortbildung.webp` | 480 px | nichts, Vorlage ist die kleinste Stufe |
+
+Eingebaut an fuenf Stellen: der Bildleiste und dem Inhaltsbild auf
+`/defence/`, beiden auf `/nextlevel/`, dem Angebotsbild auf
+`/aktuelle-kurse/`.
+
+**Gemessen bei 390 px Fensterbreite, dateigenau** (die Summe je Seite war
+unbrauchbar: Lazy-Bilder laden zwischen zwei Laeufen unterschiedlich, und
+`/defence/` sah dadurch erst sogar groesser aus):
+
+| Seite | vorher | nachher | gespart |
+|---|---|---|---|
+| `/defence/` | `defence-training-echt.webp` 31 KB | `-480.webp` 16 KB | **−15 KB** |
+| `/nextlevel/` | `fortbildung-wh2-weste.webp` 30 KB | `-480.webp` 12 KB | **−18 KB** |
+| `/aktuelle-kurse/` | `fortbildungsplan-2026.webp` 84 KB | `-480.webp` 51 KB | **−33 KB** |
+
+Bildgroessenpruefung danach: 420 Einbindungen ueber 7 Breiten, keine
+Befunde. Abnahmelauf 18 Schritte, alle bestanden.
+
+### Was ich nicht beheben kann, und warum ich es nicht versuche
+
+Die Quelldateien **selbst** sind zu klein: 480, 631, 709, 850 px. Ein
+480-px-Foto auf 2560 px hochzurechnen bringt keine Schaerfe hinzu, die
+nicht in der Datei steckt — es macht nur die Datei groesser. Eine
+Hochrechnung waere genau die Art Scheinloesung, die der Auftrag
+ausschliesst.
+
+Dafuer brauche ich die Originale aus der Kamera. Als Frage an Nils in
+`OFFEN.md` abgelegt, mit der Tabelle der fuenf schlimmsten Faelle und dem
+Angebot, sonst die Anzeigegroesse zu begrenzen, statt ein unscharfes Bild
+gross zu zeigen.

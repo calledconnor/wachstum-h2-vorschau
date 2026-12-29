@@ -31,7 +31,8 @@ const strukturdaten: Daten[] = [
   titel={"Selbstverteidigung & Kampfkunst"}
   satz={"Realistisches Training für Kinder, Jugendliche und Erwachsene, druckfrei und in kleinen Gruppen, an mehreren Standorten rund um Büdelsdorf."}
   pfad={[["Wh2-defence", "/defence/"]]}
-  bilder={[{ src: "/assets/bilder/defence-training-echt.webp", breite: 709, hoehe: 531 }]}
+  bilder={[{ src: "/assets/bilder/defence-training-echt.webp", breite: 709, hoehe: 531,
+      srcset: "/assets/bilder/defence-training-echt-480.webp 480w, /assets/bilder/defence-training-echt.webp 709w" }]}
 />
   <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
     <div class="wrap">
@@ -101,6 +102,8 @@ const strukturdaten: Daten[] = [
       src: "/assets/bilder/defence-training-echt.webp",
       alt: "Trainer im Wachstum²-defence-Shirt, dahinter Kinder beim Training auf roten Matten",
       breite: 709, hoehe: 531,
+      srcset: "/assets/bilder/defence-training-echt-480.webp 480w, /assets/bilder/defence-training-echt.webp 709w",
+      sizes: "(min-width: 1280px) 530px, (min-width: 820px) 45vw, 100vw",
     }}
     bildtext="Training in der Wh2-Akademie: kleine Gruppen, feste Trainer, kein Druck."
   >
