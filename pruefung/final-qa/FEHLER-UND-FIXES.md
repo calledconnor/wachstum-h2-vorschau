@@ -1233,3 +1233,34 @@ Liste: **kein Text ueber dem Rand.**
 Text-Waechter und Faktenpruefung laufen mit den 69 neuen Trennstrichen
 unveraendert durch.
 
+---
+
+## Paket 20 · Startoptionen, die dreimal Chromium gestartet haetten
+
+**Status** BEHOBEN
+
+`browserOptionen()` in `werkzeuge/pfade-finden.cjs` setzte `executablePath`
+auf eine Chrome-Binaerdatei — unabhaengig von der Engine. Wer sie an
+`firefox.launch()` oder `webkit.launch()` weitergab, startete dreimal
+Chromium. Belegt im Playwright-Protokoll eines fremden Durchgangs:
+`webkit.launch(browserOptionen())` brach ab mit `<launching>
+/usr/bin/google-chrome --inspector-pipe --headless`, und der Firefox-Lauf
+lief sogar durch, ohne dass ein einziger Firefox-Prozess existierte.
+
+Eine Aussage "in allen drei Engines geprueft" waere damit falsch gewesen.
+
+**Geprueft, ob es mich betraf:** Die Projektwerkzeuge und meine eigenen
+Messungen dieser Runde benutzen durchgaengig
+`pw[name].launch(name === 'chromium' ? browserOptionen() : {})` — sie waren
+nicht betroffen. Die WebKit-Befunde oben sind also echtes WebKit.
+
+Damit das nicht vom richtigen Aufruf abhaengt, kennt die Funktion jetzt die
+Engine: `browserOptionen(extra, engine)` gibt fuer Firefox und WebKit nur
+die uebergebenen Optionen zurueck, dazu `startOptionen(engine, extra)` als
+Aufruf ohne Falle. Ohne Angabe verhaelt sie sich wie bisher, damit die
+bestehenden Werkzeuge weiterlaufen.
+
+### Abnahmelauf
+
+`werkzeuge/abnahme.sh --schnell` hat jetzt **18 Schritte** (Abschneiden als
+Schritt 9).

@@ -26,12 +26,34 @@ const BROWSER = [
   '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',
 ];
 
-function browserOptionen(extra) {
+/* Startoptionen. NUR fuer Chromium: `executablePath` zeigt auf eine
+   Chrome-Binaerdatei, und `--no-sandbox` ist ein Chromium-Schalter.
+
+   Abschlusspruefung, W-2: Wer diese Optionen an firefox.launch() oder
+   webkit.launch() weitergab, startete in Wahrheit dreimal Chromium. Belegt
+   im Playwright-Protokoll eines fremden Durchgangs: `webkit.launch(
+   browserOptionen())` brach mit `<launching> /usr/bin/google-chrome
+   --inspector-pipe --headless` ab, und der Firefox-Lauf lief sogar durch -
+   ohne einen einzigen Firefox-Prozess. Eine Aussage "in allen drei Engines
+   geprueft" waere damit falsch gewesen.
+
+   Die Projektwerkzeuge waren nicht betroffen, sie starten mit
+   `pw[name].launch(name === 'chromium' ? browserOptionen() : {})`. Damit
+   das nicht vom richtigen Aufruf abhaengt, kennt die Funktion jetzt die
+   Engine und gibt fuer Firefox und WebKit nur die uebergebenen Optionen
+   zurueck. */
+function browserOptionen(extra, engine) {
+  if (engine && engine !== 'chromium') return Object.assign({}, extra || {});
   const o = Object.assign({ args: ['--no-sandbox', '--disable-dev-shm-usage'] }, extra || {});
   for (const p of BROWSER) {
     if (p && fs.existsSync(p)) { o.executablePath = p; return o; }
   }
   return o;  // Playwright sucht selbst.
+}
+
+/* Bequemer und ohne Falle: gibt die richtigen Optionen fuer eine Engine. */
+function startOptionen(engine, extra) {
+  return browserOptionen(extra, engine);
 }
 
 const AXE = [
@@ -55,4 +77,4 @@ function axeDatei() {
   );
 }
 
-module.exports = { browserOptionen, axeDatei };
+module.exports = { browserOptionen, axeDatei, startOptionen};
