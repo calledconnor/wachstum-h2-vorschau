@@ -1585,3 +1585,96 @@ Gegengeprueft, dass die Raster weiter richtig umbrechen — 4 Breiten:
 
 Kein Raster laeuft bei irgendeiner Breite ueber seinen Kasten. Abnahmelauf
 18 Schritte, alle bestanden.
+
+---
+
+## Paket 28 · R3-01 · Nach einem Tabwechsel blieb alles stehen
+
+**Status** BEHOBEN UND ERNEUT GETESTET · war **P1**
+
+Der Befund sagt, meine eigene Behebung von A-006 sei nur zur Haelfte
+richtig gewesen — und er hat recht, samt der Begruendung, die ich damals in
+den Quelltext geschrieben hatte.
+
+Ich hatte notiert: "`observe` auf ein Element, das schon beobachtet wird,
+liefert dessen Schnittzustand erneut aus." Das tut es nicht. Die
+Spezifikation sagt zu `IntersectionObserver.observe(target)`: *"If target is
+in this's internal [[ObservationTargets]] slot, return."* Kein neuer
+Eintrag, kein Rueckruf, kein `.im-bild`.
+
+Ich hatte mich ausserdem auf `beiSichtbarkeit` weiter oben in derselben
+Datei als "dasselbe Mittel" berufen. Das ist ein **anderes** Mittel: dort
+steht beim Verstecken `beobachter.disconnect()`, und genau deshalb ist das
+spaetere `observe()` dort eine neue Beobachtung.
+
+**Selbst nachgemessen** (`document.hidden` gesetzt, `visibilitychange`
+ausgeloest, 0,9 s versteckt, 1,4 s zurueck):
+
+| Engine | Seite | vorher | versteckt | **zurueck** |
+|---|---|---|---|---|
+| Chromium | `/coaching/` | im-bild 1/1, Schleife 1/1 | 0, 0 | **0/1, 0/1** |
+| Firefox | `/coaching/` | 1/1, 1/1 | 0, 0 | **0/1, 0/1** |
+| WebKit | `/coaching/` | 1/1, 1/1 | 0, 0 | **0/1, 0/1** |
+| alle drei | `/selfness/` | Schleife 2/2 | 0 | **0/2** |
+
+**Behebung:** erst `beobachter.disconnect()`, dann neu beobachten — dieselbe
+Form wie in `beiSichtbarkeit`. Der falsche Kommentar ist ersetzt, damit die
+Begruendung nicht in die naechste Runde wandert.
+
+**Nachher:** `/coaching/` im-bild **1/1**, Schleife **1/1**; `/selfness/`
+Schleife **2/2** — in allen drei Engines.
+
+---
+
+## Paket 29 · R3-02 · Das Hero-Foto auf `/selfness/` verschwand alle paar Sekunden
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+`@keyframes photoLoop` ist fuer **vier** Bilder geschrieben: Jedes ist nur
+das erste Viertel seines Durchlaufs zu sehen, mit den Verzuegen
+0/−8/−16/−24 s auf 32 s deckt das lueckenlos ab. `/selfness/` ist die
+einzige Seite mit `.photo-loop.two` — zwei Bilder, 16 s, Verzuege 0 und
+−8 s. Sichtbar waren damit nur 0–25 % und 50–75 % des Durchlaufs: rund
+3,5 s Bild, rund 3,5 s nichts, fortlaufend.
+
+**Zwei Anlaeufe, und der erste war messbar zu schwach.** Meine erste eigene
+Kurve blendete symmetrisch ueber (44–50 % aus, 94–100 % ein). Damit war die
+Luecke kleiner, aber nicht weg: Wenn beide Bilder gleichzeitig bei 0,5
+stehen, scheint der Hintergrund durch. Gemessen als Produkt der
+Gegendeckkraefte — bei gestapelten Ebenen ist das exakt der durchscheinende
+Anteil:
+
+| Engine | erster Entwurf |
+|---|---|
+| Chromium | **24,3 %** Hintergrund sichtbar |
+| Firefox | **22,4 %** |
+| WebKit | **22,9 %** |
+
+Warum die Vier-Bild-Kurve das Problem nicht hat: Dort steht das neue Bild
+schon auf voller Deckkraft, **bevor** das alte zu gehen beginnt. Das alte
+verschwindet hinter dem neuen, nicht neben ihm.
+
+Darum ueberlappen jetzt die Plateaus: Jedes Bild haelt volle Deckkraft bis
+50 % und geht erst danach (50–56 %), waehrend das andere — um 50 % versetzt
+— gerade bei 100 % seiner Rueckblende angekommen ist.
+
+**Nachher, schlimmster Punkt ueber 17,5 s, 70 Messpunkte je Engine:**
+
+| Engine | Hintergrund sichtbar |
+|---|---|
+| Chromium | **0,0 %** |
+| Firefox | **0,0 %** |
+| WebKit | **0,0 %** |
+
+Gegenprobe `/nextlevel/` (vier Bilder, unveraendert): dunkelster Punkt
+Deckkraft 1,00, 0 von 36 Messpunkten unter 0,5.
+
+**Nebenbefund am eigenen Werkzeug:** Fuer die Pixelmessung wollte ich
+`pngjs` benutzen. Das ist eine neue Abhaengigkeit und damit ausgeschlossen —
+und die Installation hat ausserdem das mit `--no-save` installierte
+`axe-core` aus `node_modules` gerissen, worauf Schritt 7 des Abnahmelaufs
+fehlschlug. Beides zurueckgenommen, `package.json` und `package-lock.json`
+sind unveraendert. Die Rechnung ueber die Gegendeckkraefte braucht gar kein
+Paket und ist exakter als ein Pixelmittelwert.
+
+Abnahmelauf 18 Schritte, alle bestanden.

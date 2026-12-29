@@ -321,6 +321,44 @@
     31%  { opacity:0; }
     100% { opacity:0; transform:scale(1.12); }
   }
+  /* Abschlusspruefung, R3-02: photoLoop ist fuer VIER Bilder geschrieben.
+     Jedes ist nur das erste Viertel seines Durchlaufs zu sehen; mit den
+     Verzuegen 0/-8/-16/-24 auf 32 s deckt das lueckenlos ab. /selfness/
+     ist die einzige Seite mit .photo-loop.two - zwei Bilder, 16 s,
+     Verzuege 0 und -8 s. Sichtbar waren damit nur 0-25 % und 50-75 % des
+     Durchlaufs: rund 3,5 s Bild, rund 3,5 s nichts, fortlaufend. Gemessen
+     zeigten 13 von 35 Messpunkten (37 Prozent) ueberhaupt kein Bild, und
+     die Flaeche war dann eine gleichmaessige fast schwarze Flaeche -
+     sechs verschiedene Farben, Standardabweichung 0,8.
+
+     Eigene Kurve fuer zwei Bilder. Der erste Entwurf blendete symmetrisch
+     ueber - 44-50 % aus, 94-100 % ein - und hatte damit immer noch eine
+     Luecke, nur eine kleinere: Wenn beide Bilder gleichzeitig bei 0,5
+     stehen, scheint der Hintergrund durch. Gemessen als Produkt der
+     Gegendeckkraefte waren es im schlimmsten Punkt 24,3 Prozent in
+     Chromium, 22,4 in Firefox, 22,9 in WebKit.
+
+     Die Vier-Bild-Kurve hat das Problem nicht, und daran liegt es: Dort
+     steht das neue Bild schon auf voller Deckkraft, BEVOR das alte zu
+     gehen beginnt. Das alte verschwindet also hinter dem neuen, nicht
+     neben ihm.
+
+     Darum ueberlappen hier die Plateaus: Jedes Bild haelt die volle
+     Deckkraft bis 50 % und geht erst danach (50-56 %), waehrend das
+     andere - um 50 % versetzt - gerade bei 100 % seiner Rueckblende
+     angekommen ist. In jedem Augenblick deckt mindestens ein Bild voll.
+
+     Der Zoom springt bei 57 % zurueck, waehrend das Bild unsichtbar ist,
+     und steht bei 0 % wie bei 100 % auf 1.02 - am Rundenwechsel also
+     kein Sprung. */
+  @keyframes photoLoopZwei{
+    0%   { opacity:1; transform:scale(1.02); }
+    50%  { opacity:1; transform:scale(1.07); }
+    56%  { opacity:0; transform:scale(1.08); }
+    57%  { opacity:0; transform:scale(1); }
+    94%  { opacity:0; transform:scale(1.015); }
+    100% { opacity:1; transform:scale(1.02); }
+  }
   @keyframes kenBurns{ 0%{ transform:scale(1); } 100%{ transform:scale(1.08); } }
 
   .photo-loop{ position:absolute; inset:0; z-index:0; background:var(--ink-deep); }
@@ -334,7 +372,7 @@
   .photo-loop img:nth-child(2){ animation-delay:-8s; }
   .photo-loop img:nth-child(3){ animation-delay:-16s; }
   .photo-loop img:nth-child(4){ animation-delay:-24s; }
-  .photo-loop.two img{ animation-duration:16s; }
+  .photo-loop.two img{ animation-name:photoLoopZwei; animation-duration:16s; }
   .photo-loop.two img:nth-child(2){ animation-delay:-8s; }
   .photo-loop.single img{ opacity:1; filter:saturate(.94) contrast(1.06); }
 

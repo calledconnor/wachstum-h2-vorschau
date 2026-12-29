@@ -422,16 +422,35 @@ function szenenSichtbarkeit(): void {
      erst wieder, wenn man die Szene einmal ganz aus dem Bild und zurueck
      scrollte. In allen drei Engines, fuenf von fuenf Laeufen.
 
-     Beim Zurueckkommen wird darum neu beobachtet: `observe` auf ein
-     Element, das schon beobachtet wird, liefert dessen Schnittzustand
-     erneut aus, und der Rueckruf oben setzt `.im-bild` wieder richtig -
-     auch fuer Szenen, die inzwischen aus dem Bild gescrollt sind. Dasselbe
-     Mittel benutzt `beiSichtbarkeit` weiter oben in dieser Datei. */
+     NACHTRAG, Abschlusspruefung R3-01: Die Behebung oben war nur zur
+     Haelfte richtig, und meine Begruendung dafuer war falsch. Ich hatte
+     geschrieben, `observe` auf ein bereits beobachtetes Element liefere
+     dessen Schnittzustand erneut aus. Das tut es nicht. Die Spezifikation
+     sagt zu `IntersectionObserver.observe(target)`: "If target is in
+     this's internal [[ObservationTargets]] slot, return." Also kein
+     neuer Eintrag, kein Rueckruf, kein `.im-bild`.
+
+     Ich hatte mich ausserdem auf `beiSichtbarkeit` weiter oben berufen.
+     Das ist ein anderes Mittel: dort steht beim Verstecken
+     `beobachter.disconnect()`, und GENAU DESHALB ist das spaetere
+     `observe()` dort eine neue Beobachtung, die einen Eintrag zustellt.
+
+     Gemessen in allen drei Engines: Nach dem Zurueckkommen blieb
+     `.im-bild` auf /coaching/ bei 0 von 1, und die Fotoschleife stand auf
+     /coaching/ und /selfness/ bei 0 von 1 beziehungsweise 0 von 2
+     laufenden Animationen. Sie kam erst wieder, wenn das Element die
+     Beobachtungsgrenze einmal wirklich verliess und wieder betrat - bei
+     einer Fotoschleife im ersten Bildschirm also erst nach einer
+     Bildschirmhoehe scrollen und zurueck.
+
+     Jetzt wird wie in `beiSichtbarkeit` erst getrennt, dann neu
+     beobachtet. Das stellt fuer jedes Element einen Eintrag zu. */
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       for (const szene of szenen) szene.classList.remove('im-bild');
       return;
     }
+    beobachter.disconnect();
     for (const szene of szenen) beobachter.observe(szene);
   });
 }
