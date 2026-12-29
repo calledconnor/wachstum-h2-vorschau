@@ -285,7 +285,23 @@ const strukturdaten: Daten[] = [
        Ausserhalb des aria-hidden-Behaelters: ein fokussierbarer Knopf
        darin ist ein Verstoss (axe: aria-hidden-focus, schwerwiegend) -
        gemessen, nachdem er zuerst dort sass. -->
-  <button type="button" class="film-halt noch-nicht">Film anhalten</button>
+  <!-- Nachpruefung: Der Knopf wechselte seine Beschriftung ueber
+       textContent zwischen "Film anhalten" und "Film abspielen". Die
+       beiden sind verschieden breit, und `margin: ... auto` zentriert
+       ihn - gemessen sprang er bei 390 px von [131,124,127,44] nach
+       [135,124,121,44], also 6 px schmaler und 4 px nach rechts, und
+       genau das war die einzige Layoutverschiebung der Seite
+       (CLS 0,00006 statt 0,0000).
+
+       Jetzt stehen beide Beschriftungen im Markup, uebereinander in
+       derselben Rasterzelle. Der Knopf ist damit von Anfang an so breit
+       wie die laengere; umgeschaltet wird nur, welche man sieht. Die
+       verborgene traegt visibility:hidden und steht deshalb auch nicht
+       im Barrierebaum - der Knopf heisst immer nur eines von beiden. -->
+  <button type="button" class="film-halt noch-nicht" data-laeuft="ja">
+    <span class="film-halt-text" data-wenn="laeuft">Film anhalten</span>
+    <span class="film-halt-text" data-wenn="steht">Film abspielen</span>
+  </button>
   <div class="wrap hrt-hero-raster">
     <div class="hrt-hero-text">
       <Brotkrume pfad={[["HRT", "/hrt/"]]} variante="inhalt" />

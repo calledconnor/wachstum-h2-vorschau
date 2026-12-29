@@ -94,7 +94,11 @@
     if (!halt) return;
     var stand = function () {
       var laeuft = !film.paused && !film.ended;
-      halt.textContent = laeuft ? 'Film anhalten' : 'Film abspielen';
+      /* Nachpruefung: Frueher wurde hier textContent gesetzt. Die beiden
+         Beschriftungen sind verschieden breit, der Knopf sprang also bei
+         jedem Umschalten - die einzige Layoutverschiebung der Seite.
+         Jetzt stehen beide im Markup und nur das Merkmal wechselt. */
+      halt.setAttribute('data-laeuft', laeuft ? 'ja' : 'nein');
     };
     halt.addEventListener('click', function () {
       if (film.paused || film.ended) ab(); else film.pause();

@@ -1978,3 +1978,87 @@ sind angemeldet, dazu `focusin` fuer die Tastatur.
 | WebKit | hervorgehoben | hervorgehoben | hervorgehoben |
 
 Abnahmelauf 18 Schritte, alle bestanden.
+
+---
+
+## Paket 35 · Die vier offenen „TEILWEISE" aus der Nachpruefung
+
+**Status** ALLE VIER ERLEDIGT — drei waren bereits behoben, einer jetzt
+
+Die Nachpruefung liess vier Punkte als „TEILWEISE" stehen. Ich habe jeden
+selbst nachgemessen, statt die Berichtslage zu uebernehmen. Drei waren
+durch spaetere Pakete dieser Sitzung schon erledigt — der Bericht war an
+der Stelle aelter als der Code.
+
+### HRT, Layoutverschiebung bei 390 px — jetzt behoben
+
+Der Filmknopf wechselte seine Beschriftung ueber `textContent` zwischen
+„Film anhalten" und „Film abspielen". Die beiden sind verschieden breit,
+und `margin: ... auto` zentriert ihn: gemessen sprang er von
+`[131,124,127,44]` nach `[135,124,121,44]` — 6 px schmaler, 4 px nach
+rechts. Das war die **einzige** Quelle der Verschiebung auf der Seite.
+
+Jetzt stehen beide Beschriftungen im Markup, uebereinander in derselben
+Rasterzelle. Der Knopf ist von Anfang an so breit wie die laengere;
+umgeschaltet wird nur, welche man sieht. Kein Zahlenwert im CSS.
+
+| | vorher | nachher (drei Laeufe) |
+|---|---|---|
+| CLS 390 px | 0,00006 | **0,00000 · 0,00000 · 0,00000** |
+| CLS 1280 px | 0,0000 | 0,00000 · 0,00000 · 0,00000 |
+| Knopf beim Umschalten | 127 px → 121 px | **127 px → 127 px → 127 px** |
+| protokollierte Quellen | `BUTTON.film-halt` | **keine** |
+
+Die verborgene Beschriftung traegt `visibility:hidden` und steht deshalb
+nicht im Barrierebaum. Ueber CDP geprueft: der Knopf heisst „Film
+anhalten", nach dem Klick „Film abspielen" — immer genau eines.
+
+### I-007 · Kopieren mit Fehlerbehandlung — war schon behoben
+
+Der `try` um `writeText` steht seit Paket 14 im Code. Gegengemessen, vier
+Lagen der Zwischenablage × drei Engines:
+
+| Lage | Beschriftung | Seitenfehler |
+|---|---|---|
+| wirft synchron | „bitte selbst kopieren" | **0** |
+| lehnt ab (Zusage) | „bitte selbst kopieren" | 0 |
+| fehlt ganz | „bitte selbst kopieren" | 0 |
+| alles in Ordnung | „kopiert" | 0 |
+
+12 von 12 Kombinationen richtig.
+
+### I-014 · Die zwei Kopierknoepfe in den Rechtstexten — war schon behoben
+
+Gemeldet war, dass sich ihre ±10-px-Flaechen ueberlappen und ein Tipp
+knapp unter dem ersten die Telefonnummer kopiert. `.legal-doc
+.kopieren::after{ top:0; bottom:0; }` nimmt die Dehnung dort heraus; jedem
+Knopf gehoert genau seine eigene Flaeche.
+
+| Engine | Ueberlappung | direkt unter dem ersten Knopf |
+|---|---|---|
+| Chromium | **keine** | 4 px Absatz, dann der zweite |
+| Firefox | keine | 6 px Absatz |
+| WebKit | keine | 3 px Absatz, dann der zweite |
+
+Beide Knoepfe messen 28 px und halten damit die Schwelle von 24 px, die in
+den Rechtstexten seit Runde 17 bewusst gilt (die Cookie-Tabelle hat ueber
+sechzig Zeilen). Der Fehlgriff ist weg — und das war der eigentliche
+Schaden, nicht die Groesse.
+
+### I-010 · Weg zurueck nach oben — war schon behoben
+
+Die Luecke zwischen Textlink (verschwand ab 1120 px) und schwebendem Knopf
+(entsteht erst ueber dreifacher Fensterhoehe) ist geschlossen: Das Skript
+setzt `hat-oben-knopf` am `<html>`, und erst diese Marke erlaubt dem
+Stylesheet, den Link zu ersetzen. Ohne JavaScript entsteht sie nie.
+
+Alle 29 Seiten, jeweils bis ans Seitenende gescrollt:
+
+| Breite | Seiten ohne jeden Weg nach oben |
+|---|---|
+| 390 px | **0 von 29** |
+| 1120 px | **0 von 29** |
+| 1440 px | **0 von 29** |
+| 2560 px | **0 von 29** |
+
+Abnahmelauf 18 Schritte, alle bestanden.
