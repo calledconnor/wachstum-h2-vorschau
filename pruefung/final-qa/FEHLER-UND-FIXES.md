@@ -1310,3 +1310,78 @@ nichts (132 451 gegenueber 132 249 + 1 530 B).
 
 Der Typ-Import in Zeile 19 bleibt: Er wird beim Uebersetzen geloescht und
 kostet nichts, und `THREE_NS` traegt an acht Stellen die Typen.
+
+---
+
+## Paket 22 · Das Logo war auf jeder Seite gestaucht
+
+**Gemeldet als B-2 (P1)**, selbst nachgemessen und erweitert.
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+Die Datei `logo-wachstum-h2.png` ist 943 x 181 px, Verhaeltnis **5,210**.
+Gemessen auf der Startseite, `.brand img`:
+
+| Breite | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| 1280 | 177,1 x 34 → 5,21 richtig | 5,21 | 5,21 |
+| 1440 | 158,8 x 34 → **4,67** (−10 %) | 5,11 | 5,12 |
+| 1920 | 110,8 x 34 → **3,26** (−37 %) | **3,90** | **3,91** |
+| 2560 | 110,8 x 34 → **3,26** | **3,90** | **3,91** |
+
+Auf **jeder** der 29 Seiten, in **allen drei** Engines, auf jedem
+Schreibtischbildschirm. Die Schrift im Logo war sichtbar schmalgequetscht.
+
+### Die Ursache, nicht das Symptom
+
+`.wrap` in der Kopfzeile ist bei jeder Fensterbreite fest **1200 px** breit.
+Wird der Inhalt darin enger, muss jemand nachgeben — und `.brand` war das
+**einzige** Flex-Element mit `min-width:0`. Navigation und Knopf haben
+`min-width:auto` und koennen nicht unter ihre Inhaltsbreite. Die gesamte
+Schrumpfung landete also beim Logo, und weil `height:34px` fest steht und
+`object-fit` voreingestellt `fill` ist, gab allein die Breite nach.
+
+Gemessen, was den Platz nimmt: Bei 1440 px waechst `.header-cta` von 188 auf
+274 px, bei 1920 px wachsen zusaetzlich die Abstaende der Navigation
+(`gap` 24 → 32 px, Liste 16 → 24 px), also `.site-nav` von 592 auf 640 px.
+
+### Behebung und die Regression, die sie zunaechst erzeugte
+
+`.site-header .brand{ flex:none; }` und `max-width:none` am Bild. Danach
+waren 1280 bis 2560 px in allen drei Engines bei 5,21.
+
+Beim Nachmessen ueber 17 Breiten zeigte sich aber ein neuer Fehler, den ich
+selbst eingebaut hatte: Unter 300 px sprang das Logo auf seine natuerliche
+Groesse 943 x 181 und schob die Kopfzeile **ueber 700 px** ueber den rechten
+Rand — in allen drei Engines. Dort galt `height:auto`, und `max-width:none`
+nahm die letzte Klammer weg.
+
+Deshalb jetzt eine ausdrueckliche Ausnahme: Unter 300 px darf `.brand`
+weiter nachgeben (`flex:0 1 auto; min-width:0`) und das Bild skaliert mit
+`width:100%; height:auto` verhaeltnisgetreu. Gequetscht werden kann es dort
+nicht, weil die Navigation ein Menueknopf ist und nichts um den Platz
+streitet.
+
+**Nachher:** 17 Breiten von 280 bis 2560 px x 3 Engines — Verhaeltnis
+ueberall 5,21, kein Element der Kopfzeile ueber dem Rand.
+
+---
+
+## Paket 23 · B-3, B-6 und B-9 waren mit Paket 19 schon erledigt
+
+**Status** BESTANDEN (durch die Ursachenbehebung miterledigt)
+
+Drei weitere WebKit-Befunde der Geraetematrix betrafen Ueberschriften, die
+ueber ihren Kasten liefen. Alle drei Woerter stehen seit Paket 19 mit
+Trennstellen in der Liste. Nachgemessen mit einer Range ueber die
+tatsaechlichen Zeichen:
+
+| Befund | Stelle | vorher | jetzt |
+|---|---|---|---|
+| B-3 | `/raeume/` `#sonderveranstaltung`, 768x1024 | 36 px ueber den Kasten, mitten in die Nachbarspalte | Kasten bis 229, Text bis **187** |
+| B-6 | `/defence/` `#kurse h2`, 844x390 | 41,5 px | Kasten bis 419, Text bis **379** |
+| B-9 | `/aktuelle-kurse/` `h2`, 320 px | 2,9 px | Kasten bis 300, Text bis **248** |
+
+Das ist der Unterschied zwischen Ursache und Symptom: Eine Behebung an der
+Wortliste hat drei gemeldete Befunde an drei anderen Seiten miterledigt.
+

@@ -82,10 +82,32 @@
      verlangt 200 Prozent ohne Verlust von Inhalt oder Funktion.
      flex:0 1 auto mit min-width:0 laesst das Logo schrumpfen, bevor der
      Knopf weichen muss; height:auto haelt dabei das Seitenverhaeltnis. */
-  .site-header .brand{ flex:0 1 auto; min-width:0; }
-  .site-header .brand img{ height:34px; width:auto; max-width:100%; }
+  /* Abschlusspruefung, B-2: Das Logo war auf JEDER Seite ab 1440 px
+     waagerecht gestaucht, in allen drei Engines - bei 1920 px um 37 Prozent
+     (Chromium 110,8 x 34 statt 177,1 x 34, Verhaeltnis 3,26 statt 5,21).
+
+     Ursache: .wrap ist bei jeder Fensterbreite fest 1200 px breit. Wird der
+     Inhalt darin enger, muss irgendwer nachgeben - und .brand war das
+     EINZIGE Flex-Element mit min-width:0. Navigation und Knopf haben
+     min-width:auto und koennen nicht unter ihre Inhaltsbreite; die ganze
+     Schrumpfung landete also beim Logo. Weil height:34px fest steht und
+     object-fit voreingestellt auf fill, gab allein die Breite nach: Die
+     Schrift im Logo wurde schmaler gequetscht.
+
+     flex:none macht das Logo starr. Nachgeben muessen jetzt die Abstaende
+     der Navigation, und das faellt nicht auf. */
+  .site-header .brand{ flex:none; }
+  .site-header .brand img{ height:34px; width:auto; max-width:none; }
+  /* Unter 300 px ist das Logo breiter als das Fenster. Hier MUSS es
+     nachgeben - und hier kann es auch nicht gequetscht werden, weil die
+     Navigation dort ein Menueknopf ist und nichts um den Platz streitet.
+     Gemessen, nachdem flex:none zunaechst ohne diese Ausnahme stand: Das
+     Logo sprang auf seine natuerliche Groesse 943 x 181 und schob die
+     Kopfzeile ueber 700 px ueber den rechten Rand, in allen drei Engines.
+     width:100% mit height:auto verkleinert es verhaeltnisgetreu. */
   @media (max-width:300px){
-    .site-header .brand img{ height:auto; }
+    .site-header .brand{ flex:0 1 auto; min-width:0; }
+    .site-header .brand img{ height:auto; width:100%; max-width:100%; }
   }
   .site-nav{ display:flex; align-items:center; gap:var(--s4); }
   .site-nav > ul{ display:flex; align-items:center; gap:var(--s3); list-style:none; margin:0; padding:0; }
