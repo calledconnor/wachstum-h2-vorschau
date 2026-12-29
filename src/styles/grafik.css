@@ -771,8 +771,21 @@
      ================================================================== */
   .distanzen{ display:grid; gap:var(--s5); margin-block-start:var(--s5); }
   .distanzen-svg{ display:block; width:100%; height:auto; pointer-events:none; }
+  /* Abschlusspruefung, R3-03: Hier stand der ANFANGSZUSTAND als
+     Grundzustand (opacity:.28, stroke-width:1), der Endzustand
+     ausschliesslich im @supports-Block mit `animation-timeline: view()`.
+     Wo es keine Scroll-Zeitleiste gibt, blieb das Bild also fuer immer
+     unfertig: in Firefox immer, in Chromium und WebKit zusaetzlich bei
+     reduzierter Bewegung - also genau bei den Leuten, die die Animation
+     nicht sehen sollen, denen das fertige Bild aber zusteht. Gemessen
+     0,28 / 1 px statt 1 / 2 px.
+
+     Jetzt ist der Endzustand der Grundzustand. Die Animation traegt ihren
+     Anfangszustand selbst (`from` in distanzRing, `fill-mode:both`), sie
+     startet also weiterhin blass. Dieselbe Loesung wie bei A-001 fuer
+     chronikLinieQuer. */
   .distanzen-ring{
-    fill:none; stroke:currentColor; stroke-width:1; opacity:.28;
+    fill:none; stroke:currentColor; stroke-width:2; opacity:1;
   }
   .distanzen-ich, .distanzen-anderer{
     fill:none; stroke:currentColor; stroke-width:2;

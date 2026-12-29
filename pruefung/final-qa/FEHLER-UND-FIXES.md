@@ -1678,3 +1678,85 @@ sind unveraendert. Die Rechnung ueber die Gegendeckkraefte braucht gar kein
 Paket und ist exakter als ein Pixelmittelwert.
 
 Abnahmelauf 18 Schritte, alle bestanden.
+
+---
+
+## Paket 30 · R3-03 · Die Distanzringe blieben unfertig, wo keine Animation lief
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+In `grafik.css` stand der **Anfangs**zustand als Grundzustand
+(`opacity:.28; stroke-width:1`), der Endzustand ausschliesslich im Block
+`@supports (animation-timeline: view())` → `@media (min-width:900px) and
+(prefers-reduced-motion: no-preference)`. Wo es keine Scroll-Zeitleiste
+gibt, blieb das Bild fuer immer unfertig.
+
+Runde 1 meldete das nur fuer Firefox. Gemessen betrifft es **alle drei**
+Engines, sobald reduzierte Bewegung eingeschaltet ist — also genau die
+Leute, die die Animation nicht sehen sollen, denen das fertige Bild aber
+zusteht. 9 von 12 Kombinationen waren betroffen.
+
+**Behebung:** Endzustand als Grundzustand. Die Animation traegt ihren
+Anfangszustand selbst (`from` in `distanzRing`, `fill-mode:both`), startet
+also weiter blass. Dieselbe Loesung wie bei A-001 fuer `chronikLinieQuer`.
+
+**Nachher, 12 Kombinationen (3 Engines x normal/reduziert x 1440/390):**
+Deckkraft **1,00**, Strichstaerke **2 px** — ueberall.
+
+**Gegenprobe, dass die Animation noch laeuft** (Chromium und WebKit, 1440,
+normale Bewegung, relativ zur Oberkante der Grafik):
+
+| Scrollposition | die fuenf Ringe |
+|---|---|
+| −700 px | 0,55 · 0,28 · 0,28 · 0,28 · 0,28 |
+| −400 px | 1 · 0,99 · 0,52 · 0,28 · 0,28 |
+| −200 px | 1 · 1 · 1 · 0,73 · 0,28 |
+| 0 | 1 · 1 · 1 · 1 · 0,93 |
+| +200 px | 1 · 1 · 1 · 1 · 1 |
+
+Die Ringe fuellen sich weiterhin einer nach dem anderen.
+
+---
+
+## Paket 31 · R3-04 · Der Kopftext auf `/hrt/` war nie voll deckend
+
+**Status** BEHOBEN UND ERNEUT GETESTET · **schlimmer als gemeldet**
+
+Der Befund sagt, der Text stehe bei scrollY 600 mit 33 % Deckkraft im Bild.
+Beim Nachmessen ueber den ganzen Verlauf zeigt sich mehr:
+
+| scrollY | Deckkraft | im Bild | betroffene Bedienelemente |
+|---|---|---|---|
+| **0** | **0,937** | 534 px | Start, "Passendes Angebot finden", 04331 / 13 400 64 |
+| 200 | **0,736** | 534 px | dieselben |
+| 400 | 0,535 | 328 px | Knopf und Telefonnummer |
+| 600 | 0,334 | 117 px | Knopf und Telefonnummer |
+| 700+ | 0,25 | 0–13 px | — |
+
+Der Kopftext der Seite war also **nie** voll deckend, nicht einmal ganz
+oben, und bei 200 px Scrollen stand der komplette Text samt Aktionsknopf
+und Telefonnummer bei 74 %. Das steht in keiner der beiden Runden.
+
+**Ursache:** `.hrt-hero-text` hing an derselben Spanne wie Film und Grund
+(`exit 0% exit 100%`) und endete als einziger der drei bei `opacity:.25`
+statt 0. Die Spanne beginnt, sobald der Kopfbereich zu gehen anfaengt — bei
+einem Kopfbereich, der hoeher ist als das Fenster, also sofort.
+
+**Behebung:** Film und Grund duerfen von Anfang an weggehen, sie sind Bild.
+Text wird gelesen. Seine Spanne beginnt jetzt bei `exit 40%` und endet wie
+bei den Nachbarn auf 0.
+
+**Nachher:**
+
+| scrollY | vorher | nachher |
+|---|---|---|
+| 0 | 0,937 | **1** |
+| 200 | 0,736 | **1** |
+| 400 | 0,535 | 0,634 |
+| 600 | 0,334 | 0,187 |
+| 700 | 0,25 | **0** |
+
+Voll deckend, solange der Text ganz im Bild steht; die mittleren Werte sind
+der gewollte Abgangsverlauf, denselben haben Film- und Grundebene.
+
+Abnahmelauf 18 Schritte, alle bestanden.

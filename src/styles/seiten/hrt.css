@@ -170,10 +170,24 @@
         from{ translate:0 -50%; opacity:1; }
         to  { translate:0 -26%; opacity:0;   }
       }
-      .hrt-hero-text{ animation-name:hrtTextWeg; }
+      /* Abschlusspruefung, R3-04: Der Text hing an derselben Spanne wie
+         Film und Grund (exit 0% bis exit 100%) und endete als einziger
+         der drei bei opacity:.25 statt 0. Gemessen hiess das: schon bei
+         Scrollposition 0 stand er bei 0,937, bei 200 auf 0,736 - mit
+         vollen 534 px im Bild, samt Aktionsknopf "Passendes Angebot
+         finden" und Telefonnummer. Der Kopftext der Seite war also nie
+         voll deckend, und ab 400 px war der Knopf bei 0,535.
+
+         Film und Grund duerfen von Anfang an weggehen, sie sind Bild.
+         Text wird gelesen. Darum beginnt seine Spanne erst bei exit 40 %
+         und endet wie bei den Nachbarn auf 0. */
+      .hrt-hero-text{
+        animation-name:hrtTextWeg;
+        animation-range:exit 40% exit 100%;
+      }
       @keyframes hrtTextWeg{
         from{ translate:0 0;     opacity:1; }
-        to  { translate:0 -40px; opacity:.25; }
+        to  { translate:0 -40px; opacity:0; }
       }
     }
   }
