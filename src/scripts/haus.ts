@@ -60,7 +60,9 @@ const SPREIZUNG = 95;
 const GRUNDSPREIZUNG = 0.35;
 
 export async function starteHaus(wurzel: HTMLElement, raeume: RaumDaten[]) {
-  const THREE = (await import('three')) as typeof THREE_NS;
+  /* Nur die achtzehn gebrauchten Teile - siehe three-teile.ts. Spart
+     gemessen rund 52 KB gzip bei byteidentischem Bild. */
+  const THREE = await import('./three-teile');
   const { gsap } = await import('gsap');
   const { ScrollTrigger } = await import('gsap/ScrollTrigger');
   gsap.registerPlugin(ScrollTrigger);

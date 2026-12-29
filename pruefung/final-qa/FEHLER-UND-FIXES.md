@@ -1264,3 +1264,49 @@ bestehenden Werkzeuge weiterlaufen.
 
 `werkzeuge/abnahme.sh --schnell` hat jetzt **18 Schritte** (Abschneiden als
 Schritt 9).
+
+---
+
+## Paket 21 · C-006 · 443 Namen geliefert, 18 gebraucht
+
+**Status** BEHOBEN UND ERNEUT GETESTET · zurueckgestellt seit Runde 2, jetzt
+mit Messwerten entschieden
+
+Die Codeanalyse hatte den Namensraum-Import von `three` als Befund gemeldet
+und rund 44 KB gzip veranschlagt. Ich hatte das zurueckgestellt, weil eine
+Schaetzung kein Grund ist, an einer laufenden Szene zu arbeiten. Der
+Durchgang zu Bewegung und WebGL hat es gemessen — und das Experiment gegen
+die Wirklichkeit geeicht: Der Nachbau des damaligen Standes traf das
+ausgelieferte Buendel **byteweise**, 742 280 B, derselbe Inhaltsschluessel
+`DL7lddbi`, ebenfalls 443 Exporte.
+
+| | roh | gzip | exportierte Namen |
+|---|---:|---:|---:|
+| vorher, `await import('three')` | 742 280 B | 184 310 B | **443** |
+| nachher, nur die 18 gebrauchten | **545 155 B** | **132 248 B** | **18** |
+
+**52 062 Byte gzip weniger**, ein Rueckgang des `three`-Buendels um 28
+Prozent. Die Vorhersage lautete 52 061 B.
+
+### Byteidentisches Bild, selbst nachgemessen
+
+Nicht nur "es rendert noch": zwei Builds, dieselbe Aufnahme der Buehne.
+
+| | Bild | SHA-256 | Fehler |
+|---|---|---|---|
+| vorher | 24 261 B | `330e5014ded62198…` | keine |
+| nachher | **24 261 B** | **`330e5014ded62198…`** | keine |
+
+### Warum eine eigene Datei und nicht die empfohlene Destrukturierung
+
+Empfohlen war `const { Scene, Mesh, … } = await import('three')`. Das spart
+dieselben Bytes, bricht aber **still**, wenn `three` einen Namen einmal
+umbenennt: Man bekommt `undefined` und einen Fehler irgendwo spaeter in der
+Szene, nicht beim Bauen. `src/scripts/three-teile.ts` fuehrt die 18 Namen
+stattdessen als **statische** Importe und reicht sie weiter — die prueft
+TypeScript beim Uebersetzen, ein fehlender Name ist dann ein Buildfehler.
+Geladen wird die Datei weiter dynamisch; gemessen kostet das spaete Laden
+nichts (132 451 gegenueber 132 249 + 1 530 B).
+
+Der Typ-Import in Zeile 19 bleibt: Er wird beim Uebersetzen geloescht und
+kostet nichts, und `THREE_NS` traegt an acht Stellen die Typen.
