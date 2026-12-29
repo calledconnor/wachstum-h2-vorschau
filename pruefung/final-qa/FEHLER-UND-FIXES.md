@@ -2062,3 +2062,81 @@ Alle 29 Seiten, jeweils bis ans Seitenende gescrollt:
 | 2560 px | **0 von 29** |
 
 Abnahmelauf 18 Schritte, alle bestanden.
+
+---
+
+## Paket 36 · Zwei gleichnamige Keyframes, und die drei fehlenden Blaetter
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+### Der Namensgleichklang, der nur durch die Reihenfolge funktionierte
+
+Beim Zusammenstellen des Bewegungsinventars fiel auf: `hrtGrundWeg` ist
+**zweimal** definiert, mit verschiedenen Werten.
+
+| Zeile | Umgebung | from | to |
+|---|---|---|---|
+| 176 | `@media (prefers-reduced-motion:no-preference)` | `translate:0 -50%` | `0 -26%` |
+| 541 | `@media (max-width:900px)` | `translate:-50% -50%` | `-50% -28%` |
+
+Zugewiesen wird der Name nur einmal, in der ersten Umgebung. Und
+`@keyframes` gelten im ganzen Dokument, nicht in der Medienabfrage, in der
+sie stehen.
+
+Nachgemessen, was wirklich herauskommt:
+
+| Breite | `left` | `translate` | Kasten |
+|---|---|---|---|
+| 390 px | 195 px (`left:50%`) | `-50% -50%` | x=8, b=374 |
+| 1440 px | 673,5 px (`right`) | `0 -49,76%` | x=674, b=776 |
+
+**Es stimmt** — weil Keyframes in einer nicht zutreffenden Medienabfrage
+nicht gelten und die schmale Fassung unter 900 px spaeter im Dokument
+steht, also gewinnt. Das ist korrektes CSS, kein Zufall im Browser.
+
+Es ist aber ein Zufall im Quelltext: Wer die beiden Bloecke vertauscht,
+verschiebt das Bild am Handy um die halbe eigene Breite, und nichts warnt
+davor — kein Linter, kein Build, kein Test. Die schmale Fassung heisst
+jetzt `hrtGrundWegSchmal` und wird eigens zugewiesen.
+
+**Gegenprobe, drei Engines:**
+
+| | 390 px | 1440 px |
+|---|---|---|
+| Chromium | `hrtGrundWegSchmal`, `-50% -50%`, x=8 b=374 | `hrtGrundWeg`, `0 -49,76%`, x=674 b=776 |
+| Firefox | `none` (keine Scroll-Zeitleiste), `-50% -50%`, x=8 b=374 | `none`, `0 -50%`, x=674 b=776 |
+| WebKit | `hrtGrundWegSchmal`, `-50% -50%`, x=8 b=374 | `hrtGrundWeg`, `0 -49,76%`, x=674 b=776 |
+
+Geometrie identisch zu vorher. Und die Animation laeuft weiter:
+
+| | scrollY 0 | 300 | 700 | 1100 |
+|---|---|---|---|---|
+| 390 px | 0,80 / −50 % | 0,78 / −49,4 % | 0,31 / −36,7 % | 0,00 / −28 % |
+| 1440 px | 0,99 / −49,8 % | 0,56 / −39,3 % | 0,00 / −26 % | 0,00 / −26 % |
+
+Chromium und WebKit auf die zweite Nachkommastelle gleich.
+
+### Ein Fehlalarm, den ich mir selbst gestellt habe
+
+Auf dem Weg dorthin meldete mein `grep` eine Deklaration
+`font-display:'Bricolage Grotesque', 'Archivo', …` — als Wert fuer
+`font-display` waere das ungueltig. Es ist aber die Eigenschaft
+`--font-display` fuer die Anzeigeschrift; mein Muster hatte die beiden
+Bindestriche verschluckt. Kein Fehler im Projekt.
+
+### Die drei fehlenden Blaetter aus Runde 19
+
+`MOTION-STORYBOARDS.md`, `TESTMATRIX.md` und `FAKTEN-FREIGABEN.md` fehlten
+noch. Alle drei sind aus Messdaten geschrieben, nicht aus Absichten:
+
+- **Bewegungsinventar:** 27 Keyframes, 27 zugewiesen, 0 ohne Verwendung;
+  13 davon haengen an einer Scroll-Zeitleiste, keine einzige an einem
+  eigenen Scroll-Zuhoerer mit Rechnung.
+- **Reduzierte Bewegung gegengeprueft:** sieben Routen × drei Engines,
+  jede ganz durchgescrollt. Chromium 1 Element mit Animationsnamen,
+  Firefox 0, WebKit 1 — **laufend in allen dreien: 0**.
+- **Faktenstand:** 82 Preise belegt, 4 geduldete Widersprueche, alle vier
+  zur selben Frage (ueber 20 oder ueber 25 Jahre Berufserfahrung) — sie
+  steht jetzt als Frage an Nils im Blatt.
+
+Abnahmelauf 19 Schritte, alle bestanden.

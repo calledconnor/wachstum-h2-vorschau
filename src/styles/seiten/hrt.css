@@ -538,7 +538,20 @@
       /* Der Film steht hier im Fluss, er darf nicht verschoben werden.
          Die Ringe haben eine andere Ruhelage als auf dem grossen Bild. */
       .hrt-hero-film{ animation-name:none; }
-      @keyframes hrtGrundWeg{
+      /* Abschlusspruefung: Diese Keyframes hiessen ebenfalls
+         `hrtGrundWeg`, genau wie die oben fuer das grosse Bild. Das
+         FUNKTIONIERTE - Keyframes in einer nicht zutreffenden
+         Medienabfrage gelten nicht, und unter 900 px steht diese
+         Fassung spaeter im Dokument, gewinnt also. Gemessen kam bei
+         390 px richtig `-50% -50%` heraus (passend zu left:50%) und bei
+         1440 px `0 -49,76%` (passend zu right).
+
+         Es haengt aber allein an der Reihenfolge im Dokument: Wer die
+         beiden Bloecke vertauscht, verschiebt das Bild am Handy um die
+         halbe eigene Breite - und nichts warnt davor. Eigener Name,
+         eigene Zuweisung, kein Zufall mehr. */
+      .hrt-hero-grund{ animation-name:hrtGrundWegSchmal; }
+      @keyframes hrtGrundWegSchmal{
         from{ translate:-50% -50%; opacity:.8; }
         to  { translate:-50% -28%; opacity:0;   }
       }
