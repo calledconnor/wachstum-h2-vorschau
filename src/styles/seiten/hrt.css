@@ -412,14 +412,6 @@
   }
   .hrt-preisbox .btn-primary{ background:var(--copper); color:var(--ink); }
   .hrt-preisbox .btn-primary:hover{ background:var(--copper-light); }
-  /* Auf breiten Bildschirmen stehen die sechs Karten in zwei Reihen zu
-     dritt. Mit subgrid liegen Nummer, Titel, Liste und Ergebniszeile in
-     allen Karten einer Reihe auf derselben Hoehe; ohne das klaffte in
-     den kurzen Karten unten ein leeres Feld. */
-  @supports (grid-template-rows:subgrid){
-    @media (min-width:1001px){
-    }
-  }
   .hrt-ergebnis{
     margin:var(--s3) 0 0 !important; padding-left:12px;
     border-left:2px solid var(--copper-dim);
@@ -511,8 +503,6 @@
   .hrt-faq-eintrag p{ margin:0 0 var(--s3); max-width:65ch; line-height:1.65; color:var(--ink-soft); }
 
   /* ---------- Schmale Bildschirme ---------- */
-  @media (max-width:1000px){
-  }
   @media (max-width:900px){
     /* Schmaler Bildschirm: neben dem Text ist kein Platz mehr, und
        hinter ihm wuerde der Film die Zeilen unleserlich machen. Deshalb

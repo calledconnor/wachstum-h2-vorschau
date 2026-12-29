@@ -485,6 +485,11 @@
   @keyframes bandRand{
     to{ mask-image:linear-gradient(to right, #000 100%, transparent 100%); }
   }
+  /* Dasselbe Ziel fuer Firefox, das scroll(self inline) nicht kennt. Die
+     Klasse setzt bewegung.ts, und nur dort - siehe R3-06. */
+  .abschnitte-band.band--ende{
+    mask-image:linear-gradient(to right, #000 100%, transparent 100%);
+  }
 
   /* Ankerspruenge muessen an zwei Leisten vorbei: Kopfzeile und
      Abschnittsleiste. Das Polster gehoert an das Dokument, nicht an

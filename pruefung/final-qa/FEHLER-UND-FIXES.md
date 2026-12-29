@@ -1820,3 +1820,85 @@ Vorher fehlte der Knoten in der ersten Zeile.
 `Accessibility.enable` und `Accessibility.getFullAXTree`.
 
 Abnahmelauf 18 Schritte, alle bestanden.
+
+---
+
+## Paket 33 · R3-06, R3-07 und ein Fehler, den beide Berichte uebersehen haben
+
+**Status** BEHOBEN UND ERNEUT GETESTET
+
+### Die Abschnittsleiste lief nie mit — neu gefunden
+
+Beim Nachgehen von R3-06 ist mir aufgefallen, dass `bewegung.ts` das
+**falsche Element** rollt. `abschnittsleiste()` holte
+`document.querySelector('.abschnitte')` und rief darauf `scrollTo` auf.
+`.abschnitte` ist aber nur der klebende Rahmen mit
+`overflow-x:visible` — gerollt wird `.abschnitte-band` darin.
+
+Gemessen bei 390 px, drei Engines, ueber den ganzen Seitenlauf von `/hrt/`:
+
+| scrollY | vorher |
+|---|---|
+| 4500 | „Das Modell" sichtbar, `scrollLeft 0` |
+| 6000 | „Fünf Distanzen" sichtbar, `scrollLeft 0` |
+| 7500 | **„Angebot finden" AUSSERHALB**, `scrollLeft 0` |
+
+`scrollLeft` blieb durchgehend 0. Am Handy sah man also im letzten Drittel
+der Seite nicht mehr, in welchem Abschnitt man ist — der Kommentar darueber
+("schiebt ihn auf schmalen Bildschirmen ins Sichtfeld") beschrieb etwas,
+das nie passierte.
+
+Dazu kam eine zweite Falle: Die Zielposition kam aus `offsetLeft`. Dessen
+Bezugskasten ist die klebende `.abschnitte`, das Band hat aber negative
+Aussen- und gleich grosse Innenabstaende. Jetzt wird aus den Umrissen
+gerechnet, dann stimmt es unabhaengig davon.
+
+**Nachher, dieselbe Messung:** bei 7500 `scrollLeft 110`, „Angebot finden"
+**sichtbar** — in allen drei Engines.
+
+### R3-06 · Der Verlauf am Ende, Firefox-Haelfte
+
+Der Befund zieht A-003 zu Recht herunter: Die Animation bewegt nichts
+(`currentTime` konstant, Maske mit und ohne reduzierte Bewegung gleich), es
+ist eine an die Scrollposition gebundene Zustandsaenderung. Was bleibt, ist
+Firefox: dort verschwindet der Verlauf am Ende nie.
+
+Selbst nachgemessen mit Firefox 155: `CSS.supports('animation-timeline',
+'scroll(self inline)')` ist **false**, `animation-name` bleibt `none`, und
+am rechten Anschlag (386 von 386) steht die Maske weiter auf
+`calc(100% - 44px)`. Die Leiste sah immer aus, als ginge sie weiter.
+
+**Behebung:** eine Klasse `band--ende`, die `bewegung.ts` setzt — aber nur,
+wenn es die Zeitleiste nicht gibt. Wo sie da ist, laeuft nichts
+zusaetzlich.
+
+**Nachher:**
+
+| Engine | Zeitleiste | Maske am Ende |
+|---|---|---|
+| Chromium | ja | `#000 100%, transparent 100%` |
+| Firefox | **nein** | **`#000 100%, transparent 100%`** |
+| WebKit | ja | `#000 100%, transparent 100%` |
+
+Gegenprobe, dass die Klasse nicht haengenbleibt (Firefox): Anfang Verlauf
+da · ganz rechts weg · Mitte wieder da · zurueck da.
+
+### R3-07 · Tote Keyframes und leere Medienbloecke
+
+`@keyframes ringeDreht` war nirgends zugewiesen — entfernt. Die vier leeren
+Medienbloecke stimmen, die Zeilennummern des Berichts aber nicht mehr
+(meine eigenen Aenderungen hatten sie verschoben); mit einem Skript
+gefunden statt abgezaehlt:
+
+| Datei | Block |
+|---|---|
+| `komponenten.css` | `@media (min-width:1025px) and (prefers-reduced-motion:no-preference)` |
+| `komponenten.css` | `@media (prefers-reduced-motion:reduce)` |
+| `hrt.css` | `@supports (grid-template-rows:subgrid) > @media (min-width:1001px)` |
+| `hrt.css` | `@media (max-width:1000px)` |
+
+Alle vier entfernt, samt der Kommentare, die Regeln beschrieben, die es
+nicht mehr gibt. **Gegenprobe:** 0 leere Bloecke, und von 26 Keyframes im
+Projekt sind jetzt 0 ohne Verwendung.
+
+Abnahmelauf 18 Schritte, alle bestanden.

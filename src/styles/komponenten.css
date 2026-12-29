@@ -1313,10 +1313,6 @@
   .ringe svg{ display:block; width:100%; height:auto; }
   .ringe circle{ fill:none; stroke:currentColor; stroke-width:1; vector-effect:non-scaling-stroke; }
   .auf-dunkel .ringe{ color:var(--line-dark); }
-  /* Sehr langsame Drehung, nur am Schreibtisch und nur ohne reduzierte Bewegung. */
-  @media (min-width:1025px) and (prefers-reduced-motion:no-preference){
-  }
-  @keyframes ringeDreht{ to{ transform:rotate(360deg); } }
   /* Abschnitt, der ein Ringmotiv traegt */
   .mit-ringen{ position:relative; isolation:isolate; overflow:clip; }
   .mit-ringen > .wrap{ position:relative; z-index:1; }
@@ -1324,8 +1320,6 @@
   /* ---------- .serie · Bildserie mit Akten-Unterschrift ----------- */
   .serie--hoch img{ aspect-ratio:4/5; }
   .serie--breit img{ aspect-ratio:16/9; }
-  @media (prefers-reduced-motion:reduce){
-  }
   /* Farbe behalten, wo das Bild selbst der Inhalt ist (Produktfotos). */
   .serie--farbe img{ filter:none; }
 

@@ -306,6 +306,13 @@ function lesefortschritt(): void {
 function abschnittsleiste(): void {
   const leiste = document.querySelector<HTMLElement>('.abschnitte');
   if (!leiste) return;
+  /* Abschlusspruefung: Gerollt wird das BAND, nicht die Leiste. `.abschnitte`
+     ist der klebende Rahmen und hat overflow-x:visible; scrollLeft darauf tut
+     nichts. Gemessen in allen drei Engines blieb scrollLeft ueber den ganzen
+     Seitenlauf auf 0, und der letzte Eintrag ("Angebot finden") stand bei
+     390 px Breite ausserhalb des sichtbaren Bandes - man sah also nicht, in
+     welchem Abschnitt man ist. */
+  const band = leiste.querySelector<HTMLElement>('.abschnitte-band') ?? leiste;
   const links = Array.from(leiste.querySelectorAll<HTMLAnchorElement>('a'));
 
   /* Runde 19, E09: `document.querySelector(a.hash)` wirft bei einem
@@ -348,14 +355,42 @@ function abschnittsleiste(): void {
        Geraeten die ganze Seite ein paar Pixel mit, mitten im Lesen. */
     if (beste && beste.a !== letzter) {
       letzter = beste.a;
-      const ziel = beste.a.offsetLeft - (leiste.clientWidth - beste.a.offsetWidth) / 2;
-      const weit = Math.abs(leiste.scrollLeft - ziel) > leiste.clientWidth;
-      leiste.scrollTo({
+      /* Aus den Umrissen gerechnet, nicht aus offsetLeft: Der uebergeordnete
+         Kasten von offsetLeft ist die klebende `.abschnitte`, das Band hat
+         aber negative Aussen- und gleich grosse Innenabstaende. Ueber die
+         Umrisse stimmt die Rechnung unabhaengig davon. */
+      const bandKasten = band.getBoundingClientRect();
+      const aKasten = beste.a.getBoundingClientRect();
+      const ziel =
+        band.scrollLeft + (aKasten.left - bandKasten.left) - (band.clientWidth - aKasten.width) / 2;
+      const weit = Math.abs(band.scrollLeft - ziel) > band.clientWidth;
+      band.scrollTo({
         left: Math.max(0, ziel),
         behavior: weit || ruhigFrage.matches ? 'auto' : 'smooth',
       });
     }
   };
+
+  /* Abschlusspruefung, R3-06: Der Verlauf am rechten Ende des Bandes
+     verschwindet ueber `animation-timeline: scroll(self inline)`, sobald man
+     ganz nach rechts gewischt hat. Firefox 155 kennt das nicht (gemessen:
+     CSS.supports sagt nein, animation-name bleibt "none"), dort blieb die
+     Maske auch am Ende bei calc(100% - 44px) stehen - die Leiste sah immer
+     so aus, als ginge es weiter.
+
+     Nur fuer diesen Fall eine Ausweichloesung. Wo die Zeitleiste da ist,
+     laeuft gar nichts zusaetzlich. */
+  if (!CSS.supports('animation-timeline', 'scroll(self inline)')) {
+    const randPruefen = () => {
+      band.classList.toggle(
+        'band--ende',
+        band.scrollLeft >= band.scrollWidth - band.clientWidth - 1,
+      );
+    };
+    band.addEventListener('scroll', randPruefen, { passive: true });
+    window.addEventListener('resize', randPruefen, { passive: true });
+    randPruefen();
+  }
 
   const beobachter = new IntersectionObserver(
     (eintraege) => {
