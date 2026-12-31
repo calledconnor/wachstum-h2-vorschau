@@ -120,7 +120,8 @@
     main p:not(
       .form-note, .hrt-ust, .preisleiste-fussnote, .shop-fussnote,
       .video-hinweis, .tabellen-wisch, .sizes, .kicker, .person-rolle,
-      .hrt-geschult-liste, .chronik-satz, .ferien-banner-note
+      .hrt-geschult-liste, .chronik-satz, .ferien-banner-note,
+      .seitenkopf-lead
     ){ font-size:max(1rem, 1em); }
 
     .team-card ul,

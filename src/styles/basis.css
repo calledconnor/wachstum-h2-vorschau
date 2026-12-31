@@ -31,7 +31,7 @@
   button{font:inherit; cursor:pointer; background:none; border:0;}
 
   h1,h2,h3,h4{
-    font-weight:700;
+    font-weight:var(--g-h3);
     line-height:var(--zeile-eng);
     margin:0;
     letter-spacing:-.01em;
@@ -61,14 +61,17 @@
     -webkit-hyphenate-limit-after:5;
     overflow-wrap:normal;
   }
-  h3,h4{ font-weight:700; letter-spacing:-.01em; line-height:1.2; hyphenate-limit-chars:11 5 4; }
+  h3,h4{ font-weight:var(--g-h3); letter-spacing:-.01em; line-height:1.2; hyphenate-limit-chars:11 5 4; }
 
   /* Die Groessen sind Vorgaben. Jede Komponente und jede Seite darf sie
      ueberschreiben; sie liegen in frueheren Schichten als "komponenten"
      und "seiten" und stehen denen deshalb nie im Weg. */
-  h1{ font-size:var(--h1); }
-  h2{ font-size:var(--h2); }
-  h3{ font-size:var(--h3); }
+  /* Runde 20: Grad und Gewicht gehoeren zusammen. Je groesser der Grad,
+     desto leichter das Gewicht und desto enger die Laufweite - grosse
+     Buchstaben stehen von sich aus zu weit auseinander. */
+  h1{ font-size:var(--h1); font-weight:var(--g-h1); letter-spacing:-.032em; }
+  h2{ font-size:var(--h2); font-weight:var(--g-h2); letter-spacing:-.024em; }
+  h3{ font-size:var(--h3); font-weight:var(--g-h3); }
 
   /* Runde 17 D: Fliesstext in der Leseschrift, alles Bedienbare und
      alle Beschriftungen in der Grotesk. So bleibt der Unterschied

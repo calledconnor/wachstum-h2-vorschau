@@ -106,16 +106,34 @@
     .seitenkopf-satz > *{ max-width:min(62%, 44ch); }
   }
 
+  /* Runde 20: Eine Schlagzeile und ein Vorspann brauchen verschiedene
+     Masse. Mit einem gemeinsamen Deckel von 62 % blieben fuer die
+     Schlagzeile 665 px, waehrend "Selbstverteidigung" bei 88 px 756 px
+     braucht - sie wurde getrennt, obwohl rechts 400 px frei waren. Das
+     liest sich als Zwang, nicht als Absicht.
+
+     Die Schlagzeile bekommt jetzt das breitere Display-Mass, der
+     Vorspann behaelt sein Lesemass. Der Unterschied ist die
+     Komposition: breite Zeile oben, schmale darunter. */
+  .seitenkopf-satz > h1{ max-width:100%; }
+  @media (min-width:720px){
+    .seitenkopf-satz > h1{ max-width:92%; }
+  }
+
   .seitenkopf--foto h1{
     font-family:var(--font-display);
-    /* Runde 19: Obergrenze von 68 auf 60 px. Bei 68 px passte
-       "Selbstverteidigung" (603 px) nicht mehr in die Spalte und musste
-       getrennt werden; bei 60 px braucht es 532 px und steht in einer
-       Zeile. Die Schlagzeile wirkt dadurch nicht kleiner, sondern
-       ruhiger. */
-    font-size:clamp(2.25rem, 1.45rem + 3.2vw, 3.75rem);
-    line-height:1.04;
-    letter-spacing:-.025em;
+    /* Runde 19 hatte hier eine eigene Skala, die bei 60 px endete, damit
+       "Selbstverteidigung" in eine Zeile passt. Das war gemessen und
+       richtig - aber es war eine zweite Skala neben den Token, und
+       deshalb blieb jede Aenderung an --h1 wirkungslos.
+
+       Runde 20: eine Skala. Die Schlagzeile darf jetzt umbrechen; zwei
+       Zeilen tragen mehr als eine kleine. Getrennt wird nur an den
+       weichen Trennstrichen aus trennungen.json, nie mitten im Wort. */
+    font-size:var(--h1);
+    font-weight:var(--g-h1);
+    line-height:1.02;
+    letter-spacing:-.032em;
     text-wrap:balance;
     margin:0;
   }
@@ -129,8 +147,12 @@
 
   .seitenkopf-lead{
     margin:0;
-    font-size:clamp(1rem, .95rem + .25vw, 1.1875rem);
-    line-height:1.55;
+    /* Runde 20: eigene Stufe statt Fliesstextgroesse. Der Vorspann
+       steht leichter als der Fliesstext, nicht schwerer - er ist
+       schon durch Grad und Farbe abgesetzt. */
+    font-size:var(--vorspann);
+    font-weight:var(--g-vorspann);
+    line-height:1.5;
     color:var(--paper-soft-on-dark);
     text-wrap:pretty;
   }
