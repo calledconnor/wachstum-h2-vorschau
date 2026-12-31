@@ -287,7 +287,7 @@
      der Rahmen. */
   .hero-sub .hero-inner{ max-width:var(--max); gap:var(--s2); }
   .hero-sub .hero-inner > *{ max-width:760px; }
-  .hero-sub h1{ font-size:clamp(2rem,5vw,3.1rem); }
+  .hero-sub h1{ font-size:var(--d2); }
   .breadcrumb{ display:flex; align-items:center; gap:8px; font-size:.8rem; color:rgba(245,245,244,.5); margin-bottom:var(--s1); }
   .breadcrumb a{ color:rgba(245,245,244,.7); }
   .breadcrumb a:hover{ color:var(--copper-light); }
@@ -533,7 +533,7 @@
      ============================================================ */
   .cta-band{ background:var(--ink-deep); color:var(--paper); text-align:center; }
   .cta-band .wrap{ display:grid; gap:var(--s3); justify-items:center; max-width:640px; }
-  .cta-band h2{ font-size:clamp(1.6rem,4.5vw,2.4rem); }
+  .cta-band h2{ font-size:var(--d3); }
   .cta-band p{ color:rgba(245,245,244,.65); }
 
   /* ============================================================
@@ -723,7 +723,7 @@
     border-bottom:1px solid var(--line);
   }
   .hero-legal .hero-inner{ max-width:78ch; gap:var(--s1); }
-  .hero-legal h1{ font-size:clamp(1.8rem,4vw,2.6rem); }
+  .hero-legal h1{ font-size:var(--d3); }
   .hero-legal .breadcrumb{ color:var(--ink-soft); margin-bottom:var(--s2); }
   .hero-legal .breadcrumb a{ color:var(--ink-soft); }
   .hero-legal .breadcrumb a:hover{ color:var(--copper-dim); }
@@ -834,7 +834,7 @@
   }
   .angebot:first-of-type{ border-top:0; padding-top:0; }
   .angebot:nth-of-type(even) .angebot-bild{ order:-1; }
-  .angebot h2{ font-size:clamp(1.45rem,2.8vw,2rem); margin:0 0 var(--s2); }
+  .angebot h2{ font-size:var(--d4); margin:0 0 var(--s2); }
   .angebot h3{ font-size:1.12rem; margin:var(--s3) 0 6px; }
   .angebot p{ line-height:1.65; margin:0 0 12px; }
   /* Bildhoehe deckeln, sonst treibt das Bild den ganzen Block in die Hoehe */
@@ -915,7 +915,7 @@
   .referenz blockquote{
     margin:0 0 var(--s3); padding:0; border:0;
     font-family:var(--font-display); font-weight:500;
-    font-size:clamp(1.1rem,1.9vw,1.35rem); line-height:1.5;
+    font-size:var(--vorspann); line-height:1.5;
     letter-spacing:-.01em; text-wrap:pretty;
   }
   .referenz figcaption{ font-size:.86rem; color:var(--ink-soft); line-height:1.5; }
@@ -1212,8 +1212,8 @@
   }
   .kopf > h2{
     margin:0;
-    font-size:clamp(1.6rem,3.4vw,2.5rem); line-height:1.1;
-    letter-spacing:-.03em; font-weight:800;
+    font-size:var(--d3); line-height:1.1;
+    letter-spacing:-.03em; font-weight:var(--g-h2);
   }
   .kopf > h2 + p{ margin:var(--s3) 0 0; color:var(--ink-soft); line-height:1.65; }
   .kopf--breit{ max-width:none; }
@@ -1238,7 +1238,7 @@
   .index-zeile:hover,
   .index-zeile:focus-visible{ background:var(--paper-soft); }
   .index-titel{
-    font-size:clamp(1.15rem,2vw,1.55rem); font-weight:700;
+    font-size:var(--d5); font-weight:var(--g-h3);
     letter-spacing:-.02em; line-height:1.2; color:var(--ink);
   }
   .index-nutzen{ font-size:.92rem; line-height:1.5; color:var(--ink-soft); }
@@ -1280,7 +1280,7 @@
   .stimme{ margin:0; max-width:46rem; }
   .stimme blockquote{
     margin:0; border:0; padding:0;
-    font-size:clamp(1.2rem,2.4vw,1.75rem); line-height:1.35;
+    font-size:var(--d4); line-height:1.35;
     letter-spacing:-.015em; font-weight:500; color:var(--ink);
     text-wrap:balance;
   }
@@ -1326,7 +1326,7 @@
   /* ---------- .preis · Preis gross, Einheit klein ----------------- */
   .preis{ margin:0; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
   .preis strong{
-    font-size:clamp(1.5rem,2.6vw,2rem); font-weight:800; line-height:1;
+    font-size:var(--d4); font-weight:800; line-height:1;
     letter-spacing:-.025em;
     font-variant-numeric:tabular-nums lining-nums;
   }
@@ -1371,8 +1371,8 @@
   }
   .seiten-kopf h1{
     margin:0; max-width:18ch;
-    font-size:clamp(2.1rem,5.4vw,3.6rem); line-height:1.05;
-    letter-spacing:-.035em; font-weight:800;
+    font-size:var(--h1); line-height:1.05;
+    letter-spacing:-.035em; font-weight:var(--g-h1);
   }
   .seiten-lead{
     margin:var(--s4) 0 0; max-width:52ch;
