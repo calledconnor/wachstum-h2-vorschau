@@ -118,14 +118,24 @@
     display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
     gap:clamp(28px,5vw,64px);
   }
+  /* Runde 20: Das sind die beiden Tueren der Seite - hier entscheidet
+     sich, ob jemand als Amt oder als Familie weiterliest. Vorher standen
+     sie auf 20,8 px am Handy und 28,8 px am Schreibtisch, kaum groesser
+     als der Fliesstext darunter, und der erklaerende Satz sogar kleiner
+     (14,9 px). Eine Tuer, die man suchen muss, ist keine. */
   .kunden-col > h2{
-    font-size:clamp(1.3rem,2.4vw,1.8rem); margin:0 0 6px;
+    font-size:var(--d3); font-weight:var(--g-h2); margin:0 0 10px;
   }
   .kunden-col .intro{
-    color:var(--copper-light); font-weight:700; margin:0 0 4px;
+    color:var(--copper-light);
+    font-size:var(--vorspann); font-weight:500; line-height:1.3;
+    margin:0 0 8px;
   }
-  .kunden-col .intro + p{ color:rgba(245,245,244,.78); margin:0 0 var(--s1); max-width:46ch; font-size:.93rem; }
-  .kunden-list{ list-style:none; margin:0; padding:0; display:grid; }
+  .kunden-col .intro + p{ color:rgba(245,245,244,.78); margin:0 0 var(--s2); max-width:46ch; font-size:var(--text); }
+  /* align-content:start - sonst zieht die 1fr-Zeile des Subgrids die
+     kuerzere Liste auseinander: rechts 5 Eintraege, links 6, und die
+     rechten Reihen waeren 9 px hoeher als die linken. */
+  .kunden-list{ list-style:none; margin:0; padding:0; display:grid; align-content:start; }
   .kunden-list li{ border-top:1px solid var(--line-dark); }
   .kunden-list li:last-child{ border-bottom:1px solid var(--line-dark); }
   .kunden-list a{
@@ -152,6 +162,25 @@
 
   @media (max-width:720px){
     .kunden-split{ grid-template-columns:1fr; gap:var(--s5); }
+  }
+
+  /* Runde 20: Links steht "WH2-next level:" in einer Zeile, rechts
+     "WH2-selfness, defence, coaching & Beratung:" in zweien. Dadurch
+     begannen die beiden Listen auf verschiedener Hoehe - 30 px Versatz,
+     den man nicht benennen kann, aber sieht.
+
+     Subgrid richtet die vier Zeilen beider Spalten aneinander aus:
+     Ueberschrift, Kupferzeile, Satz, Liste. Wo es die Maschine nicht
+     kennt, bleibt es beim bisherigen Verhalten. */
+  @media (min-width:721px){
+    @supports (grid-template-rows:subgrid){
+      .kunden-split{ grid-template-rows:auto auto auto 1fr; row-gap:0; }
+      .kunden-col{ display:grid; grid-template-rows:subgrid; grid-row:span 4; align-content:start; }
+      /* Der gap galt vorher nur zwischen den Spalten, weil es nur eine
+         Zeile gab. Mit vier Zeilen kaeme er dreimal senkrecht dazu -
+         bei 1440 px waeren das 192 px Loch. Die Abstaende macht wie
+         bisher der Abstand der Elemente selbst. */
+    }
   }
 
   /* Hero-Foto bewegt sich beim Scrollen leicht mit (nur wenn erwuenscht) */
