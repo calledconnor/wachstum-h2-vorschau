@@ -2198,3 +2198,95 @@ hoch — und meine eigene erste Zahl war noch hoeher. Zaehlen ist keine
 Messung.
 
 Abnahmelauf 19 Schritte, alle bestanden.
+
+---
+
+## Runde 20 · Typografie als System
+
+### Paket 38 · Eine Skala statt vierundzwanzig
+
+**Befund.** Das Projekt hatte 24 handgeschriebene Überschriftengrade
+nebeneinander, jeder mit eigenem `clamp`. Zwanzig davon enden am
+Schreibtisch zwischen 32 und 48 px. Darum sah jede Überschrift aus wie
+jede andere, und keine Seite hatte eine Rangfolge. Dazu: Beide
+Schriftfamilien sind variabel — Bricolage 200–800, Archivo 100–900,
+beide liegen lokal — und benutzt wurden zwei Werte, 400 und 700.
+
+**Ursachen dafür, dass die Token wirkungslos waren.** Drei Stück:
+
+1. Der Seitenkopf führte eine zweite Skala (eigener `clamp` bis 60 px).
+2. `hilfen.css` setzte unter 760 px `font-size:max(1rem,1em)` auf jeden
+   Absatz. Gemeint als Untergrenze, wirkte es beim Vorspann als
+   Obergrenze und zog ihn von 20 auf 17 px zurück.
+3. Ein gemeinsamer Deckel von 62 % galt für Schlagzeile und Vorspann.
+   Der Schlagzeile blieben 665 px; „Selbstverteidigung" braucht bei
+   88 px aber 756 px — sie wurde getrennt, obwohl rechts 400 px frei
+   waren.
+
+**Behoben.** Fünf Display-Stufen im Verhältnis 1,36, eine Gewichtsleiter
+mit optischem Ausgleich (große Grade 600, kleine 680), eine eigene Stufe
+für den Vorspann. 34 Regeln in vier Dateien daran gebunden.
+
+| | Handy vorher → nachher | Schreibtisch vorher → nachher |
+|---|---|---|
+| h1 | 36 → 42 px | 60 → **88 px** |
+| Vorspann | 17 → 20 px | 18,8 → 25 px |
+| h2 | 28,2 → 27 px | 34,4 → **44 px** |
+| h3 | 18,6 → 19 px | 21,6 → 24 px |
+
+Abstände am Schreibtisch jetzt 2,0 / 1,83 / 1,30 statt 1,7 / 1,6 / 1,15.
+
+### Paket 39 · Die beiden Türen der Startseite
+
+Unter dem Startbild entscheidet sich, ob jemand als Amt oder als Familie
+weiterliest. Die Überschriften dafür standen auf 20,8 px (Handy) und
+28,8 px (Schreibtisch), der erklärende Satz mit 14,9 px sogar kleiner als
+Fließtext. Jetzt d3-Stufe und Fließtextgröße.
+
+Dabei zwei Dinge gefunden, die man sieht, aber nicht benennt:
+
+- Die Listen beider Spalten begannen 30 px versetzt, weil die Kupferzeile
+  rechts zweizeilig läuft. Subgrid richtet die vier Zeilen aus → 0 px.
+- Dabei trat der nächste Fehler zutage: Der `gap` von bis zu 64 px galt
+  vorher nur zwischen den Spalten, weil es nur eine Zeile gab. Mit vier
+  Zeilen kam er dreimal senkrecht dazu — 192 px Loch. Zeilenabstand auf 0.
+- Die `1fr`-Zeile zog die kürzere Liste auseinander (rechts 5 Einträge,
+  links 6): rechte Reihen 9 px höher. Mit `align-content:start` beidseitig
+  46–47 px.
+
+### Paket 40 · Anführungszeichen
+
+40 öffnende „, 45 korrekt deutsche schließende ", vier englische ” in der
+Datenschutzerklärung, zwei gerade in der Cookie-Richtlinie. Behoben.
+
+**Beinahe das Gegenteil getan.** Der erste Zähler warf U+201C und U+201D
+zusammen und meldete 49 „englische" Anführungszeichen. U+201C ist aber
+das richtige deutsche Schlusszeichen. Nach Codepoints getrennt blieben
+vier echte Fehler.
+
+### Nicht behoben, bewusst
+
+**Senkrechter Rhythmus.** Gemessener Weißraum zwischen Abschnitten:
+
+| Seite | Handy | Schreibtisch |
+|---|---|---|
+| `/hrt/` | gleichmäßig 72 px (2,43× Überschrift) | gleichmäßig 158 px (3,06×) |
+| `/defence/` | 40–124 px, Mittel 61 (2,03×) | 72–191 px, Mittel 109 (1,82×) |
+
+Zwei verschiedene Rhythmen, und einer davon uneinheitlich. Welcher
+richtig ist, lässt sich nicht aus der Zahl ableiten — 158 px wirken
+großzügig, 72 px dichter, beides ist vertretbar. Eine Vereinheitlichung
+über 30 Seiten braucht Sichtprüfung je Seite und gehört in eine eigene
+Runde.
+
+**Das Startbild am Handy.** Es ist rund 130 px hoch und trägt „Wachstum²"
+plus eine Zeile — der schwächste erste Eindruck der ganzen Seite am
+Telefon. Der Aufbau des Startbilds ist durch Kundenentscheidung
+geschützt („Hero hat mir gefallen genau wie die Animationen"), deshalb
+unverändert. Eine Änderung braucht Nils' Freigabe.
+
+**Die 88 Vorzeilen.** Im Schnitt drei pro Seite, alle kupfern. Kupfer
+bedeutet dadurch vier Dinge gleichzeitig: Vorzeile, Link, Glyphe,
+Kennzeile. Entfärben würde die Rangfolge schärfen, aber auch 88 Farbtupfer
+entfernen und die Seite leiser machen. Das ist eine Geschmacksfrage, keine
+Messung — deshalb unverändert gelassen.
