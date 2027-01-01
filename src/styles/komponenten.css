@@ -8,6 +8,14 @@
     border:1px solid transparent;
     font-weight:600;
     font-size:.94rem;
+    /* Abschlusspruefung R21, KNOPF-02: Der Knopf hatte keine eigene
+       Zeilenhoehe und erbte sie vom Umfeld. Derselbe .btn-primary war
+       dadurch mal 52, mal 53, mal 54, mal 55 px hoch - bei gleichem
+       Innenabstand und gleicher Schrift, nur weil der Absatz darum
+       herum mal 1,5 und mal 1,7 vorgab. 1,6 ist der Wert, den 16 der
+       30 Seiten ohnehin hatten; der Knopf bleibt also so hoch wie
+       bisher ueblich, nur jetzt ueberall gleich. */
+    line-height:1.6;
     letter-spacing:-.005em;
     transition:transform .3s var(--ease), background .2s ease, border-color .2s ease, color .2s ease;
   }
@@ -838,7 +846,15 @@
   /* Rechtsseiten: Links in den Cookie-Tabellen stehen zu dicht fuer 44 px
      (die Tabelle hat ueber 60 Zeilen und kommt 1:1 von der Live-Seite).
      Sie erreichen hier die AA-Schwelle von 24 px aus WCAG 2.5.8. */
-  .legal-doc a, .seiten-inhalt a{ display:inline-block; padding-block:2px; }
+  /* Abschlusspruefung R21, KNOPF-01: :not(.btn) ergaenzt. Die Regel ist
+     fuer Textlinks gedacht, traf aber jeden Knopf in diesen Bereichen -
+     und padding-block:2px schlaegt das padding:.8em des Knopfes, weil
+     ".seiten-inhalt a" eine Klasse plus ein Element ist und ".btn" nur
+     eine Klasse. Auf /bestellung_bestaetigen__absenden/ waren "Zum
+     Warenkorb" und "Zum Shop" dadurch 44 px hoch und sassen gequetscht
+     im Rahmen, waehrend derselbe Knopf auf 16 anderen Seiten 53 px
+     hoch ist. */
+  .legal-doc a:not(.btn), .seiten-inhalt a:not(.btn){ display:inline-block; padding-block:2px; }
 
   /* ------------------------------------------------------------------
      Bildausschnitt in den Unterseiten-Kopfbereichen
