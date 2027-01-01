@@ -1,0 +1,45 @@
+@layer seiten {
+  /* ---------- Fortbildungsprogramm 2026 ----------
+     Abschlusspruefung R21, KURS-01: Das Programm stand nur im Flyerbild.
+     Jetzt steht es als Text daneben.
+
+     Keine Karten: 13 Kurse in gleichen Kaesten waeren genau das
+     Kachelraster, das hier nicht vorkommt (Verbot 1 und 10). Stattdessen
+     eine Liste mit Haarlinien, wie .leistungen und .hrt-ablauf sie schon
+     benutzen - der Titel traegt, die Angaben darunter ordnen sich in
+     einer Zeile an.
+
+     Die Angabenzeile ordnet an statt zu trennen: kein Mittelpunkt, der
+     am Handy allein in die naechste Zeile rutschen kann (siehe
+     KONTAKT-01 und -02). */
+  .fobi{ margin-top:var(--s3); }
+  .fobi-gruppe + .fobi-gruppe{ margin-top:var(--s5); }
+  .fobi-gruppe > h3{
+    margin:0 0 var(--s2); font-size:1.12rem; color:var(--copper-dim);
+    letter-spacing:.005em;
+  }
+  .fobi-liste{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .fobi-kurs{ padding:var(--s2) 0; border-bottom:1px solid var(--line); }
+  .fobi-titel{ display:block; font-size:1.02rem; line-height:1.4; }
+  .fobi-zeile{
+    display:flex; flex-wrap:wrap; align-items:baseline;
+    column-gap:var(--s2); row-gap:2px;
+    margin:5px 0 0; font-size:.93rem; color:var(--ink-soft);
+  }
+  .fobi-datum{ font-variant-numeric:tabular-nums; }
+  .fobi-preis{ color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
+  .fobi-zusatz{ font-size:.88rem; }
+  .fobi-durchgaenge{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));
+    gap:var(--s2) var(--s4); margin-top:var(--s2);
+  }
+  .fobi-durchgang-name{ display:block; font-weight:700; font-size:.93rem; color:var(--copper-dim); }
+  .fobi-module{
+    list-style:none; margin:4px 0 0; padding:0;
+    font-size:.92rem; line-height:1.6; color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;
+  }
+  .fobi-hinweis{
+    margin:var(--s2) 0 0; font-size:.9rem; line-height:1.6; color:var(--ink-soft);
+  }
+}

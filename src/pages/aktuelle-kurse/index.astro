@@ -10,6 +10,7 @@ import kontakt from '../../data/kontakt.json';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
 import SeitenKopf from '../../components/SeitenKopf.astro';
 import SzeneWachstum from '../../components/grafik/SzeneWachstum.astro';
+import Fortbildungsplan from '../../components/Fortbildungsplan.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -170,6 +171,12 @@ const strukturdaten: Daten[] = [
           <h2>Fort- und Weiterbildungsprogramm 2026</h2>
           <p>Alle Fortbildungen 2026 in unserer Wh2-Akademie im Überblick.</p>
           <p>Das Programm 2026 gibt es auch beim Kursportal SH.</p>
+          {/* Abschlusspruefung R21, KURS-01: Hier endete der Text, und
+              rechts stand der Flyer als Bild. Die 13 Kurse mit Terminen
+              und Preisen gab es damit nur als Pixel: nicht auffindbar,
+              nicht vorlesbar, am Handy rund 6 px hoch. Jetzt steht das
+              Programm als Text unter dem Abschnitt, der Flyer bleibt
+              daneben zum Gegenlesen. */}
           <p class="abstand-3">
             <a class="btn btn-outline" href="https://www.kursportal.sh/" target="_blank" rel="noopener">Zum Kursportal SH <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
             <a class="btn btn-primary" href="/kontakt/">Hier anmelden <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
@@ -178,6 +185,7 @@ const strukturdaten: Daten[] = [
         </div>
         <div class="angebot-bild bild-auf"><img src="/assets/bilder/fortbildungsplan-2026.webp" srcset="/assets/bilder/fortbildungsplan-2026-480.webp 480w, /assets/bilder/fortbildungsplan-2026.webp 595w" sizes="(min-width: 1280px) 460px, (min-width: 820px) 39vw, 90vw" alt="Fortbildungsprogramm 2026 der Wachstum²-Akademie" width="595" height="842" loading="lazy" decoding="async"></div>
       </article>
+      <Fortbildungsplan />
     </div>
   </section>
 

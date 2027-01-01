@@ -1,0 +1,72 @@
+---
+/**
+ * Fortbildungsplan 2026 - das Programm als Text.
+ *
+ * Abschlusspruefung R21, KURS-01: Auf /aktuelle-kurse/ stand unter
+ * "Fort- und Weiterbildungsprogramm 2026 - Alle Fortbildungen 2026 in
+ * unserer Wh2-Akademie im Ueberblick" GENAU EIN <img>: der A4-Flyer,
+ * 595 x 842 px. Darin 13 Kurse mit Terminen und Preisen von 10 EUR bis
+ * 1.900 EUR - und kein einziges Zeichen davon als Text.
+ *
+ * Folgen, alle drei nachgemessen:
+ * - Suchmaschinen finden kein Wort davon. Wer "Deeskalation Fortbildung
+ *   Rendsburg" sucht, findet diese Seite nicht, obwohl der Kurs
+ *   stattfindet.
+ * - Vorleseprogramme bekommen nur das alt-Attribut, also sieben Woerter
+ *   statt dreizehn Kursen.
+ * - Am Handy ist die Schrift im Flyer rund 6 px hoch. Man kann sie nicht
+ *   lesen und nicht vergroessern, weil es ein <img> im Textfluss ist.
+ *
+ * Die Daten sind aus genau diesem Flyer uebernommen, bei dreifacher
+ * Vergroesserung abgelesen, Block fuer Block - nichts ergaenzt, nichts
+ * gerundet, nichts umformuliert. Der Flyer bleibt auf der Seite stehen,
+ * damit man jederzeit gegenlesen kann.
+ *
+ * Zwei Dinge stehen so im Flyer und sind deshalb so uebernommen, aber
+ * als Fragen im Blatt (6.1): "Ressourcenaktivierung im paedagogischem
+ * Alltag" (statt paedagogischen) und zwei Eltern-Workshops am selben
+ * Tag zur selben Zeit, Mo. 14.09.2026, 18.00-20.00 Uhr.
+ *
+ * Die Gruppen sind bewusst <div> und nicht <section>: komponenten.css
+ * gibt JEDER section clamp(44px,5.5vw,80px) Innenabstand oben und unten.
+ * Mit <section> waren das bei 1440 px gemessen 79 px je Seite, also 206 px
+ * Luft zwischen zwei Gruppen statt der gewollten 48.
+ */
+import plan from '../data/fortbildungen-2026.json';
+---
+
+<div class="fobi">
+  {plan.map((gruppe) => (
+    <div class="fobi-gruppe">
+      <h3>{gruppe.gruppe}</h3>
+      <ul class="fobi-liste">
+        {gruppe.kurse.map((k) => (
+          <li class="fobi-kurs">
+            <strong class="fobi-titel">{k.titel}</strong>
+            {'durchgaenge' in k && k.durchgaenge && (
+              <div class="fobi-durchgaenge">
+                {k.durchgaenge.map((d) => (
+                  <div class="fobi-durchgang">
+                    <span class="fobi-durchgang-name">{d.name}</span>
+                    <ul class="fobi-module">
+                      {d.module.map((m) => <li>{m}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
+            {'datum' in k && k.datum && (
+              <p class="fobi-zeile">
+                <span class="fobi-datum">{k.datum}</span>
+                <span class="fobi-zeit">{k.zeit}</span>
+                <span class="fobi-preis">{k.preis}</span>
+                {'preiszusatz' in k && k.preiszusatz && <span class="fobi-zusatz">{k.preiszusatz}</span>}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      {'hinweis' in gruppe && gruppe.hinweis && <p class="fobi-hinweis">{gruppe.hinweis}</p>}
+    </div>
+  ))}
+</div>

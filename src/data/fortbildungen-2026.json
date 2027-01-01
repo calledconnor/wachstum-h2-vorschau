@@ -1,0 +1,48 @@
+[
+  {
+    "gruppe": "Weiterbildung",
+    "hinweis": "Kosten: 1.900 € inkl. Verpflegung. Seminarzeiten: 1. und 2. Modultag 09.00–16.00 Uhr, 3. Modultag 09.00–12.15 Uhr.",
+    "kurse": [
+      {
+        "titel": "Fachkraft für systemische Gewaltprävention (80 UE)",
+        "durchgaenge": [
+          { "name": "Kurs 2026 – I", "module": [
+            "Modul 1: Mi., 04.02.26 – Fr., 06.02.26",
+            "Modul 2: Mi., 11.03.26 – Fr., 13.03.26",
+            "Modul 3: Di., 28.04.26 – Do., 30.04.26",
+            "Modul 4: Mi., 03.06.26 – Fr., 05.06.26"
+          ] },
+          { "name": "Kurs 2026 – II", "module": [
+            "Modul 1: Mi., 26.08.26 – Fr., 28.08.26",
+            "Modul 2: Mi., 07.10.26 – Fr., 09.10.26",
+            "Modul 3: Mi., 04.11.26 – Fr., 06.11.26",
+            "Modul 4: Mi., 02.12.26 – Fr., 04.12.26"
+          ] }
+        ],
+        "preis": "1.900 €"
+      }
+    ]
+  },
+  {
+    "gruppe": "Fortbildungen",
+    "kurse": [
+      { "titel": "Traumasensibles Arbeiten (8 UE)", "datum": "Di., 27.01.2026", "zeit": "09.00–16.00 Uhr", "preis": "190 €", "preiszusatz": "inkl. Verpflegung" },
+      { "titel": "Ressourcenaktivierung im pädagogischem Alltag (8 UE)", "datum": "Di., 10.02.2026", "zeit": "09.00–16.00 Uhr", "preis": "190 €", "preiszusatz": "inkl. Verpflegung" },
+      { "titel": "Gewaltprävention im pädagogischen Alltag – Kompaktkurs (16 UE)", "datum": "Mo., 25. & Di., 26.05.2026", "zeit": "8.30–15.30 Uhr", "preis": "380 €", "preiszusatz": "inkl. Verpflegung" },
+      { "titel": "(Kommunikative) Deeskalation (8 UE)", "datum": "Di., 16.06.2026", "zeit": "09.00–16.00 Uhr", "preis": "190 €", "preiszusatz": "inkl. Verpflegung" },
+      { "titel": "Stress- und Energiemanagement (8 UE)", "datum": "Di., 30.06.2026", "zeit": "09.00–16.00 Uhr", "preis": "190 €", "preiszusatz": "inkl. Verpflegung" },
+      { "titel": "Gruppendynamik und Konfliktmanagement (8 UE)", "datum": "Di., 01.09.2026", "zeit": "09.00–16.00 Uhr", "preis": "190 €", "preiszusatz": "inkl. Verpflegung" },
+      { "titel": "ADHS – Grundlagen und Strategien für den Umgang (8 UE)", "datum": "Di., 22.09.2026", "zeit": "09.00–16.00 Uhr", "preis": "190 €", "preiszusatz": "inkl. Verpflegung" },
+      { "titel": "Stark gegen Mobbing – systemische Mobbingprävention und -intervention (8 UE)", "datum": "Di., 29.09.2026", "zeit": "09.00–16.00 Uhr", "preis": "190 €", "preiszusatz": "inkl. Verpflegung" },
+      { "titel": "Gelingende Konfliktkommunikation (8 UE)", "datum": "Di., 17.11.2026", "zeit": "09.00–16.00 Uhr", "preis": "190 €", "preiszusatz": "inkl. Verpflegung" }
+    ]
+  },
+  {
+    "gruppe": "Workshops für Eltern",
+    "kurse": [
+      { "titel": "Selbstwertstärkung des Kindes", "datum": "Mo., 11.05.2026", "zeit": "18.00–20.00 Uhr", "preis": "10 € pro Person", "preiszusatz": "15 € pro Paar" },
+      { "titel": "Umgang mit Aggressionen des Kindes", "datum": "Mo., 14.09.2026", "zeit": "18.00–20.00 Uhr", "preis": "10 € pro Person", "preiszusatz": "15 € pro Paar" },
+      { "titel": "Gelingende Konfliktkommunikation in der Familie", "datum": "Mo., 14.09.2026", "zeit": "18.00–20.00 Uhr", "preis": "10 € pro Person", "preiszusatz": "15 € pro Paar" }
+    ]
+  }
+]
