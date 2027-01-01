@@ -35,6 +35,20 @@ const WURZEL = path.join(__dirname, '..', 'dist');
 const BREITEN = [320, 360, 375, 390];
 const ENGINES = ['chromium', 'firefox', 'webkit'];
 
+/* Abschlusspruefung R21, CI-01: In GitHub Actions heisst die erste Arbeit
+   "Abnahmelauf ohne Browsermatrix" und installiert nur Chromium - die drei
+   Engines pruefen soll die zweite Arbeit. Dieses Werkzeug startete trotzdem
+   Firefox und brach mit "Executable doesn't exist" ab. Folge: Die Abnahme
+   war bei jedem Push rot, aus einem Grund, der nichts mit der Seite zu tun
+   hat. Ein Tor, das immer rot ist, ist kein Tor.
+
+   Jetzt wird vor dem Start geprueft, welche Engine wirklich da ist.
+   Fehlende werden uebersprungen UND im Ergebnis beim Namen genannt - eine
+   nicht ausgefuehrte Pruefung darf nicht als bestanden durchgehen. */
+function vorhanden(name) {
+  try { return fs.existsSync(pw[name].executablePath()); } catch (e) { return false; }
+}
+
 function seiten() {
   const raus = ['/'];
   for (const e of fs.readdirSync(WURZEL, { withFileTypes: true })) {
@@ -79,7 +93,13 @@ async function pruefen(p, weg) {
 
 (async () => {
   const alle = [];
-  for (const name of ENGINES) {
+  const gelaufen = ENGINES.filter(vorhanden);
+  const fehlend = ENGINES.filter((n) => !gelaufen.includes(n));
+  if (!gelaufen.length) {
+    console.log('\nAbschneiden: keine einzige Engine installiert - nichts geprueft.');
+    process.exit(1);
+  }
+  for (const name of gelaufen) {
     const b = await pw[name].launch(name === 'chromium' ? browserOptionen() : {});
     for (const breite of BREITEN) {
       const p = await b.newPage({ viewport: { width: breite, height: 568 }, deviceScaleFactor: 1 });
@@ -92,9 +112,15 @@ async function pruefen(p, weg) {
     process.stdout.write(`  ${name} geprueft\n`);
   }
 
+  const nachsatz = fehlend.length
+    ? `\n  NICHT GEPRUEFT: ${fehlend.join(' und ')} - nicht installiert.`
+      + ' Diese Pruefung laeuft in der Arbeit "Drei Engines" vollstaendig.'
+      + ' Die Browsermatrix ersetzt sie NICHT: die misst waagerechten'
+      + ' Ueberlauf, und der kann wegen overflow-x:clip nie anschlagen.'
+    : '';
   if (!alle.length) {
-    console.log(`\nAbschneiden: ${ENGINES.length} Engines x ${BREITEN.length} Breiten x ${seiten().length} Seiten,`
-      + ' kein Text ueber dem Rand.');
+    console.log(`\nAbschneiden: ${gelaufen.length} Engine(n) (${gelaufen.join(', ')})`
+      + ` x ${BREITEN.length} Breiten x ${seiten().length} Seiten, kein Text ueber dem Rand.${nachsatz}`);
     process.exit(0);
   }
   console.log(`\nText ueber dem Rand: ${alle.length}`);

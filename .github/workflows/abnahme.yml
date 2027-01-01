@@ -5,7 +5,8 @@
 # Minuten auffaellt:
 #   "pruefung"  - bauen, HTML, Links, Texte, Fakten, und alles, was ein
 #                 einzelner Browser pruefen kann. Wenige Minuten.
-#   "browser"   - dieselben Seiten in Chromium, Firefox und WebKit.
+#   "browser"   - dieselben Seiten in Chromium, Firefox und WebKit,
+#                 dazu die Abschneidepruefung, die WebKit braucht.
 #                 Laeuft nur, wenn die erste Arbeit bestanden hat.
 #
 # Keine Zugangsdaten, keine Geheimnisse, kein Netzzugang nach draussen
@@ -106,6 +107,17 @@ jobs:
         run: |
           node werkzeuge/browsermatrix.cjs 8097 390
           node werkzeuge/browsermatrix.cjs 8097 1280
+
+      # Abschlusspruefung R21, CI-01: Diese Pruefung lief bisher in der
+      # ersten Arbeit, wo nur Chromium installiert ist - sie brach dort mit
+      # "Executable doesn't exist" ab und faerbte jeden Push rot. Sie
+      # gehoert hierher, weil genau WebKit der Grund ihrer Existenz ist:
+      # Chromium und Firefox trennen deutsche Komposita selbst, WebKit
+      # nicht. Die Browsermatrix darueber ersetzt sie nicht - die misst
+      # waagerechten Ueberlauf, und der kann wegen overflow-x:clip nie
+      # anschlagen.
+      - name: Abschneiden in drei Engines
+        run: node werkzeuge/abschneiden-pruefen.cjs 8097
 
       - name: Messwerte aufheben
         if: always()
