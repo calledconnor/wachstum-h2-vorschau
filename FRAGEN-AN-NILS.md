@@ -546,6 +546,43 @@ streichen und stattdessen den Umfang nennen.
 >
 >
 
+## 5.8 Vier eckige Klammern stehen noch im Text — auf den beiden Geldseiten
+
+Das ist mir beim Durchsehen der Bilder aufgefallen, nicht im Code. Auf den
+zwei Seiten, auf denen es um Geld geht, stehen vier Textstellen in eckigen
+Klammern:
+
+Auf **Zahlungsweisen**:
+
+- bei Nachnahme: „Bei Nachnahme fallen zusätzlich **[6,50 EUR
+  Nachnahmegebühren]** an, die direkt an den Paketzusteller zu entrichten
+  sind."
+- bei Lastschrift und bei Auf Rechnung: „**[Plus 2 Euro Gebühr]**"
+
+Auf **Versand & Lieferung**:
+
+- „**[2,- Euro]**"
+- „**[Weitere Steuern oder Kosten fallen nicht an.]**"
+
+Eckige Klammern sind in solchen Vorlagen die Stellen, die der Händler
+ausfüllen oder streichen soll. Sie stammen aus der Rechtstextvorlage und
+standen so schon im alten Shop — ich habe sie unverändert übernommen, weil
+ich an Beträgen und Rechtstexten nichts selbst entscheide.
+
+Für einen Kunden kurz vor dem Kauf liest sich das, als wäre der Shop nicht
+fertig. Und die Zahlen sind gebührenrelevant: Wenn 6,50 € oder 2 € nicht
+stimmen, steht ein falscher Betrag auf der Seite.
+
+Bei **„Weitere Steuern oder Kosten fallen nicht an."** ist außerdem offen,
+ob der Satz stehen bleiben oder weg soll — beides ist in der Vorlage
+vorgesehen.
+
+> **Stimmen die vier Angaben? Wenn ja, nehme ich nur die Klammern weg.
+> Wenn nein, schreib mir die richtigen Beträge. Und soll der Satz über die
+> weiteren Steuern bleiben?**
+>
+>
+
 ---
 
 ## Was passiert danach
