@@ -583,6 +583,40 @@ vorgesehen.
 >
 >
 
+## 5.9 Gibt es feste Selfness-Termine?
+
+Auf der Selfness-Seite stand unter „Wann und wo trainieren wir?" der
+komplette Wochenplan der Akademie. Ich habe nachgezählt: Von den 26
+Kursen ist **kein einziger ein Selfness-Kurs**. Es sind 15 Mal Defence,
+3 Mal Muay Thai und 4 Mal Kindertanz & Kinderyoga.
+
+Wer wegen Yoga, Klang und Entspannung auf die Seite kommt, bekam also 26
+Termine und keinen davon für das, was er sucht. Das stand so schon im
+alten Shop.
+
+Ich habe den Plan dort herausgenommen und schreibe jetzt, was die Seite
+ein paar Zeilen höher selbst sagt: Selfness läuft als Einzel-Coaching und
+als Gruppen-Kurs, für einen Termin meldet man sich direkt. Darunter
+Telefon, Mail und ein Knopf zum Kontakt.
+
+Erfunden habe ich nichts — keinen Termin, keine Uhrzeit, keinen Ablauf.
+
+> **Gibt es feste Selfness-Termine, die auf die Seite gehören? Wenn ja,
+> schick sie mir wie die Trainingszeiten (Tag, Uhrzeit, Ort), dann
+> bekommen sie einen eigenen Plan.**
+>
+>
+
+Zweite, kleinere Frage dazu: Das Kontaktformular hat 16 Themen zur
+Auswahl (Probetraining, Coaching, Fortbildung, HRT und so weiter). Einen
+Punkt **Selfness** gibt es nicht. Der Knopf auf der Seite geht deshalb
+ohne Vorauswahl ins Formular.
+
+> **Soll „Selfness" ein eigener Punkt in der Themenauswahl werden? Dann
+> siehst du bei jeder Anfrage sofort, worum es geht.**
+>
+>
+
 ---
 
 ## Was passiert danach
