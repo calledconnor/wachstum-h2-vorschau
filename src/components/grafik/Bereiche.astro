@@ -46,7 +46,20 @@ const { bereiche, beschriftung = 'Die Bereiche von Wachstum²', klasse = '' } = 
     <li class="bereiche-zeile">
       <a href={b.url} class="bereiche-feld" data-track={b.track}>
         <span class="bereiche-logo">
-          <img src={b.logo} alt={b.logoAlt} width={b.breite} height={b.hoehe} loading="lazy" decoding="async" />
+          {/* Abschlusspruefung R21, BILD-02: Diese vier Bilder kamen in 726 px
+              Breite, dargestellt werden sie in 123 px - das CSS setzt
+              height:56px und width:auto. Faktor 2,96 am Handy bei DPR2 und
+              5,95 am Schreibtisch bei DPR1, gemessen. Kein srcset, also holte
+              jedes Geraet dieselbe grosse Datei.
+
+              Jetzt drei Stufen fuer DPR1, DPR2 und DPR3; sizes ist fest, weil
+              die Hoehe fest ist. Ersparnis auf der Startseite: 40 kB bei DPR1,
+              31 kB bei DPR2, 22 kB bei DPR3. Die 726er Fassung bleibt als
+              letzte Stufe und als src fuer Browser ohne srcset. */}
+          <img src={b.logo} alt={b.logoAlt} width={b.breite} height={b.hoehe}
+               srcset={[123, 245, 368].map((w) => `${b.logo.replace(/\.webp$/, '')}-${w}.webp ${w}w`).join(', ') + `, ${b.logo} ${b.breite}w`}
+               sizes="123px"
+               loading="lazy" decoding="async" />
         </span>
         <span class="bereiche-text">
           <span class="bereiche-name">{b.name}</span>
