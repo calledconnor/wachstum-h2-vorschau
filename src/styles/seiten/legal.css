@@ -54,6 +54,13 @@
   .legal-doc p{ margin:0 0 var(--s2); line-height:1.7; }
   .legal-doc ul,.legal-doc ol{ margin:0 0 var(--s3); padding-left:1.4em; }
   .legal-doc li{ margin-bottom:6px; line-height:1.65; }
+  /* Abschlusspruefung R21, LEGAL-03: Die Ausschlussgruende im Widerruf
+     sind je drei bis sieben Zeilen lang. Bei 6 px Abstand und 28 px
+     Zeilenhoehe verschwimmen sie zu einem Block - der Abstand INNERHALB
+     eines Punktes ist dann groesser als der ZWISCHEN zweien. 14 px
+     drehen das um. */
+  .rechts-liste li{ margin-bottom:14px; }
+  .rechts-liste li:last-child{ margin-bottom:0; }
   .legal-doc a{ color:var(--copper-dim); text-decoration:underline; text-underline-offset:2px; }
   .legal-doc a:hover{ color:var(--ink); }
   .legal-doc strong{ font-weight:700; color:var(--ink); }
