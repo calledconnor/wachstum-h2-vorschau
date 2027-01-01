@@ -134,7 +134,13 @@
        schwerer axe-Verstoss). Geaendert ist nur, wo er erscheint: unten
        rechts, auf derselben Kante wie der Film. */
     position:absolute; z-index:1;
-    right:max(var(--s4), calc(50% - var(--max,1200px) / 2));
+    /* Nachpruefung R21: Zuerst stand hier die Kante des FILMS (bei 1440 px
+       x=1320). Der Film laeuft aber bewusst ueber die Textspalte hinaus,
+       und der Knopf stand damit 64 px weiter rechts als alles andere auf
+       der Seite - an nichts ausgerichtet. Jetzt auf der Kante der
+       Textspalte, also derselben wie Ueberschrift, Knoepfe und die
+       Referenzleiste darunter. */
+    right:calc(max(0px, (100% - var(--max,1200px)) / 2) + var(--rand));
     bottom:clamp(80px, 12vh, 130px);
     min-height:44px; padding:10px 18px;
     background:transparent; border:1px solid rgba(252,251,249,.5);
@@ -447,7 +453,12 @@
      vergessener Rest aussieht. */
   .hrt-leer{
     margin:var(--s4) 0 0; padding:var(--s4) var(--s3);
-    background:var(--paper); border:1px dashed rgba(168,68,19,.4); border-radius:3px;
+    /* Abschlusspruefung R21, HRT-02: Der Rahmen war gestrichelt. Im Web
+       heisst gestrichelt "hier fehlt noch etwas" - zusammen mit dem Text
+       "Neue Termine folgen" wirkte der Kasten wie ein vergessener
+       Platzhalter statt wie ein Angebot. Durchgezogen wie jeder andere
+       Kasten der Seite, die Farbe bleibt. */
+    background:var(--paper); border:1px solid rgba(168,68,19,.4); border-radius:3px;
     text-align:center; line-height:1.6;
   }
   .hrt-leer .btn{ margin-top:var(--s2); }
@@ -581,7 +592,29 @@
   }
 
   @media (max-width:620px){
-    .hrt-ablauf li{ grid-template-columns:1fr; gap:4px; }
+    /* Abschlusspruefung R21, ABLAUF-01: Hier stand nur
+       grid-template-columns:1fr. Das Raster fiel damit auf eine Spalte
+       zusammen, Punkt und Linie behielten aber ihr fest gerechnetes
+       left:calc(104px + var(--s2) + 7px) aus der Schreibtischfassung - und
+       104 px sind am Handy mitten im Text. Gemessen und im Bild gesehen:
+       In allen acht Zeilen lag der Punkt AUF der Ueberschrift und frass
+       einen Buchstaben ("An(o)mmen", "Mo(u)l 1", "Mo(u)l 2"), und die
+       graue Senkrechte lief quer durch jeden Fliesstext. Zerstoerter Text
+       auf der laengsten Seite der Website.
+
+       Die Leiste bekommt jetzt auch am Handy eine eigene Spalte, nur
+       schmaler: 18 px statt 26. Uhrzeit und Inhalt stehen darin
+       untereinander in der zweiten Spalte, wie vorher - nur eben neben
+       der Leiste statt darunter. */
+    .hrt-ablauf li{
+      grid-template-columns:18px 1fr; gap:4px var(--s2);
+      padding-left:0;
+    }
+    .hrt-ablauf li > time,
+    .hrt-ablauf li > div{ grid-column:2; }
+    .hrt-ablauf time{ justify-self:start; }
+    .hrt-ablauf li::before{ left:9px; }
+    .hrt-ablauf li::after{ left:4px; }
     .hrt-merkmale{ gap:6px var(--s3); }
     .hrt-kompass-linie{ display:none; }
   }
