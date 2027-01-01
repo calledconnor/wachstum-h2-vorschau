@@ -312,15 +312,34 @@ verschiedenem Text.
 
 ## 3.1 Fotos in Originalgröße
 
-**15 Fotos sind kleiner, als sie auf der Seite dargestellt werden.** Der
-Browser rechnet sie hoch, und das sieht man — besonders auf großen
-Bildschirmen. Die schlimmsten werden auf **533 %**, 406 %, 361 %, 361 %
-und 301 % ihrer echten Größe aufgeblasen.
+**Zwölf Fotos sind kleiner, als sie auf der Seite dargestellt werden.**
+Der Browser rechnet sie hoch, und das sieht man — besonders auf großen
+Bildschirmen. Gemessen auf allen 30 Seiten bei 1440 Bildpunkten
+Fensterbreite, jedes Foto gegen die tatsächlichen Maße seiner Datei:
 
-Für vier davon habe ich kleinere Fassungen ergänzt, was am Handy 66 KB
-spart. Größer machen kann ich sie nicht — die Bildpunkte sind nicht da.
+| Foto | Datei | dargestellt | hochgerechnet auf |
+|---|---|---|---|
+| `b2b-team` | 480 × 427 | 1440 × 507 | **300 %** |
+| `klangschalen-anwendung` | 631 × 742 | 1440 × 504 | 228 % |
+| `elternfortbildung` | 480 × 320 | 1072 × 300 | 223 % |
+| `defence-training-echt` | 709 × 531 | 1440 × 507 | 203 % |
+| `yoga-gruppe-inklusiv` | 709 × 531 | 1440 × 504 | 203 % |
+| `systemische-arbeit-figuren` | 850 × 478 | 1440 × 507 | 169 % |
+| `fortbildung-wh2-weste` | 850 × 479 | 1440 × 507 | 169 % |
 
-> **Gibt es die Kamera-Originale noch? Ein geteilter Ordner reicht.**
+Dazu fünf weitere zwischen 121 und 134 Prozent, die kaum auffallen.
+
+Auf einem heutigen Handy oder MacBook kommt noch einmal der Faktor 2
+oben drauf, weil diese Bildschirme zwei echte Bildpunkte je
+Darstellungspunkt haben. Aus 300 Prozent werden dort 600.
+
+Kleinere Fassungen für Handys habe ich ergänzt, wo es etwas bringt.
+Größer machen kann ich die Fotos nicht — die Bildpunkte sind nicht da.
+
+> **Gibt es die Kamera-Originale noch? Ein geteilter Ordner reicht.
+> Am wichtigsten sind `b2b-team`, `klangschalen-anwendung`,
+> `elternfortbildung`, `defence-training-echt` und
+> `yoga-gruppe-inklusiv`.**
 >
 >
 
