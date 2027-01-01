@@ -13,6 +13,11 @@ auf der alten Website, einmal in deinen eigenen Unterlagen. Ich habe nichts
 davon stillschweigend ausgewählt, weil eine falsche Preisangabe rechtlich
 bindet und ich nicht wissen kann, welche die richtige ist.
 
+Neu in Teil 5 sind fünf Entscheidungen, die keine Fehler sind, sondern
+Fragen, bei denen jede Antwort vertretbar ist — allen voran: **duzt oder
+siezt die Seite?** Im Moment macht sie beides, auf fünf Seiten sogar
+innerhalb derselben Seite.
+
 **So geht es am schnellsten:** Schreib einfach hinter jede Frage deine
 Antwort — ein Stichwort reicht. Alles, was du nicht beantwortest, bleibt
 so stehen, wie es ist, und ich sage dir, wo das ein Risiko ist.
@@ -257,7 +262,13 @@ mieten kann.
 | HRT-Seite | „seit über 25 Jahren" |
 
 Beides steht auf derselben Website, auf „Über uns" sogar in einem
-Abschnitt.
+Abschnitt. Dazu kommt die Zeitleiste auf „Über uns": **„2001 Nils Hadenfeld
+beginnt als Trainer."** Seit 2001 sind es inzwischen **26 Jahre** — also
+weder 20 noch 25.
+
+Mein Vorschlag, falls 2001 stimmt: überall nur das Startjahr nennen,
+„Trainer und Ausbilder seit 2001". Dann rechnet der Leser selbst, und die
+Zahl veraltet nie wieder.
 
 > **Es sind:**
 >
@@ -349,6 +360,164 @@ Dazu: Ein **Google-Unternehmensprofil** bringt für die örtliche Suche mehr
 als jede Angabe im Quelltext.
 
 > **Deine Antwort:**
+>
+>
+
+---
+
+# Teil 5 · Entscheidungen, die nur du treffen kannst
+
+Diese fünf Punkte sind keine Fehler. Es sind Stellen, an denen ich ohne
+deine Entscheidung nichts ändern darf, weil jede Antwort vertretbar ist.
+
+## 5.1 Duzt oder siezt die Seite? — die wichtigste Frage hier
+
+Im Moment macht sie beides. Ich habe alle 30 Seiten ausgezählt (Zitate von
+Kunden herausgerechnet, die zählen nicht mit):
+
+| Form | Seiten |
+|---|---|
+| **siezt** | 12 — AGB, Deeskalation, Gewaltprävention, HRT, next Level, Sozialkompetenz, Teamberatung, Über uns, Versand, Selfness-B2B, Widerruf (2×) |
+| **duzt** | 10 — 404, Aktuelle Kurse, Bestellung, Cookie-Richtlinie, Defence, Ferienprogramm, Kontakt, Räume, Shop, Vertrag widerrufen |
+| **wechselt mitten in der Seite** | 5 — Startseite, Coaching, Selfness, Zahlungsweisen, Datenschutz |
+| keine Anrede | 3 — AGB-Kurzfassung, Impressum, Kindertanz |
+
+Die fünf Wechsel innerhalb einer Seite sind unabhängig von deiner
+Entscheidung falsch. Die deutlichsten:
+
+- **Coaching**: „Für eine Terminanfrage schreiben **Sie** uns eine Mail" und
+  „Sprechen **Sie** uns an!" stehen zwei Absätze über „**Du** möchtest
+  Kindern, Jugendlichen oder auch Erwachsenen helfen?"
+- **Selfness**: Im Kopf steht „Bei Selfness geht es uns darum, **dich** zu
+  stärken", fünfzehn Zeilen darunter derselbe Satz als „den Menschen zu
+  stärken", und am Ende „Sprechen **Sie** uns an".
+- **Zahlungsweisen**: mitten in der Zahlartenliste — „Suchen **Sie** sich
+  die für **Sie** optimale Zahlart aus" und vier Absätze weiter „teilen wir
+  **dir** mit der Bestellbestätigung mit".
+- **Datenschutz**: 40 Sie-Sätze und genau ein Du-Satz am Schluss. Gleichzeitig
+  duzt die Cookie-Richtlinie durchgehend — zwei Rechtstexte desselben Hauses
+  in zwei Anreden.
+- Auf **Defence** und **Aktuelle Kurse** wechselt es zusätzlich zwischen
+  „du" und „ihr": „Was **du** bekommst" neben „überzeugt **euch** selbst".
+
+Mein Vorschlag wäre: **Privatkunden und Shop duzen, Geschäftskunden siezen**
+— also Defence, Selfness, Kindertanz, Ferienprogramm, Shop und die
+Kaufstrecke beim Du; HRT, Deeskalation, Sozialkompetenz, Teamberatung, next
+Level und die B2B-Seiten beim Sie. Das entspricht ungefähr dem, was heute
+schon überwiegt, und es passt zu den Adressaten. Die Rechtstexte würde ich
+einheitlich siezen, weil sie von Vertragspartnern gelesen werden.
+
+Das ist aber nur ein Vorschlag. Sag mir, was dir lieber ist, dann ziehe ich
+es konsequent durch — das sind dann rund 30 Textstellen.
+
+> **Deine Entscheidung:**
+>
+>
+
+## 5.2 Sechs Seiten für Geschäftskunden nennen keine einzige Zahl
+
+Ich habe ausgezählt, welche Leistungsseiten einen Preis, eine Dauer oder
+eine Gruppengröße nennen:
+
+| Seite | Preise | Dauern | Teilnehmerzahl |
+|---|---|---|---|
+| HRT | 9 | 13 | 9 |
+| Defence | 11 | – | – |
+| Ferienprogramm | 8 | 6 | – |
+| **next Level** | **0** | **0** | **0** |
+| **Gewaltprävention** | **0** | **0** | **0** |
+| **Deeskalation im Amt** | **0** | **0** | **0** |
+| **Teamberatung** | **0** | **0** | **0** |
+| **Selfness-B2B** | **0** | 1 | **0** |
+| **Selfness** | **0** | **0** | **0** |
+
+Auf Gewaltprävention steht unter „Auf einen Blick" ausdrücklich „Konzept:
+auf Anfrage", auf Teamberatung „Format: Individuell, vor Ort oder online".
+
+Die HRT-Seite beweist auf derselben Website, dass es anders geht: „590 €
+pro Team", „1.800 € pro Tag", „225 € pro Person", „bis rund 20 Personen",
+„höchstens 12 Plätze", „ab 8 Anmeldungen", „6 Videomodule à rund 20
+Minuten". Eine Amtsleitung mit Budget vergleicht und bucht dort, wo sie
+rechnen kann.
+
+Ich brauche pro Seite nur drei Angaben — Dauer, Gruppengröße, Preis ab —,
+dann baue ich auf jeder dieser sechs Seiten denselben Kasten wie auf HRT.
+Ein „ab 000 € zzgl. USt." reicht völlig; es muss kein Festpreis sein.
+
+> **Deine Angaben, Seite für Seite:**
+>
+>
+
+## 5.3 „Kleine Gruppen" — wie klein?
+
+Der Satz steht auf Defence, Ferienprogramm und der Startseite. Kindertanz
+macht es richtig vor („max. 10–12 Kinder"), HRT auch („höchstens 12
+Plätze"). Auf den anderen bleibt es beim Wort.
+
+Dasselbe bei „erfahrene Trainer" (Ferienprogramm, Startseite) und bei
+„regelmäßig", das auf Defence dreimal ohne Turnus steht — obwohl dieselbe
+Seite mit „8 Trainingsorte" und „26 Trainingszeiten pro Woche" zwei sehr
+gute Zahlen hat.
+
+> **Maximale Gruppengröße bei Defence:**
+>
+> **Maximale Gruppengröße im Ferienprogramm:**
+>
+> **Wie viele Kurse für Frauen und Senioren im Jahr:**
+>
+>
+
+## 5.4 Der beste Beleg, den ihr habt, steht auf der Startseite nur zu einem Drittel
+
+Die HRT-Seite nennt sechs geschulte Stellen:
+
+> Ordnungsamt Rendsburg · Jobcenter Flensburg · Sozialer Dienst Kieler
+> Umland · Bewährungshilfe Rendsburg · Brücke Rendsburg · THW
+
+Startseite und „Über uns" nennen davon **zwei**: Ordnungsamt Rendsburg und
+Jobcenter Flensburg.
+
+Wenn alle sechs genannt werden dürfen, würde ich sie überall zeigen. Das ist
+der wirksamste Vertrauensbeweis auf der ganzen Seite, und er steht
+ausgerechnet dort klein, wo die meisten zuerst ankommen.
+
+> **Dürfen alle sechs überall stehen? Fehlen welche?**
+>
+>
+
+## 5.5 Die WHO-Aussage auf der Selfness-Seite
+
+> „Die Weltgesundheitsorganisation WHO hat Stress im Beruf zu einer der
+> größten Gefahren des 21. Jahrhunderts erklärt."
+
+Das ist eine Aussage, die einer fremden Organisation zugeschrieben wird. Ich
+habe keine Fundstelle dafür. Entweder du hast die Quelle — dann verlinke ich
+sie —, oder der Satz wird umformuliert, sodass er nicht mehr wie ein Zitat
+klingt. So stehen lassen würde ich ihn nicht.
+
+> **Quelle, oder streichen?**
+>
+>
+
+## 5.6 Wie viel Luft zwischen den Abschnitten?
+
+Das ist reine Gestaltung, keine Sachfrage — entscheide sie mit Connor.
+
+Gemessen liegen zwischen zwei Abschnitten heute 72 px am Handy und 158 px am
+Schreibtisch. In zwei Dateien des Projekts steht aber eine selbst gesetzte
+Spanne: „am Handy 40 bis 64 px, am Schreibtisch 64 bis 112". Der gelebte Wert
+liegt 41 Prozent über dieser Decke. Eins von beidem muss weg: entweder die
+Spanne oder die 158 px.
+
+Es gibt keinen falschen Weg. Die 158 px wirken großzügig und ruhig; 72 px
+bringen mehr auf einen Bildschirm. Ich ändere hier nichts ohne Ansage, weil
+es jede Seite betrifft.
+
+Acht Abstände sind übrigens **mit Absicht** groß und bleiben es in jedem
+Fall: der dunkle Beleg auf Defence, die sieben CTA-Bänder, der Bereich unter
+der Hausgrafik auf Räume und der Anschluss direkt unter dem Startbild.
+
+> **Eure Entscheidung:**
 >
 >
 
