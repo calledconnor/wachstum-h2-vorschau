@@ -1781,6 +1781,14 @@
     min-height:44px;
   }
 
+  /* Abschlusspruefung R21, KOPIER-01: Haelt einen Kontaktlink und das
+     Satzzeichen dahinter zusammen. Der Link ist inline-flex (44-px-
+     Trefferflaeche, siehe weiter oben), und nach einem solchen Kasten darf
+     der Browser umbrechen - ein geschuetztes Leerzeichen hilft dort nicht.
+     Am Handy stand der Satzpunkt sonst allein in der naechsten Zeile,
+     neben dem Kopieren-Knopf. Die Huelle setzt interaktiv.js, Block 4. */
+  .satzende{ white-space:nowrap; }
+
   /* Ein Link, der allein in seinem Absatz steht, ist kein Verweis im
      Fliesstext, sondern ein Weg - gemessen 19 px auf /shop/ und auf
      /ferienprogramm/. CSS kann "kein Text daneben" nicht pruefen

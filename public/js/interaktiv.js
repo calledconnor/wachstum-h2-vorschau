@@ -195,7 +195,33 @@
     b.title = 'Kopieren';
     b.setAttribute('aria-label', wert + ' kopieren');
     b.textContent = 'kopieren';
-    a.insertAdjacentElement('afterend', b);
+    /* Abschlusspruefung R21, KOPIER-01: Der Knopf kam direkt hinter den
+       Link - und damit VOR den Satzpunkt. Am Handy rutscht der Knopf in
+       die naechste Zeile, und der Punkt stand dann allein dahinter:
+       "Oder schreib an info@wachstum-h2.de" / "[kopieren] ."
+       Gemessen auf /ferienprogramm/ und /kontakt/. Das Satzzeichen
+       gehoert an den Link, der Knopf dahinter. */
+    var ziel = a;
+    var nach = a.nextSibling;
+    if (nach && nach.nodeType === 3) {
+      var treffer = nach.textContent.match(/^[.,;:!?)\]]+/);
+      if (treffer) {
+        /* Der Link ist inline-flex (44-px-Trefferflaeche, siehe
+           komponenten.css). Nach so einem Kasten darf der Browser immer
+           umbrechen - ein geschuetztes Leerzeichen hilft da nicht. Nur
+           white-space:nowrap auf einer gemeinsamen Huelle haelt Link und
+           Satzzeichen zusammen. Der Knopf bleibt ausserhalb und darf
+           umbrechen; er traegt keine Bedeutung im Satz. */
+        var huelle = document.createElement('span');
+        huelle.className = 'satzende';
+        a.parentNode.insertBefore(huelle, a);
+        huelle.appendChild(a);
+        nach.textContent = nach.textContent.slice(treffer[0].length);
+        huelle.appendChild(document.createTextNode(treffer[0]));
+        ziel = huelle;
+      }
+    }
+    ziel.after(b);
     /* Abschlusspruefung, I-007: Hier fehlte das .catch(). Scheitert
        writeText - kein sicherer Kontext, Berechtigung verweigert,
        Zwischenablage vom System belegt -, blieb die Beschriftung auf
