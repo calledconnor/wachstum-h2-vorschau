@@ -1,6 +1,6 @@
 # Fragen an Nils — bevor die neue Seite live geht
 
-Stand: 30. Dezember 2026
+Stand: 1. Januar 2027
 
 Hallo Nils,
 
@@ -148,7 +148,9 @@ deutsche USt-IdNr. hat die Form `DE` plus 9 Ziffern.
 # Teil 2 · Zwei Zahlen zum selben Punkt
 
 Hier steht beides auf der Seite oder in deinen Unterlagen. Ich brauche
-jeweils nur, welche gilt.
+jeweils nur, welche gilt. Ein Punkt ist anders gelagert: Beim
+Geschwisterbeitrag (2.7) steht die Zahl nur in deiner Liste und gar nicht
+auf der Seite.
 
 ## 2.1 Probetraining: einmal oder viermal?
 
@@ -186,9 +188,12 @@ einen Seite „mittwochs", auf der anderen „15:30 Uhr an beiden Tagen".
 |---|---|
 | Seite „Coaching" | „70,– € je Sitzung, in der Regel 45 Minuten", ohne Unterscheidung |
 | Deine Preisliste vom 11.12.2026 | Telefon 45 Minuten **70,00 €** · **Präsenz** 45 Minuten **90,00 €** |
+| Deine Zuständigkeits- und Preisliste vom 19.08.2026 | „Systemische Beratung (Einzelpersonen/Eltern/Elternpaare): **70 €/45 Min.**" — ohne Unterscheidung nach Telefon und Präsenz |
 
 Wer die Seite liest und einen Präsenztermin bucht, erwartet 70 € und zahlt
-90 €.
+90 €. Deine ältere Liste kennt nur einen Satz, nämlich 70 €; die Trennung
+nach Telefon und Präsenz ist also erst später dazugekommen. Wenn die
+Trennung gilt, braucht die Seite zwei Zeilen statt einer.
 
 > **Es gilt:**
 >
@@ -201,9 +206,20 @@ Wer die Seite liest und einen Präsenztermin bucht, erwartet 70 € und zahlt
 | HRT-Seite (aus deiner Landingpage wörtlich übernommen) | „1.800 € pro Seminartag, zzgl. USt." |
 | Preisliste vom 11.12.2026 | Dozent Mindestsatz, Tagessatz: **1.250,00 €** |
 | dieselbe Preisliste | HRT Unternehmenstraining ganztägig, 8 Std.: **3.000,00 €** („Zielpreis; Standardtagessatz bisher 1.250 €") |
+| Deine Liste vom 19.08.2026 | eine **einheitliche Tagessatzlogik** für Fort- und Weiterbildungen, Sicherheitsschulungen, HR Training und Stressmanagement: Halbtag **675 €**, Ganztag **1.250 €**, zweiter gebuchter Ganztag **1.125 €** (10 % Rabatt) |
 
 Auf der Seite stehen die 1.800 €, weil sie wörtlich belegt sind. Dasselbe
 betrifft die übrigen HRT-Preise, etwa die Teamlizenz mit 590 €.
+
+Neu dabei: Die **1.250 €** stehen jetzt in zwei deiner eigenen Unterlagen,
+vier Monate auseinander — im August als Standard-Ganztagessatz, im Dezember
+als „Standardtagessatz bisher". Die 1.800 € stehen nur auf der Landingpage.
+Das spricht dafür, dass 1.800 € ein Einzelfall oder ein Zielpreis war und
+nicht der Satz, der gilt. Entscheiden kann das nur du.
+
+Die Seite nennt die 1.800 € an vier Stellen, darunter in den strukturierten
+Daten, die Google ausliest. Wenn die Zahl fällt, ändert sich auch, was
+Google über den Preis weiß.
 
 > **Es gilt:**
 >
@@ -247,7 +263,30 @@ Abschnitt.
 >
 >
 
-## 2.7 Zwei verschiedene Dokumente heißen „AGB"
+## 2.7 Der Geschwisterbeitrag steht auf der Seite nirgends
+
+Deine Liste vom 19.08.2026 nennt für Defence Minis und Maxis zwei Beiträge:
+
+| | Monatsbeitrag | Jahresbeitrag |
+|---|---|---|
+| 1. Kind | 32 € | 25 € |
+| **2. Kind** | **27 €** | **20 €** |
+
+Die Seite nennt nur die 32 € und die 25 €. Das Wort „Geschwister" kommt auf
+keiner der 30 Seiten vor.
+
+Eltern mit zwei Kindern erfahren damit nirgends, dass das zweite Kind
+5 € im Monat und 5 € im Jahr weniger kostet — zusammen 65 € im Jahr. Das ist
+genau die Familie, die ihr gewinnen wollt, und sie rechnet vor der Anmeldung.
+
+Ich trage den Satz nicht von mir aus ein, weil er aus der August-Liste stammt
+und ich nicht weiß, ob er noch gilt.
+
+> **Gilt noch / gilt nicht mehr / neuer Satz:**
+>
+>
+
+## 2.8 Zwei verschiedene Dokumente heißen „AGB"
 
 Es gibt zwei Seiten mit AGB-Inhalt unter verschiedenen Adressen und
 verschiedenem Text.
