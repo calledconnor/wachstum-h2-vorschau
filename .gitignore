@@ -18,6 +18,7 @@ dist/
 pruefung/*
 !pruefung/r19/
 !pruefung/final-qa/
+!pruefung/r21/
 # Die Pruefdokumente gehoeren ins Repo, die Rohdaten nicht: Aufnahmen
 # und Traces sind gross und jederzeit neu erzeugbar.
 pruefung/final-qa/screenshots/
