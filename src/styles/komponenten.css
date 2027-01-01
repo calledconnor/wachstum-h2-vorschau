@@ -591,8 +591,31 @@
   footer[aria-label="Seitenfuß"] .foot-social{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line-dark); border-radius:var(--radius); color:rgba(245,245,244,.82); transition:border-color .2s ease, color .2s ease; }
   footer[aria-label="Seitenfuß"] .foot-social:hover{ border-color:var(--copper-light); color:var(--copper-light); }
   .foot-social-row{ display:flex; gap:var(--s2); }
-  /* Mail und Telefon in der Fusszeile: Trefferflaeche 44 px, ohne
-     dass die Anschriftzeile auseinanderfaellt. */
+  /* Mail und Telefon in der Fusszeile: Trefferflaeche 44 px.
+     Abschlusspruefung R21, KONTAKT-02: Der Kommentar hier behauptete
+     "ohne dass die Anschriftzeile auseinanderfaellt". Sie fiel
+     auseinander. Bei 390 px - der haeufigsten Handybreite - stand auf
+     allen 29 Seiten in der zweiten Zeile "· 04331 / 13 400 64", das
+     Trennzeichen also allein am Zeilenanfang.
+
+     Die Ursache steht eine Zeile tiefer: display:inline-flex macht aus
+     jedem Link einen eigenen Kasten, und nach so einem Kasten darf der
+     Browser umbrechen - auch wenn direkt dahinter ein geschuetztes
+     Leerzeichen steht. Erst dachte ich, ein &nbsp; reiche; gemessen hat
+     es nichts geaendert.
+
+     (Davor hatte ich es mit einem rohen U+00A0 im Markup versucht. Das
+     ueberlebt den Build nicht: compressHTML macht daraus ein normales
+     Leerzeichen. Im gebauten HTML nachgesehen - nur die Entitaet &nbsp;
+     kommt durch. Das gilt fuer das ganze Projekt.)
+
+     Jetzt ordnet die Zeile selbst an, mit Abstand statt Trennzeichen.
+     Ohne Trennzeichen kann keines verwaisen, und jeder Teil bricht fuer
+     sich um. */
+  .foot-kontakt{
+    display:flex; flex-wrap:wrap; align-items:center;
+    column-gap:var(--s2);
+  }
   .foot-kontakt a{
     display:inline-flex; align-items:center; min-height:44px;
     color:rgba(245,245,244,.82); text-decoration:underline;
@@ -1667,6 +1690,28 @@
   .nach-oben:hover{ background:var(--copper-dim); }
   /* Das Sprite-Chevron zeigt nach unten, 180 Grad machen daraus einen Pfeil nach oben. */
   .nach-oben .icon{ width:18px; height:18px; transform:rotate(180deg); }
+
+  /* ---------- Linkzeile ----------
+     Abschlusspruefung R21, KONTAKT-01: Mehrere Links nebeneinander waren
+     mit " . " getrennt. Am Handy brach die Zeile so, dass der Trennpunkt
+     allein am Anfang der naechsten Zeile stand - im Bild bei 390 px
+     nachgesehen und bestaetigt: "Zahlungsweisen . Versand & Lieferung"
+     und darunter ". Widerrufsrecht".
+
+     Ein geschuetztes Leerzeichen loest das nicht. Bei Telefon und Mail
+     schiebt interaktiv.js (Zeile 198, insertAdjacentElement 'afterend')
+     ausserdem hinter JEDE nackte Adresse einen Kopieren-Knopf - der
+     Trenner landet dann hinter dem Knopf, und das geschuetzte
+     Leerzeichen bindet ins Leere.
+
+     Ohne Trennzeichen kann nichts verwaisen. Die Zeile ordnet stattdessen
+     an: jeder Link ist ein eigenes Element, jede Adresse bleibt mit
+     ihrem Kopieren-Knopf zusammen, und der Abstand trennt statt eines
+     Zeichens. */
+  .linkzeile{
+    display:flex; flex-wrap:wrap; align-items:center;
+    gap:8px var(--s2); margin:var(--s2) 0 0;
+  }
 
   /* ---------- Kopieren-Knopf ---------- */
   .kopieren{
