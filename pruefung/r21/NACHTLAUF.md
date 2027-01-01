@@ -229,6 +229,19 @@ scrollt 1,3 Bildschirme, bevor Inhalt kommt. Seine Schlagzeile fällt
 außerdem aus der Typoskala: 35,2 px statt 42 px am Handy, Gewicht 800 statt
 600. Beides bleibt, bis Connor etwas anderes sagt.
 
+**Gemessen, aber bewusst nicht geändert**: Die Überschriften stehen auf acht
+Leistungsseiten bei 42 px am Handy und 88 px am Schreibtisch. Zwölf Seiten
+liegen bei 28 und 40 px — alle Rechtstexte, die Kaufstrecke und
+`/kontakt/`. Sie teilen sich die ruhige Kopffassung ohne Bild, und deren
+Regel rechnet als einzige mit einem eigenen `clamp` statt mit dem Token
+`--h1`; die Typoskala aus Runde 20 hat sie nicht erreicht. Bei den
+Rechtstexten ist das laut Kommentar im Code Absicht. Bei `/kontakt/` fällt
+es auf: eine der wichtigsten Seiten trägt am Schreibtisch eine Überschrift
+von 40 statt 88 px. Das Umstellen wäre kein Einheitenfehler wie bei der
+Kopfzone, sondern ein sichtbarer Eingriff in zwölf Seiten — deshalb steht es
+hier und nicht im Code. `/hrt/` liegt mit 30,4 und 45 px dazwischen, weil
+sein Startbild ebenfalls in `vh` rechnet.
+
 **Nicht messbar ohne Netz oder Livegang**: Lighthouse (nicht installiert,
 Nachinstallieren bräuchte Netz), ob eine Formularnachricht wirklich im
 Postfach ankommt, die 95 Links auf `shop.wachstum-hoch-zwei.de`, der
