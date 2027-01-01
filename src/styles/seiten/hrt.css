@@ -121,7 +121,22 @@
        sich nach der laengeren und aendert sich beim Umschalten nicht.
        Siehe den Kommentar am Knopf in hrt/index.astro. */
     display:inline-grid; grid-template-areas:'beschriftung'; place-items:center;
-    margin:var(--s2) auto 0; min-height:44px; padding:10px 18px;
+    /* Abschlusspruefung R21, FILM-01: Der Knopf stand mittig ganz oben im
+       Heldenbereich, noch vor der Brotkrume - gemessen bei 1440 px 468 px
+       ueber dem Film, den er steuert, und bei 390 px sogar 668 px darueber.
+       Er war das erste Element der Seite und sah aus wie versehentlich
+       dort abgelegt.
+
+       Die Reihenfolge im Markup bleibt, wie sie ist: Der Knopf muss vor
+       dem Rasterteil stehen (er belegt seinen Platz von Anfang an, sonst
+       kehrt die Layoutverschiebung zurueck) und ausserhalb des
+       aria-hidden-Behaelters (ein fokussierbarer Knopf darin ist ein
+       schwerer axe-Verstoss). Geaendert ist nur, wo er erscheint: unten
+       rechts, auf derselben Kante wie der Film. */
+    position:absolute; z-index:1;
+    right:max(var(--s4), calc(50% - var(--max,1200px) / 2));
+    bottom:clamp(80px, 12vh, 130px);
+    min-height:44px; padding:10px 18px;
     background:transparent; border:1px solid rgba(252,251,249,.5);
     color:#fcfbf9; font-family:var(--font-ui); font-size:.82rem; font-weight:600;
     letter-spacing:.01em; cursor:pointer;
@@ -526,7 +541,14 @@
       margin:0 auto; padding:0 var(--s4) clamp(12px,2.4vh,22px);
     }
     .hrt-hero-film::before{ inset:-30% -12%; }
-    .hrt-hero-fuss{ order:3; }
+    /* Abschlusspruefung R21, FILM-01: Unter 900 px ist der Heldenbereich
+       eine Spalte mit order. Der Knopf hatte keine und stand deshalb ganz
+       oben. Jetzt steht er zwischen Film (2) und Fussleiste (4). */
+    .film-halt{
+      position:static; order:3;
+      margin:0 var(--s4) clamp(10px,2vh,18px) auto;
+    }
+    .hrt-hero-fuss{ order:4; }
     .hrt-hero-grund{ top:40%; right:auto; left:50%; translate:-50% -50%; width:min(96vw,620px); opacity:.8; }
     .hrt-hero-text{ max-width:30rem; }
     .hrt-wegkopf{ grid-template-columns:1fr; gap:var(--s3); }
