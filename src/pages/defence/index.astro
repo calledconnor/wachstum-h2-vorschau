@@ -3,6 +3,7 @@ import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
 import SeitenKopf from '../../components/SeitenKopf.astro';
+import Abschnittsnavigation from '../../components/grafik/Abschnittsnavigation.astro';
 import Reportage from '../../components/abschnitt/Reportage.astro';
 import Entscheidung from '../../components/abschnitt/Entscheidung.astro';
 import Beleg from '../../components/abschnitt/Beleg.astro';
@@ -34,17 +35,18 @@ const strukturdaten: Daten[] = [
   bilder={[{ src: "/assets/bilder/defence-training-echt.webp", breite: 709, hoehe: 531,
       srcset: "/assets/bilder/defence-training-echt-480.webp 480w, /assets/bilder/defence-training-echt.webp 709w" }]}
 />
-  <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
-    <div class="wrap">
-      <ul>
-        <li><a href="#wahl">Welches Training</a></li>
-        <li><a href="#kinder">Kinder &amp; Jugendliche</a></li>
-        <li><a href="#erwachsene">Erwachsene</a></li>
-        <li><a href="#kurse">Kurse für Gruppen</a></li>
-        <li><a href="#trainingszeiten">Trainingszeiten</a></li>
-      </ul>
-    </div>
-  </nav>
+{/* Abschlusspruefung R21, LEISTE-01: Diese Leiste war hier von Hand
+    geschrieben, ohne die Klasse abschnitte-band. Damit fiel sie auf die
+    aeltere Chip-Gestaltung zurueck, und der Wischhinweis am rechten Rand
+    sowie die Markierung des aktiven Abschnitts durch bewegung.ts griffen
+    nicht. Jetzt dieselbe Komponente wie auf /hrt/. */}
+  <Abschnittsnavigation marken={[
+    { id: 'wahl', titel: 'Welches Training' },
+    { id: 'kinder', titel: 'Kinder & Jugendliche' },
+    { id: 'erwachsene', titel: 'Erwachsene' },
+    { id: 'kurse', titel: 'Kurse für Gruppen' },
+    { id: 'trainingszeiten', titel: 'Trainingszeiten' },
+  ]} />
 
   <Entscheidung
     id="wahl"

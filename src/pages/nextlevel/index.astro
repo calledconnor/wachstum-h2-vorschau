@@ -3,6 +3,7 @@ import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
 import SeitenKopf from '../../components/SeitenKopf.astro';
+import Abschnittsnavigation from '../../components/grafik/Abschnittsnavigation.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -34,16 +35,17 @@ const strukturdaten: Daten[] = [
     { src: "/assets/bilder/team-besprechung.webp", breite: 1181, hoehe: 788, srcset: "/assets/bilder/team-besprechung-480.webp 480w, /assets/bilder/team-besprechung-800.webp 800w, /assets/bilder/team-besprechung.webp 1181w", sizes: "112vw" },
   ]}
 />
-  <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
-    <div class="wrap">
-      <ul>
-        <li><a href="#angebot">Angebot</a></li>
-        <li><a href="#stimmen">Stimmen</a></li>
-        <li><a href="#gewaltdynamik">Gewaltdynamik</a></li>
-        <li><a href="#sdk">SDK</a></li>
-      </ul>
-    </div>
-  </nav>
+{/* Abschlusspruefung R21, LEISTE-01: Diese Leiste war hier von Hand
+    geschrieben, ohne die Klasse abschnitte-band. Damit fiel sie auf die
+    aeltere Chip-Gestaltung zurueck, und der Wischhinweis am rechten Rand
+    sowie die Markierung des aktiven Abschnitts durch bewegung.ts griffen
+    nicht. Jetzt dieselbe Komponente wie auf /hrt/. */}
+  <Abschnittsnavigation marken={[
+    { id: 'angebot', titel: 'Angebot' },
+    { id: 'stimmen', titel: 'Stimmen' },
+    { id: 'gewaltdynamik', titel: 'Gewaltdynamik' },
+    { id: 'sdk', titel: 'SDK' },
+  ]} />
   <section id="angebot">
     <div class="wrap">
       <article class="angebot reveal">

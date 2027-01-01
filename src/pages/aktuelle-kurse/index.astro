@@ -9,6 +9,7 @@ import Glyphe from '../../components/grafik/Glyphe.astro';
 import kontakt from '../../data/kontakt.json';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
 import SeitenKopf from '../../components/SeitenKopf.astro';
+import Abschnittsnavigation from '../../components/grafik/Abschnittsnavigation.astro';
 import SzeneWachstum from '../../components/grafik/SzeneWachstum.astro';
 import Fortbildungsplan from '../../components/Fortbildungsplan.astro';
 
@@ -36,15 +37,16 @@ const strukturdaten: Daten[] = [
   pfad={[["Aktuelle Seminare", "/aktuelle-kurse/"]]}
   bilder={[{ src: "/assets/bilder/fortbildung-seminarraum.webp", breite: 1600, hoehe: 1163, srcset: "/assets/bilder/fortbildung-seminarraum-480.webp 480w, /assets/bilder/fortbildung-seminarraum-800.webp 800w, /assets/bilder/fortbildung-seminarraum-1200.webp 1200w, /assets/bilder/fortbildung-seminarraum.webp 1600w", sizes: "100vw" }]}
 />
-  <nav class="abschnitte" aria-label="Abschnitte dieser Seite">
-    <div class="wrap">
-      <ul>
-        <li><a href="#fachkraft">Fachkraft-Weiterbildung</a></li>
-        <li><a href="#programm">Programm 2026</a></li>
-        <li><a href="#koerpereinklang">Körpereinklang</a></li>
-      </ul>
-    </div>
-  </nav>
+{/* Abschlusspruefung R21, LEISTE-01: Diese Leiste war hier von Hand
+    geschrieben, ohne die Klasse abschnitte-band. Damit fiel sie auf die
+    aeltere Chip-Gestaltung zurueck, und der Wischhinweis am rechten Rand
+    sowie die Markierung des aktiven Abschnitts durch bewegung.ts griffen
+    nicht. Jetzt dieselbe Komponente wie auf /hrt/. */}
+  <Abschnittsnavigation marken={[
+    { id: 'fachkraft', titel: 'Fachkraft-Weiterbildung' },
+    { id: 'programm', titel: 'Programm 2026' },
+    { id: 'koerpereinklang', titel: 'Körpereinklang' },
+  ]} />
   <section>
     <div class="wrap">
       <span class="eyebrow">Online &amp; Präsenz</span>
