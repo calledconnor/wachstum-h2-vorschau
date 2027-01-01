@@ -3,7 +3,6 @@ import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
 import SeitenKopf from '../../components/SeitenKopf.astro';
-import Trainingsplan from '../../components/Trainingsplan.astro';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -62,15 +61,39 @@ const strukturdaten: Daten[] = [
     </div>
   </section>
 
+  {/* Abschlusspruefung R21, SELF-01: Hier stand <Trainingsplan /> - der
+      komplette Wochenplan der Akademie, 26 Kurse. Nachgezaehlt, welche
+      davon Selfness sind: KEIN EINZIGER. Es sind 15 mal Defence, 3 mal
+      Muay Thai und 4 mal Kindertanz & Kinderyoga, dazu Defence-Erwachsene
+      und Muay Thai fuer Frauen. Wer wegen Yoga, Klang und Entspannung auf
+      diese Seite kommt und bei "Wann und wo trainieren wir?" nachsieht,
+      bekam 26 Termine und keinen davon fuer das, was er sucht.
+
+      Im alten Shop standen dieselben 26 Zeilen bytegleich auf /defence/
+      und hier (siehe Trainingsplan.astro, C-002) - uebernommen wurde
+      damals der Fehler mit.
+
+      Die Seite sagt zwei Absaetze weiter oben selbst, wie Selfness laeuft:
+      "individuelle Einzel-Coachings und Gruppen-Kurse". Genau das steht
+      jetzt hier, statt eines Plans, in dem Selfness nicht vorkommt. Der
+      Wochenplan bleibt auf /defence/, wo er hingehoert, und ist von hier
+      aus verlinkt.
+
+      Offen und deshalb in FRAGEN-AN-NILS.md 5.9: ob es feste
+      Selfness-Termine gibt. Erfinden kann ich sie nicht. */}
   <section class="sec-grau" id="trainingszeiten">
     <div class="wrap">
-      <span class="eyebrow">Trainingszeiten</span>
-      <h2>Wann und wo trainieren wir?</h2>
-      <div class="abstand-5">
-<Trainingsplan />
-      </div>
+      <span class="eyebrow">Termine</span>
+      <h2>Wann findet Selfness statt?</h2>
+      <p class="fliess abstand-3">Selfness läuft als individuelles
+      Einzel-Coaching und als Gruppen-Kurs. Im festen Wochenplan der
+      Akademie stehen Kampfkunst, Muay Thai sowie Kindertanz und
+      Kinderyoga — für einen Selfness-Termin meldest du dich am besten
+      direkt.</p>
+      <p class="linkzeile abstand-2"><a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a> <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a></p>
       <div class="shop-infolinks abstand-5">
-        <a class="btn btn-outline" href="/defence/">Kampfkunst-Training (defence) <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        <a class="btn btn-primary" href="/kontakt/">Termin anfragen <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        <a class="btn btn-outline" href="/defence/#trainingszeiten">Wochenplan der Akademie <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
         <a class="btn btn-outline" href="/kindertanz-yoga/">Kindertanz &amp; Yoga <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
       </div>
     </div>
