@@ -617,6 +617,61 @@ ohne Vorauswahl ins Formular.
 >
 >
 
+# Teil 6 — Zwei Stellen im Programm-Flyer 2026
+
+Das Programm 2026 stand auf der Seite nur als Bild. Ich habe es jetzt als
+Text übernommen, Zeile für Zeile aus deinem Flyer abgelesen (dafür habe
+ich ihn dreifach vergrößert). Dabei sind mir zwei Sachen aufgefallen, die
+so im Flyer stehen. Ich habe sie **genau so übernommen**, wie sie da
+stehen — aber sie sehen nach Tippfehlern aus.
+
+## 6.1 Zwei Eltern-Workshops am selben Tag zur selben Zeit
+
+Im Flyer steht:
+
+| Workshop | Termin |
+|---|---|
+| Umgang mit Aggressionen des Kindes | **Mo., 14.09.2026, 18.00–20.00 Uhr** |
+| Gelingende Konfliktkommunikation in der Familie | **Mo., 14.09.2026, 18.00–20.00 Uhr** |
+
+Ich habe das zweimal nachgesehen, bei dreifacher Vergrößerung. Es steht
+wirklich zweimal derselbe Tag und dieselbe Uhrzeit da.
+
+Zum Vergleich: Der dritte Eltern-Workshop (Selbstwertstärkung des Kindes)
+ist am Mo., 11.05.2026.
+
+> **Welcher der beiden Termine stimmt, und wann ist der andere?**
+>
+>
+
+## 6.2 „im pädagogischem Alltag"
+
+Zwei Kurse im Flyer heißen fast gleich, aber mit unterschiedlicher
+Endung:
+
+- „Ressourcenaktivierung im **pädagogischem** Alltag (8 UE)"
+- „Gewaltprävention im **pädagogischen** Alltag – Kompaktkurs (16 UE)"
+
+Das zweite ist richtig. Ich habe beides so übernommen, wie es im Flyer
+steht, weil das deine Kursnamen sind und ich die nicht eigenmächtig
+ändere.
+
+> **Soll ich „pädagogischem" zu „pädagogischen" korrigieren? (Ich würde
+> es empfehlen — die Seite richtet sich an pädagogische Fachkräfte.)**
+>
+>
+
+## 6.3 Der Link zum Kursportal SH
+
+Auf der Seite steht „Das Programm 2026 gibt es auch beim Kursportal SH"
+und darunter ein Knopf. Der geht auf die **Startseite** von
+kursportal.sh, nicht auf deine Anbieterseite. Wer draufklickt, landet in
+einer Suchmaske und muss dich erst suchen.
+
+> **Wie lautet die Adresse deiner Anbieterseite beim Kursportal SH?**
+>
+>
+
 ---
 
 ## Was passiert danach
