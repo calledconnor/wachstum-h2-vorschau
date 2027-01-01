@@ -307,7 +307,31 @@ export async function starteHaus(wurzel: HTMLElement, raeume: RaumDaten[]) {
     ?.to(zustand, { drehung: 15, duration: 0.25, ease: 'none' }, 0)
     .to(zustand, { spreizung: 1, duration: 0.3, ease: 'none' }, 0.25)
     .to(zustand, { schritt: koerper.length, duration: 0.3, ease: 'none' }, 0.55)
-    .to(zustand, { spreizung: 0, schritt: -1, duration: 0.15, ease: 'none' }, 0.85);
+    /* Abschlusspruefung R21, HAUS-01: Hier stand schritt: -1 im selben
+       .to() wie die Spreizung. GSAP hat den Wert dann ueber die letzten
+       15 Prozent von koerper.length auf -1 heruntergefahren, und weil
+       anwenden() Math.floor(schritt) als Listenplatz nimmt, lief die
+       Hervorhebung beim Schliessen rueckwaerts durch die Liste. Beim
+       Scrollen nach unten gemessen, 1440 x 900:
+
+         y=5875  Grosser Kurs- und Bewegungsraum
+         y=5925  Lagerraum
+         y=5950  Kleiner Kursraum
+         y=5975  Konferenzraum
+         y=6000  Kueche im Obergeschoss
+         y=6025  Coachingraum
+         y=6050  Das "Baumhaus" unterm Dach
+         y=6100  Kueche im Obergeschoss     <- zurueck
+         y=6125  Konferenzraum              <- zurueck
+         y=6150  Lagerraum                  <- zurueck
+
+       Im Masterprompt steht fuer 0,85 bis 1,00 nur, dass sich die
+       Etagen wieder zusammensetzen - von einer zweiten Runde durch die
+       Raeume steht dort nichts. Ein .set() schaltet die Hervorhebung an
+       einer Stelle aus und stellt sie beim Zurueckscrollen wieder her,
+       weil GSAP sich den Wert davor merkt. */
+    .to(zustand, { spreizung: 0, duration: 0.15, ease: 'none' }, 0.85)
+    .set(zustand, { schritt: -1 }, 0.85);
 
   /* --- Bedienung ----------------------------------------------------
      In der Liste steht neben jedem Raum ein Knopf. Zeigen, Antippen
