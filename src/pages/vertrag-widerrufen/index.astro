@@ -30,6 +30,18 @@ const strukturdaten: Daten[] = [
       <div class="legal-doc">
 <!-- Abschlusspruefung, R1-004.
      Hier stand das rohe Formular des WordPress-Plugins German Market:
+     {/* Abschlusspruefung R21, WID-01: Die Seite begann ohne ein einziges
+         Wort Erklaerung mit dem ersten Eingabefeld, und was der Knopf tut,
+         stand ERST DARUNTER. Wer hier landet, drueckt also zuerst und liest
+         dann. Ausserdem stand nirgends, wo die Fristen und die Ausnahmen
+         nachzulesen sind - die Belehrung liegt auf /widerruf/ und war von
+         hier nicht verlinkt. Erklaerung jetzt vor das Formular, unter dem
+         Knopf bleibt nur der Ausweichweg. Rechtlich ist nichts ergaenzt. */}
+     <p>Mit diesem Formular erklärst du den Widerruf eines Vertrags. Der
+     Knopf am Ende öffnet dein Mailprogramm mit der fertigen Erklärung —
+     abschicken musst du sie selbst.</p>
+     <p>Welche Fristen gelten und wovon das Widerrufsrecht ausgenommen ist,
+     steht in der <a href="/widerruf/">Widerrufsbelehrung</a>.</p>
      <form method="post"> ohne action, dazu ein WordPress-Nonce
      ("7a78242f56"), ein _wp_http_referer, ein festgeschriebener
      Zeitstempel (1796046615) und ein sichtbares Pseudo-Pflichtfeld
@@ -81,7 +93,7 @@ const strukturdaten: Daten[] = [
             <label for="w-ort">Ort (bitte frei lassen)</label>
             <input type="text" id="w-ort" name="ort" tabindex="-1" autocomplete="off"></p>
           <button type="submit" class="btn btn-primary btn-block">Widerruf bestätigen <Glyphe art="pfeil" klasse="btn-pfeil" /></button>
-          <p class="form-note">Der Knopf öffnet dein Mailprogramm mit der fertigen Erklärung. Öffnet sich nichts, schreib direkt an <a href="mailto:info@wachstum-h2.de" data-kopieren="nein">info@wachstum-h2.de</a> oder ruf an: <a href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>.</p>
+          <p class="form-note">Öffnet sich kein Mailprogramm, schreib direkt an <a href="mailto:info@wachstum-h2.de" data-kopieren="nein">info@wachstum-h2.de</a> oder ruf an: <a href="tel:+4943311340064" data-kopieren="nein">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>.</p>
           <p class="form-note">Wie wir mit deinen Angaben umgehen, steht in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
         </form>
       </div>
