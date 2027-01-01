@@ -368,9 +368,9 @@ const strukturdaten: Daten[] = [
                 <div class="ferien-angebot-text">
                   <p>{a.text}</p>
                   {a.leitung && <p class="ferien-leitung">Leitung: {a.leitung}</p>}
-                  <dl class="ferien-meta">
-                    {a.meta.map((m) => <dd>{m}</dd>)}
-                  </dl>
+                  <ul class="ferien-meta">
+                    {a.meta.map((m) => <li>{m}</li>)}
+                  </ul>
                   <p class="ferien-angebot-knopf">
                     <a class="btn btn-primary" href="#anmeldung" data-vorwahl={a.titel} data-vorwahl-feld="f-programm">Platz sichern</a>
                   </p>

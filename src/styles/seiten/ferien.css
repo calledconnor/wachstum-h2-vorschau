@@ -87,8 +87,15 @@
   }
   .ferien-angebot-text > p{ margin:0 0 var(--s3); line-height:1.7; }
   .ferien-leitung{ margin:0 0 var(--s3); font-size:.92rem; color:var(--ink-soft); }
-  .ferien-meta{ margin:0 0 var(--s3); }
-  .ferien-meta dd{
+  /* Abschlusspruefung R21, FERIEN-01: Das war ein <dl> mit acht <dd>
+     und keinem einzigen <dt> - eine Beschreibungsliste ganz ohne
+     Begriffe. Vorgelesen wird daraus "Beschreibung: 3 Stunden" ohne zu
+     sagen, wovon. Die Eintraege sind aber gar keine Begriff-Wert-Paare,
+     sondern schlicht Angaben ("Montags und mittwochs", "1 Stunde",
+     "Wachstum2-Akademie, Buedelsdorf"). Also eine Aufzaehlung, und
+     nichts am Aussehen geaendert. */
+  .ferien-meta{ margin:0 0 var(--s3); padding:0; list-style:none; }
+  .ferien-meta li{
     margin:0; padding:8px 0; border-top:1px solid var(--line-2);
     font-size:.9rem; line-height:1.45; color:var(--ink-soft);
   }
