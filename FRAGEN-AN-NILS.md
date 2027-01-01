@@ -343,6 +343,39 @@ vorliegen.
 >
 >
 
+## 3.4 Die Bildermappe ist zu dünn für 30 Seiten
+
+Ich habe alle Fotos auf allen 30 Seiten gezählt. Ergebnis:
+
+- **31 verschiedene Fotos** für **30 Seiten**. Eins davon
+  (`nils-hadenfeld`) liegt unbenutzt im Ordner.
+- **Sieben Seiten zeigen dasselbe Foto zweimal** — einmal oben im
+  breiten Kopfband, einmal kleiner weiter unten im Text. Das sind
+  `/coaching/`, `/deeskalation-amt/`, `/defence/`,
+  `/gewaltprävention/`, `/next-level/`, `/selfness/` und
+  `/sozialkompetenz/`. Auf `/next-level/` und `/selfness/` passiert
+  es sogar mit je zwei Fotos.
+- Das meistgenutzte Foto (`gewaltpraevention-gruppe`) steht auf vier
+  Seiten.
+
+Tauschen kann ich die Fotos nicht einfach untereinander: Das Bild ganz
+oben ist das erste, das der Browser lädt, und nur für einen Teil der
+Fotos gibt es die kleinen Handy-Fassungen. Ein Tausch würde die Seite
+auf dem Handy langsamer machen.
+
+Zwei Lücken fallen dabei besonders auf:
+
+- **Es gibt kein einziges Muay-Thai-Foto**, obwohl im Wochenplan drei
+  Muay-Thai-Kurse stehen.
+- Unter „Minis, Maxis, Erwachsene" auf `/defence/` steht ein Foto der
+  **leeren Trainingshalle**. Da sollten Kinder zu sehen sein.
+
+> **Ein Trainingsabend mit der Kamera würde hier am meisten bringen.
+> Am besten: Muay Thai, Kindertraining, Frauengruppe. Querformat,
+> mindestens 1600 Bildpunkte breit.**
+>
+>
+
 ---
 
 # Teil 4 · Nützlich, aber kein Hindernis
