@@ -672,6 +672,101 @@ einer Suchmaske und muss dich erst suchen.
 >
 >
 
+# Teil 7 — Die Rechtstexte beschreiben eine andere Webseite
+
+**Das hier ist der wichtigste Punkt im ganzen Blatt. Bitte gib ihn
+deinem Anwalt oder Datenschutzbeauftragten.**
+
+Ich habe gemessen, was die neue Seite tatsächlich tut, und danach
+gelesen, was die Rechtstexte behaupten. Das passt nicht zusammen.
+
+## 7.1 Was die neue Seite misst
+
+Alle 30 Seiten geladen, jede bis zur Netzruhe, und jede Anfrage
+mitgeschnitten:
+
+| Gemessen | Ergebnis |
+|---|---|
+| Anfragen an fremde Server | **keine einzige** |
+| Cookies nach 30 Seiten | **keine** |
+| localStorage / sessionStorage | **leer** |
+| Eingebettete Fremdinhalte (iframes) | **keine** |
+| Schriften | liegen auf dem eigenen Server |
+
+Die Sicherheitsregel im Auslieferungskopf lässt gar nichts anderes zu:
+Skripte, Stile und Verbindungen dürfen nur vom eigenen Server kommen.
+
+Nach außen gehen nur Dinge, die der Besucher selbst anklickt: der Shop,
+eure Profile bei YouTube, Instagram und Facebook, das Kursportal SH und
+das Konzept-PDF bei Dropbox. Und das Kontaktformular, wenn jemand auf
+Absenden drückt.
+
+## 7.2 Was die Datenschutzerklärung behauptet
+
+Die Datenschutzerklärung führt **95 benannte Einträge**. Darunter:
+
+- Google Analytics
+- Google Tag Manager
+- Google Ads und Konversionsmessung
+- Google Ad Manager
+- Google Fonts (ausdrücklich: „Bezug vom Google Server")
+- Google Maps
+- Matomo und Matomo (ohne Cookies)
+- Meta-Pixel und Zielgruppenbildung (Custom Audiences)
+- Facebook-Plugins und -Inhalte
+- Instagram, LinkedIn, TikTok
+- YouTube-Videos, Vimeo-Videoplayer
+- Mailchimp
+- PayPal
+
+**Nichts davon läuft auf dieser Seite.** Kein Analytics, kein Pixel,
+kein eingebettetes Video, keine Karte, keine Schrift von Google.
+
+## 7.3 Was die Cookie-Richtlinie behauptet
+
+Sie listet unter „Platzierte Cookies" die Cookies von **WordPress,
+WooCommerce, Elementor, Sourcebuster JS und Automattic** auf. Das ist
+der Technikbaukasten der alten Seite. Die neue setzt, wie oben gemessen,
+**kein einziges Cookie**.
+
+## 7.4 Warum das ein Problem ist
+
+Eine Datenschutzerklärung muss beschreiben, was wirklich passiert
+(Art. 13 DSGVO). Sie beschreibt hier Verarbeitungen, die es nicht gibt.
+Das ist nicht nur unnötig lang — es ist sachlich falsch, und zwar
+zuungunsten der Akademie: Ein Elternteil, der vor der Anmeldung
+nachliest, erfährt von Meta-Pixel und Google Analytics auf einer Seite,
+die nichts davon tut.
+
+**Ich habe an den Rechtstexten nichts geändert und werde das auch nicht
+tun.** Das ist nichts, was ein Entwickler im Alleingang kürzt.
+
+> **Gib diese Messung an deinen Anwalt oder Datenschutzbeauftragten
+> weiter. Wichtig dabei: Der Shop (shop.wachstum-hoch-zwei.de) ist eine
+> eigene WooCommerce-Seite und benutzt vermutlich wirklich einen Teil
+> davon. Die Texte sind also nicht einfach falsch, sondern gelten
+> womöglich für den Shop und nicht für die neue Webseite. Das muss
+> jemand trennen, der das darf.**
+>
+>
+
+## 7.5 Zwei Textwände nebenbei
+
+Beim Messen sind mir zwei Stellen aufgefallen, die man am Handy nicht
+lesen kann:
+
+- **Datenschutzerklärung:** 55 Absätze mit 14 oder mehr Zeilen. Der
+  längste ist ein einzelner Aufzählungspunkt über Google Fonts mit
+  **86 Zeilen und 3.322 Zeichen** am Stück.
+- **AGB des Shops:** 8 solche Absätze, der längste über den
+  Eigentumsvorbehalt mit **68 Zeilen und 2.863 Zeichen** in einem
+  einzigen Absatz.
+
+Die kurze AGB-Seite (`/agb/`) habe ich gegliedert — dort war kein Wort
+zu ändern, nur die Überschriften waren als Aufzählungspunkte gesetzt.
+Bei diesen beiden fasse ich nichts an, solange 7.4 nicht geklärt ist:
+Es könnte sein, dass ganze Abschnitte wegfallen.
+
 ---
 
 ## Was passiert danach
