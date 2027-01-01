@@ -692,6 +692,25 @@
     box-shadow:0 0 0 2px rgba(232,99,31,.25);
   }
   .field-input:user-invalid{ border-color:#9B2C12; }
+  /* Abschlusspruefung R21, FELD-01: Einzeilige Felder waren drei
+     verschiedene Hoehen hoch. Gemessen bei 1440 px:
+
+       input[text|email|tel|number]   53,2 px
+       input[date|time]               55,2 px
+       select                         46,6 px - eines sogar 50,9 px
+
+     Auf /raeume/ stehen Feld und Auswahlfeld nebeneinander; das
+     Auswahlfeld sass 3,3 px tiefer und endete 3,3 px frueher.
+     Zwei Ursachen: Chromium setzt auf select immer line-height normal
+     und ignoriert dort font:inherit, und es misst ein select an seiner
+     hoechsten Option - deshalb war "rhythmus" mit sieben Optionen
+     4,3 px hoeher als die drei anderen auf derselben Seite.
+
+     3,2em sind 1,6em Zeile plus zweimal 0,8em Innenabstand, dazu 2 px
+     Rahmen - genau die Hoehe, die ein Textfeld von selbst bekommt.
+     Die Felder bleiben damit ueber 44 px. */
+  input.field-input:not([type="checkbox"]):not([type="radio"]),
+  select.field-input{ block-size:calc(3.2em + 2px); }
   textarea.field-input{ resize:vertical; min-height:120px; }
   .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
   .field-row > *{ min-width:0; }
