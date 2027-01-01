@@ -12,7 +12,7 @@ import kontakt from '../../data/kontakt.json';
    Klammer, Telefon und E-Mail fehlten ganz. Beides steht im Impressum
    und kommt jetzt aus kontakt.json, damit es nicht auseinanderlaeuft. */
 const telefonFest = kontakt.telefon_anzeige.replace(/ /g, '\u00A0');
-const anbieter = `${kontakt.inhaber}, ${kontakt.firma_kurz} Akademie für Selbstbehauptung, `
+const anbieter = `${kontakt.inhaber}, ${kontakt.firma}, `
   + `${kontakt.strasse}, ${kontakt.plz} ${kontakt.ort}`;
 const anbieterVoll = `${anbieter}, Telefon: ${telefonFest}, E-Mail: ${kontakt.mail}`;
 const anbieterSchriftlich = `${anbieter}, E-Mail: ${kontakt.mail}`;

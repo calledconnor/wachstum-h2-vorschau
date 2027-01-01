@@ -3,6 +3,7 @@
    Baut die bisherige Seitenhülle eins zu eins nach (Runde 16, Paket A). */
 import Sprite from '../components/Sprite.astro';
 import type { Daten } from '../data/strukturdaten';
+import kontakt from '../data/kontakt.json';
 import '../styles/global.css';
 
 interface Props {
@@ -60,7 +61,7 @@ const {
 <meta name="theme-color" content="#F5F5F4">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Wachstum² · Akademie für Selbstbehauptung">
+<meta property="og:site_name" content={kontakt.firma}>
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content={titel}>
 <meta property="og:description" content={beschreibung}>
@@ -109,7 +110,7 @@ const {
 <div id="oben" aria-hidden="true" class="seitenanfang"></div>
 <header class="site-header" aria-label="Seitenkopf">
   <div class="wrap">
-    <a href="/" class="brand"><img src="/assets/logo/logo-wachstum-h2.png" alt="Wachstum² · Akademie für Selbstbehauptung" width="943" height="181"></a>
+    <a href="/" class="brand"><img src="/assets/logo/logo-wachstum-h2.png" alt={kontakt.firma} width="943" height="181"></a>
     <nav class="site-nav" aria-label="Hauptnavigation">
       <ul>
         <li><a href="/">Home</a></li>

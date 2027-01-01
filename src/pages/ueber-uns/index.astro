@@ -4,8 +4,18 @@ import Glyphe from '../../components/grafik/Glyphe.astro';
 import Chronik from '../../components/grafik/Chronik.astro';
 import Index from '../../components/grafik/Index.astro';
 import fakten from '../../data/fakten.json';
-import { Daten } from '../../data/strukturdaten';
+import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
 import Brotkrume from '../../components/Brotkrume.astro';
+
+/* Abschlusspruefung R21, NAP-01: Diese Seite fuehrte die Firma als eigenen
+   Knoten - "Organization" statt "LocalBusiness" wie auf den 14 anderen
+   Seiten, Telefon als "+4943311340064" statt "+49 4331 1340064", Name und
+   Anschrift von Hand danebengeschrieben. Zwei Definitionen derselben @id
+   mit verschiedenem @type: Google muss raten, welche gilt. Jetzt kommt der
+   Betrieb aus dem gemeinsamen Modul, und nur das, was wirklich nur hier
+   steht - Gruender und Team - wird ergaenzt. */
+const betrieb: Daten = { ...GESCHAEFT };
+delete betrieb['@context'];
 
 const strukturdaten: Daten[] = [
   {
@@ -14,24 +24,7 @@ const strukturdaten: Daten[] = [
     name: "Über uns – Wachstum²",
     url: "https://wachstum-hoch-zwei.de/ueber-uns/",
     mainEntity: {
-      "@type": "Organization",
-      /* Abschlusspruefung, C-021: Diese Seite definierte die Firma unter
-         "#organisation", das gemeinsame Modul unter "#business". Zwei
-         Kennungen fuer dieselbe Firma - die uebrigen Seiten verwiesen
-         damit ins Leere. */
-      "@id": "https://wachstum-hoch-zwei.de/#business",
-      name: "Wachstum² – Akademie für Selbstbehauptung",
-      url: "https://wachstum-hoch-zwei.de/",
-      email: "info@wachstum-h2.de",
-      telephone: "+4943311340064",
-      foundingDate: "2023",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Fehmarnstraße 16",
-        postalCode: "24782",
-        addressLocality: "Büdelsdorf",
-        addressCountry: "DE",
-      },
+      ...betrieb,
       founder: {
         "@type": "Person",
         name: "Nils Hadenfeld",
@@ -65,24 +58,7 @@ const strukturdaten: Daten[] = [
       ],
     },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Start",
-        item: "https://wachstum-hoch-zwei.de/",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Über uns",
-        item: "https://wachstum-hoch-zwei.de/ueber-uns/",
-      },
-    ],
-  },
+  brotkrumen([['Über uns', '/ueber-uns/']]),
 ];
 
 ---
