@@ -43,10 +43,25 @@
   /* Bis sechs Eintraege stehen die Qualifikationen als Satz, darueber
      als aufklappbare Liste (Masterprompt Runde 16, P2). */
   .person-quali-satz{ color:var(--ink-soft); }
+  /* Abschlusspruefung R21, QUALI-01: Diesem summary fehlte list-style:none.
+     Es war damit das einzige Bedienelement der Seite mit dem rohen,
+     nativen Dreieck des Browsers - gemessen list-style-type:
+     disclosure-closed, waehrend jedes andere summary der Website none
+     traegt. Jetzt dasselbe Muster wie das Akkordeon: eigener Winkel
+     rechts, der sich beim Oeffnen dreht. */
   .person-quali summary{
+    display:flex; align-items:center; justify-content:space-between; gap:var(--s2);
     cursor:pointer; padding:10px 0; font-size:.92rem; font-weight:600;
-    border-top:1px solid var(--line-2);
+    border-top:1px solid var(--line-2); list-style:none;
   }
+  .person-quali summary::-webkit-details-marker{ display:none; }
+  .person-quali summary::after{
+    content:''; width:9px; height:9px; flex:none;
+    border-right:2px solid var(--copper-dim); border-bottom:2px solid var(--copper-dim);
+    rotate:45deg; translate:0 -2px;
+    transition:rotate .2s var(--ease), translate .2s var(--ease);
+  }
+  .person-quali[open] summary::after{ rotate:225deg; translate:0 2px; }
   .person-quali summary:hover{ color:var(--copper-dim); }
   .person-quali[open] summary{ color:var(--copper-dim); }
   @media (max-width:760px){

@@ -1647,7 +1647,14 @@
     inset-inline-end:max(16px, calc((100vw - var(--max)) / 2 - 56px));
     width:44px; height:44px; display:none; place-items:center; cursor:pointer;
     background:var(--ink); color:var(--paper);
-    border:1px solid var(--ink); border-radius:var(--radius);
+    /* Abschlusspruefung R21, OBEN-01: Rahmen und Flaeche waren beide
+       var(--ink), also #141414. Ueber dem Seitenfuss (#0A0A0A) ergibt das
+       1,07:1 - gemessen. Der Knopfkoerper loeste sich dort restlos auf,
+       sichtbar blieb nur der weisse Pfeil, und zwar am unteren Ende der
+       langen Rechtstexte, wo man ihn am noetigsten braucht. Ein heller
+       Rahmen zeichnet die Form auf dem dunklen Fuss; auf hellem Papier
+       traegt weiter die dunkle Flaeche. */
+    border:1px solid rgba(245,245,244,.42); border-radius:var(--radius);
     opacity:0; transform:translateY(var(--bew-weg)); pointer-events:none;
     transition:opacity var(--bew-dauer) var(--bew-kurve),
                transform var(--bew-dauer) var(--bew-kurve),

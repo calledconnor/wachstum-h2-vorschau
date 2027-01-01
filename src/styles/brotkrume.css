@@ -25,9 +25,15 @@
   /* Ein langer Seitenname darf die Zeile umbrechen, nicht sprengen. */
   .brotkrume [aria-current]{ overflow-wrap:anywhere; font-weight:600; }
 
-  /* Das Zeichen zeigt im Sprite nach unten; im Pfad trennt es zwei
-     Stationen und zeigt deshalb nach rechts. */
-  .brotkrume-pfeil{ width:.66em; height:.66em; flex:none; transform:rotate(-90deg); }
+  /* Abschlusspruefung R21, KRUME-01: Hier stand rotate(-90deg), mit dem
+     Kommentar, das Zeichen zeige im Sprite nach unten und werde deshalb
+     nach rechts gedreht. Der Pfad lautet aber M2 8h11M9 4l4 4-4 4 - das
+     ist bereits ein Pfeil nach RECHTS. Die Drehung machte daraus einen
+     Pfeil nach OBEN, auf jeder Unterseite: "Start ^ HRT". Ein Aufwaerts-
+     pfeil zwischen zwei Stationen liest sich wie ein Knopf, nicht wie ein
+     Trenner. Die Absicht stand im Kommentar, nur die Drehung widersprach
+     ihr - also faellt sie weg. */
+  .brotkrume-pfeil{ width:.66em; height:.66em; flex:none; }
 
   /* --- die eigene Zeile auf Papier ---------------------------------- */
   .brotkrume-leiste{
