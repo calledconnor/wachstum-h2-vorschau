@@ -521,6 +521,31 @@ der Hausgrafik auf Räume und der Anschluss direkt unter dem Startbild.
 >
 >
 
+## 5.7 Ein Satz auf „next Level" gibt eine Garantie ab
+
+> „Durch die praxisorientierte und realitätsnahe Vermittlung wird ein
+> nachhaltiger Kompetenzerwerb und eine positive Veränderung des Mind-Sets
+> in angespannten Situationen **gewährleistet**."
+
+„Gewährleisten" ist kein Werbewort, sondern ein Rechtsbegriff — es sagt zu,
+dass ein Ergebnis eintritt. Bei einer Fortbildung kann niemand das zusagen,
+und auf derselben Seite steht keine einzige Zahl, die den Satz stützen würde
+(siehe 5.2).
+
+Ich habe ihn bewusst stehen lassen, weil es dein Text ist und ich ihn nicht
+eigenmächtig umschreibe. Mein Vorschlag, sobald ich die Zahlen aus 5.2 habe:
+
+> „Geübt wird an Fällen aus dem eigenen Arbeitsalltag. Bisher haben 000
+> Fachkräfte die Fortbildung besucht."
+
+Zwei weitere Stellen auf derselben Seite sagen „erfolgreich deeskalieren"
+und „sich und andere erfolgreich schützen". Auch dort würde ich „erfolgreich"
+streichen und stattdessen den Umfang nennen.
+
+> **Soll ich das umformulieren? Wenn ja, wie?**
+>
+>
+
 ---
 
 ## Was passiert danach
