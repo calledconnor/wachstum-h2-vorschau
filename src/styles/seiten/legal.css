@@ -63,6 +63,20 @@
   .rechts-liste li:last-child{ margin-bottom:0; }
   .legal-doc a{ color:var(--copper-dim); text-decoration:underline; text-underline-offset:2px; }
   .legal-doc a:hover{ color:var(--ink); }
+  /* Abschlusspruefung R21, LEGAL-04: Eine Systemluecke, gefunden beim
+     ersten Knopf in einem Rechtsdokument. ".legal-doc a" hat die
+     Spezifitaet 0-1-1 und schlaegt damit ".btn-primary" mit 0-1-0: Der
+     Knopf bekam die Linkfarbe. Gemessen: Schrift rgb(168,68,19) auf
+     Flaeche rgb(168,68,19) - Kontrast 1,00:1, der Knopf war eine leere
+     orange Flaeche. Dazu ein Unterstrich quer durch die Beschriftung.
+
+     Die Regel stellt beides wieder her, fuer jeden kuenftigen Knopf an
+     so einer Stelle. */
+  .legal-doc .btn{ text-decoration:none; }
+  .legal-doc .btn-primary,
+  .legal-doc .btn-primary:hover{ color:#fff; }
+  .legal-doc .btn-outline{ color:var(--ink); }
+  .legal-doc .btn-outline:hover{ color:var(--paper); }
   .legal-doc strong{ font-weight:700; color:var(--ink); }
   .legal-doc hr{ border:0; border-top:1px solid var(--line); margin:var(--s5) 0; }
   .legal-doc table{ width:100%; border-collapse:collapse; margin:0 0 var(--s3); font-size:.92rem; }
