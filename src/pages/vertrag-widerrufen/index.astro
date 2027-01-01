@@ -3,6 +3,7 @@ import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, brotkrumen } from '../../data/strukturdaten';
 import SeitenKopf from '../../components/SeitenKopf.astro';
+import kontakt from '../../data/kontakt.json';
 
 const strukturdaten: Daten[] = [
   brotkrumen([["Vertrag widerrufen", "/vertrag-widerrufen/"]]),
@@ -44,7 +45,14 @@ const strukturdaten: Daten[] = [
      mit den Klassen des Projekts versehen - vorher waren sie ungestaltet
      (M-013). Der Verweis auf die Datenschutzerklaerung zeigt auf die
      eigene Seite statt in einem neuen Fenster auf die Live-Domain. -->
-<form data-formular="mailto" data-ziel="info@wachstum-h2.de" data-betreff="Widerruf eines Vertrags">
+{/* Abschlusspruefung R21, FORM-02: Dieses Formular hatte als einziges der
+    vier kein action und kein method. Ohne JavaScript schickte der Knopf
+    ein GET auf die eigene Adresse: Bestellnummer, Name und E-Mail standen
+    danach in der Adresszeile, also im Serverprotokoll, im Verlauf und im
+    Referrer - und niemand bekam den Widerruf. Das ist ein gesetzlich
+    vorgesehener Weg. Jetzt derselbe Rueckfall wie bei den anderen drei. */}
+<form data-formular="mailto" data-endpunkt={kontakt.formular_ziel} data-ziel="info@wachstum-h2.de" data-betreff="Widerruf eines Vertrags"
+      action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
           <div class="field-row abstand-unten-3">
             <div class="field-group">
               <label for="w-bestellnummer">Bestellnummer</label>

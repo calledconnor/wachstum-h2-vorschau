@@ -41,6 +41,25 @@
   .btn-ghost:hover{ border-color:var(--paper); }
   .btn-outline{ background:transparent; border-color:var(--ink); color:var(--ink); }
   .btn-outline:hover{ background:var(--ink); color:var(--paper); }
+  /* Abschlusspruefung R21, FORM-05: Nach dem Absenden sperrt der Knopf zwei
+     Sekunden (I-003), sah dabei aber genau aus wie vorher - gemessen mit
+     weggezogenem Mauszeiger derselbe Hintergrund rgb(168,68,19), dieselbe
+     Deckkraft 1, derselbe Zeiger, dieselbe Beschriftung. In keiner
+     Stilvorlage stand eine Regel fuer :disabled. Wer nichts geschehen sieht,
+     klickt weiter oder geht.
+
+     Kein Leuchten und kein Ladezeichen (Verbote 7 und 13), nur gedaempfte
+     Farbe und ein wartender Zeiger. Weiss auf #5E5D56 ergibt 6,6:1. */
+  .btn:disabled,
+  .btn[aria-busy="true"]{
+    background:var(--ink-mute); border-color:var(--ink-mute); color:#fff;
+    cursor:progress;
+  }
+  .btn:disabled:hover,
+  .btn[aria-busy="true"]:hover{ background:var(--ink-mute); }
+  .btn:disabled .icon,
+  .btn[aria-busy="true"] .icon{ transform:none; }
+
   .btn-block{ width:100%; justify-content:center; }
   .btn-sm{ padding:.6em 1.1em; font-size:.82rem; }
 

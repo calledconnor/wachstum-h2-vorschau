@@ -10,6 +10,7 @@ import daten from '../../data/raeume.json';
 import fakten from '../../data/fakten.json';
 import { Daten, GESCHAEFT } from '../../data/strukturdaten';
 import Brotkrume from '../../components/Brotkrume.astro';
+import kontakt from '../../data/kontakt.json';
 
 const haupt = daten.hauptraum;
 
@@ -488,7 +489,7 @@ const strukturdaten: Daten[] = [
           <p>Wir melden uns persönlich bei dir. Je mehr du schon weißt, desto schneller
             können wir dir einen freien Platz nennen.</p>
         </div>
-        <form id="raum-form" class="raum-form" data-formular="mailto"
+        <form id="raum-form" class="raum-form" data-formular="mailto" data-endpunkt={kontakt.formular_ziel}
               data-ziel="info@wachstum-h2.de" data-betreff="Raumanfrage über die Webseite"
               action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
           <div class="feldpaar">

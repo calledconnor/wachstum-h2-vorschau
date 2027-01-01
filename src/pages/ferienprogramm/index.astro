@@ -7,6 +7,7 @@ import daten from '../../data/ferien.json';
 import fakten from '../../data/fakten.json';
 import { Daten, GESCHAEFT } from '../../data/strukturdaten';
 import Brotkrume from '../../components/Brotkrume.astro';
+import kontakt from '../../data/kontakt.json';
 
 const foto = daten.fotos[0];
 
@@ -461,7 +462,7 @@ const strukturdaten: Daten[] = [
           <p>Angebot wählen, Kontaktdaten eintragen – wir melden uns zur Bestätigung.
             Du zahlst nichts im Voraus.</p>
         </div>
-        <form id="signup-form" class="ferien-form" data-formular="mailto"
+        <form id="signup-form" class="ferien-form" data-formular="mailto" data-endpunkt={kontakt.formular_ziel}
               data-ziel="info@wachstum-h2.de" data-betreff="Anmeldung Ferienprogramm"
               action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
           <p class="field-group"><label for="f-programm">Welches Angebot?</label>

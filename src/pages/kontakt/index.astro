@@ -3,6 +3,7 @@ import Grundlayout from '../../layouts/Grundlayout.astro';
 import Glyphe from '../../components/grafik/Glyphe.astro';
 import { Daten, GESCHAEFT, brotkrumen } from '../../data/strukturdaten';
 import SeitenKopf from '../../components/SeitenKopf.astro';
+import kontakt from '../../data/kontakt.json';
 
 const strukturdaten: Daten[] = [
   GESCHAEFT,
@@ -75,7 +76,7 @@ const strukturdaten: Daten[] = [
       </div>
 
       <div class="reveal">
-        <form id="kontakt-form" data-formular="mailto" data-erfolg="#kontakt-form-success" data-ziel="info@wachstum-h2.de" data-betreff="Nachricht über die Webseite" action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
+        <form id="kontakt-form" data-formular="mailto" data-erfolg="#kontakt-form-success" data-fehler="#kontakt-form-error" data-endpunkt={kontakt.formular_ziel} data-ziel="info@wachstum-h2.de" data-betreff="Nachricht über die Webseite" action="mailto:info@wachstum-h2.de" method="post" enctype="text/plain">
           <div class="field-row abstand-unten-3">
             <div class="field-group">
               <label for="name">Name</label>
