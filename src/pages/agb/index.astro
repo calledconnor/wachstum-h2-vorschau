@@ -1,0 +1,149 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import { Daten, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+
+const strukturdaten: Daten[] = [
+  brotkrumen([["AGB", "/agb/"]]),
+];
+
+---
+<Grundlayout
+  titel={"AGB · Wachstum²"}
+  beschreibung={"Allgemeine Geschäftsbedingungen von Wachstum² – Akademie für Selbstbehauptung: Geltung, Leistungen, Preise und Stornobedingungen."}
+  canonical={"https://wachstum-hoch-zwei.de/agb/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+<SeitenKopf
+  dach={"Rechtliches"}
+  titel={"AGB"}
+  pfad={[["AGB", "/agb/"]]}
+/>
+  <section>
+    <div class="wrap">
+      <div class="legal-doc">
+<div>
+				<div>
+					<div>
+		<div>
+				<div>
+									</div>
+				</div>
+					</div>
+				</div>
+		<div>
+					<div>
+		<div>
+				<div>
+									{/* Abschlusspruefung R21, AGB-01: Dieser Text kam als
+        Google-Docs-Export ins alte CMS und war dort nie geordnet
+        worden. Gemessen vor dem Umbau: 23 <ul>, davon 23 mit GENAU EINEM
+        Punkt - jeder Absatz war eine eigene Aufzaehlung. Die zehn
+        Abschnittstitel steckten als <li> in <ol>-Listen, also als
+        Aufzaehlungspunkte. Die einzige echte <h2> der ganzen Seite hiess
+        "Design & Umsetzung", der Gestalterhinweis unten.
+
+        Fuer Google hatte die AGB-Seite damit eine einzige Zwischen-
+        ueberschrift, und die nannte den Gestalter. Fuer Vorlese-
+        programme war sie eine Liste aus 23 einpunktigen Listen, ohne
+        eine einzige Sprungmarke.
+
+        Die Nummerierung 1. bis 10. bleibt: In AGB beruft man sich auf
+        "Ziffer 7", sie traegt also Bedeutung und ist keine Zierde.
+
+        Am Wortlaut ist nichts geaendert. Jeder Satz, jede Frist und
+        jeder Prozentsatz steht unveraendert da - das sind
+        Vertragsbedingungen, an denen niemand ausser Nils etwas aendert. */}
+      <p><b>Allgemeine Geschäftsbedingungen (AGB) für Dienstleister im Rahmen von Veranstaltungen</b></p>
+
+      <h2>1. Geltungsbereich</h2>
+      <p>Diese AGB regeln die vertraglichen Beziehungen zwischen dem Dienstleister und den Kunden für Veranstaltungen, Seminare und Schulungen, sofern nicht ausdrücklich schriftlich etwas anderes vereinbart wurde.</p>
+
+      <h2>2. Zahlungsoptionen</h2>
+      <ul class="rechts-liste">
+        <li>Die Teilnahmegebühr ist nach Erhalt der Rechnung und spätestens 14 Tage vor Veranstaltungsbeginn fällig. Die Zahlungen erfolgen per Überweisung auf das angegebene Bankkonto.</li>
+        <li>Bei kurzfristigen Buchungen (weniger als 7 Tage vor Veranstaltungsbeginn) ist die Zahlung sofort fällig.</li>
+      </ul>
+
+      <h2>3. Inhouse-Schulungen</h2>
+      <ul class="rechts-liste">
+        <li>Der Kunde stellt geeignete Räumlichkeiten und technische Ausrüstung zur Verfügung.</li>
+        <li>Reise- und Übernachtungskosten des Dienstleisters werden nach vorheriger Absprache separat in Rechnung gestellt.</li>
+        <li>Zusätzliche Teilnehmer sind vorab anzugeben und können die Kosten beeinflussen.</li>
+      </ul>
+
+      <h2>4. Schäden im Gebäude</h2>
+      <p>Für Schäden, die der Kunde oder seine Teilnehmer am Gebäude oder der Ausstattung verursachen, haftet der Kunde. Der Kunde ist verpflichtet, solche Schäden unverzüglich zu melden.</p>
+
+      <h2>5. Haftung bei eigenverschuldetem Handeln</h2>
+      <ul class="rechts-liste">
+        <li>Der Dienstleister übernimmt keine Haftung für Schäden, die durch unsachgemäßes oder eigenverantwortliches Handeln der Teilnehmer entstehen.</li>
+        <li>Teilnehmer handeln auf eigenes Risiko, insbesondere bei der Nutzung von bereitgestellten Materialien oder Geräten.</li>
+      </ul>
+
+      <h2>6. Absage durch den Anbieter</h2>
+      <ul class="rechts-liste">
+        <li>Der Anbieter behält sich das Recht vor, die Veranstaltung aus wichtigen Gründen (z.&nbsp;B. Krankheit des Dozenten, höhere Gewalt) abzusagen.</li>
+        <li>In diesem Fall wird die Teilnahmegebühr vollständig erstattet. Weitergehende Ansprüche bestehen nicht.</li>
+      </ul>
+
+      <h2>7. Absage durch den Kunden</h2>
+      <h3>Verbindlichkeit der Buchung</h3>
+      <p>Mit der Anmeldung zu einem <b>Seminar oder einer Fortbildung</b> oder der Anmietung eines Raums bei Wachstum² gilt der Termin als verbindlich reserviert.</p>
+      <h3>Stornierungsbedingungen für Seminare und Fortbildungen</h3>
+      <p>Bei Absage einer gebuchten <b>Fortbildung oder eines Seminars</b> durch die Teilnehmerin/den Teilnehmer gelten folgende Stornofristen und Gebühren:</p>
+      <ul class="rechts-liste">
+        <li><b>Bis 14 Tage vor Beginn</b>: Kostenfreie Stornierung möglich.</li>
+        <li><b>13 bis 7 Tage vor Beginn</b>: 50&nbsp;% der Teilnahmegebühr werden als Stornogebühr fällig.</li>
+        <li><b>Weniger als 7 Tage vor Beginn</b>: 100&nbsp;% der Teilnahmegebühr sind zu zahlen – oder es wird ein Ersatztermin gefunden.</li>
+      </ul>
+      <h3>Stornierung von gebuchten Räumen oder Einzelnutzung</h3>
+      <p>Bei Absage eines gebuchten Raumes oder Einzeltermins gelten:</p>
+      <ul class="rechts-liste">
+        <li><b>Bis 7 Tage vor Termin</b>: Kostenfrei stornierbar.</li>
+        <li><b>6 bis 2 Tage vor Termin</b>: 50&nbsp;% des Mietpreises werden berechnet.</li>
+        <li><b>Ab 48 Stunden vor Termin</b>: 100&nbsp;% des Mietpreises sind fällig.</li>
+      </ul>
+      <h3>Ausnahmen</h3>
+      <p>In begründeten Ausnahmefällen (z.&nbsp;B. Krankheit mit Attest) kann auf Kulanzbasis eine Umbuchung ermöglicht werden. Ein Rechtsanspruch besteht nicht.</p>
+
+      <h2>8. Ausfall der Veranstaltung</h2>
+      <ul class="rechts-liste">
+        <li>Sollte die Veranstaltung aufgrund unvorhersehbarer Ereignisse ausfallen (z.&nbsp;B. Naturkatastrophen, Stromausfall), wird der Dienstleister bemüht sein, einen Ersatztermin anzubieten.</li>
+        <li>Bereits gezahlte Teilnahmegebühren können auf Wunsch erstattet werden, wenn kein Ersatztermin angeboten wird.</li>
+      </ul>
+
+      <h2>9. Inhalte der Schulung</h2>
+      <ul class="rechts-liste">
+        <li>Der Dienstleister behält sich vor, Inhalte der Schulung bei Bedarf geringfügig zu ändern oder anzupassen.</li>
+        <li>Alle Schulungsinhalte dienen ausschließlich der Information. Eine Erfolgsgarantie wird nicht gegeben.</li>
+        <li>Schulungsunterlagen dürfen ohne Zustimmung des Dienstleisters nicht vervielfältigt oder weitergegeben werden.</li>
+      </ul>
+
+      <h2>10. Schlussbestimmungen</h2>
+      <ul class="rechts-liste">
+        <li>Es gilt das Recht der Bundesrepublik Deutschland.</li>
+        <li>Gerichtsstand ist der Sitz des Dienstleisters.</li>
+      </ul>
+
+      <p>Kunden werden gebeten, die AGB sorgfältig zu lesen und zu akzeptieren, bevor sie eine Buchung vornehmen.</p>								</div>
+				</div>
+		<div>
+				<div>
+									<h2>Design &amp; Umsetzung</h2>
+<p class="design-credit"><a href="https://skalwerk.de" rel="noopener noreferrer"><img src="/assets/inhalt/logo-skalwerk.svg" alt="" width="64" height="64"><span>Skalwerk</span></a></p>								</div>
+				</div>
+					</div>
+				</div>
+				</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</Grundlayout>

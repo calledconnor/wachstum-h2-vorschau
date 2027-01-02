@@ -1,0 +1,1593 @@
+{
+ "haft": {
+  "320x568 hoch /": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 568,
+   "prozent": 14.1
+  },
+  "320x568 hoch /hrt/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "nav.abschnitte",
+     "position": "sticky",
+     "hoehe": 65,
+     "oben": 77,
+     "unten": 142,
+     "z": "40"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 568,
+   "prozent": 14.1
+  },
+  "320x568 hoch /shop/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "nav.shop-catnav",
+     "position": "sticky",
+     "hoehe": 78,
+     "oben": 77,
+     "unten": 155,
+     "z": "40"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 48,
+     "oben": -5100,
+     "unten": -5052,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 72,
+     "oben": -5052,
+     "unten": -4980,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 72,
+     "oben": -4980,
+     "unten": -4908,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 49,
+     "oben": -4908,
+     "unten": -4859,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 72,
+     "oben": -4859,
+     "unten": -4787,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 48,
+     "oben": -4787,
+     "unten": -4739,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 72,
+     "oben": 3180,
+     "unten": 3252,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 72,
+     "oben": 3252,
+     "unten": 3324,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 142,
+     "oben": 3324,
+     "unten": 3466,
+     "z": "1"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 568,
+   "prozent": 14.1
+  },
+  "320x568 hoch /defence/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "nav.abschnitte",
+     "position": "sticky",
+     "hoehe": 65,
+     "oben": 77,
+     "unten": 142,
+     "z": "40"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 568,
+   "prozent": 14.1
+  },
+  "320x568 hoch /ferienprogramm/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 568,
+   "prozent": 14.1
+  },
+  "320x568 hoch /raeume/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 568,
+   "prozent": 14.1
+  },
+  "844x390 quer /": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 390,
+   "prozent": 20.5
+  },
+  "844x390 quer /hrt/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "nav.abschnitte",
+     "position": "sticky",
+     "hoehe": 65,
+     "oben": 77,
+     "unten": 142,
+     "z": "40"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 390,
+   "prozent": 20.5
+  },
+  "844x390 quer /shop/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "nav.shop-catnav",
+     "position": "sticky",
+     "hoehe": 78,
+     "oben": 77,
+     "unten": 155,
+     "z": "40"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 390,
+   "prozent": 20.5
+  },
+  "844x390 quer /defence/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "nav.abschnitte",
+     "position": "sticky",
+     "hoehe": 65,
+     "oben": 77,
+     "unten": 142,
+     "z": "40"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 390,
+   "prozent": 20.5
+  },
+  "844x390 quer /ferienprogramm/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 390,
+   "prozent": 20.5
+  },
+  "844x390 quer /raeume/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 390,
+   "prozent": 20.5
+  },
+  "390x844 hoch /": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 844,
+   "prozent": 9.5
+  },
+  "390x844 hoch /hrt/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "nav.abschnitte",
+     "position": "sticky",
+     "hoehe": 65,
+     "oben": 77,
+     "unten": 142,
+     "z": "40"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 844,
+   "prozent": 9.5
+  },
+  "390x844 hoch /shop/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "nav.shop-catnav",
+     "position": "sticky",
+     "hoehe": 78,
+     "oben": 77,
+     "unten": 155,
+     "z": "40"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 48,
+     "oben": -4455,
+     "unten": -4407,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 72,
+     "oben": -4407,
+     "unten": -4335,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 72,
+     "oben": -4335,
+     "unten": -4263,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 49,
+     "oben": -4263,
+     "unten": -4215,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 72,
+     "oben": -4215,
+     "unten": -4143,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 48,
+     "oben": -4143,
+     "unten": -4095,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 72,
+     "oben": 3662,
+     "unten": 3734,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 72,
+     "oben": 3734,
+     "unten": 3806,
+     "z": "1"
+    },
+    {
+     "wahl": "th.",
+     "position": "sticky",
+     "hoehe": 142,
+     "oben": 3806,
+     "unten": 3948,
+     "z": "1"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 844,
+   "prozent": 9.5
+  },
+  "390x844 hoch /defence/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "nav.abschnitte",
+     "position": "sticky",
+     "hoehe": 65,
+     "oben": 77,
+     "unten": 142,
+     "z": "40"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 844,
+   "prozent": 9.5
+  },
+  "390x844 hoch /ferienprogramm/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 844,
+   "prozent": 9.5
+  },
+  "390x844 hoch /raeume/": {
+   "elemente": [
+    {
+     "wahl": "header.site-header",
+     "position": "sticky",
+     "hoehe": 77,
+     "oben": 0,
+     "unten": 77,
+     "z": "50"
+    },
+    {
+     "wahl": "div.fortschritt",
+     "position": "fixed",
+     "hoehe": 3,
+     "oben": 0,
+     "unten": 3,
+     "z": "70"
+    }
+   ],
+   "blockiertOben": 80,
+   "fensterHoehe": 844,
+   "prozent": 9.5
+  }
+ },
+ "anker": {
+  "390x844 /#inhalt": {
+   "zielOben": 77,
+   "leistenUnterkante": 77,
+   "verdecktPx": 0,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "390x844 /hrt/#online": {
+   "zielOben": 153,
+   "leistenUnterkante": 77,
+   "verdecktPx": -76,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "390x844 /hrt/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "390x844 /raeume/#lagerraum": {
+   "zielOben": 96,
+   "leistenUnterkante": 77,
+   "verdecktPx": -19,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "390x844 /raeume/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "390x844 /defence/#wahl": {
+   "zielOben": 153,
+   "leistenUnterkante": 77,
+   "verdecktPx": -76,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "390x844 /defence/#muaythai-frauen": {
+   "zielOben": 153,
+   "leistenUnterkante": 77,
+   "verdecktPx": -76,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "390x844 /shop/#starterpakete": {
+   "zielOben": 171,
+   "leistenUnterkante": 77,
+   "verdecktPx": -94,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "390x844 /kontakt/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "390x844 /nextlevel/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "390x844 /coaching/#inhalt": {
+   "zielOben": 77,
+   "leistenUnterkante": 77,
+   "verdecktPx": 0,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "390x844 /datenschutz/#m3": {
+   "zielOben": 96,
+   "leistenUnterkante": 77,
+   "verdecktPx": -19,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "390x844 /datenschutz/#m24": {
+   "zielOben": 96,
+   "leistenUnterkante": 77,
+   "verdecktPx": -19,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "390x844 /datenschutz/#m182": {
+   "zielOben": 96,
+   "leistenUnterkante": 77,
+   "verdecktPx": -19,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "390x844 /datenschutz/#m12": {
+   "zielOben": 96,
+   "leistenUnterkante": 77,
+   "verdecktPx": -19,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "390x844 /impressum/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "390x844 /sozialkompetenz/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "390x844 /kindertanz-yoga/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "390x844 /cookie-richtlinie-eu/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "390x844 /vertrag-widerrufen/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "390x844 /widerruf_fuer_digitale_inhalte/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "1440x900 /#inhalt": {
+   "zielOben": 77,
+   "leistenUnterkante": 77,
+   "verdecktPx": 0,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /hrt/#online": {
+   "zielOben": 153,
+   "leistenUnterkante": 77,
+   "verdecktPx": -76,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /hrt/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "1440x900 /raeume/#lagerraum": {
+   "zielOben": 96,
+   "leistenUnterkante": 77,
+   "verdecktPx": -19,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /raeume/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "1440x900 /defence/#wahl": {
+   "zielOben": 153,
+   "leistenUnterkante": 77,
+   "verdecktPx": -76,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /defence/#muaythai-frauen": {
+   "zielOben": 153,
+   "leistenUnterkante": 77,
+   "verdecktPx": -76,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /shop/#starterpakete": {
+   "zielOben": 171,
+   "leistenUnterkante": 77,
+   "verdecktPx": -94,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /kontakt/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 0,
+   "verdecktPx": 0,
+   "wer": "",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /nextlevel/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "1440x900 /coaching/#inhalt": {
+   "zielOben": 77,
+   "leistenUnterkante": 77,
+   "verdecktPx": 0,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /datenschutz/#m3": {
+   "zielOben": 96,
+   "leistenUnterkante": 77,
+   "verdecktPx": -19,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /datenschutz/#m24": {
+   "zielOben": 96,
+   "leistenUnterkante": 77,
+   "verdecktPx": -19,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /datenschutz/#m182": {
+   "zielOben": 96,
+   "leistenUnterkante": 77,
+   "verdecktPx": -19,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /datenschutz/#m12": {
+   "zielOben": 96,
+   "leistenUnterkante": 77,
+   "verdecktPx": -19,
+   "wer": "header.site-header",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /impressum/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "1440x900 /sozialkompetenz/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "1440x900 /kindertanz-yoga/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "1440x900 /cookie-richtlinie-eu/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  },
+  "1440x900 /vertrag-widerrufen/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 0,
+   "verdecktPx": 0,
+   "wer": "",
+   "sichtbar": true,
+   "fehler": []
+  },
+  "1440x900 /widerruf_fuer_digitale_inhalte/#oben": {
+   "zielOben": 0,
+   "leistenUnterkante": 3,
+   "verdecktPx": 3,
+   "wer": "div.fortschritt",
+   "sichtbar": false,
+   "fehler": []
+  }
+ },
+ "viewTransition": {
+  "chromium": {
+   "fähig": {
+    "api": true,
+    "regel": true,
+    "scrollBehavior": "auto",
+    "scrollPaddingTop": "96px"
+   },
+   "nav": [
+    {
+     "schritt": "vor",
+     "url": "http://127.0.0.1:8097/hrt/",
+     "titel": "HRT – Handlungsorientiertes Ressourcentraining · Wachstum²",
+     "h1": "Sicher im Umgang mit Menschen – auch wenn es schwi"
+    },
+    {
+     "schritt": "zurueck",
+     "url": "http://127.0.0.1:8097/",
+     "titel": "Wachstum² · Akademie für Selbstbehauptung in Büdelsdorf",
+     "h1": "Wachstum²",
+     "scrollY": 0,
+     "bewegt": true,
+     "versteckt": []
+    },
+    {
+     "schritt": "vorwaerts",
+     "url": "http://127.0.0.1:8097/hrt/",
+     "versteckt": [
+      {
+       "tag": "button",
+       "klasse": "film-halt",
+       "text": "Film anhalten",
+       "deckkraft": 0.916,
+       "versteckt": false,
+       "versatz": 182,
+       "schuld": "",
+       "oben": 589
+      }
+     ]
+    }
+   ],
+   "navFehler": [],
+   "seitenfehler": [
+    "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+   ]
+  },
+  "firefox": {
+   "fähig": {
+    "api": true,
+    "regel": true,
+    "scrollBehavior": "auto",
+    "scrollPaddingTop": "96px"
+   },
+   "nav": [
+    {
+     "schritt": "vor",
+     "url": "http://127.0.0.1:8097/hrt/",
+     "titel": "HRT – Handlungsorientiertes Ressourcentraining · Wachstum²",
+     "h1": "Sicher im Umgang mit Menschen – auch wenn es schwi"
+    },
+    {
+     "schritt": "zurueck",
+     "url": "http://127.0.0.1:8097/",
+     "titel": "Wachstum² · Akademie für Selbstbehauptung in Büdelsdorf",
+     "h1": "Wachstum²",
+     "scrollY": 0,
+     "bewegt": true,
+     "versteckt": []
+    },
+    {
+     "schritt": "vorwaerts",
+     "url": "http://127.0.0.1:8097/hrt/",
+     "versteckt": [
+      {
+       "tag": "button",
+       "klasse": "film-halt",
+       "text": "Film anhalten",
+       "deckkraft": 1,
+       "versteckt": false,
+       "versatz": 194,
+       "schuld": "",
+       "oben": 577
+      }
+     ]
+    }
+   ],
+   "navFehler": [],
+   "seitenfehler": []
+  },
+  "webkit": {
+   "fähig": {
+    "api": true,
+    "regel": true,
+    "scrollBehavior": "auto",
+    "scrollPaddingTop": "96px"
+   },
+   "nav": [
+    {
+     "schritt": "vor",
+     "url": "http://127.0.0.1:8097/hrt/",
+     "titel": "HRT – Handlungsorientiertes Ressourcentraining · Wachstum²",
+     "h1": "Sicher im Umgang mit Menschen – auch wenn es schwi"
+    },
+    {
+     "schritt": "zurueck",
+     "url": "http://127.0.0.1:8097/",
+     "titel": "Wachstum² · Akademie für Selbstbehauptung in Büdelsdorf",
+     "h1": "Wachstum²",
+     "scrollY": 0,
+     "bewegt": true,
+     "versteckt": []
+    },
+    {
+     "schritt": "vorwaerts",
+     "url": "http://127.0.0.1:8097/hrt/",
+     "versteckt": [
+      {
+       "tag": "button",
+       "klasse": "film-halt",
+       "text": "Film anhalten",
+       "deckkraft": 0.916,
+       "versteckt": false,
+       "versatz": 182,
+       "schuld": "",
+       "oben": 589
+      }
+     ]
+    }
+   ],
+   "navFehler": [],
+   "seitenfehler": []
+  }
+ },
+ "scrollVerhalten": {},
+ "ankerGesamt": 121,
+ "ankerListe": [
+  {
+   "seite": "/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/hrt/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/hrt/",
+   "anker": "#auswahl"
+  },
+  {
+   "seite": "/hrt/",
+   "anker": "#modell"
+  },
+  {
+   "seite": "/hrt/",
+   "anker": "#distanzen"
+  },
+  {
+   "seite": "/hrt/",
+   "anker": "#online"
+  },
+  {
+   "seite": "/hrt/",
+   "anker": "#live"
+  },
+  {
+   "seite": "/hrt/",
+   "anker": "#offen"
+  },
+  {
+   "seite": "/hrt/",
+   "anker": "#tagesseminar"
+  },
+  {
+   "seite": "/hrt/",
+   "anker": "#schwerpunkte"
+  },
+  {
+   "seite": "/hrt/",
+   "anker": "#termine"
+  },
+  {
+   "seite": "/hrt/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#kursraum"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#weitere"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#anfrage"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#grosser-kursraum"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#lagerraum"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#kleiner-kursraum"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#konferenzraum"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#kueche"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#coachingraum"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#baumhaus"
+  },
+  {
+   "seite": "/raeume/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/ferienprogramm/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/ferienprogramm/",
+   "anker": "#angebote"
+  },
+  {
+   "seite": "/ferienprogramm/",
+   "anker": "#anmeldung"
+  },
+  {
+   "seite": "/ferienprogramm/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/defence/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/defence/",
+   "anker": "#wahl"
+  },
+  {
+   "seite": "/defence/",
+   "anker": "#kinder"
+  },
+  {
+   "seite": "/defence/",
+   "anker": "#erwachsene"
+  },
+  {
+   "seite": "/defence/",
+   "anker": "#kurse"
+  },
+  {
+   "seite": "/defence/",
+   "anker": "#trainingszeiten"
+  },
+  {
+   "seite": "/defence/",
+   "anker": "#muaythai-kids"
+  },
+  {
+   "seite": "/defence/",
+   "anker": "#muaythai-frauen"
+  },
+  {
+   "seite": "/defence/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/ueber-uns/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/ueber-uns/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/shop/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/shop/",
+   "anker": "#lieferung"
+  },
+  {
+   "seite": "/shop/",
+   "anker": "#starterpakete"
+  },
+  {
+   "seite": "/shop/",
+   "anker": "#bekleidung"
+  },
+  {
+   "seite": "/shop/",
+   "anker": "#ausruestung"
+  },
+  {
+   "seite": "/shop/",
+   "anker": "#freizeit"
+  },
+  {
+   "seite": "/shop/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/kontakt/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/kontakt/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/nextlevel/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/nextlevel/",
+   "anker": "#angebot"
+  },
+  {
+   "seite": "/nextlevel/",
+   "anker": "#stimmen"
+  },
+  {
+   "seite": "/nextlevel/",
+   "anker": "#gewaltdynamik"
+  },
+  {
+   "seite": "/nextlevel/",
+   "anker": "#sdk"
+  },
+  {
+   "seite": "/nextlevel/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/aktuelle-kurse/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/aktuelle-kurse/",
+   "anker": "#fachkraft"
+  },
+  {
+   "seite": "/aktuelle-kurse/",
+   "anker": "#programm"
+  },
+  {
+   "seite": "/aktuelle-kurse/",
+   "anker": "#koerpereinklang"
+  },
+  {
+   "seite": "/aktuelle-kurse/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/coaching/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/coaching/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/selfness/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/selfness/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m14"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m3"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#mOverview"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m11"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m13"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m27"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m25"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m24"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m134"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m317"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m326"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m325"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m225"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m182"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m17"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m263"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m264"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m136"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m328"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m12"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m15"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m10"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#m42"
+  },
+  {
+   "seite": "/datenschutz/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/impressum/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/impressum/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/agb/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/agb/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/gewaltpraevention/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/gewaltpraevention/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/sozialkompetenz/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/sozialkompetenz/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/teamberatung/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/teamberatung/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/deeskalation-amt/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/deeskalation-amt/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/kindertanz-yoga/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/kindertanz-yoga/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/wh2-selfness-b2b/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/wh2-selfness-b2b/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/widerruf/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/widerruf/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/cookie-richtlinie-eu/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/cookie-richtlinie-eu/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/zahlungsweisen/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/zahlungsweisen/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/versand__lieferung/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/versand__lieferung/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/vertrag-widerrufen/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/vertrag-widerrufen/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/allgemeine_geschaeftsbedingungen/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/allgemeine_geschaeftsbedingungen/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/bestellung_bestaetigen__absenden/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/bestellung_bestaetigen__absenden/",
+   "anker": "#oben"
+  },
+  {
+   "seite": "/widerruf_fuer_digitale_inhalte/",
+   "anker": "#inhalt"
+  },
+  {
+   "seite": "/widerruf_fuer_digitale_inhalte/",
+   "anker": "#oben"
+  }
+ ]
+}

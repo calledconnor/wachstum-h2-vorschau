@@ -1,0 +1,1802 @@
+{
+ "390x844 /hrt/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 22265,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "header.hrt-hero"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "header.hrt-hero"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "header.hrt-hero"
+   }
+  ],
+  "textOben": 245,
+  "textFrei": true,
+  "textObenauf": "h1",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /hrt/#modell": {
+  "zielOben": 153,
+  "hoehe": 2093,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   }
+  ],
+  "textOben": 212,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /hrt/#distanzen": {
+  "zielOben": 153,
+  "hoehe": 1521,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   }
+  ],
+  "textOben": 212,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /hrt/#auswahl": {
+  "zielOben": 153,
+  "hoehe": 2001,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-hell"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-hell"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-hell"
+   }
+  ],
+  "textOben": 212,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /hrt/#online": {
+  "zielOben": 153,
+  "hoehe": 2913,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section"
+   }
+  ],
+  "textOben": 189,
+  "textFrei": true,
+  "textObenauf": "p.hrt-wegmarke",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /hrt/#beratung": {
+  "zielOben": 153,
+  "hoehe": 635,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   }
+  ],
+  "textOben": 212,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /shop/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 12521,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "a"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "a"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "a"
+   }
+  ],
+  "textOben": 77,
+  "textFrei": true,
+  "textObenauf": "a",
+  "scrollPaddingTop": "171px"
+ },
+ "390x844 /shop/#ausruestung": {
+  "zielOben": 171,
+  "hoehe": 2711,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   }
+  ],
+  "textOben": 203,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "171px"
+ },
+ "390x844 /shop/#bekleidung": {
+  "zielOben": 171,
+  "hoehe": 5113,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   }
+  ],
+  "textOben": 203,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "171px"
+ },
+ "390x844 /shop/#freizeit": {
+  "zielOben": 171,
+  "hoehe": 1154,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   }
+  ],
+  "textOben": 203,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "171px"
+ },
+ "390x844 /defence/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 11652,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "a"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "a"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "a"
+   }
+  ],
+  "textOben": 77,
+  "textFrei": true,
+  "textObenauf": "a",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /defence/#erwachsene": {
+  "zielOben": 152,
+  "hoehe": 679,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "img"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "img"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "img"
+   }
+  ],
+  "textOben": 436,
+  "textFrei": true,
+  "textObenauf": "p.reportage-dach",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /defence/#wahl": {
+  "zielOben": 153,
+  "hoehe": 1427,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.entscheidung"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.entscheidung"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.entscheidung"
+   }
+  ],
+  "textOben": 193,
+  "textFrei": true,
+  "textObenauf": "p.entscheidung-dach",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /ferienprogramm/#angebote": {
+  "zielOben": 96,
+  "hoehe": 1598,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.ferien-angebote"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.ferien-angebote"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.ferien-angebote"
+   }
+  ],
+  "textOben": 132,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "96px"
+ },
+ "390x844 /ferienprogramm/#anmeldung": {
+  "zielOben": 96,
+  "hoehe": 1522,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.ferien-anmeldung"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.ferien-anmeldung"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.ferien-anmeldung"
+   }
+  ],
+  "textOben": 132,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "96px"
+ },
+ "390x844 /raeume/#baumhaus": {
+  "zielOben": 96,
+  "hoehe": 238,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   }
+  ],
+  "textOben": 138,
+  "textFrei": true,
+  "textObenauf": "h3.index-name",
+  "scrollPaddingTop": "96px"
+ },
+ "390x844 /raeume/#coachingraum": {
+  "zielOben": 96,
+  "hoehe": 238,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   }
+  ],
+  "textOben": 138,
+  "textFrei": true,
+  "textObenauf": "h3.index-name",
+  "scrollPaddingTop": "96px"
+ },
+ "390x844 /raeume/#anfrage": {
+  "zielOben": 96,
+  "hoehe": 1972,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.raeume-anfrage"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.raeume-anfrage"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.raeume-anfrage"
+   }
+  ],
+  "textOben": 132,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "96px"
+ },
+ "390x844 /raeume/#grosser-kursraum": {
+  "zielOben": 96,
+  "hoehe": 56,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "h2"
+   }
+  ],
+  "textOben": 96,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "96px"
+ },
+ "390x844 /nextlevel/#angebot": {
+  "zielOben": 152,
+  "hoehe": 995,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section"
+   }
+  ],
+  "textOben": 211,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /nextlevel/#gewaltdynamik": {
+  "zielOben": 153,
+  "hoehe": 2240,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   }
+  ],
+  "textOben": 212,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /aktuelle-kurse/#fachkraft": {
+  "zielOben": 153,
+  "hoehe": 3613,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   }
+  ],
+  "textOben": 212,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "390x844 /datenschutz/#m3": {
+  "zielOben": 96,
+  "hoehe": 22,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "div.legal-doc"
+   }
+  ],
+  "textOben": 96,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "96px"
+ },
+ "390x844 /kontakt/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 1379,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "a"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "a"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "a"
+   }
+  ],
+  "textOben": 77,
+  "textFrei": true,
+  "textObenauf": "a",
+  "scrollPaddingTop": "96px"
+ },
+ "844x390 quer /hrt/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 16771,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "header.hrt-hero"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "header.hrt-hero"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "header.hrt-hero"
+   }
+  ],
+  "textOben": 236,
+  "textFrei": true,
+  "textObenauf": "h1",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /hrt/#modell": {
+  "zielOben": 153,
+  "hoehe": 1925,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   }
+  ],
+  "textOben": 223,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /hrt/#distanzen": {
+  "zielOben": 153,
+  "hoehe": 1440,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   }
+  ],
+  "textOben": 222,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /hrt/#auswahl": {
+  "zielOben": 153,
+  "hoehe": 1050,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-hell"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-hell"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-hell"
+   }
+  ],
+  "textOben": 222,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /hrt/#online": {
+  "zielOben": 153,
+  "hoehe": 1986,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section"
+   }
+  ],
+  "textOben": 200,
+  "textFrei": true,
+  "textObenauf": "p.hrt-wegmarke",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /hrt/#beratung": {
+  "zielOben": 153,
+  "hoehe": 481,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   }
+  ],
+  "textOben": 223,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /shop/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 9503,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   }
+  ],
+  "textOben": 77,
+  "textFrei": true,
+  "textObenauf": "a",
+  "scrollPaddingTop": "171px"
+ },
+ "844x390 quer /shop/#ausruestung": {
+  "zielOben": 171,
+  "hoehe": 2438,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   }
+  ],
+  "textOben": 235,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "171px"
+ },
+ "844x390 quer /shop/#bekleidung": {
+  "zielOben": 171,
+  "hoehe": 3542,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   }
+  ],
+  "textOben": 235,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "171px"
+ },
+ "844x390 quer /shop/#freizeit": {
+  "zielOben": 171,
+  "hoehe": 730,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   }
+  ],
+  "textOben": 235,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "171px"
+ },
+ "844x390 quer /defence/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 7897,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   }
+  ],
+  "textOben": 77,
+  "textFrei": true,
+  "textObenauf": "a",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /defence/#erwachsene": {
+  "zielOben": 153,
+  "hoehe": 354,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   }
+  ],
+  "textOben": 153,
+  "textFrei": true,
+  "textObenauf": "p.reportage-dach",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /defence/#wahl": {
+  "zielOben": 153,
+  "hoehe": 985,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.entscheidung"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.entscheidung"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.entscheidung"
+   }
+  ],
+  "textOben": 204,
+  "textFrei": true,
+  "textObenauf": "p.entscheidung-dach",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /ferienprogramm/#angebote": {
+  "zielOben": 96,
+  "hoehe": 1419,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.ferien-angebote"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.ferien-angebote"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.ferien-angebote"
+   }
+  ],
+  "textOben": 142,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "96px"
+ },
+ "844x390 quer /ferienprogramm/#anmeldung": {
+  "zielOben": 96,
+  "hoehe": 1126,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.ferien-anmeldung"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.ferien-anmeldung"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.ferien-anmeldung"
+   }
+  ],
+  "textOben": 143,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "96px"
+ },
+ "844x390 quer /raeume/#baumhaus": {
+  "zielOben": 96,
+  "hoehe": 162,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   }
+  ],
+  "textOben": 165,
+  "textFrei": true,
+  "textObenauf": "h3.index-name",
+  "scrollPaddingTop": "96px"
+ },
+ "844x390 quer /raeume/#coachingraum": {
+  "zielOben": 96,
+  "hoehe": 189,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   }
+  ],
+  "textOben": 150,
+  "textFrei": true,
+  "textObenauf": "h3.index-name",
+  "scrollPaddingTop": "96px"
+ },
+ "844x390 quer /raeume/#anfrage": {
+  "zielOben": 96,
+  "hoehe": 1676,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.raeume-anfrage"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.raeume-anfrage"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.raeume-anfrage"
+   }
+  ],
+  "textOben": 142,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "96px"
+ },
+ "844x390 quer /raeume/#grosser-kursraum": {
+  "zielOben": 96,
+  "hoehe": 32,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "h2"
+   }
+  ],
+  "textOben": 96,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "96px"
+ },
+ "844x390 quer /nextlevel/#angebot": {
+  "zielOben": 153,
+  "hoehe": 769,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section"
+   }
+  ],
+  "textOben": 222,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /nextlevel/#gewaltdynamik": {
+  "zielOben": 153,
+  "hoehe": 1826,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   }
+  ],
+  "textOben": 222,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /aktuelle-kurse/#fachkraft": {
+  "zielOben": 153,
+  "hoehe": 2512,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   }
+  ],
+  "textOben": 222,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "844x390 quer /datenschutz/#m3": {
+  "zielOben": 96,
+  "hoehe": 22,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "div.legal-doc"
+   }
+  ],
+  "textOben": 96,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "96px"
+ },
+ "844x390 quer /kontakt/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 1217,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "div.wrap"
+   }
+  ],
+  "textOben": 77,
+  "textFrei": true,
+  "textObenauf": "a",
+  "scrollPaddingTop": "96px"
+ },
+ "1440x900 /hrt/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 16491,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "header.hrt-hero"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "header.hrt-hero"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "header.hrt-hero"
+   }
+  ],
+  "textOben": 294,
+  "textFrei": true,
+  "textObenauf": "h1",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /hrt/#modell": {
+  "zielOben": 153,
+  "hoehe": 1783,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   }
+  ],
+  "textOben": 255,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /hrt/#distanzen": {
+  "zielOben": 153,
+  "hoehe": 1257,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   }
+  ],
+  "textOben": 256,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /hrt/#auswahl": {
+  "zielOben": 153,
+  "hoehe": 1017,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-hell"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-hell"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-hell"
+   }
+  ],
+  "textOben": 255,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /hrt/#online": {
+  "zielOben": 153,
+  "hoehe": 1844,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section"
+   }
+  ],
+  "textOben": 232,
+  "textFrei": true,
+  "textObenauf": "p.hrt-wegmarke",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /hrt/#beratung": {
+  "zielOben": 153,
+  "hoehe": 555,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.hrt-dunkel"
+   }
+  ],
+  "textOben": 255,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /shop/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 9393,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "nav.pfadleiste"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "nav.pfadleiste"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "nav.pfadleiste"
+   }
+  ],
+  "textOben": 77,
+  "textFrei": true,
+  "textObenauf": "a",
+  "scrollPaddingTop": "171px"
+ },
+ "1440x900 /shop/#ausruestung": {
+  "zielOben": 171,
+  "hoehe": 2409,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   }
+  ],
+  "textOben": 235,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "171px"
+ },
+ "1440x900 /shop/#bekleidung": {
+  "zielOben": 171,
+  "hoehe": 2989,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   }
+  ],
+  "textOben": 235,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "171px"
+ },
+ "1440x900 /shop/#freizeit": {
+  "zielOben": 171,
+  "hoehe": 914,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.shop-sec"
+   }
+  ],
+  "textOben": 235,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "171px"
+ },
+ "1440x900 /defence/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 8096,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "nav.pfadleiste"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "nav.pfadleiste"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "nav.pfadleiste"
+   }
+  ],
+  "textOben": 77,
+  "textFrei": true,
+  "textObenauf": "a",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /defence/#erwachsene": {
+  "zielOben": 153,
+  "hoehe": 428,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.reportage"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.reportage"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.reportage"
+   }
+  ],
+  "textOben": 153,
+  "textFrei": true,
+  "textObenauf": "p.reportage-dach",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /defence/#wahl": {
+  "zielOben": 153,
+  "hoehe": 1041,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.entscheidung"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.entscheidung"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.entscheidung"
+   }
+  ],
+  "textOben": 225,
+  "textFrei": true,
+  "textObenauf": "p.entscheidung-dach",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /ferienprogramm/#angebote": {
+  "zielOben": 96,
+  "hoehe": 1476,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.ferien-angebote"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.ferien-angebote"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.ferien-angebote"
+   }
+  ],
+  "textOben": 176,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "96px"
+ },
+ "1440x900 /ferienprogramm/#anmeldung": {
+  "zielOben": 96,
+  "hoehe": 1068,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.ferien-anmeldung"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.ferien-anmeldung"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.ferien-anmeldung"
+   }
+  ],
+  "textOben": 175,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "96px"
+ },
+ "1440x900 /raeume/#baumhaus": {
+  "zielOben": 96,
+  "hoehe": 138,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   }
+  ],
+  "textOben": 150,
+  "textFrei": true,
+  "textObenauf": "h3.index-name",
+  "scrollPaddingTop": "96px"
+ },
+ "1440x900 /raeume/#coachingraum": {
+  "zielOben": 96,
+  "hoehe": 135,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "a.index-feld"
+   }
+  ],
+  "textOben": 150,
+  "textFrei": true,
+  "textObenauf": "h3.index-name",
+  "scrollPaddingTop": "96px"
+ },
+ "1440x900 /raeume/#anfrage": {
+  "zielOben": 96,
+  "hoehe": 1265,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.raeume-anfrage"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.raeume-anfrage"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.raeume-anfrage"
+   }
+  ],
+  "textOben": 175,
+  "textFrei": true,
+  "textObenauf": "p.kicker",
+  "scrollPaddingTop": "96px"
+ },
+ "1440x900 /raeume/#grosser-kursraum": {
+  "zielOben": 96,
+  "hoehe": 88,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "h2"
+   }
+  ],
+  "textOben": 96,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "96px"
+ },
+ "1440x900 /nextlevel/#angebot": {
+  "zielOben": 153,
+  "hoehe": 803,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section"
+   }
+  ],
+  "textOben": 255,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /nextlevel/#gewaltdynamik": {
+  "zielOben": 153,
+  "hoehe": 1758,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   }
+  ],
+  "textOben": 255,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /aktuelle-kurse/#fachkraft": {
+  "zielOben": 153,
+  "hoehe": 2572,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "section.sec-grau"
+   }
+  ],
+  "textOben": 255,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "153px"
+ },
+ "1440x900 /datenschutz/#m3": {
+  "zielOben": 96,
+  "hoehe": 28,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "h2"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "h2"
+   }
+  ],
+  "textOben": 96,
+  "textFrei": true,
+  "textObenauf": "h2",
+  "scrollPaddingTop": "96px"
+ },
+ "1440x900 /kontakt/#inhalt": {
+  "zielOben": 77,
+  "hoehe": 968,
+  "proben": [
+   {
+    "dy": 2,
+    "istZiel": true,
+    "obenauf": "nav.pfadleiste"
+   },
+   {
+    "dy": 10,
+    "istZiel": true,
+    "obenauf": "nav.pfadleiste"
+   },
+   {
+    "dy": 24,
+    "istZiel": true,
+    "obenauf": "nav.pfadleiste"
+   }
+  ],
+  "textOben": 77,
+  "textFrei": true,
+  "textObenauf": "a",
+  "scrollPaddingTop": "96px"
+ }
+}

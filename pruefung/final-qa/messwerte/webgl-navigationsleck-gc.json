@@ -1,0 +1,168 @@
+{
+  "hinweis": "Wie 04b, zusaetzlich erzwungene Speicherbereinigung (HeapProfiler.collectGarbage) und eine Gegenprobe mit einer Seite ohne Szene.",
+  "mitSzene": [
+    {
+      "wo": "start, nach GC",
+      "heapMB": 4.52,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3
+    },
+    {
+      "wo": "runde 1",
+      "heapMB": 4.65,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3
+    },
+    {
+      "wo": "runde 2",
+      "heapMB": 8.74,
+      "nodes": 5800,
+      "listeners": 351,
+      "docs": 7
+    },
+    {
+      "wo": "runde 3",
+      "heapMB": 8.04,
+      "nodes": 4170,
+      "listeners": 134,
+      "docs": 4
+    },
+    {
+      "wo": "runde 4",
+      "heapMB": 15.18,
+      "nodes": 7855,
+      "listeners": 351,
+      "docs": 8
+    },
+    {
+      "wo": "runde 5",
+      "heapMB": 9.7,
+      "nodes": 4170,
+      "listeners": 134,
+      "docs": 4
+    },
+    {
+      "wo": "runde 6",
+      "heapMB": 16.84,
+      "nodes": 7868,
+      "listeners": 351,
+      "docs": 8
+    },
+    {
+      "wo": "runde 7",
+      "heapMB": 11.38,
+      "nodes": 4170,
+      "listeners": 134,
+      "docs": 4
+    },
+    {
+      "wo": "runde 8",
+      "heapMB": 18.5,
+      "nodes": 7941,
+      "listeners": 351,
+      "docs": 8
+    },
+    {
+      "wo": "runde 9",
+      "heapMB": 25.56,
+      "nodes": 11643,
+      "listeners": 568,
+      "docs": 12
+    },
+    {
+      "wo": "runde 10 (nach GC)",
+      "heapMB": 4.57,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3
+    },
+    {
+      "wo": "ende, zweites GC",
+      "heapMB": 4.59,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3
+    }
+  ],
+  "ohneSzene": [
+    {
+      "wo": "gegenprobe start /kontakt/",
+      "heapMB": 1.05,
+      "nodes": 903,
+      "listeners": 34,
+      "docs": 3
+    },
+    {
+      "wo": "gegenprobe runde 1",
+      "heapMB": 1.95,
+      "nodes": 3388,
+      "listeners": 149,
+      "docs": 7
+    },
+    {
+      "wo": "gegenprobe runde 2",
+      "heapMB": 1.95,
+      "nodes": 3393,
+      "listeners": 149,
+      "docs": 7
+    },
+    {
+      "wo": "gegenprobe runde 3",
+      "heapMB": 1.95,
+      "nodes": 3389,
+      "listeners": 149,
+      "docs": 7
+    },
+    {
+      "wo": "gegenprobe runde 4",
+      "heapMB": 2.83,
+      "nodes": 5946,
+      "listeners": 264,
+      "docs": 11
+    },
+    {
+      "wo": "gegenprobe runde 5",
+      "heapMB": 1.95,
+      "nodes": 3444,
+      "listeners": 149,
+      "docs": 7
+    },
+    {
+      "wo": "gegenprobe runde 6",
+      "heapMB": 2.37,
+      "nodes": 5827,
+      "listeners": 149,
+      "docs": 11
+    },
+    {
+      "wo": "gegenprobe runde 7",
+      "heapMB": 1.95,
+      "nodes": 3393,
+      "listeners": 149,
+      "docs": 7
+    },
+    {
+      "wo": "gegenprobe runde 8",
+      "heapMB": 2.83,
+      "nodes": 5883,
+      "listeners": 264,
+      "docs": 11
+    },
+    {
+      "wo": "gegenprobe runde 9",
+      "heapMB": 1.95,
+      "nodes": 3448,
+      "listeners": 149,
+      "docs": 7
+    },
+    {
+      "wo": "gegenprobe runde 10 (nach GC)",
+      "heapMB": 1.05,
+      "nodes": 903,
+      "listeners": 34,
+      "docs": 3
+    }
+  ]
+}

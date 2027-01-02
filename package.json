@@ -1,0 +1,21 @@
+{
+  "name": "wachstum-h2-vorschau",
+  "version": "16.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vorschauseite der Wachstum² – Akademie für Selbstbehauptung, Büdelsdorf",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "pruefen": "bash werkzeuge/pruefen.sh",
+    "abnahme": "bash werkzeuge/abnahme.sh",
+    "abnahme:schnell": "bash werkzeuge/abnahme.sh --schnell"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.1",
+    "gsap": "3.15.1",
+    "three": "0.187.0"
+  }
+}

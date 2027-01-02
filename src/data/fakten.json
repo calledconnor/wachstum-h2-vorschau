@@ -1,0 +1,165 @@
+{
+  "_zweck": "Die eine Quelle für alle Zahlen, Jahre und Preise, die auf mehr als einer Seite vorkommen. Masterprompt Runde 16, Abschnitt 2.8. Keine Seite schreibt eine dieser Angaben mehr selbst hin.",
+  "_regel": "Bei Widerspruch gilt die Angabe der Live-Seite. Gibt es dort keine, steht hier die vorsichtigere Formulierung. Jeder offene Widerspruch steht zusätzlich in OFFEN.md und ist unten unter 'widerspruch' notiert, damit werkzeuge/fakten-pruefen.py die verworfene Fassung auf den gebauten Seiten findet.",
+  "_stand": "2026-12-15",
+
+  "_geduldet": [
+    {
+      "datei": "dist/index.html",
+      "falsch": "Erfahrung aus über 20 Jahren",
+      "grund": "Satz von Nils im Über-uns-Anriss. Texte von Nils werden nicht umgeschrieben, solange F-1 offen ist."
+    },
+    {
+      "datei": "dist/ueber-uns/index.html",
+      "falsch": "Erfahrung aus über 20 Jahren",
+      "grund": "Derselbe Satz, ausführlich. Siehe F-1."
+    },
+    {
+      "datei": "dist/ueber-uns/index.html",
+      "falsch": "25 Jahren Berufserfahrung",
+      "grund": "Nils' eigener Lebenslauf. Siehe F-1."
+    },
+    {
+      "datei": "dist/hrt/index.html",
+      "falsch": "seit über 25 Jahren",
+      "grund": "Nils' Qualifikationsliste auf der HRT-Seite, zweimal. Siehe F-1."
+    }
+  ],
+
+  "chronik": [
+    {
+      "jahr": "2001",
+      "satz": "Nils Hadenfeld beginnt als Trainer",
+      "quelle": "Live-Startseite, Kasten „seit 2001“"
+    },
+    {
+      "jahr": "2023",
+      "satz": "Gründung der Akademie in Büdelsdorf",
+      "quelle": "Live-Startseite und foundingDate in den Strukturdaten",
+      "betont": true
+    },
+    {
+      "jahr": "heute",
+      "satz": "Präsenzangebote in ganz Schleswig-Holstein",
+      "quelle": "Live-Startseite, Kasten „Schleswig-Holstein“"
+    }
+  ],
+
+  "kennzeilen": {
+    "raeume": [
+      { "wert": "66 m²", "text": "großer Kursraum" },
+      { "wert": "6 Räume", "text": "auf drei Etagen" },
+      { "wert": "Fußbodenheizung", "text": "in den Kursräumen" },
+      { "wert": "Parkplätze", "text": "am Haus" }
+    ],
+    "ferienprogramm": [
+      { "wert": "8 Angebote", "text": "in den Ferien und laufend" },
+      { "wert": "ab 4 Jahren", "text": "jüngste Gruppe: Kindertanz und Yoga" },
+      { "wert": "kleine Gruppen", "text": "damit jedes Kind drankommt" },
+      { "wert": "Fehmarnstraße 16", "text": "alles in der Akademie" }
+    ],
+    "shop": [
+      { "wert": "18 Artikel", "text": "sind im Shop bestellbar" },
+      { "wert": "ca. 10 Werktage", "text": "Lieferzeit, wenn am Artikel nichts anderes steht" },
+      { "wert": "kostenfrei", "text": "Übergabe im Training, für Mitglieder" }
+    ]
+  },
+
+  "werte": {
+    "trainer_seit": {
+      "titel": "Seit wann Nils als Trainer arbeitet",
+      "wert": "2001",
+      "anzeige": "seit 2001",
+      "quelle": "Live-Startseite",
+      "frage": "OFFEN F-1",
+      "widerspruch": [
+        "über 20 Jahre Erfahrung",
+        "über 20 Jahre Gewaltprävention",
+        "Erfahrung aus über 20 Jahren",
+        "25 Jahren Berufserfahrung",
+        "seit über 25 Jahren"
+      ],
+      "hinweis": "2001 bis heute sind 25 Jahre. „über 20 Jahre“ ist nicht falsch, aber zu wenig; bis Nils antwortet steht nur die Jahreszahl da und der Leser rechnet selbst."
+    },
+    "akademie_gegruendet": {
+      "titel": "Gründung der Akademie",
+      "wert": "2023",
+      "anzeige": "2023 gegründet",
+      "quelle": "Live-Startseite, foundingDate in den Strukturdaten"
+    },
+    "bereiche_anzahl": {
+      "titel": "Wie viele Bereiche Wachstum² hat",
+      "wert": 4,
+      "anzeige": "vier Bereiche",
+      "quelle": "Live-Startseite, Abschnitt „Wofür Wachstum² steht“",
+      "frage": "OFFEN F-2",
+      "hinweis": "/ueber-uns/ nennt fünf: Gewaltprävention, coaching, selfness, defence, next level. Die Startseite nennt vier - Gewaltprävention fehlt dort. Beide Angaben stammen von der Live-Seite.",
+      "widerspruch": ["fünf Bereiche", "fünf Bereichen", "5 Bereiche"]
+    },
+    "kursraum_einstieg": {
+      "titel": "Einstiegspreis großer Kursraum",
+      "wert": "39 €",
+      "einheit": "60 Minuten",
+      "anzeige": "ab 39 € je 60 Minuten",
+      "quelle": "Live-Seite /raeume/ und Preisliste 11.12.2026",
+      "frage": "OFFEN F-3",
+      "widerspruch": ["29 € pro Stunde", "29 € je Stunde", "29 €/Stunde"]
+    },
+    "versand": {
+      "titel": "Versandkosten im Shop",
+      "wert": "6,90 €",
+      "anzeige": "6,90 € pro Bestellung nach Deutschland & Österreich",
+      "quelle": "Live-Shop",
+      "frage": "OFFEN F-4",
+      "widerspruch": ["5,90 €", "versandkostenfrei ab 59", "frei ab 59"]
+    },
+    "nachname": {
+      "titel": "Schreibweise des Nachnamens",
+      "wert": "Hadenfeld",
+      "anzeige": "Nils Hadenfeld",
+      "quelle": "Impressum der Live-Seite",
+      "frage": "OFFEN F-5",
+      "widerspruch": ["Hadenfeldt"]
+    },
+    "anschrift": {
+      "titel": "Anschrift der Akademie",
+      "wert": "Fehmarnstraße 16, 24782 Büdelsdorf",
+      "anzeige": "Fehmarnstraße 16, 24782 Büdelsdorf",
+      "quelle": "Impressum, Strukturdaten, src/data/kontakt.json"
+    },
+    "kursraum_flaeche": {
+      "titel": "Fläche des großen Kursraums",
+      "wert": "66 m²",
+      "anzeige": "66 m²",
+      "quelle": "Nils' Entwurf zur Vermietung, src/data/raeume.json"
+    },
+    "raeume_anzahl": {
+      "titel": "Vermietbare Räume",
+      "wert": 6,
+      "anzeige": "6 Räume auf drei Etagen",
+      "quelle": "src/data/raeume.json: großer Kursraum plus fünf weitere",
+      "frage": "OFFEN F-6",
+      "hinweis": "Welcher Raum auf welcher Etage liegt, ist noch nicht bestätigt (lage_geprueft)."
+    },
+    "lieferzeit": {
+      "titel": "Lieferzeit im Shop",
+      "wert": "ca. 10 Werktage",
+      "anzeige": "ca. 10 Werktage",
+      "quelle": "Live-Shop, src/data/shop.json"
+    },
+    "ferien_ostern_2027": {
+      "titel": "Osterferien 2027",
+      "wert": "30.03. – 09.04.2027",
+      "anzeige": "Osterferien: 30.03. – 09.04.2027",
+      "quelle": "src/data/ferien.json",
+      "frage": "OFFEN F-9"
+    },
+    "ferien_sommer_2027": {
+      "titel": "Sommerferien 2027",
+      "wert": "03.07. – 14.08.2027",
+      "anzeige": "Sommerferien: 03.07. – 14.08.2027",
+      "quelle": "src/data/ferien.json",
+      "frage": "OFFEN F-9"
+    }
+  }
+}

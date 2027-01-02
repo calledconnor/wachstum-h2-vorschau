@@ -1,0 +1,188 @@
+---
+/**
+ * Jahresband — zwoelf Monate als ein Band, die Ferien als Abschnitte.
+ *
+ * Masterprompt Runde 16, P5. Auf der alten Seite standen die beiden
+ * Ferienzeiten als zwei Listeneintraege: „Osterferien 2027 · 30.03. –
+ * 09.04.2027". Das beantwortet die Frage nicht, die Eltern haben —
+ * naemlich *wann das ist*, von heute aus gesehen, und wie lang.
+ *
+ * Das Band laeuft deshalb nicht ueber ein Kalenderjahr, sondern ueber
+ * die naechsten zwoelf Monate ab dem laufenden Monat. Dann liegt
+ * „heute" immer im Bild, und beide Ferienzeiten liegen davor oder
+ * dahinter — sichtbar, nicht erklaert.
+ *
+ * Alles wird beim Bauen gerechnet. Im Browser passiert nichts ausser
+ * der einen Bewegung: die Abschnitte wachsen beim Hineinscrollen
+ * einmal von links (waagerecht) beziehungsweise von oben (senkrecht).
+ *
+ * Es gibt zwei Zeichnungen aus denselben Zahlen: eine liegende fuer
+ * breite Fenster, eine stehende fuers Handy. Beide sind fuer
+ * Vorlesegeraete unsichtbar; was sie zeigen, steht darunter als Liste.
+ */
+export interface Abschnitt {
+  /** „Osterferien 2027" */
+  name: string;
+  /** ISO-Datum, erster Tag. */
+  von: string;
+  /** ISO-Datum, letzter Tag. */
+  bis: string;
+  /** Die Spanne, wie sie im Text steht: „30.03. – 09.04.2027". */
+  zeitraum: string;
+  /** Ein Satz unter dem Namen in der Liste. */
+  stand?: string;
+}
+
+interface Props {
+  abschnitte: Abschnitt[];
+  beschriftung: string;
+  klasse?: string;
+}
+
+const { abschnitte, beschriftung, klasse = '' } = Astro.props;
+
+const MONAT = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+
+/* Der Bezugspunkt steht fest, sobald die Seite gebaut ist. Er wandert
+   also nicht mit dem Besucher mit — dafuer kostet er nichts und steht
+   schon im HTML. */
+const heute = new Date();
+const anfang = new Date(Date.UTC(heute.getUTCFullYear(), heute.getUTCMonth(), 1));
+const ende = new Date(Date.UTC(heute.getUTCFullYear() + 1, heute.getUTCMonth(), 1));
+const spanne = ende.getTime() - anfang.getTime();
+
+/** Anteil eines Datums an der Gesamtspanne, 0 bis 1. */
+const anteil = (iso: string) => {
+  const t = Date.parse(iso + 'T00:00:00Z');
+  return Math.min(1, Math.max(0, (t - anfang.getTime()) / spanne));
+};
+
+const heuteAnteil = (heute.getTime() - anfang.getTime()) / spanne;
+
+/* Die zwoelf Monatsgrenzen als Anteile — die Monate sind
+   unterschiedlich lang, das Band zeigt das auch. */
+const monate = Array.from({ length: 12 }, (_, i) => {
+  const von = new Date(Date.UTC(anfang.getUTCFullYear(), anfang.getUTCMonth() + i, 1));
+  const bis = new Date(Date.UTC(anfang.getUTCFullYear(), anfang.getUTCMonth() + i + 1, 1));
+  return {
+    kuerzel: MONAT[von.getUTCMonth()],
+    jahr: von.getUTCFullYear(),
+    jahreswechsel: von.getUTCMonth() === 0,
+    von: (von.getTime() - anfang.getTime()) / spanne,
+    bis: (bis.getTime() - anfang.getTime()) / spanne,
+  };
+});
+
+const balken = abschnitte.map((a, i) => {
+  const von = anteil(a.von);
+  const bis = anteil(a.bis);
+  /* Liegt ein Abschnitt weit rechts, haengt sein Datum links an ihm —
+     sonst liefe die Schrift aus dem Bild. */
+  const rechts = von > 0.62;
+  return { ...a, von, bis, rechts, breite: Math.max(bis - von, 0.004), nr: i };
+});
+
+/* --- Masse der liegenden Zeichnung --- */
+const B = 1200;      // Breite
+const H = 96;        // Hoehe
+const LINIE = 62;    // Hoehe der Grundlinie
+const DICK = 12;     // Dicke eines Ferienabschnitts
+
+/* --- Masse der stehenden Zeichnung --- */
+const SB = 320;
+const SH = 600;
+const SLINIE = 92;   // x-Lage der Grundlinie
+---
+
+<figure class={['jahresband', klasse].filter(Boolean).join(' ')}>
+  <!-- liegend, fuer breite Fenster -->
+  <svg class="jahresband-svg jahresband-svg--quer" viewBox={`0 0 ${B} ${H}`} aria-hidden="true" focusable="false">
+    <line class="jahresband-achse" x1="0" y1={LINIE + DICK + 1} x2={B} y2={LINIE + DICK + 1} />
+    {monate.map((m) => (
+      <g>
+        <line
+          class="jahresband-tick"
+          x1={(m.von * B).toFixed(1)} y1={LINIE}
+          x2={(m.von * B).toFixed(1)} y2={LINIE + DICK + 1}
+        />
+        <text
+          class:list={['jahresband-monat', m.jahreswechsel && 'jahresband-monat--jahr']}
+          x={(((m.von + m.bis) / 2) * B).toFixed(1)}
+          y={LINIE + DICK + 20}
+        >{m.jahreswechsel ? `${m.kuerzel} ${m.jahr}` : m.kuerzel}</text>
+      </g>
+    ))}
+    {balken.map((b) => (
+      <g>
+        <text
+          class:list={['jahresband-datum', b.rechts && 'jahresband-datum--rechts']}
+          x={((b.rechts ? b.bis : b.von) * B).toFixed(1)}
+          y={LINIE - 14}
+        >{b.zeitraum}</text>
+        <rect
+          class="jahresband-balken"
+          data-nr={b.nr}
+          x={(b.von * B).toFixed(1)} y={LINIE}
+          width={(b.breite * B).toFixed(1)} height={DICK}
+        />
+      </g>
+    ))}
+    <line
+      class="jahresband-heute"
+      x1={(heuteAnteil * B).toFixed(1)} y1={LINIE - 8}
+      x2={(heuteAnteil * B).toFixed(1)} y2={LINIE + DICK + 8}
+    />
+    <text class="jahresband-heute-schild" x={(heuteAnteil * B).toFixed(1)} y={LINIE - 14}>heute</text>
+  </svg>
+
+  <!-- stehend, fuers Handy -->
+  <svg class="jahresband-svg jahresband-svg--hoch" viewBox={`0 0 ${SB} ${SH}`} aria-hidden="true" focusable="false">
+    <line class="jahresband-achse" x1={SLINIE + DICK + 1} y1="0" x2={SLINIE + DICK + 1} y2={SH} />
+    {monate.map((m) => (
+      <g>
+        <line
+          class="jahresband-tick"
+          x1={SLINIE} y1={(m.von * SH).toFixed(1)}
+          x2={SLINIE + DICK + 1} y2={(m.von * SH).toFixed(1)}
+        />
+        <text
+          class:list={['jahresband-monat', 'jahresband-monat--links', m.jahreswechsel && 'jahresband-monat--jahr']}
+          x={SLINIE - 10}
+          y={(((m.von + m.bis) / 2) * SH).toFixed(1)}
+        >{m.jahreswechsel ? `${m.kuerzel} ${m.jahr}` : m.kuerzel}</text>
+      </g>
+    ))}
+    {balken.map((b) => (
+      <g>
+        <rect
+          class="jahresband-balken jahresband-balken--hoch"
+          data-nr={b.nr}
+          x={SLINIE} y={(b.von * SH).toFixed(1)}
+          width={DICK} height={(b.breite * SH).toFixed(1)}
+        />
+        <text
+          class="jahresband-datum jahresband-datum--hoch"
+          x={SLINIE + DICK + 12}
+          y={(b.von * SH + 12).toFixed(1)}
+        >{b.zeitraum}</text>
+      </g>
+    ))}
+    <line
+      class="jahresband-heute"
+      x1={SLINIE - 8} y1={(heuteAnteil * SH).toFixed(1)}
+      x2={SLINIE + DICK + 8} y2={(heuteAnteil * SH).toFixed(1)}
+    />
+    <text class="jahresband-heute-schild jahresband-heute-schild--hoch" x={SLINIE + DICK + 12} y={(heuteAnteil * SH + 4).toFixed(1)}>heute</text>
+  </svg>
+
+  <ul class="jahresband-liste" aria-label={beschriftung}>
+    {abschnitte.map((a) => (
+      <li>
+        <p class="jahresband-name">{a.name}</p>
+        <p class="jahresband-zeitraum">{a.zeitraum}</p>
+        {a.stand && <p class="jahresband-stand">{a.stand}</p>}
+      </li>
+    ))}
+  </ul>
+</figure>

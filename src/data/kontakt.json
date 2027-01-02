@@ -1,0 +1,25 @@
+{
+  "_hinweis": "Zentrale Kontaktdaten. Generatoren und werkzeuge/kontakt-einsetzen.py lesen hier. Eine Aenderung reicht an einer Stelle.",
+  "firma": "Wachstum² – Akademie für Selbstbehauptung",
+  "firma_kurz": "Wachstum²",
+  "inhaber": "Nils Hadenfeld",
+  "strasse": "Fehmarnstraße 16",
+  "plz": "24782",
+  "ort": "Büdelsdorf",
+  "ort_zusatz": "Büdelsdorf bei Rendsburg",
+  "land": "DE",
+  "telefon_anzeige": "04331 / 13 400 64",
+  "telefon_link": "+4943311340064",
+  "mobil_anzeige": "0173 88 58 415",
+  "mobil_link": "+491738858415",
+  "mail": "info@wachstum-h2.de",
+  "shop_host": "https://shop.wachstum-hoch-zwei.de",
+  "domain": "https://wachstum-hoch-zwei.de",
+  "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=100090748542231",
+    "instagram": "https://www.instagram.com/wachstumhoch2/",
+    "youtube": "https://www.youtube.com/channel/UCUe3GwEOC0XnOOG2hOpWc5Q"
+  },
+  "formular_ziel": "",
+  "_formular_ziel_hinweis": "Leer = die vier Formulare oeffnen das Mailprogramm des Besuchers. Steht hier eine Endpunkt-Adresse (z. B. https://api.web3forms.com/submit mit Access Key), schicken sie ihre Felder per fetch als JSON dorthin; erst dann meldet die Seite \"abgeschickt\" statt \"vorbereitet\". ZWEITER SCHRITT NICHT VERGESSEN: In public/_headers steht connect-src 'self'. Der Host des Endpunkts muss dort ergaenzt werden, sonst blockt der Browser die Anfrage. Dann greift zwar der Mailweg als Ausweg, aber der Endpunkt bleibt wirkungslos. Angeschlossen in Runde 21 (FORM-01) - vorher stand dieser Schluessel in keiner Zeile Code. Siehe OFFEN.md E-7."
+}

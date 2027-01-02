@@ -1,0 +1,571 @@
+{
+  "browser": "158.0.8127.36",
+  "lauf": [
+    {
+      "navEnd": 273.1,
+      "domContentLoaded": 273,
+      "responseEnd": 9.9,
+      "paints": {
+        "first-paint": 224,
+        "first-contentful-paint": 224
+      },
+      "js": [
+        {
+          "name": "Haus.astro_astro_type_script_index_0_lang.92AiBqya.js",
+          "start": 23.2,
+          "end": 67.5,
+          "dauer": 44.3,
+          "transfer": 1539,
+          "encoded": 1239,
+          "decoded": 2440
+        },
+        {
+          "name": "script.js",
+          "start": 23.3,
+          "end": 112.2,
+          "dauer": 88.9,
+          "transfer": 2311,
+          "encoded": 2011,
+          "decoded": 4997
+        },
+        {
+          "name": "interaktiv.js",
+          "start": 23.3,
+          "end": 112.6,
+          "dauer": 89.3,
+          "transfer": 3882,
+          "encoded": 3582,
+          "decoded": 10229
+        },
+        {
+          "name": "formular.js",
+          "start": 23.3,
+          "end": 118.7,
+          "dauer": 95.4,
+          "transfer": 3088,
+          "encoded": 2788,
+          "decoded": 6686
+        },
+        {
+          "name": "Grundlayout.astro_astro_type_script_index_0_lang.BgXvyirj.js",
+          "start": 23.4,
+          "end": 112,
+          "dauer": 88.6,
+          "transfer": 2002,
+          "encoded": 1702,
+          "decoded": 4506
+        },
+        {
+          "name": "haus.BgUsLueW.js",
+          "start": 275.6,
+          "end": 290.7,
+          "dauer": 15.1,
+          "transfer": 2722,
+          "encoded": 2422,
+          "decoded": 5000
+        },
+        {
+          "name": "three.module.DL7lddbi.js",
+          "start": 304.2,
+          "end": 378.2,
+          "dauer": 74,
+          "transfer": 743267,
+          "encoded": 742967,
+          "decoded": 742967
+        },
+        {
+          "name": "gsap.BB-jB0zI.js",
+          "start": 429.3,
+          "end": 450.2,
+          "dauer": 20.9,
+          "transfer": 27413,
+          "encoded": 27113,
+          "decoded": 69989
+        },
+        {
+          "name": "ScrollTrigger.CJwmeukk.js",
+          "start": 460.8,
+          "end": 506.7,
+          "dauer": 45.9,
+          "transfer": 17703,
+          "encoded": 17403,
+          "decoded": 42830
+        }
+      ],
+      "gl": {
+        "drawCalls": 70,
+        "tris": 120,
+        "lines": 120,
+        "compileShader": 4,
+        "compileMs": 0,
+        "linkProgram": 2,
+        "linkMs": 0,
+        "createProgram": 2,
+        "createTexture": 4,
+        "texImage": 7,
+        "bufferBytes": 11280,
+        "kontexte": [
+          {
+            "type": "webgl2",
+            "t": 265.10000000009313
+          },
+          {
+            "type": "webgl2",
+            "t": 520.9000000000233
+          }
+        ],
+        "getContext": [
+          {
+            "type": "webgl2",
+            "ok": true,
+            "t": 265.10000000009313
+          },
+          {
+            "type": "webgl2",
+            "ok": true,
+            "t": 520.9000000000233
+          }
+        ],
+        "firstDraw": 577.6
+      },
+      "renders": 1,
+      "ersterRenderStart": 548.5,
+      "ersterRenderDauer": 42.8,
+      "rendererInfo": {
+        "render": {
+          "frame": 1,
+          "calls": 70,
+          "triangles": 120,
+          "points": 0,
+          "lines": 120
+        },
+        "memory": {
+          "geometries": 20,
+          "textures": 0
+        },
+        "programs": 2
+      },
+      "pixelRatio": 1,
+      "canvasGroesse": {
+        "drawingBuffer": [
+          420,
+          525
+        ],
+        "css": [
+          420,
+          525
+        ],
+        "pixel": 220500
+      },
+      "dpr": 1,
+      "rafCalls": 198,
+      "viewport": {
+        "n": "desktop",
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "wandzeitGesamtMs": 2118,
+      "fehler": [],
+      "netz": [
+        {
+          "url": "/raeume/",
+          "status": 200,
+          "enc": "gzip",
+          "len": 10747
+        },
+        {
+          "url": "/css/fonts.css",
+          "status": 200,
+          "enc": "gzip",
+          "len": 939
+        },
+        {
+          "url": "/gebaut/Grundlayout.DJl1jhZT.css",
+          "status": 200,
+          "enc": "gzip",
+          "len": 25718
+        },
+        {
+          "url": "/assets/raeume/kursraum-leer-800.avif",
+          "status": 200,
+          "enc": "-",
+          "len": 70650
+        },
+        {
+          "url": "/assets/logo/logo-wachstum-h2.png",
+          "status": 200,
+          "enc": "-",
+          "len": 20476
+        },
+        {
+          "url": "/fonts/archivo-latin-wght-normal.woff2",
+          "status": 200,
+          "enc": "-",
+          "len": 34928
+        },
+        {
+          "url": "/assets/logo/logo-wachstum-h2-negativ.png",
+          "status": 200,
+          "enc": "-",
+          "len": 11931
+        },
+        {
+          "url": "/fonts/bricolage-latin-wght-normal.woff2",
+          "status": 200,
+          "enc": "-",
+          "len": 41248
+        },
+        {
+          "url": "/gebaut/Haus.astro_astro_type_script_index_0_lang.92AiBqya.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 1239
+        },
+        {
+          "url": "/gebaut/Grundlayout.astro_astro_type_script_index_0_lang.BgXvyirj.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 1702
+        },
+        {
+          "url": "/js/script.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 2011
+        },
+        {
+          "url": "/js/interaktiv.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 3582
+        },
+        {
+          "url": "/js/formular.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 2788
+        },
+        {
+          "url": "/assets/raeume/kursraum-bestuhlt-480.avif",
+          "status": 200,
+          "enc": "-",
+          "len": 24101
+        },
+        {
+          "url": "/assets/raeume/konferenzraum-800.avif",
+          "status": 200,
+          "enc": "-",
+          "len": 61439
+        },
+        {
+          "url": "/assets/raeume/kursraum-stuhlreihen-480.avif",
+          "status": 200,
+          "enc": "-",
+          "len": 23090
+        },
+        {
+          "url": "/gebaut/haus.BgUsLueW.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 2422
+        },
+        {
+          "url": "/gebaut/three.module.DL7lddbi.js",
+          "status": 200,
+          "enc": "-",
+          "len": 742967
+        },
+        {
+          "url": "/gebaut/gsap.BB-jB0zI.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 27113
+        },
+        {
+          "url": "/gebaut/ScrollTrigger.CJwmeukk.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 17403
+        }
+      ]
+    },
+    {
+      "navEnd": 253.2,
+      "domContentLoaded": 245,
+      "responseEnd": 13.6,
+      "paints": {
+        "first-paint": 204,
+        "first-contentful-paint": 204
+      },
+      "js": [
+        {
+          "name": "Haus.astro_astro_type_script_index_0_lang.92AiBqya.js",
+          "start": 32.9,
+          "end": 75.2,
+          "dauer": 42.3,
+          "transfer": 1539,
+          "encoded": 1239,
+          "decoded": 2440
+        },
+        {
+          "name": "script.js",
+          "start": 33,
+          "end": 114.1,
+          "dauer": 81.1,
+          "transfer": 2311,
+          "encoded": 2011,
+          "decoded": 4997
+        },
+        {
+          "name": "interaktiv.js",
+          "start": 33,
+          "end": 129.5,
+          "dauer": 96.5,
+          "transfer": 3882,
+          "encoded": 3582,
+          "decoded": 10229
+        },
+        {
+          "name": "Grundlayout.astro_astro_type_script_index_0_lang.BgXvyirj.js",
+          "start": 33.1,
+          "end": 118.3,
+          "dauer": 85.2,
+          "transfer": 2002,
+          "encoded": 1702,
+          "decoded": 4506
+        },
+        {
+          "name": "formular.js",
+          "start": 33.1,
+          "end": 130.4,
+          "dauer": 97.3,
+          "transfer": 3088,
+          "encoded": 2788,
+          "decoded": 6686
+        },
+        {
+          "name": "haus.BgUsLueW.js",
+          "start": 262.8,
+          "end": 281,
+          "dauer": 18.2,
+          "transfer": 2722,
+          "encoded": 2422,
+          "decoded": 5000
+        },
+        {
+          "name": "three.module.DL7lddbi.js",
+          "start": 294.7,
+          "end": 364.2,
+          "dauer": 69.5,
+          "transfer": 743267,
+          "encoded": 742967,
+          "decoded": 742967
+        },
+        {
+          "name": "gsap.BB-jB0zI.js",
+          "start": 426.8,
+          "end": 442.1,
+          "dauer": 15.3,
+          "transfer": 27413,
+          "encoded": 27113,
+          "decoded": 69989
+        },
+        {
+          "name": "ScrollTrigger.CJwmeukk.js",
+          "start": 470,
+          "end": 479.1,
+          "dauer": 9.1,
+          "transfer": 17703,
+          "encoded": 17403,
+          "decoded": 42830
+        }
+      ],
+      "gl": {
+        "drawCalls": 70,
+        "tris": 120,
+        "lines": 120,
+        "compileShader": 4,
+        "compileMs": 0,
+        "linkProgram": 2,
+        "linkMs": 0,
+        "createProgram": 2,
+        "createTexture": 4,
+        "texImage": 7,
+        "bufferBytes": 11280,
+        "kontexte": [
+          {
+            "type": "webgl2",
+            "t": 227.5
+          },
+          {
+            "type": "webgl2",
+            "t": 501.4000000000233
+          }
+        ],
+        "getContext": [
+          {
+            "type": "webgl2",
+            "ok": true,
+            "t": 227.5
+          },
+          {
+            "type": "webgl2",
+            "ok": true,
+            "t": 501.4000000000233
+          }
+        ],
+        "firstDraw": 551.3
+      },
+      "renders": 1,
+      "ersterRenderStart": 537.7,
+      "ersterRenderDauer": 36.9,
+      "rendererInfo": {
+        "render": {
+          "frame": 1,
+          "calls": 70,
+          "triangles": 120,
+          "points": 0,
+          "lines": 120
+        },
+        "memory": {
+          "geometries": 20,
+          "textures": 0
+        },
+        "programs": 2
+      },
+      "pixelRatio": 1.5,
+      "canvasGroesse": {
+        "drawingBuffer": [
+          525,
+          657
+        ],
+        "css": [
+          350,
+          438
+        ],
+        "pixel": 344925
+      },
+      "dpr": 3,
+      "rafCalls": 133,
+      "viewport": {
+        "n": "handy",
+        "width": 390,
+        "height": 844,
+        "dpr": 3
+      },
+      "wandzeitGesamtMs": 2312,
+      "fehler": [],
+      "netz": [
+        {
+          "url": "/raeume/",
+          "status": 200,
+          "enc": "gzip",
+          "len": 10747
+        },
+        {
+          "url": "/css/fonts.css",
+          "status": 200,
+          "enc": "gzip",
+          "len": 939
+        },
+        {
+          "url": "/gebaut/Grundlayout.DJl1jhZT.css",
+          "status": 200,
+          "enc": "gzip",
+          "len": 25718
+        },
+        {
+          "url": "/assets/logo/logo-wachstum-h2.png",
+          "status": 200,
+          "enc": "-",
+          "len": 20476
+        },
+        {
+          "url": "/fonts/archivo-latin-wght-normal.woff2",
+          "status": 200,
+          "enc": "-",
+          "len": 34928
+        },
+        {
+          "url": "/assets/logo/logo-wachstum-h2-negativ.png",
+          "status": 200,
+          "enc": "-",
+          "len": 11931
+        },
+        {
+          "url": "/assets/raeume/kursraum-leer-800.avif",
+          "status": 200,
+          "enc": "-",
+          "len": 70650
+        },
+        {
+          "url": "/gebaut/Haus.astro_astro_type_script_index_0_lang.92AiBqya.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 1239
+        },
+        {
+          "url": "/fonts/bricolage-latin-wght-normal.woff2",
+          "status": 200,
+          "enc": "-",
+          "len": 41248
+        },
+        {
+          "url": "/js/script.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 2011
+        },
+        {
+          "url": "/gebaut/Grundlayout.astro_astro_type_script_index_0_lang.BgXvyirj.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 1702
+        },
+        {
+          "url": "/js/interaktiv.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 3582
+        },
+        {
+          "url": "/js/formular.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 2788
+        },
+        {
+          "url": "/assets/raeume/kursraum-bestuhlt-800.avif",
+          "status": 200,
+          "enc": "-",
+          "len": 61571
+        },
+        {
+          "url": "/gebaut/haus.BgUsLueW.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 2422
+        },
+        {
+          "url": "/gebaut/three.module.DL7lddbi.js",
+          "status": 200,
+          "enc": "-",
+          "len": 742967
+        },
+        {
+          "url": "/gebaut/gsap.BB-jB0zI.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 27113
+        },
+        {
+          "url": "/gebaut/ScrollTrigger.CJwmeukk.js",
+          "status": 200,
+          "enc": "gzip",
+          "len": 17403
+        }
+      ]
+    }
+  ]
+}

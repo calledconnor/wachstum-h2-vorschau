@@ -1,0 +1,61 @@
+---
+/* Der Weg hierher — EINE Umsetzung für die ganze Website.
+ *
+ * Abschlussprüfung, I-013: Diese Brotkrume gab es dreimal, unter drei
+ * Klassennamen, mit drei verschiedenen Trefferflächen:
+ *
+ *   .pfadleiste   24 Seiten   "Start" gemessen 27,9 x 44 px
+ *   .brotkrumen    3 Seiten   "Start" gemessen 28,1 x 15 px
+ *   .breadcrumb    1 Seite    "Start" gemessen 44 x 44 px
+ *
+ * 27 von 28 lagen unter 44 x 44. Die drei .brotkrumen-Seiten mit 15 px
+ * Höhe sogar unter den 24 px, mit denen WCAG 2.5.8 noch leben könnte —
+ * und die Abstandsausnahme greift nicht, weil der nächste Nachbar bei
+ * 390 px nur 4 px entfernt ist. Die Ausnahme für Links im Fließtext
+ * greift ebenfalls nicht: eine Brotkrume ist ein
+ * <nav aria-label="Sie sind hier">, kein Satz.
+ *
+ * Das waren nicht 27 Einzelfehler, sondern eine Komponente, die dreimal
+ * gebaut wurde. Also gibt es sie jetzt einmal.
+ *
+ * variante="leiste"  eigene schmale Zeile auf Papier, zwischen Kopfzeile
+ *                    und Bild (der bisherige Fall .pfadleiste)
+ * variante="inhalt"  mitten im Satz eines dunklen Kopfbereichs
+ *                    (die bisherigen Fälle .brotkrumen und .breadcrumb)
+ */
+import Glyphe from './grafik/Glyphe.astro';
+
+interface Props {
+  /* Die Stationen nach "Start", je [Name, Adresse]. Die letzte gilt als
+     die aktuelle Seite und wird nicht verlinkt. */
+  pfad: [string, string][];
+  variante?: 'leiste' | 'inhalt';
+}
+
+const { pfad, variante = 'leiste' } = Astro.props;
+const letzte = pfad.length - 1;
+---
+<nav class:list={['brotkrume', `brotkrume-${variante}`]} aria-label="Sie sind hier">
+  {variante === 'leiste' && <div class="wrap"><ol>
+    <li><a href="/">Start</a></li>
+    {pfad.map(([name, weg], i) => (
+      <li>
+        <Glyphe art="pfeil" klasse="brotkrume-pfeil" />
+        {i === letzte
+          ? <span aria-current="page">{name}</span>
+          : <a href={weg}>{name}</a>}
+      </li>
+    ))}
+  </ol></div>}
+  {variante === 'inhalt' && <ol>
+    <li><a href="/">Start</a></li>
+    {pfad.map(([name, weg], i) => (
+      <li>
+        <Glyphe art="pfeil" klasse="brotkrume-pfeil" />
+        {i === letzte
+          ? <span aria-current="page">{name}</span>
+          : <a href={weg}>{name}</a>}
+      </li>
+    ))}
+  </ol>}
+</nav>

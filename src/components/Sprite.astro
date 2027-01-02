@@ -1,0 +1,17 @@
+---
+/* Sprite.astro – blendet nur die Symbole ein, die eine Seite auch braucht.
+   Die Reihenfolge der Kennungen bleibt wie in den bisherigen HTML-Dateien. */
+import { SYMBOLE } from './sprite-symbole.js';
+
+interface Props {
+  ids?: string[];
+}
+
+const { ids = [] } = Astro.props;
+
+const markup = ids
+  .filter((id) => Object.prototype.hasOwnProperty.call(SYMBOLE, id))
+  .map((id) => `  <symbol id="${id}"${SYMBOLE[id].attr}>${SYMBOLE[id].inhalt}</symbol>`)
+  .join('\n');
+---
+<svg class="verborgen" aria-hidden="true" set:html={'\n' + markup + '\n'} />

@@ -1,0 +1,309 @@
+{
+  "_hinweis": "Lange deutsche Woerter, die ohne Hilfe mitten im Wort umbrechen. Der Ersatz enthaelt weiche Trennstriche (&shy;) oder Umbruchstellen ohne Zeichen (<wbr>). Beides sieht man nur, wenn die Zeile wirklich zu eng wird. Die Liste stammt aus Masterprompt Runde 16, Abschnitt B2.",
+  "woerter": [
+    {
+      "wort": "Berufshaftpflichtversicherung",
+      "ersatz": "Berufs&shy;haftpflicht&shy;versicherung"
+    },
+    {
+      "wort": "Universalschlichtungsstelle",
+      "ersatz": "Universal&shy;schlichtungs&shy;stelle"
+    },
+    {
+      "wort": "Einwilligungseinstellungen",
+      "ersatz": "Einwilligungs&shy;einstellungen"
+    },
+    {
+      "wort": "Persönlichkeitsentwicklung",
+      "ersatz": "Persön&shy;lich&shy;keits&shy;entwicklung"
+    },
+    {
+      "wort": "Verbraucherstreitbeilegung",
+      "ersatz": "Verbraucher&shy;streit&shy;beilegung"
+    },
+    {
+      "wort": "Sachmängelgewährleistung",
+      "ersatz": "Sachmängel&shy;gewährleistung"
+    },
+    {
+      "wort": "Selbstverteidigungskurse",
+      "ersatz": "Selbst&shy;verteidigungs&shy;kurse"
+    },
+    {
+      "wort": "Datenschutzbeauftragter",
+      "ersatz": "Daten&shy;schutz&shy;beauftragter"
+    },
+    {
+      "wort": "Leistungsbeschreibungen",
+      "ersatz": "Leistungs&shy;beschreibungen"
+    },
+    {
+      "wort": "Deeskalationstrainings",
+      "ersatz": "Deeskalations&shy;trainings"
+    },
+    {
+      "wort": "Weiterbildungsprogramm",
+      "ersatz": "Weiterbildungs&shy;programm"
+    },
+    {
+      "wort": "Handlungsorientiertes",
+      "ersatz": "Handlungs&shy;orientiertes"
+    },
+    {
+      "wort": "Zahlungsdienstleister",
+      "ersatz": "Zahlungs&shy;dienstleister"
+    },
+    {
+      "wort": "Begriffsdefinitionen",
+      "ersatz": "Begriffs&shy;definitionen"
+    },
+    {
+      "wort": "Datenschutzerklärung",
+      "ersatz": "Daten&shy;schutz&shy;erklärung"
+    },
+    {
+      "wort": "Fortbildungsprogramm",
+      "ersatz": "Fortbildungs&shy;programm"
+    },
+    {
+      "wort": "Geschäftsbedingungen",
+      "ersatz": "Geschäfts&shy;bedingungen"
+    },
+    {
+      "wort": "Sicherheitsmaßnahmen",
+      "ersatz": "Sicherheits&shy;maßnahmen"
+    },
+    {
+      "wort": "multiprofessionelles",
+      "ersatz": "multi&shy;professionelles"
+    },
+    {
+      "wort": "Achtsamkeitsübungen",
+      "ersatz": "Achtsamkeits&shy;übungen"
+    },
+    {
+      "wort": "Eingliederungshilfe",
+      "ersatz": "Ein&shy;glie&shy;derungs&shy;hilfe"
+    },
+    {
+      "wort": "Erwachsenentraining",
+      "ersatz": "Erwachsenen&shy;training"
+    },
+    {
+      "wort": "Fortbildungsangebot",
+      "ersatz": "Fortbildungs&shy;angebot"
+    },
+    {
+      "wort": "Schlussbestimmungen",
+      "ersatz": "Schluss&shy;bestimmungen"
+    },
+    {
+      "wort": "Sonderveranstaltung",
+      "ersatz": "Sonder&shy;veranstaltung"
+    },
+    {
+      "wort": "Zahlungsmodalitäten",
+      "ersatz": "Zahlungs&shy;modalitäten"
+    },
+    {
+      "wort": "Benachrichtigungen",
+      "ersatz": "Benach&shy;richtigungen"
+    },
+    {
+      "wort": "Eigentumsvorbehalt",
+      "ersatz": "Eigentums&shy;vorbehalt"
+    },
+    {
+      "wort": "Ressourcentraining",
+      "ersatz": "Ressourcen&shy;training"
+    },
+    {
+      "wort": "Schleswig-Holstein",
+      "ersatz": "Schleswig-<wbr>Holstein"
+    },
+    {
+      "wort": "Selbstverteidigung",
+      "ersatz": "Selbst&shy;verteidigung"
+    },
+    {
+      "wort": "Warenverfügbarkeit",
+      "ersatz": "Waren&shy;verfügbarkeit"
+    },
+    {
+      "wort": "Widerrufsbelehrung",
+      "ersatz": "Widerrufs&shy;belehrung"
+    },
+    {
+      "wort": "lösungsorientierte",
+      "ersatz": "lösungs&shy;orientierte"
+    },
+    {
+      "wort": "Datenverarbeitung",
+      "ersatz": "Daten&shy;verarbeitung"
+    },
+    {
+      "wort": "Vertiefungsmodule",
+      "ersatz": "Vertiefungs&shy;module"
+    },
+    {
+      "wort": "Vertragsabschluss",
+      "ersatz": "Vertrags&shy;abschluss"
+    },
+    {
+      "wort": "Widerrufsformular",
+      "ersatz": "Widerrufs&shy;formular"
+    },
+    {
+      "wort": "personenbezogenen",
+      "ersatz": "personen&shy;bezogenen"
+    },
+    {
+      "wort": "unterschiedlichen",
+      "ersatz": "unter&shy;schiedlichen"
+    },
+    {
+      "wort": "Gewaltprävention",
+      "ersatz": "Gewalt&shy;prävention"
+    },
+    {
+      "wort": "Inhaltsübersicht",
+      "ersatz": "Inhalts&shy;übersicht"
+    },
+    {
+      "wort": "Rechtsgrundlagen",
+      "ersatz": "Rechts&shy;grundlagen"
+    },
+    {
+      "wort": "Schutzausrüstung",
+      "ersatz": "Schutz&shy;ausrüstung"
+    },
+    {
+      "wort": "Selbstbehauptung",
+      "ersatz": "Selbst&shy;behauptung"
+    },
+    {
+      "wort": "Verantwortlicher",
+      "ersatz": "Verantwort&shy;licher"
+    },
+    {
+      "wort": "Vertiefungsmodul",
+      "ersatz": "Vertiefungs&shy;modul"
+    },
+    {
+      "wort": "personenbezogene",
+      "ersatz": "personen&shy;bezogene"
+    },
+    {
+      "wort": "Bonitätsprüfung",
+      "ersatz": "Bonitäts&shy;prüfung"
+    },
+    {
+      "wort": "Fußbodenheizung",
+      "ersatz": "Fuß&shy;boden&shy;heizung"
+    },
+    {
+      "wort": "Geltungsbereich",
+      "ersatz": "Geltungs&shy;bereich"
+    },
+    {
+      "wort": "Geschäftskunden",
+      "ersatz": "Geschäfts&shy;kunden"
+    },
+    {
+      "wort": "Kontaktaufnahme",
+      "ersatz": "Kontakt&shy;aufnahme"
+    },
+    {
+      "wort": "Onlineangebotes",
+      "ersatz": "Online&shy;angebotes"
+    },
+    {
+      "wort": "Onlinemarketing",
+      "ersatz": "Online&shy;marketing"
+    },
+    {
+      "wort": "Sozialkompetenz",
+      "ersatz": "Sozial&shy;kompetenz"
+    },
+    {
+      "wort": "Trainingsgeräte",
+      "ersatz": "Trainings&shy;geräte"
+    },
+    {
+      "wort": "Voraussetzungen",
+      "ersatz": "Voraus&shy;setzungen"
+    },
+    {
+      "wort": "Widerrufsrechts",
+      "ersatz": "Widerrufs&shy;rechts"
+    },
+    {
+      "wort": "Aktualisierung",
+      "ersatz": "Aktuali&shy;sierung"
+    },
+    {
+      "wort": "Automatisierte",
+      "ersatz": "Automati&shy;sierte"
+    },
+    {
+      "wort": "Bereitstellung",
+      "ersatz": "Bereit&shy;stellung"
+    },
+    {
+      "wort": "Bestellvorgang",
+      "ersatz": "Bestell&shy;vorgang"
+    },
+    {
+      "wort": "Einzelpersonen",
+      "ersatz": "Einzel&shy;personen"
+    },
+    {
+      "wort": "Entscheidungen",
+      "ersatz": "Entschei&shy;dungen"
+    },
+    {
+      "wort": "Ferienprogramm",
+      "ersatz": "Ferien&shy;programm"
+    },
+    {
+      "wort": "Körpereinklang",
+      "ersatz": "Körper&shy;einklang"
+    },
+    {
+      "wort": "Privatpersonen",
+      "ersatz": "Privat&shy;personen"
+    },
+    {
+      "wort": "Seminarinhalte",
+      "ersatz": "Seminar&shy;inhalte"
+    },
+    {
+      "wort": "Teamberatungen",
+      "ersatz": "Team&shy;beratungen"
+    },
+    {
+      "wort": "Teilleistungen",
+      "ersatz": "Teil&shy;leistungen"
+    },
+    {
+      "wort": "Verarbeitungen",
+      "ersatz": "Verarbei&shy;tungen"
+    },
+    {
+      "wort": "Vertragstextes",
+      "ersatz": "Vertrags&shy;textes"
+    },
+    {
+      "wort": "Widerrufsrecht",
+      "ersatz": "Widerrufs&shy;recht"
+    },
+    {
+      "wort": "Zahlungsweisen",
+      "ersatz": "Zahlungs&shy;weisen"
+    },
+    {
+      "wort": "verantwortlich",
+      "ersatz": "verantwort&shy;lich"
+    }
+  ]
+}

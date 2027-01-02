@@ -1,0 +1,90 @@
+---
+/**
+ * Index — Zeilen statt Karten.
+ *
+ * Masterprompt Runde 16, C3. Der Baustein, der in Runde 16 die meisten
+ * Kachelraster ersetzt: eine Haarlinie oben, links der Titel, in der
+ * Mitte ein Satz, rechts eine kurze Angabe und ein Pfeil. Die ganze
+ * Zeile ist anklickbar.
+ *
+ * Die rechte Spalte ist mindestens 18 Zeichen breit. Genau daran lag
+ * der Befund 2.1: auf der Startseite lief der Beschreibungstext in die
+ * Preisangabe „Kursraum ab 39 € je 60 Minuten“ hinein.
+ *
+ * Ohne `url` ist die Zeile reiner Text — so stehen Personen ohne Foto
+ * und Artikel ohne Produktbild da, statt mit einem leeren Platzhalter
+ * (Verbot 3.11).
+ */
+import Glyphe from './Glyphe.astro';
+
+export interface Zeile {
+  /** Titel, links. Wird zu h3, wenn `ueberschriften` gesetzt ist. */
+  titel: string;
+  /** Ein Satz, Mitte. */
+  satz?: string;
+  /** Kurze Angabe, rechts: Preis, Dauer, Etage. */
+  angabe?: string;
+  /** Ziel. Fehlt es, ist die Zeile nicht anklickbar. */
+  url?: string;
+  /** Dachzeile vor dem Titel, etwa die Etage. */
+  dach?: string;
+  /** Fuer data-track an Links, wie im Rest des Projekts. */
+  track?: string;
+  /** Sprungmarke auf der Zeile, falls woanders auf sie verwiesen wird. */
+  id?: string;
+  /** Waehlt beim Klick diesen Wert im Formularfeld `vorwahlFeld` vor. */
+  vorwahl?: string;
+}
+
+interface Props {
+  zeilen: Zeile[];
+  /** id des Formularfelds, das `vorwahl` einer Zeile fuellt. */
+  vorwahlFeld?: string;
+  /** Beschriftung der Liste fuer Vorlesegeraete. */
+  beschriftung?: string;
+  /** true = Titel als h3. Nur wenn die Zeilen wirklich Abschnitte sind. */
+  ueberschriften?: boolean;
+  /** Zusaetzliche Klasse. */
+  klasse?: string;
+}
+
+const { zeilen, beschriftung, ueberschriften = false, vorwahlFeld, klasse = '' } = Astro.props;
+const Titel = ueberschriften ? 'h3' : 'p';
+---
+
+<ul class={['index', klasse].filter(Boolean).join(' ')} aria-label={beschriftung}>
+  {zeilen.map((z) => (
+    <li class="index-zeile" id={z.id}>
+      {z.url ? (
+        <a
+          href={z.url}
+          class="index-feld"
+          data-track={z.track}
+          data-vorwahl={z.vorwahl}
+          data-vorwahl-feld={z.vorwahl && vorwahlFeld}
+        >
+          <div class="index-titel">
+            {z.dach && <span class="index-dach">{z.dach}</span>}
+            <Titel class="index-name">{z.titel}</Titel>
+          </div>
+          {z.satz && <p class="index-satz">{z.satz}</p>}
+          <div class="index-angabe">
+            {z.angabe && <span class="index-wert">{z.angabe}</span>}
+            <Glyphe art="pfeil" klasse="index-pfeil" />
+          </div>
+        </a>
+      ) : (
+        <div class="index-feld index-feld--still">
+          <div class="index-titel">
+            {z.dach && <span class="index-dach">{z.dach}</span>}
+            <Titel class="index-name">{z.titel}</Titel>
+          </div>
+          {z.satz && <p class="index-satz">{z.satz}</p>}
+          <div class="index-angabe">
+            {z.angabe && <span class="index-wert">{z.angabe}</span>}
+          </div>
+        </div>
+      )}
+    </li>
+  ))}
+</ul>

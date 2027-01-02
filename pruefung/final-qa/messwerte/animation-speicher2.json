@@ -1,0 +1,222 @@
+{
+ "pause /": {
+  "imBild": {
+   "szenen": 1,
+   "imBild": 1,
+   "falterGesamt": 20,
+   "falterLaufend": 20,
+   "dauerschleifen": [
+    "kenBurns",
+    "falterZug",
+    "falterPendel",
+    "falterSchlag",
+    "falterSchlag",
+    "falterZug",
+    "falterPendel",
+    "falterSchlag",
+    "falterSchlag",
+    "falterZug",
+    "falterPendel",
+    "falterSchlag",
+    "falterSchlag",
+    "falterZug",
+    "falterPendel",
+    "falterSchlag",
+    "falterSchlag",
+    "falterZug",
+    "falterPendel",
+    "falterSchlag",
+    "falterSchlag"
+   ]
+  },
+  "weitUnten": {
+   "szenen": 1,
+   "imBild": 0,
+   "falterGesamt": 0,
+   "falterLaufend": 0,
+   "dauerschleifen": [
+    "kenBurns"
+   ]
+  },
+  "versteckterTab": {
+   "szenen": 1,
+   "imBild": 0,
+   "falterGesamt": 0,
+   "falterLaufend": 0,
+   "dauerschleifen": [
+    "kenBurns"
+   ]
+  },
+  "nachRueckkehr": {
+   "szenen": 1,
+   "imBild": 0,
+   "falterGesamt": 0,
+   "falterLaufend": 0,
+   "dauerschleifen": [
+    "kenBurns"
+   ]
+  }
+ },
+ "pause /coaching/": {
+  "imBild": {
+   "szenen": 1,
+   "imBild": 1,
+   "falterGesamt": 20,
+   "falterLaufend": 20,
+   "dauerschleifen": [
+    "falterZug",
+    "falterPendel",
+    "falterSchlag",
+    "falterSchlag",
+    "falterZug",
+    "falterPendel",
+    "falterSchlag",
+    "falterSchlag",
+    "falterZug",
+    "falterPendel",
+    "falterSchlag",
+    "falterSchlag",
+    "falterZug",
+    "falterPendel",
+    "falterSchlag",
+    "falterSchlag",
+    "falterZug",
+    "falterPendel",
+    "falterSchlag",
+    "falterSchlag"
+   ]
+  },
+  "weitUnten": {
+   "szenen": 1,
+   "imBild": 0,
+   "falterGesamt": 0,
+   "falterLaufend": 0,
+   "dauerschleifen": []
+  },
+  "versteckterTab": {
+   "szenen": 1,
+   "imBild": 0,
+   "falterGesamt": 0,
+   "falterLaufend": 0,
+   "dauerschleifen": []
+  },
+  "nachRueckkehr": {
+   "szenen": 1,
+   "imBild": 0,
+   "falterGesamt": 0,
+   "falterLaufend": 0,
+   "dauerschleifen": []
+  }
+ },
+ "raeume-wechsel": {
+  "ersteSzene": {
+   "heap": 1013364,
+   "canvas": 0,
+   "haus": 0,
+   "bereit": 0,
+   "anims": 0,
+   "laufend": 0
+  },
+  "vor": {
+   "heap": 1019032,
+   "canvas": 0,
+   "haus": 0,
+   "bereit": 0,
+   "anims": 0,
+   "laufend": 0
+  },
+  "nach": {
+   "heap": 1024307,
+   "canvas": 0,
+   "haus": 0,
+   "bereit": 0,
+   "anims": 0,
+   "laufend": 0
+  },
+  "verlauf": [
+   {
+    "heap": 1782350,
+    "canvas": 0,
+    "haus": 0,
+    "bereit": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1826667,
+    "canvas": 0,
+    "haus": 0,
+    "bereit": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1826611,
+    "canvas": 0,
+    "haus": 0,
+    "bereit": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1826131,
+    "canvas": 0,
+    "haus": 0,
+    "bereit": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1826611,
+    "canvas": 0,
+    "haus": 0,
+    "bereit": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1826667,
+    "canvas": 0,
+    "haus": 0,
+    "bereit": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1826611,
+    "canvas": 0,
+    "haus": 0,
+    "bereit": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1826131,
+    "canvas": 0,
+    "haus": 0,
+    "bereit": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1826611,
+    "canvas": 0,
+    "haus": 0,
+    "bereit": 0,
+    "anims": 0,
+    "laufend": 0
+   },
+   {
+    "heap": 1826611,
+    "canvas": 0,
+    "haus": 0,
+    "bereit": 0,
+    "anims": 0,
+    "laufend": 0
+   }
+  ],
+  "meldungen": [],
+  "wachstumBytes": 5275,
+  "wachstumProzent": 0.5
+ }
+}

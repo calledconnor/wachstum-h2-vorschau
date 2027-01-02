@@ -1,0 +1,3 @@
+Hier kommen die Adressen der alten WordPress-Seite hinein, eine je Zeile.
+Aus dieser Liste erzeuge ich die 301-Weiterleitungen in public/_redirects.
+Format: /alte-adresse/   /neue-adresse/

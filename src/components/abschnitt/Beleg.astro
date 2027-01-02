@@ -1,0 +1,70 @@
+---
+/* Abschnittstyp 3 von 4: Beleg.
+   ---------------------------------------------------------------
+   Zahlen und Aussagen, die nachpruefbar sind. Der Abschnitt, der eine
+   Behauptung von einem Versprechen unterscheidet.
+
+   Regel fuer diesen Typ: Jede Zahl muss aus data/*.json oder aus einem
+   von Nils freigegebenen Text stammen. Es gibt hier keinen Platz fuer
+   "ueber 500 zufriedene Kunden" - wenn keine Quelle da ist, kommt der
+   Abschnitt nicht auf die Seite.
+
+   Keine Zaehlanimation (Verbot 8). Eine Zahl, die hochzaehlt, sagt
+   nichts ueber die Zahl, nur etwas ueber die Webseite.
+*/
+interface Zahl {
+  /** Der Wert, als Text: "8", "4 ×", "26". */
+  wert: string;
+  /** Wofuer er steht, in einer kurzen Zeile. */
+  text: string;
+}
+interface Zitat {
+  text: string;
+  /** Wer es gesagt hat. Ohne Namen kein Zitat. */
+  wer: string;
+  rolle?: string;
+}
+interface Props {
+  dach?: string;
+  titel?: string;
+  zahlen?: Zahl[];
+  zitat?: Zitat;
+  id?: string;
+  /** Dunkler Grund. Setzt den Abschnitt als Zaesur zwischen zwei helle. */
+  dunkel?: boolean;
+  klasse?: string;
+}
+const { dach, titel, zahlen = [], zitat, id, dunkel = false, klasse = '' } =
+  Astro.props as Props;
+---
+<section
+  class:list={['beleg', dunkel && 'beleg--dunkel', dunkel && 'auf-dunkel', klasse]}
+  id={id}
+>
+  <div class="wrap">
+    {dach && <p class="beleg-dach">{dach}</p>}
+    {titel && <h2>{titel}</h2>}
+
+    {zahlen.length > 0 && (
+      <div class="beleg-zahlen staffel">
+        {zahlen.map((z) => (
+          <p class="beleg-zahl">
+            <b>{z.wert}</b>
+            <span>{z.text}</span>
+          </p>
+        ))}
+      </div>
+    )}
+
+    {zitat && (
+      <figure class="beleg-zitat reveal">
+        <blockquote><p>{zitat.text}</p></blockquote>
+        <figcaption>
+          <span class="beleg-wer">{zitat.wer}</span>
+          {zitat.rolle && <span class="beleg-rolle">{zitat.rolle}</span>}
+        </figcaption>
+      </figure>
+    )}
+    <slot />
+  </div>
+</section>

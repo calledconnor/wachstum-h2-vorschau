@@ -1,0 +1,277 @@
+/* =============================================================================
+   wh2-shop.css – optische Angleichung von WooCommerce an wachstum-hoch-zwei.de
+   -----------------------------------------------------------------------------
+   Einsatz:  shop.wachstum-hoch-zwei.de (WordPress + WooCommerce + German Market)
+   Einbau:   Design > Customizer > Zusätzliches CSS, oder als Datei im Child-Theme.
+
+   WICHTIG
+   - Nur Farben, Schriften, Abstaende, Rahmen und Buttons.
+   - Keine Aenderung an Bestellschritten, Formularfeldern, Pflichttexten,
+     Steuer-/Versandhinweisen oder Checkboxen der Kasse.
+   - Nichts wird ausgeblendet, was rechtlich sichtbar sein muss.
+
+   Schriften: Die Website liefert Manrope und Work Sans aus /fonts/.
+   Damit sie hier greifen, muessen die woff2-Dateien entweder auf die
+   Shop-Subdomain kopiert werden (empfohlen) oder die Hauptdomain muss
+   Access-Control-Allow-Origin fuer /fonts/* senden. Siehe OFFEN.md.
+   ========================================================================== */
+
+:root{
+  --wh2-ink:#141414;
+  --wh2-ink-soft:#1F1F1F;
+  --wh2-paper:#F5F5F4;
+  --wh2-paper-soft:#EDEDEB;
+  --wh2-copper:#E8631F;
+  --wh2-copper-dim:#B84E17;
+  --wh2-line:rgba(20,20,20,.12);
+  --wh2-radius:2px;
+  --wh2-display:'Manrope',ui-sans-serif,system-ui,sans-serif;
+  --wh2-body:'Work Sans',ui-sans-serif,system-ui,sans-serif;
+}
+
+/* --- Grundlagen ---------------------------------------------------------- */
+body.woocommerce, body.woocommerce-page{
+  background:var(--wh2-paper);
+  color:var(--wh2-ink);
+  font-family:var(--wh2-body);
+}
+.woocommerce h1, .woocommerce h2,
+.woocommerce-page h1, .woocommerce-page h2{
+  font-family:var(--wh2-display);
+  letter-spacing:-.02em;
+  color:var(--wh2-ink);
+}
+.woocommerce a{ color:var(--wh2-copper-dim); }
+.woocommerce a:hover{ color:var(--wh2-ink); }
+
+/* --- Buttons ------------------------------------------------------------- */
+.woocommerce #respond input#submit,
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce .button.alt,
+.woocommerce #respond input#submit.alt,
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce input.button.alt{
+  background:var(--wh2-ink);
+  color:var(--wh2-paper);
+  border:1px solid var(--wh2-ink);
+  border-radius:var(--wh2-radius);
+  font-family:var(--wh2-body);
+  font-weight:600;
+  font-size:.95rem;
+  line-height:1.2;
+  min-height:48px;
+  padding:14px 22px;
+  text-transform:none;
+  text-shadow:none;
+  transition:background .18s ease, border-color .18s ease, color .18s ease;
+}
+.woocommerce #respond input#submit:hover,
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover,
+.woocommerce .button.alt:hover,
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce input.button.alt:hover{
+  background:var(--wh2-copper-dim);
+  border-color:var(--wh2-copper-dim);
+  color:#fff;
+}
+/* Hauptaktion: in den Warenkorb, zur Kasse, Bestellung abschicken */
+.woocommerce button.single_add_to_cart_button,
+.woocommerce .wc-proceed-to-checkout a.checkout-button,
+.woocommerce #place_order{
+  background:var(--wh2-copper);
+  border-color:var(--wh2-copper);
+  color:#fff;
+  font-weight:700;
+}
+.woocommerce button.single_add_to_cart_button:hover,
+.woocommerce .wc-proceed-to-checkout a.checkout-button:hover,
+.woocommerce #place_order:hover{
+  background:var(--wh2-copper-dim);
+  border-color:var(--wh2-copper-dim);
+}
+.woocommerce .button:focus-visible,
+.woocommerce input:focus-visible,
+.woocommerce select:focus-visible,
+.woocommerce textarea:focus-visible{
+  outline:2px solid var(--wh2-copper);
+  outline-offset:2px;
+}
+
+/* --- Produktraster ------------------------------------------------------- */
+.woocommerce ul.products li.product{
+  background:#fff;
+  border:1px solid var(--wh2-line);
+  border-radius:var(--wh2-radius);
+  padding-bottom:18px;
+  overflow:hidden;
+}
+.woocommerce ul.products li.product:hover{ border-color:var(--wh2-ink); }
+.woocommerce ul.products li.product img{
+  margin:0 0 14px;
+  background:var(--wh2-paper-soft);
+  aspect-ratio:1/1;
+  object-fit:contain;
+}
+.woocommerce ul.products li.product .woocommerce-loop-product__title{
+  padding:0 16px;
+  font-family:var(--wh2-display);
+  font-size:1rem;
+  font-weight:700;
+  color:var(--wh2-ink);
+}
+.woocommerce ul.products li.product .price,
+.woocommerce div.product p.price,
+.woocommerce div.product span.price{
+  color:var(--wh2-copper-dim);
+  font-family:var(--wh2-body);
+  font-variant-numeric:tabular-nums;
+  font-weight:700;
+}
+.woocommerce ul.products li.product .price{ padding:0 16px; }
+.woocommerce ul.products li.product .button{ margin:12px 16px 0; }
+.woocommerce span.onsale{
+  background:var(--wh2-copper);
+  color:#fff;
+  border-radius:var(--wh2-radius);
+  font-weight:700;
+  min-height:0;
+  min-width:0;
+  line-height:1;
+  padding:7px 11px;
+}
+
+/* --- Produktseite ------------------------------------------------------- */
+.woocommerce div.product .product_title{
+  font-family:var(--wh2-display);
+  font-size:clamp(1.6rem,3.2vw,2.3rem);
+  line-height:1.15;
+}
+.woocommerce div.product form.cart{
+  background:#fff;
+  border:1px solid var(--wh2-line);
+  border-radius:var(--wh2-radius);
+  padding:22px;
+}
+.woocommerce div.product form.cart table.variations select,
+.woocommerce .quantity .qty,
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.woocommerce form .form-row select,
+.woocommerce-cart table.cart td.actions .coupon .input-text{
+  min-height:48px;
+  padding:0 14px;
+  border:1px solid var(--wh2-line);
+  border-radius:var(--wh2-radius);
+  background:#fff;
+  color:var(--wh2-ink);
+  font-family:var(--wh2-body);
+  font-size:1rem;
+}
+.woocommerce form .form-row textarea{ padding:12px 14px; min-height:120px; }
+/* German Market: Steuer-, Versand- und Lieferzeithinweise bleiben sichtbar */
+.woocommerce .wgm-info,
+.woocommerce .woocommerce-de_price_taxrate,
+.woocommerce .shipping_de,
+.woocommerce small.includes_tax{
+  color:var(--wh2-ink-soft);
+  font-size:.86rem;
+  line-height:1.5;
+}
+.woocommerce .wgm-info a{ color:var(--wh2-ink-soft); text-decoration:underline; }
+
+/* --- Reiter / Beschreibung --------------------------------------------- */
+.woocommerce div.product .woocommerce-tabs ul.tabs{ padding:0; border:0; }
+.woocommerce div.product .woocommerce-tabs ul.tabs::before{ border-bottom:1px solid var(--wh2-line); }
+.woocommerce div.product .woocommerce-tabs ul.tabs li{
+  background:var(--wh2-paper-soft);
+  border:1px solid var(--wh2-line);
+  border-radius:var(--wh2-radius) var(--wh2-radius) 0 0;
+}
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active{
+  background:#fff;
+  border-bottom-color:#fff;
+}
+.woocommerce div.product .woocommerce-tabs ul.tabs li a{ color:var(--wh2-ink); font-weight:600; }
+.woocommerce div.product .woocommerce-tabs .panel{
+  background:#fff;
+  border:1px solid var(--wh2-line);
+  border-radius:0 0 var(--wh2-radius) var(--wh2-radius);
+  padding:26px;
+}
+.woocommerce table.shop_attributes th{ background:var(--wh2-paper-soft); color:var(--wh2-ink); }
+
+/* --- Warenkorb & Kasse -------------------------------------------------- */
+.woocommerce table.shop_table{
+  background:#fff;
+  border:1px solid var(--wh2-line);
+  border-radius:var(--wh2-radius);
+  border-collapse:separate;
+}
+.woocommerce table.shop_table th{
+  background:var(--wh2-paper-soft);
+  color:var(--wh2-ink);
+  font-family:var(--wh2-body);
+  font-weight:700;
+}
+.woocommerce table.shop_table td{ border-top:1px solid var(--wh2-line); }
+.woocommerce-cart .cart-collaterals .cart_totals,
+.woocommerce-checkout #order_review,
+.woocommerce-checkout .woocommerce-checkout-review-order{
+  background:#fff;
+  border:1px solid var(--wh2-line);
+  border-radius:var(--wh2-radius);
+  padding:4px 20px 20px;
+}
+.woocommerce .woocommerce-info,
+.woocommerce .woocommerce-message,
+.woocommerce .woocommerce-error{
+  background:#fff;
+  border:1px solid var(--wh2-line);
+  border-top:3px solid var(--wh2-copper);
+  border-radius:var(--wh2-radius);
+  color:var(--wh2-ink);
+}
+.woocommerce .woocommerce-info::before,
+.woocommerce .woocommerce-message::before{ color:var(--wh2-copper); }
+.woocommerce .woocommerce-error{ border-top-color:#B00020; }
+.woocommerce .woocommerce-error::before{ color:#B00020; }
+#payment, .woocommerce-checkout #payment{
+  background:var(--wh2-paper-soft);
+  border:1px solid var(--wh2-line);
+  border-radius:var(--wh2-radius);
+}
+#payment div.payment_box{
+  background:#fff;
+  border:1px solid var(--wh2-line);
+  border-radius:var(--wh2-radius);
+  color:var(--wh2-ink-soft);
+}
+#payment div.payment_box::before{ border-bottom-color:#fff; }
+/* Pflicht-Checkboxen der Kasse gut treffbar halten */
+.woocommerce form .form-row .input-checkbox{ width:20px; height:20px; }
+.woocommerce-privacy-policy-text, .woocommerce-terms-and-conditions-wrapper{ font-size:.9rem; line-height:1.6; }
+
+/* --- Mein Konto --------------------------------------------------------- */
+.woocommerce-account .woocommerce-MyAccount-navigation ul{ list-style:none; margin:0; padding:0; }
+.woocommerce-account .woocommerce-MyAccount-navigation li{
+  border-bottom:1px solid var(--wh2-line);
+}
+.woocommerce-account .woocommerce-MyAccount-navigation li a{
+  display:block; padding:12px 4px; color:var(--wh2-ink); font-weight:600; text-decoration:none;
+}
+.woocommerce-account .woocommerce-MyAccount-navigation li.is-active a{ color:var(--wh2-copper-dim); }
+
+/* --- Barrierefreiheit --------------------------------------------------- */
+.woocommerce .screen-reader-text{
+  position:absolute !important; width:1px; height:1px; overflow:hidden;
+  clip:rect(1px,1px,1px,1px); white-space:nowrap;
+}
+@media (prefers-reduced-motion:reduce){
+  .woocommerce *{ transition:none !important; animation:none !important; }
+}

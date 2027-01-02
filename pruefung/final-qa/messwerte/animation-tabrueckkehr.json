@@ -1,0 +1,302 @@
+{
+ "chromium 390": {
+  "1_imBild": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 243,
+   "szeneUnten": 674,
+   "sichtbar": true
+  },
+  "2_tabVersteckt": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 243,
+   "szeneUnten": 674,
+   "sichtbar": true
+  },
+  "3_zurueck_2.5s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 243,
+   "szeneUnten": 674,
+   "sichtbar": true
+  },
+  "4_weitere_3s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 243,
+   "szeneUnten": 674,
+   "sichtbar": true
+  },
+  "5_scrollBy30": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 213,
+   "szeneUnten": 644,
+   "sichtbar": true
+  },
+  "6_ganzRausUndRein": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 255,
+   "szeneUnten": 686,
+   "sichtbar": true
+  }
+ },
+ "chromium 1440": {
+  "1_imBild": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 228,
+   "szeneUnten": 745,
+   "sichtbar": true
+  },
+  "2_tabVersteckt": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 228,
+   "szeneUnten": 745,
+   "sichtbar": true
+  },
+  "3_zurueck_2.5s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 228,
+   "szeneUnten": 745,
+   "sichtbar": true
+  },
+  "4_weitere_3s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 228,
+   "szeneUnten": 745,
+   "sichtbar": true
+  },
+  "5_scrollBy30": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 198,
+   "szeneUnten": 715,
+   "sichtbar": true
+  },
+  "6_ganzRausUndRein": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 240,
+   "szeneUnten": 757,
+   "sichtbar": true
+  }
+ },
+ "firefox 390": {
+  "1_imBild": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 243,
+   "szeneUnten": 674,
+   "sichtbar": true
+  },
+  "2_tabVersteckt": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 243,
+   "szeneUnten": 674,
+   "sichtbar": true
+  },
+  "3_zurueck_2.5s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 243,
+   "szeneUnten": 674,
+   "sichtbar": true
+  },
+  "4_weitere_3s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 243,
+   "szeneUnten": 674,
+   "sichtbar": true
+  },
+  "5_scrollBy30": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 213,
+   "szeneUnten": 644,
+   "sichtbar": true
+  },
+  "6_ganzRausUndRein": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 255,
+   "szeneUnten": 686,
+   "sichtbar": true
+  }
+ },
+ "firefox 1440": {
+  "1_imBild": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 228,
+   "szeneUnten": 745,
+   "sichtbar": true
+  },
+  "2_tabVersteckt": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 228,
+   "szeneUnten": 745,
+   "sichtbar": true
+  },
+  "3_zurueck_2.5s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 228,
+   "szeneUnten": 745,
+   "sichtbar": true
+  },
+  "4_weitere_3s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 228,
+   "szeneUnten": 745,
+   "sichtbar": true
+  },
+  "5_scrollBy30": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 198,
+   "szeneUnten": 715,
+   "sichtbar": true
+  },
+  "6_ganzRausUndRein": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 240,
+   "szeneUnten": 757,
+   "sichtbar": true
+  }
+ },
+ "webkit 390": {
+  "1_imBild": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 242,
+   "szeneUnten": 673,
+   "sichtbar": true
+  },
+  "2_tabVersteckt": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 242,
+   "szeneUnten": 673,
+   "sichtbar": true
+  },
+  "3_zurueck_2.5s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 242,
+   "szeneUnten": 673,
+   "sichtbar": true
+  },
+  "4_weitere_3s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 242,
+   "szeneUnten": 673,
+   "sichtbar": true
+  },
+  "5_scrollBy30": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 212,
+   "szeneUnten": 643,
+   "sichtbar": true
+  },
+  "6_ganzRausUndRein": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 254,
+   "szeneUnten": 685,
+   "sichtbar": true
+  }
+ },
+ "webkit 1440": {
+  "1_imBild": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 228,
+   "szeneUnten": 744,
+   "sichtbar": true
+  },
+  "2_tabVersteckt": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 228,
+   "szeneUnten": 744,
+   "sichtbar": true
+  },
+  "3_zurueck_2.5s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 228,
+   "szeneUnten": 744,
+   "sichtbar": true
+  },
+  "4_weitere_3s": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 228,
+   "szeneUnten": 744,
+   "sichtbar": true
+  },
+  "5_scrollBy30": {
+   "imBild": 0,
+   "falter": 0,
+   "laufend": 0,
+   "szeneOben": 198,
+   "szeneUnten": 714,
+   "sichtbar": true
+  },
+  "6_ganzRausUndRein": {
+   "imBild": 1,
+   "falter": 20,
+   "laufend": 20,
+   "szeneOben": 240,
+   "szeneUnten": 756,
+   "sichtbar": true
+  }
+ }
+}

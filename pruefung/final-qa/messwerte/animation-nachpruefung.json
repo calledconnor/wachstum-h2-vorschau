@@ -1,0 +1,1216 @@
+{
+ "chromium 390 /": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 390 /hrt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": [
+    "bandRand"
+   ]
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 390 /defence/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 390 /ferienprogramm/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 390 /ueber-uns/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 390 /raeume/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 390 /shop/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 390 /kontakt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 390 /coaching/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 390 /aktuelle-kurse/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 390 /nextlevel/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 390 /datenschutz/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /hrt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": [
+    "bandRand"
+   ]
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /defence/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /ferienprogramm/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /ueber-uns/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /raeume/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /shop/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /kontakt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /coaching/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /aktuelle-kurse/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /nextlevel/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "chromium 1440 /datenschutz/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /hrt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": [
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition"
+   ]
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /defence/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /ferienprogramm/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": [
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition"
+   ]
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /ueber-uns/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /raeume/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /shop/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": [
+    "CSSTransition"
+   ]
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /kontakt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /coaching/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /aktuelle-kurse/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /nextlevel/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 390 /datenschutz/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /hrt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": [
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition"
+   ]
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /defence/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /ferienprogramm/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": [
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition",
+    "CSSTransition"
+   ]
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /ueber-uns/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /raeume/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /shop/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": [
+    "CSSTransition"
+   ]
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /kontakt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /coaching/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /aktuelle-kurse/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /nextlevel/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "firefox 1440 /datenschutz/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /hrt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": [
+    "bandRand"
+   ]
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /defence/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /ferienprogramm/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /ueber-uns/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /raeume/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /shop/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /kontakt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /coaching/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /aktuelle-kurse/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /nextlevel/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 390 /datenschutz/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /hrt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": [
+    "bandRand"
+   ]
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /defence/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /ferienprogramm/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /ueber-uns/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /raeume/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /shop/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /kontakt/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /coaching/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /aktuelle-kurse/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /nextlevel/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ },
+ "webkit 1440 /datenschutz/": {
+  "schnell": [],
+  "ruckartig": [],
+  "ueberlauf": 0,
+  "fehler": [],
+  "reduce": {
+   "befunde": [],
+   "fehler": [],
+   "laufend": []
+  },
+  "ohneJS": {
+   "befunde": [],
+   "bewegt": false,
+   "ueberlauf": 0
+  }
+ }
+}

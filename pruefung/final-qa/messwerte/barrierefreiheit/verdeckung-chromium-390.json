@@ -1,0 +1,39 @@
+{
+ "stopps": 1298,
+ "treffer": [
+  {
+   "seite": "/hrt/",
+   "i": 12,
+   "tag": "div",
+   "klasse": "hrt-vergleich",
+   "text": "Die drei Wege ins HRT im Vergleich, Tabe",
+   "top": -297,
+   "bottom": 1294,
+   "h": 1591,
+   "kopfUnten": 77,
+   "fest": true,
+   "imKopf": false,
+   "scrollPaddingTop": "153px",
+   "ueberlapp": 77,
+   "anteilVerdeckt": 0.05,
+   "andereFeste": [
+    {
+     "el": "header.site-header",
+     "flaeche": 26950,
+     "z": "50"
+    },
+    {
+     "el": "nav.abschnitte",
+     "flaeche": 22750,
+     "z": "40"
+    },
+    {
+     "el": "div.fortschritt",
+     "flaeche": 333,
+     "z": "70"
+    }
+   ],
+   "scrollY": 7590
+  }
+ ]
+}

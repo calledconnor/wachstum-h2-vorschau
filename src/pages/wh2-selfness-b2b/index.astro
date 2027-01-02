@@ -1,0 +1,115 @@
+---
+import Grundlayout from '../../layouts/Grundlayout.astro';
+import Glyphe from '../../components/grafik/Glyphe.astro';
+import { Daten, brotkrumen } from '../../data/strukturdaten';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+
+const strukturdaten: Daten[] = [
+  brotkrumen([["Wh2-selfness B2B", "/wh2-selfness-b2b/"]]),
+];
+
+---
+<Grundlayout
+  titel={"Wh2-selfness B2B · Büdelsdorf · Wachstum²"}
+  beschreibung={"Wh2-selfness für Unternehmen und Einrichtungen: Yoga-Kurse, Stressmanagement und Achtsamkeit als Inhouse-Angebot für Ihr Team."}
+  canonical={"https://wachstum-hoch-zwei.de/wh2-selfness-b2b/"}
+  ogBild={"https://wachstum-hoch-zwei.de/assets/og/og-image.jpg"}
+  js={[{"src": "/js/script.js", "defer": false}, {"src": "/js/interaktiv.js", "defer": false}]}
+  sprite={["i-chevron", "i-menu", "i-close", "i-instagram", "i-facebook", "i-youtube", "i-cart"]}
+  strukturdaten={strukturdaten}
+>
+<main id="inhalt" tabindex="-1">
+<SeitenKopf
+  dach={"Für Unternehmen"}
+  titel={"Wh2-selfness B2B"}
+  pfad={[["Wh2-selfness B2B", "/wh2-selfness-b2b/"]]}
+  bilder={[{ src: "/assets/bilder/yoga-gruppe-inklusiv.webp",
+      srcset: "/assets/bilder/yoga-gruppe-inklusiv-480.webp 480w, /assets/bilder/yoga-gruppe-inklusiv.webp 709w",
+      sizes: "100vw", breite: 709, hoehe: 531, srcset: "/assets/bilder/yoga-gruppe-inklusiv-480.webp 480w, /assets/bilder/yoga-gruppe-inklusiv.webp 709w", sizes: "100vw" }]}
+/>
+  {/* Abschlusspruefung R21, B2B-01: Hier stand roher Baukasten-Code aus
+      dem alten CMS, eingewickelt in .legal-doc - die Klasse, mit der
+      Impressum und AGB gesetzt werden. Deshalb sah die einzige
+      B2B-Verkaufsseite aus wie ein Rechtstext: 2289 px am Stueck, darin
+      fuenf Absaetze, 15 leere verschachtelte <div>, eine <h2>
+      "Wh2-Selfness" ohne einen Satz darunter und eine <h4> "Die
+      Trainings koennen mit unterschiedlichen Schwerpunkten gebucht
+      werden:", auf die NICHTS folgte - die Schwerpunkte fehlten ganz.
+
+      Die Seite verspricht im Titel "Yoga-Kurse, Stressmanagement und
+      Achtsamkeit als Inhouse-Angebot" und lieferte einen Stummel ueber
+      Sozialkompetenz-Training. Jetzt loest sie ihr eigenes Versprechen
+      ein, im Hausmuster von /sozialkompetenz/.
+
+      Jede Angabe ist belegt: Der Yoga-Satz steht wortgleich auf
+      /selfness/, der Satz ueber Eingliederungshilfe und Kitas stand
+      schon hier, die drei Schwerpunkte sind die von /sozialkompetenz/.
+      Erfunden ist nichts, und die Schwerpunkte werden hier nur genannt
+      und verlinkt, nicht abgeschrieben - zwei Seiten mit demselben Text
+      schaden beiden. */}
+  <section>
+    <div class="wrap">
+      <article class="angebot reveal">
+        <div>
+          <span class="eyebrow">Für Unternehmen und Einrichtungen</span>
+          <h2>Wh2-Selfness im Haus</h2>
+          <p>Für Einrichtungen und Unternehmen bieten wir Yoga-Kurse und
+          Inhouse-Fortbildungen zum Stressmanagement an. Wir kommen zu
+          Ihnen — in Ihre Räume, in Ihren Ablauf.</p>
+          <p>Unser Selfness-Programm richtet sich außerdem an
+          Klient*innen der Eingliederungshilfe und an Kinder in Kitas.
+          Was dahintersteckt, steht auf der <a href="/selfness/">Seite zu
+          Selfness</a>.</p>
+        </div>
+        <div class="angebot-bild bild-auf"><img src="/assets/inhalt/selfness-b2b-meditation.webp" alt="Meditation im Freien" width="768" height="313" loading="lazy" decoding="async" /></div>
+      </article>
+
+      <article class="angebot reveal">
+        <div>
+          <span class="eyebrow">Zweites Programm</span>
+          <h2>Sozialkompetenz-Training</h2>
+          <p>Neben Selfness bieten wir Einrichtungen der Jugend- und
+          Eingliederungshilfe das Sozialkompetenz-Training an. Es ist in
+          drei Schwerpunkten buchbar: Selbstbehauptung,
+          Anti-Gewalt-Training und Mobbing-Workshop.</p>
+          <p>Jedes Training umfasst fünf Module zu je 90 Minuten als
+          Basiskurs, dazu fünf weitere Module als optionalen Aufbaukurs.
+          Die drei Schwerpunkte stehen einzeln auf der <a href="/sozialkompetenz/">Seite
+          zum Sozialkompetenz-Training</a>.</p>
+        </div>
+        <div class="angebot-bild bild-auf"><img src="/assets/inhalt/selfness-b2b-team.webp" alt="Kinder jubeln, Konfetti fliegt durch die Luft" width="300" height="267" loading="lazy" decoding="async" /></div>
+      </article>
+
+      <div class="reveal abstand-5 breite-78ch">
+        <p>Das Konzept für Ihren Fachbereich bekommen Sie auf Anfrage.
+        Das Konzept zum Sozialkompetenz-Training 2026 liegt als PDF
+        bereit.</p>
+      </div>
+
+      {/* Abschlusspruefung R21, WEG-02: Diese Seite hatte kein mailto,
+          kein tel und keinen Kontaktlink - gemessen. Die Mailadresse
+          stand als reiner Text, und der einzige Ausgang war ein
+          Dropbox-PDF. Jetzt derselbe Abschluss wie auf
+          /sozialkompetenz/, von wo die Seite seit Paket SEO auch
+          verlinkt ist. */}
+      <p class="reveal abstand-5">
+        <a class="btn btn-primary" href="/kontakt/?thema=fortbildung">Konzept anfragen <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+        <a class="btn btn-outline" href="/sozialkompetenz/">Sozialkompetenz-Training <Glyphe art="pfeil" klasse="btn-pfeil" /></a>
+      </p>
+      <p class="linkzeile abstand-2">
+        <a href="https://www.dropbox.com/scl/fi/93djdhh3slxfssld8v63p/Konzept-SKT-2026-02.pdf?rlkey=dthq1rvocpn32zqp4y3yie4xa&#038;st=axmhc5pc&#038;dl=0" target="_blank" rel="noopener noreferrer">Konzept SKT 2026 als PDF (Dropbox)</a>
+        <a href="tel:+4943311340064">04331&nbsp;/&nbsp;13&nbsp;400&nbsp;64</a>
+        <a href="mailto:info@wachstum-h2.de">info@wachstum-h2.de</a>
+      </p>
+    </div>
+  </section>
+
+  {/* Abschlusspruefung R21, B2B-02: Hier stand ein Bilderband aus drei
+      Fotos - und zwei davon, das Konfettibild und die Meditation,
+      stehen seit dem Umbau oben im Text. Dasselbe Foto zweimal auf
+      einem Bildschirm sieht nach leerem Archiv aus. Das Band ist raus;
+      die Seite traegt jetzt drei verschiedene Bilder statt fuenf
+      Aufnahmen von dreien. */}
+</main>
+
+</Grundlayout>

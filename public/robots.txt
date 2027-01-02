@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wachstum-hoch-zwei.de/sitemap.xml

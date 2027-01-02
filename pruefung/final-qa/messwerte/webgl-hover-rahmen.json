@@ -1,0 +1,17 @@
+{
+  "hinweis": "Zeiger auf Listeneintrag bei Scrollfortschritt 0 (Haus geschlossen).",
+  "laeufe": [
+    {
+      "id": "grosser-kursraum",
+      "datei": "rahmen-hover-grosser-kursraum.png"
+    },
+    {
+      "id": "kleiner-kursraum",
+      "datei": "rahmen-hover-kleiner-kursraum.png"
+    },
+    {
+      "id": "baumhaus",
+      "datei": "rahmen-hover-baumhaus.png"
+    }
+  ]
+}

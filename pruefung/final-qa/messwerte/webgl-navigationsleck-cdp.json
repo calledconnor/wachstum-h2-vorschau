@@ -1,0 +1,125 @@
+{
+  "hinweis": "CDP Performance.getMetrics, exakte Heapzahlen. 10 vollstaendige Wechsel /raeume/ <-> /.",
+  "reihe": [
+    {
+      "wo": "start /raeume/",
+      "heapMB": 5.37,
+      "heapTotalMB": 9.62,
+      "nodes": 2139,
+      "listeners": 137,
+      "docs": 8,
+      "frames": 6,
+      "canvases": 1
+    },
+    {
+      "wo": "runde 1",
+      "heapMB": 8.96,
+      "heapTotalMB": 15.48,
+      "nodes": 5846,
+      "listeners": 354,
+      "docs": 12,
+      "frames": 12,
+      "canvases": 1
+    },
+    {
+      "wo": "runde 2",
+      "heapMB": 6.32,
+      "heapTotalMB": 18.85,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3,
+      "frames": 3,
+      "canvases": 1
+    },
+    {
+      "wo": "runde 3",
+      "heapMB": 7.15,
+      "heapTotalMB": 18.22,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3,
+      "frames": 3,
+      "canvases": 1
+    },
+    {
+      "wo": "runde 4",
+      "heapMB": 7.97,
+      "heapTotalMB": 19.84,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3,
+      "frames": 3,
+      "canvases": 1
+    },
+    {
+      "wo": "runde 5",
+      "heapMB": 8.8,
+      "heapTotalMB": 20.7,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3,
+      "frames": 3,
+      "canvases": 1
+    },
+    {
+      "wo": "runde 6",
+      "heapMB": 9.62,
+      "heapTotalMB": 21.57,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3,
+      "frames": 3,
+      "canvases": 1
+    },
+    {
+      "wo": "runde 7",
+      "heapMB": 10.46,
+      "heapTotalMB": 22.19,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3,
+      "frames": 3,
+      "canvases": 1
+    },
+    {
+      "wo": "runde 8",
+      "heapMB": 11.28,
+      "heapTotalMB": 23.3,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3,
+      "frames": 3,
+      "canvases": 1
+    },
+    {
+      "wo": "runde 9",
+      "heapMB": 12.12,
+      "heapTotalMB": 24.17,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3,
+      "frames": 3,
+      "canvases": 1
+    },
+    {
+      "wo": "runde 10",
+      "heapMB": 12.96,
+      "heapTotalMB": 24.79,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3,
+      "frames": 3,
+      "canvases": 1
+    },
+    {
+      "wo": "nach 3 s Ruhe",
+      "heapMB": 13.01,
+      "heapTotalMB": 24.79,
+      "nodes": 2091,
+      "listeners": 134,
+      "docs": 3,
+      "frames": 3,
+      "canvases": 1
+    }
+  ]
+}

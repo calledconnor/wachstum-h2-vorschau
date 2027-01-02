@@ -1,0 +1,48 @@
+---
+/* Abschnittstyp 4 von 4: Erklaerbild.
+   ---------------------------------------------------------------
+   Eine selbst gezeichnete Grafik, die etwas zeigt, das in Worten
+   umstaendlich waere - und daneben derselbe Inhalt als Text, damit die
+   Grafik nirgends die einzige Quelle ist.
+
+   Regeln fuer jedes Erklaerbild in diesem Projekt:
+   - Es muss etwas erklaeren, das ohne Bild schlechter zu verstehen ist.
+     Eine Grafik, die nur die Ueberschrift wiederholt, ist Dekoration.
+   - Jede Angabe darin stammt aus den Daten der Seite, nicht aus dem
+     Gefuehl des Zeichners.
+   - Das SVG traegt aria-hidden. Was es sagt, steht daneben im Text -
+     nicht als Ersatztext in einem Attribut, wo es niemand findet.
+   - Keine Zeichen aus einer Schriftart als Symbol (Verbot 3).
+
+   Die Grafik kommt als Slot herein, damit jede Seite ihre eigene
+   zeichnen kann, statt dass eine Komponente fuenf Varianten kennt.
+*/
+interface Props {
+  dach?: string;
+  titel: string;
+  /** Ein Satz, der sagt, was die Grafik zeigt. Steht ueber ihr. */
+  satz?: string;
+  id?: string;
+  /** Die Grafik laeuft am Handy bis an den Rand, statt im Textmass zu
+      stehen. Fuer breite Zeichnungen. */
+  breit?: boolean;
+  klasse?: string;
+}
+const { dach, titel, satz, id, breit = false, klasse = '' } =
+  Astro.props as Props;
+---
+<section class:list={['erklaerbild', breit && 'erklaerbild--breit', klasse]} id={id}>
+  <div class="wrap">
+    <div class="erklaerbild-kopf">
+      {dach && <p class="erklaerbild-dach">{dach}</p>}
+      <h2>{titel}</h2>
+      {satz && <p class="erklaerbild-satz">{satz}</p>}
+    </div>
+    <div class="erklaerbild-flaeche reveal">
+      <slot name="grafik" />
+    </div>
+    <div class="erklaerbild-text">
+      <slot />
+    </div>
+  </div>
+</section>

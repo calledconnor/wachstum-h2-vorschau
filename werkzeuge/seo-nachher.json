@@ -1,0 +1,863 @@
+{
+ "/": {
+  "beschreibung": "Wachstum² ist die Akademie für Selbstbehauptung in Büdelsdorf: Kampfkunst, Gewaltprävention, Coaching und Fortbildungen für Familien und Fachkräfte.",
+  "bilder": 10,
+  "canonical": "https://wachstum-hoch-zwei.de/",
+  "h1": [
+   "Wachstum²"
+  ],
+  "h2": [
+   "Geschäftskunden",
+   "Privatkunden",
+   "Womit die meisten bei uns anfangen",
+   "Wofür Wachstum² steht",
+   "Die Akademie für Selbstbehauptung",
+   "Das Probetraining ist kostenlos",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 90,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Wachstum² · Akademie für Selbstbehauptung",
+  "og_url": "https://wachstum-hoch-zwei.de/",
+  "robots": null,
+  "titel": "Wachstum² · Akademie für Selbstbehauptung"
+ },
+ "/404.html": {
+  "beschreibung": "Diese Seite gibt es nicht (mehr). Hier geht es zurück zur Startseite von Wachstum², der Akademie für Selbstbehauptung in Büdelsdorf.",
+  "bilder": 9,
+  "canonical": null,
+  "h1": [
+   "Diese Seite gibt es nicht, oder nicht mehr"
+  ],
+  "h2": [
+   "Unsere Leistungen im Überblick",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [],
+  "lang": "de",
+  "links": 75,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Seite nicht gefunden · Wachstum²",
+  "og_url": null,
+  "robots": "noindex, follow",
+  "titel": "Seite nicht gefunden · Wachstum²"
+ },
+ "/agb/": {
+  "beschreibung": "Allgemeine Geschäftsbedingungen von Wachstum² – Akademie für Selbstbehauptung: Geltung, Leistungen, Preise und Stornobedingungen.",
+  "bilder": 4,
+  "canonical": "https://wachstum-hoch-zwei.de/agb/",
+  "h1": [
+   "AGB"
+  ],
+  "h2": [
+   "Design & Umsetzung",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 69,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "AGB · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/agb/",
+  "robots": null,
+  "titel": "AGB · Wachstum²"
+ },
+ "/aktuelle-kurse/": {
+  "beschreibung": "Der wöchentliche Trainingsplan von Wachstum² an allen Standorten, plus aktuelle Fortbildungen und Sonderseminare.",
+  "bilder": 8,
+  "canonical": "https://wachstum-hoch-zwei.de/aktuelle-kurse/",
+  "h1": [
+   "Wann und wo trainieren wir?"
+  ],
+  "h2": [
+   "Aktuelle Seminare",
+   "Fachkraft für systemische Gewaltprävention",
+   "Fort- und Weiterbildungsprogramm 2026",
+   "Körpereinklang 2027 – neue Termine in Planung",
+   "Laufendes Training",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 82,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Aktuelle Kurse · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/aktuelle-kurse/",
+  "robots": null,
+  "titel": "Aktuelle Kurse · Wachstum²"
+ },
+ "/allgemeine_geschaeftsbedingungen/": {
+  "beschreibung": "Allgemeine Geschäftsbedingungen für Bestellungen im Wh2-Shop: Vertragsschluss, Preise, Lieferung, Zahlung, Widerruf und Gewährleistung im Überblick.",
+  "bilder": 3,
+  "canonical": "https://wachstum-hoch-zwei.de/allgemeine_geschaeftsbedingungen/",
+  "h1": [
+   "Allgemeine Geschäftsbedingungen"
+  ],
+  "h2": [
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 69,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Allgemeine Geschäftsbedingungen · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/allgemeine_geschaeftsbedingungen/",
+  "robots": null,
+  "titel": "Allgemeine Geschäftsbedingungen · Wachstum²"
+ },
+ "/bestellung_bestaetigen__absenden/": {
+  "beschreibung": "Der letzte Schritt Ihrer Bestellung im Wh2-Shop: Angaben prüfen, Zahlungsart bestätigen und die Bestellung verbindlich absenden.",
+  "bilder": 3,
+  "canonical": "https://wachstum-hoch-zwei.de/bestellung_bestaetigen__absenden/",
+  "h1": [
+   "Bestellung bestätigen & absenden"
+  ],
+  "h2": [
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 69,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Bestellung bestätigen & absenden · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/bestellung_bestaetigen__absenden/",
+  "robots": null,
+  "titel": "Bestellung bestätigen & absenden · Wachstum²"
+ },
+ "/coaching/": {
+  "beschreibung": "Systemisch-lösungsorientierte Beratung für Einzelpersonen, Paare und Familien, plus die Ausbildung zum Wachstum²-Coach.",
+  "bilder": 7,
+  "canonical": "https://wachstum-hoch-zwei.de/coaching/",
+  "h1": [
+   "Systemisch-lösungsorientierte Beratung"
+  ],
+  "h2": [
+   "Systemisch-lösungsorientierte Beratung",
+   "Systemische Teamberatung",
+   "Werde Wachstum² Coach",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 72,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Wh2-coaching & Beratung · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/coaching/",
+  "robots": null,
+  "titel": "Wh2-coaching & Beratung · Wachstum²"
+ },
+ "/cookie-richtlinie-eu/": {
+  "beschreibung": "Cookie-Richtlinie von wachstum-hoch-zwei.de: welche Cookies eingesetzt werden, wofür sie dienen und wie Sie Ihre Einwilligung widerrufen können.",
+  "bilder": 3,
+  "canonical": "https://wachstum-hoch-zwei.de/cookie-richtlinie-eu/",
+  "h1": [
+   "Cookie-Richtlinie (EU)"
+  ],
+  "h2": [
+   "1. Einführung",
+   "2. Was sind Cookies?",
+   "3. Was sind Skripte?",
+   "4. Was ist ein Web Beacon?",
+   "5. Cookies",
+   "6. Platzierte Cookies",
+   "7. Einwilligung",
+   "8. Aktivierung/Deaktivierung und Löschen von Cookies",
+   "9. Deine Rechte in Bezug auf personenbezogene Daten",
+   "10. Kontaktdaten",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 88,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Cookie-Richtlinie (EU) · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/cookie-richtlinie-eu/",
+  "robots": null,
+  "titel": "Cookie-Richtlinie (EU) · Wachstum²"
+ },
+ "/datenschutz/": {
+  "beschreibung": "Datenschutzerklärung von wachstum-hoch-zwei.de: welche Daten wir verarbeiten, auf welcher Grundlage, wie lange und welche Rechte Sie haben.",
+  "bilder": 3,
+  "canonical": "https://wachstum-hoch-zwei.de/datenschutz/",
+  "h1": [
+   "Datenschutz"
+  ],
+  "h2": [
+   "Einleitung",
+   "Inhaltsübersicht",
+   "Verantwortlicher",
+   "Kontakt Datenschutzbeauftragter",
+   "Übersicht der Verarbeitungen",
+   "Sicherheitsmaßnahmen",
+   "Übermittlung und Offenbarung von personenbezogenen Daten",
+   "Datenverarbeitung in Drittländern",
+   "Einsatz von Cookies",
+   "Kommerzielle und geschäftliche Leistungen",
+   "Zahlungsdienstleister",
+   "Bonitätsprüfung",
+   "Bereitstellung des Onlineangebotes und Webhosting",
+   "Kontaktaufnahme",
+   "Newsletter und elektronische Benachrichtigungen",
+   "Webanalyse, Monitoring und Optimierung",
+   "Onlinemarketing",
+   "Präsenzen in sozialen Netzwerken (Social Media)",
+   "Plugins und eingebettete Funktionen sowie Inhalte",
+   "Löschung von Daten",
+   "Änderung und Aktualisierung der Datenschutzerklärung",
+   "Rechte der betroffenen Personen",
+   "Begriffsdefinitionen",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 190,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Datenschutz · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/datenschutz/",
+  "robots": null,
+  "titel": "Datenschutz · Wachstum²"
+ },
+ "/deeskalation-amt/": {
+  "beschreibung": "Inhouse-Fortbildungen zur kommunikativen Deeskalation, Gewaltprävention und Selbstschutz für Fachkräfte in Ämtern, Behörden und Jobcentern.",
+  "bilder": 6,
+  "canonical": "https://wachstum-hoch-zwei.de/deeskalation-amt/",
+  "h1": [
+   "Deeskalation in Amt, Behörde & Jobcenter"
+  ],
+  "h2": [
+   "Deeskalation in Amt, Behörde & Jobcenter – Gewaltprävention, Deeskalation & Selbstschutz",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 71,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Deeskalation im Amt · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/deeskalation-amt/",
+  "robots": null,
+  "titel": "Deeskalation im Amt · Wachstum²"
+ },
+ "/defence/": {
+  "beschreibung": "Wh2-defence: realistische Selbstverteidigung und Kampfkunst für Kinder, Jugendliche und Erwachsene in Büdelsdorf, Fockbek, Rendsburg und Umgebung.",
+  "bilder": 9,
+  "canonical": "https://wachstum-hoch-zwei.de/defence/",
+  "h1": [
+   "Selbstverteidigung & Kampfkunst"
+  ],
+  "h2": [
+   "Selbstbehauptung & Selbstverteidigung für Kinder und Jugendliche",
+   "Muay Thai für Kinder und Jugendliche",
+   "Selbstverteidigungskurse",
+   "Erwachsenentraining",
+   "Muay Thai für Frauen",
+   "Wann und wo trainieren wir?",
+   "Erstes Training kostenlos testen",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 73,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Wh2-defence · Selbstverteidigung & Kampfkunst · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/defence/",
+  "robots": null,
+  "titel": "Wh2-defence · Selbstverteidigung & Kampfkunst · Wachstum²"
+ },
+ "/ferienprogramm/": {
+  "beschreibung": "Ferienprogramm von Wachstum² in Büdelsdorf: Selbstbehauptung, Kampfkunst und Bewegung für Kinder, Jugendliche und Erwachsene. Kleine Gruppen, erfahrene Trainer.",
+  "bilder": 4,
+  "canonical": "https://wachstum-hoch-zwei.de/ferienprogramm/",
+  "h1": [
+   "Ferienprogramm"
+  ],
+  "h2": [
+   "Wann die Ferien liegen",
+   "Acht Wege, die Ferien zu füllen",
+   "Mehr als Beschäftigung in den Ferien",
+   "Fragen, die Eltern uns oft stellen",
+   "In zwei Minuten den Platz sichern",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "FAQPage",
+   "ItemList"
+  ],
+  "lang": "de",
+  "links": 83,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Ferienprogramm · Wachstum² Büdelsdorf",
+  "og_url": "https://wachstum-hoch-zwei.de/ferienprogramm/",
+  "robots": null,
+  "titel": "Ferienprogramm · Wachstum² Büdelsdorf"
+ },
+ "/gewaltpraevention/": {
+  "beschreibung": "Gewaltprävention für Kita, Grundschule und weiterführende Schulen: niedrigschwellig, altersgerecht, mit optionalen Elternworkshops.",
+  "bilder": 9,
+  "canonical": "https://wachstum-hoch-zwei.de/gewaltpraevention/",
+  "h1": [
+   "Gewaltprävention"
+  ],
+  "h2": [
+   "Auf einen Blick",
+   "Konzept für Ihre Einrichtung anfragen",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 70,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Wh2-Gewaltprävention · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/gewaltpraevention/",
+  "robots": null,
+  "titel": "Wh2-Gewaltprävention · Wachstum²"
+ },
+ "/hrt/": {
+  "beschreibung": "Training für Ämter, Schulen, soziale Dienste und Betriebe in Büdelsdorf: Videokurs, Tagesseminar und offene Seminare für sichere Gespräche.",
+  "bilder": 6,
+  "canonical": "https://wachstum-hoch-zwei.de/hrt/",
+  "h1": [
+   "Sicher im Umgang mit Menschen – auch wenn es schwierig wird."
+  ],
+  "h2": [
+   "Die Gesellschaft hat sich verändert – und mit ihr der Arbeitsalltag.",
+   "Für alle, die im Beruf mit Menschen zu tun haben.",
+   "Sechs Module für den Alltag",
+   "Die fünf Selbstschutz-Distanzen",
+   "Drei Wege ins HRT – wählen Sie, was zu Ihnen passt.",
+   "Der HRT-Videokurs für Ihr Team.",
+   "Live-Seminare: ein Tag für alle sechs Module, danach gezielt vertiefen.",
+   "HRT kompakt: sechs Module an einem Tag",
+   "Vertiefungsmodule",
+   "Offene Seminare in Büdelsdorf – einzeln buchbar.",
+   "Nächste offene Seminare",
+   "Nils Hadenfeld",
+   "Gut, dass Sie fragen.",
+   "Unsicher, was passt? Rufen Sie an.",
+   "Modul vertiefen",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "Course",
+   "FAQPage",
+   "Service",
+   "Service"
+  ],
+  "lang": "de",
+  "links": 97,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/hrt-og.jpg",
+  "og_titel": "HRT – Handlungsorientiertes Ressourcentraining | Wachstum² Büdelsdorf",
+  "og_url": "https://wachstum-hoch-zwei.de/hrt/",
+  "robots": null,
+  "titel": "HRT – Handlungsorientiertes Ressourcentraining | Wachstum² Büdelsdorf"
+ },
+ "/impressum/": {
+  "beschreibung": "Impressum von Wachstum² – Akademie für Selbstbehauptung, Nils Hadenfeld, Fehmarnstraße 16 in 24782 Büdelsdorf. Kontakt und Pflichtangaben.",
+  "bilder": 4,
+  "canonical": "https://wachstum-hoch-zwei.de/impressum/",
+  "h1": [
+   "Impressum"
+  ],
+  "h2": [
+   "Angaben gemäß § 5 TMG",
+   "Kontakt",
+   "Umsatzsteuer-ID",
+   "Angaben zur Berufs­haftpflicht­versicherung",
+   "Redaktionell verantwortlich",
+   "Verbraucher­streit­beilegung/Universal­schlichtungs­stelle",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 70,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Impressum · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/impressum/",
+  "robots": null,
+  "titel": "Impressum · Wachstum²"
+ },
+ "/kindertanz-yoga/": {
+  "beschreibung": "Kreativer Kindertanz und Kinderyoga mit Tina in Büdelsdorf: Bewegung, Fantasie und Körpergefühl für Kinder von 4 bis 10 Jahren.",
+  "bilder": 5,
+  "canonical": "https://wachstum-hoch-zwei.de/kindertanz-yoga/",
+  "h1": [
+   "Kreativer Kindertanz, Kinderyoga"
+  ],
+  "h2": [
+   "Wann?",
+   "Erste Stunde kostenlos testen",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 69,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Kindertanz & Kinderyoga · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/kindertanz-yoga/",
+  "robots": null,
+  "titel": "Kindertanz & Kinderyoga · Wachstum²"
+ },
+ "/kontakt/": {
+  "beschreibung": "Kontaktiere Wachstum² für ein kostenloses Probetraining oder eine Beratungsanfrage. Fehmarnstraße 16, 24782 Büdelsdorf.",
+  "bilder": 4,
+  "canonical": "https://wachstum-hoch-zwei.de/kontakt/",
+  "h1": [
+   "Kontakt"
+  ],
+  "h2": [
+   "Adresse",
+   "E-Mail",
+   "Telefon",
+   "Antwortzeit",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 71,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Kontakt · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/kontakt/",
+  "robots": null,
+  "titel": "Kontakt · Wachstum²"
+ },
+ "/nextlevel/": {
+  "beschreibung": "Wh2-next Level: Fortbildungen zu systemischer Gewaltprävention, Deeskalation und Teamberatung für pädagogische Fachkräfte und Einrichtungen.",
+  "bilder": 13,
+  "canonical": "https://wachstum-hoch-zwei.de/nextlevel/",
+  "h1": [
+   "Wh2-Fachkraft Weiterbildung"
+  ],
+  "h2": [
+   "Wir bieten",
+   "Unsere Schwerpunkte",
+   "Was Einrichtungen sagen",
+   "Gewaltdynamik verstehen, Prävention & Intervention",
+   "SDK – Schutz durch Kontakt",
+   "Fortbildung anfragen",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 80,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Wh2-next Level Fortbildung · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/nextlevel/",
+  "robots": null,
+  "titel": "Wh2-next Level Fortbildung · Wachstum²"
+ },
+ "/raeume/": {
+  "beschreibung": "Kursräume, Konferenzraum, Coachingraum und Stellplätze in der Fehmarnstraße 16 in Büdelsdorf bei Rendsburg – stundenweise, tageweise oder als fester Standort.",
+  "bilder": 8,
+  "canonical": "https://wachstum-hoch-zwei.de/raeume/",
+  "h1": [
+   "Räume mieten bei Wachstum²"
+  ],
+  "h2": [
+   "Großer Kurs- und Bewegungsraum",
+   "Für Seminare, Beratung und deinen festen Standort",
+   "Küche, ganzes Obergeschoss, Sonderveranstaltung",
+   "Platz fürs Fahrzeug",
+   "Drei Schritte bis zum eigenen Zeitfenster",
+   "Sag uns, was du vorhast",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 87,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/raeume/kursraum-leer-800.webp",
+  "og_titel": "Kurs- und Gewerberäume mieten in Büdelsdorf bei Rendsburg | Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/raeume/",
+  "robots": null,
+  "titel": "Kurs- und Gewerberäume mieten in Büdelsdorf bei Rendsburg | Wachstum²"
+ },
+ "/selfness/": {
+  "beschreibung": "Wh2-selfness: Einzel-Coachings und Gruppenkurse für mehr Resilienz und einen gesunden Umgang mit Stress, mit Einflüssen aus Yoga, Kampfkunst und Meditation.",
+  "bilder": 9,
+  "canonical": "https://wachstum-hoch-zwei.de/selfness/",
+  "h1": [
+   "Gesund bleiben"
+  ],
+  "h2": [
+   "Gesund bleiben",
+   "Yoga, Klang und Entspannung",
+   "Wann und wo trainieren wir?",
+   "Sprechen Sie uns an",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 72,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Wh2-selfness · Gesund bleiben · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/selfness/",
+  "robots": null,
+  "titel": "Wh2-selfness · Gesund bleiben · Wachstum²"
+ },
+ "/shop/": {
+  "beschreibung": "Bekleidung, Schutzausrüstung und Starterpakete von Wachstum² aus Büdelsdorf: Hoodies, Shirts nach Schülergrad, Trainingshosen und Zubehör im Defence-Design.",
+  "bilder": 24,
+  "canonical": "https://wachstum-hoch-zwei.de/shop/",
+  "h1": [
+   "Wh2-Shop"
+  ],
+  "h2": [
+   "Starterpakete",
+   "Bekleidung",
+   "Ausrüstung und Selbstschutz",
+   "W²-Freizeitlinie",
+   "Versand, Übergabe und Pflege",
+   "Erst trainieren, dann einkleiden",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "ItemList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 136,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Shop · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/shop/",
+  "robots": null,
+  "titel": "Shop · Wachstum²"
+ },
+ "/sozialkompetenz/": {
+  "beschreibung": "Sozialkompetenz-Training für Einrichtungen der Jugend- und Eingliederungshilfe: Selbstbehauptung, Anti-Gewalt-Training, Mobbing-Workshop.",
+  "bilder": 6,
+  "canonical": "https://wachstum-hoch-zwei.de/sozialkompetenz/",
+  "h1": [
+   "Sozialkompetenz-Training"
+  ],
+  "h2": [
+   "Ziele",
+   "Die Trainings können mit unterschiedlichen Schwerpunkten gebucht werden",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 70,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Wh2-Sozialkompetenz-Training · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/sozialkompetenz/",
+  "robots": null,
+  "titel": "Wh2-Sozialkompetenz-Training · Wachstum²"
+ },
+ "/teamberatung/": {
+  "beschreibung": "Systemische Teamberatung als Alternative zur klassischen Supervision, für pädagogische Einrichtungen und Unternehmen.",
+  "bilder": 6,
+  "canonical": "https://wachstum-hoch-zwei.de/teamberatung/",
+  "h1": [
+   "Systemische Teamberatung"
+  ],
+  "h2": [
+   "Auf einen Blick",
+   "Sprechen Sie uns an",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList",
+   "LocalBusiness"
+  ],
+  "lang": "de",
+  "links": 70,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Systemische Teamberatung · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/teamberatung/",
+  "robots": null,
+  "titel": "Systemische Teamberatung · Wachstum²"
+ },
+ "/ueber-uns/": {
+  "beschreibung": "Wachstum² wurde 2023 gegründet. Team, Haltung und Fachbereiche der Akademie für Selbstbehauptung in Büdelsdorf bei Rendsburg.",
+  "bilder": 6,
+  "canonical": "https://wachstum-hoch-zwei.de/ueber-uns/",
+  "h1": [
+   "Die Akademie für Selbstbehauptung"
+  ],
+  "h2": [
+   "Team und Fachbereiche",
+   "Was Einrichtungen sagen",
+   "Sprechen Sie uns an",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "AboutPage",
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 70,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Über uns · Team und Haltung · Wachstum² Büdelsdorf",
+  "og_url": "https://wachstum-hoch-zwei.de/ueber-uns/",
+  "robots": null,
+  "titel": "Über uns · Team und Haltung · Wachstum² Büdelsdorf"
+ },
+ "/versand__lieferung/": {
+  "beschreibung": "Versandkosten, Lieferzeiten und die kostenfreie Übergabe im Training für Bestellungen im Wh2-Shop nach Deutschland und Österreich.",
+  "bilder": 3,
+  "canonical": "https://wachstum-hoch-zwei.de/versand__lieferung/",
+  "h1": [
+   "Versand & Lieferung"
+  ],
+  "h2": [
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 68,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Versand & Lieferung · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/versand__lieferung/",
+  "robots": null,
+  "titel": "Versand & Lieferung · Wachstum²"
+ },
+ "/vertrag-widerrufen/": {
+  "beschreibung": "Vertrag bei Wachstum² widerrufen: Formular, Fristen und alle Angaben, die wir für die Rückabwicklung Ihrer Bestellung benötigen.",
+  "bilder": 3,
+  "canonical": "https://wachstum-hoch-zwei.de/vertrag-widerrufen/",
+  "h1": [
+   "Vertrag widerrufen"
+  ],
+  "h2": [
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 69,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Vertrag widerrufen · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/vertrag-widerrufen/",
+  "robots": null,
+  "titel": "Vertrag widerrufen · Wachstum²"
+ },
+ "/wh2-selfness-b2b/": {
+  "beschreibung": "Wh2-selfness für Unternehmen und Einrichtungen: Yoga-Kurse, Stressmanagement und Achtsamkeit als Inhouse-Angebot für Ihr Team.",
+  "bilder": 9,
+  "canonical": "https://wachstum-hoch-zwei.de/wh2-selfness-b2b/",
+  "h1": [
+   "Wh2-selfness B2B"
+  ],
+  "h2": [
+   "Wh2-Selfness",
+   "Sozialkompetenz-Training",
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 71,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Wh2-selfness B2B · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/wh2-selfness-b2b/",
+  "robots": null,
+  "titel": "Wh2-selfness B2B · Wachstum²"
+ },
+ "/widerruf/": {
+  "beschreibung": "Widerrufsrecht und Widerrufsbelehrung für Bestellungen im Wh2-Shop: Frist, Form, Folgen des Widerrufs und das Muster-Widerrufsformular.",
+  "bilder": 3,
+  "canonical": "https://wachstum-hoch-zwei.de/widerruf/",
+  "h1": [
+   "Widerruf"
+  ],
+  "h2": [
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 68,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Widerruf · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/widerruf/",
+  "robots": null,
+  "titel": "Widerruf · Wachstum²"
+ },
+ "/widerruf_fuer_digitale_inhalte/": {
+  "beschreibung": "Widerrufsbelehrung für digitale Inhalte und Dienstleistungen bei Wachstum²: wann das Widerrufsrecht gilt und wann es vorzeitig erlischt.",
+  "bilder": 3,
+  "canonical": "https://wachstum-hoch-zwei.de/widerruf_fuer_digitale_inhalte/",
+  "h1": [
+   "Widerruf für digitale Inhalte"
+  ],
+  "h2": [
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 68,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Widerruf für digitale Inhalte · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/widerruf_fuer_digitale_inhalte/",
+  "robots": null,
+  "titel": "Widerruf für digitale Inhalte · Wachstum²"
+ },
+ "/zahlungsweisen/": {
+  "beschreibung": "Zahlungsweisen im Wh2-Shop: welche Zahlungsarten zur Verfügung stehen und was bei Vorkasse, PayPal und Rechnung jeweils gilt.",
+  "bilder": 3,
+  "canonical": "https://wachstum-hoch-zwei.de/zahlungsweisen/",
+  "h1": [
+   "Zahlungsweisen"
+  ],
+  "h2": [
+   "Für Privatpersonen",
+   "Für Einrichtungen",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "jsonld": [
+   "BreadcrumbList"
+  ],
+  "lang": "de",
+  "links": 68,
+  "og_bild": "https://wachstum-hoch-zwei.de/assets/og/og-image.jpg",
+  "og_titel": "Zahlungsweisen · Wachstum²",
+  "og_url": "https://wachstum-hoch-zwei.de/zahlungsweisen/",
+  "robots": null,
+  "titel": "Zahlungsweisen · Wachstum²"
+ }
+}

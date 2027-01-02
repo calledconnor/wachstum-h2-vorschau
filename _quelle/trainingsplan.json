@@ -1,0 +1,36 @@
+{
+ "_quelle": "wachstum-hoch-zwei.de/defence/ und /aktuelle-kurse/, Stand 2026-12-01, woertlich uebernommen",
+ "tage": [
+  {"tag":"Montag","eintraege":[
+   {"kurs":"Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf","zeit":"14:15 – 15:15 Uhr","ort":"Wh2-Akademie","neu":true},
+   {"kurs":"Defence-Minis – Fockbek","zeit":"14:30 – 15:30 Uhr","ort":"Sportlerheim Fockbek"},
+   {"kurs":"Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf","zeit":"15:30 – 16:30 Uhr","ort":"Wh2-Akademie"},
+   {"kurs":"Defence-Maxis – Fockbek","zeit":"15:30 – 16:30 Uhr","ort":"Sportlerheim Fockbek"},
+   {"kurs":"Defence-Minis – Büdelsdorf","zeit":"16:00 – 17:00 Uhr","ort":"Astrit-Lindgren Schule Halle A"},
+   {"kurs":"Defence-Maxis – Büdelsdorf","zeit":"17:00 – 18:00 Uhr","ort":"Astrit-Lindgren Schule Halle A"}]},
+  {"tag":"Dienstag","eintraege":[
+   {"kurs":"Defence-Minis – Westerrönfeld","zeit":"15:00 – 16:00 Uhr","ort":"Sportzentrum Westerrönfeld"},
+   {"kurs":"Defence-Maxis – Westerrönfeld","zeit":"16:00 – 17:00 Uhr","ort":"Sportzentrum Westerrönfeld"},
+   {"kurs":"Defence-Minis – Büdelsdorf","zeit":"16:00 – 17:00 Uhr","ort":"Astrit-Lindgren Schule Halle E"},
+   {"kurs":"Defence-Maxis – Büdelsdorf","zeit":"17:00 – 18:00 Uhr","ort":"Astrit-Lindgren Schule Halle E"},
+   {"kurs":"Defence-Erwachsene – Büdelsdorf","zeit":"18:45 – 20:15 Uhr","ort":"Astrit-Lindgren Schule Halle A"}]},
+  {"tag":"Mittwoch","eintraege":[
+   {"kurs":"Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf","zeit":"14:15 – 15:15 Uhr","ort":"Wh2-Akademie","neu":true},
+   {"kurs":"Kreativer Kindertanz & Kinderyoga mit Tina – Büdelsdorf","zeit":"15:30 – 16:30 Uhr","ort":"Wh2-Akademie"},
+   {"kurs":"Defence-Minis – Osterrönfeld","zeit":"17:00 – 18:00 Uhr","ort":"Aula Aukamp Schule"},
+   {"kurs":"Defence-Maxis – Osterrönfeld","zeit":"18:00 – 19:00 Uhr","ort":"Aula Aukamp Schule"}]},
+  {"tag":"Donnerstag","eintraege":[
+   {"kurs":"Defence-Minis – Schacht-Audorf","zeit":"15:00 – 16:00 Uhr","ort":"Sporthalle Vineta Audorf"},
+   {"kurs":"Defence-Minis – Selk","zeit":"15:00 – 16:00 Uhr","ort":"Kreisstraße 32","neu":true},
+   {"kurs":"Muay Thai Kids Minis – Büdelsdorf","zeit":"15:00 – 16:00 Uhr","ort":"Wh2-Akademie"},
+   {"kurs":"Defence-Maxis – Schacht-Audorf","zeit":"16:00 – 17:00 Uhr","ort":"Sporthalle Vineta Audorf"},
+   {"kurs":"Defence-Maxis – Selk","zeit":"16:00 – 17:00 Uhr","ort":"Kreisstraße 32","neu":true},
+   {"kurs":"Muay Thai Kids Maxis – Büdelsdorf","zeit":"16:00 – 17:00 Uhr","ort":"Wh2-Akademie"},
+   {"kurs":"Muay Thai – Punch & Kick für Frauen – Büdelsdorf","zeit":"17:30 – 19:00 Uhr","ort":"Wh2-Akademie"}]},
+  {"tag":"Freitag","eintraege":[
+   {"kurs":"Defence-Minis – Rendsburg","zeit":"15:30 – 16:30 Uhr","ort":"Waldorfschule Rendsburg"},
+   {"kurs":"Defence-Minis – Owschlag","zeit":"16:00 – 17:00 Uhr","ort":"Dorfgemeinschaftshaus"},
+   {"kurs":"Defence-Maxis – Rendsburg","zeit":"16:30 – 17:30 Uhr","ort":"Waldorfschule Rendsburg"},
+   {"kurs":"Defence-Maxis – Owschlag","zeit":"17:00 – 18:00 Uhr","ort":"Dorfgemeinschaftshaus"}]}
+ ]
+}

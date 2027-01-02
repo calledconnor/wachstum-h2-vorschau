@@ -1,0 +1,242 @@
+[
+ {
+  "was": "Knopfrahmen | rgba(0, 0, 0, 0) auf rgb(168, 68, 19) | 1px",
+  "K": 1,
+  "n": 67,
+  "seiten": 29,
+  "ok": "NEIN",
+  "beispiel": "btn.btn-primary \"Probetraining\""
+ },
+ {
+  "was": "Zustandsanzeige | rgba(0, 0, 0, 0) auf rgb(237, 237, 235) | -",
+  "K": 1,
+  "n": 6,
+  "seiten": 3,
+  "ok": "NEIN",
+  "beispiel": "zoombar"
+ },
+ {
+  "was": "Zustandsanzeige | rgba(0, 0, 0, 0) auf rgb(245, 245, 244) | -",
+  "K": 1,
+  "n": 25,
+  "seiten": 9,
+  "ok": "NEIN",
+  "beispiel": "zoombar"
+ },
+ {
+  "was": "Knopfrahmen | rgb(20, 20, 20) auf rgb(20, 20, 20) | 1px",
+  "K": 1,
+  "n": 3,
+  "seiten": 3,
+  "ok": "NEIN",
+  "beispiel": " \"Ganze Woche\""
+ },
+ {
+  "was": "Knopfrahmen | rgba(0, 0, 0, 0) auf rgb(232, 99, 31) | 1px",
+  "K": 1,
+  "n": 1,
+  "seiten": 1,
+  "ok": "NEIN",
+  "beispiel": "btn.btn-primary \"Tagesseminar anfrage\""
+ },
+ {
+  "was": "Knopfrahmen | rgba(20, 20, 20, 0.12) auf rgb(245, 245, 244) | 1px",
+  "K": 1.28,
+  "n": 40,
+  "seiten": 29,
+  "ok": "NEIN",
+  "beispiel": "btn.btn-ghost \"\""
+ },
+ {
+  "was": "Trennlinie | rgba(20, 20, 20, 0.12) auf rgb(245, 245, 244) | 1px",
+  "K": 1.28,
+  "n": 31,
+  "seiten": 6,
+  "ok": "NEIN",
+  "beispiel": "li.index-zeile borderTop"
+ },
+ {
+  "was": "Knopfrahmen | rgba(20, 20, 20, 0.12) auf rgb(237, 237, 235) | 1px",
+  "K": 1.28,
+  "n": 5,
+  "seiten": 2,
+  "ok": "NEIN",
+  "beispiel": "kopieren \"kopieren\""
+ },
+ {
+  "was": "Trennlinie | rgba(20, 20, 20, 0.12) auf rgb(237, 237, 235) | 1px",
+  "K": 1.28,
+  "n": 17,
+  "seiten": 2,
+  "ok": "NEIN",
+  "beispiel": "li.index-zeile borderTop"
+ },
+ {
+  "was": "Knopfrahmen | rgba(20, 20, 20, 0.12) auf rgb(255, 255, 255) | 1px",
+  "K": 1.29,
+  "n": 19,
+  "seiten": 4,
+  "ok": "NEIN",
+  "beispiel": " \"Mo\""
+ },
+ {
+  "was": "Knopfrahmen | rgba(245, 245, 244, 0.16) auf rgb(8, 21, 23) | 1px",
+  "K": 1.56,
+  "n": 1,
+  "seiten": 1,
+  "ok": "NEIN",
+  "beispiel": "btn.btn-ghost \"info@wachstum-h2.de\""
+ },
+ {
+  "was": "Feldrahmen | rgba(20, 20, 20, 0.26) auf rgb(237, 237, 235) | 1px",
+  "K": 1.76,
+  "n": 11,
+  "seiten": 1,
+  "ok": "NEIN",
+  "beispiel": "input#raum-name"
+ },
+ {
+  "was": "Feldrahmen | rgba(20, 20, 20, 0.26) auf rgb(245, 245, 244) | 1px",
+  "K": 1.77,
+  "n": 9,
+  "seiten": 2,
+  "ok": "NEIN",
+  "beispiel": "select#f-programm"
+ },
+ {
+  "was": "Icon | rgb(232, 99, 31) auf rgb(245, 245, 244) | 1.6px",
+  "K": 3.09,
+  "n": 4,
+  "seiten": 1,
+  "ok": "ja",
+  "beispiel": "icon"
+ },
+ {
+  "was": "Icon | rgb(232, 99, 31) auf rgb(255, 255, 255) | 1.6px",
+  "K": 3.37,
+  "n": 4,
+  "seiten": 1,
+  "ok": "ja",
+  "beispiel": "icon"
+ },
+ {
+  "was": "Feldrahmen | rgb(118, 118, 118) auf rgb(237, 237, 235) | 2px",
+  "K": 3.87,
+  "n": 1,
+  "seiten": 1,
+  "ok": "ja",
+  "beispiel": "input#raum-ort"
+ },
+ {
+  "was": "Feldrahmen | rgb(118, 118, 118) auf rgb(245, 245, 244) | 2px",
+  "K": 4.16,
+  "n": 7,
+  "seiten": 3,
+  "ok": "ja",
+  "beispiel": "input#f-ort"
+ },
+ {
+  "was": "Feldrahmen | rgb(118, 118, 118) auf rgb(245, 245, 244) | 1px",
+  "K": 4.16,
+  "n": 1,
+  "seiten": 1,
+  "ok": "ja",
+  "beispiel": "textarea#withdrawal-form-comments"
+ },
+ {
+  "was": "Auswahlkasten | rgb(168, 68, 19) auf rgb(237, 237, 235) | 0px",
+  "K": 5.12,
+  "n": 1,
+  "seiten": 1,
+  "ok": "ja",
+  "beispiel": "raum-ok"
+ },
+ {
+  "was": "Auswahlkasten | rgb(168, 68, 19) auf rgb(245, 245, 244) | 0px",
+  "K": 5.5,
+  "n": 1,
+  "seiten": 1,
+  "ok": "ja",
+  "beispiel": "f-ok"
+ },
+ {
+  "was": "Icon | rgb(232, 99, 31) auf rgb(10, 10, 10) | 1.6px",
+  "K": 5.88,
+  "n": 11,
+  "seiten": 1,
+  "ok": "ja",
+  "beispiel": "icon"
+ },
+ {
+  "was": "Knopfrahmen | rgb(168, 68, 19) auf rgb(255, 255, 255) | 1px",
+  "K": 6,
+  "n": 1,
+  "seiten": 1,
+  "ok": "ja",
+  "beispiel": "ferien-schalter \"Alle\""
+ },
+ {
+  "was": "Icon | rgb(255, 255, 255) auf rgb(168, 68, 19) | 1.6px",
+  "K": 6,
+  "n": 1,
+  "seiten": 1,
+  "ok": "ja",
+  "beispiel": "icon"
+ },
+ {
+  "was": "Icon | rgb(168, 68, 19) auf rgb(255, 255, 255) | 1px",
+  "K": 6,
+  "n": 15,
+  "seiten": 1,
+  "ok": "ja",
+  "beispiel": "glyphe glyphe--ring shop-rin"
+ },
+ {
+  "was": "Icon | rgba(245, 245, 244, 0.82) auf rgb(10, 10, 10) | 1.6px",
+  "K": 12.16,
+  "n": 87,
+  "seiten": 29,
+  "ok": "ja",
+  "beispiel": "icon"
+ },
+ {
+  "was": "Knopfrahmen | rgb(20, 20, 20) auf rgb(237, 237, 235) | 1px",
+  "K": 15.72,
+  "n": 15,
+  "seiten": 5,
+  "ok": "ja",
+  "beispiel": "btn.btn-outline \"Kindertanz & Yoga\""
+ },
+ {
+  "was": "Knopfrahmen | rgb(20, 20, 20) auf rgb(245, 245, 244) | 1px",
+  "K": 16.89,
+  "n": 15,
+  "seiten": 8,
+  "ok": "ja",
+  "beispiel": "btn.btn-outline \"Zum HRT\""
+ },
+ {
+  "was": "Icon | rgb(20, 20, 20) auf rgb(245, 245, 244) | 1.6px",
+  "K": 16.89,
+  "n": 58,
+  "seiten": 29,
+  "ok": "ja",
+  "beispiel": "icon"
+ },
+ {
+  "was": "Icon | rgb(20, 20, 20) auf rgb(245, 245, 244) | 1px",
+  "K": 16.89,
+  "n": 3,
+  "seiten": 3,
+  "ok": "ja",
+  "beispiel": "szene-svg"
+ },
+ {
+  "was": "Knopfrahmen | rgb(20, 20, 20) auf rgb(255, 255, 255) | 1px",
+  "K": 18.42,
+  "n": 16,
+  "seiten": 1,
+  "ok": "ja",
+  "beispiel": "btn.btn-outline \"Größe wählen\""
+ }
+]

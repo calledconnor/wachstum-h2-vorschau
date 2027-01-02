@@ -1,0 +1,341 @@
+{
+ "log": [
+  {
+   "schritt": "Seite geladen, Menue zu",
+   "knopf": {
+    "label": "Menü öffnen",
+    "expanded": "false",
+    "controls": "mobilmenue",
+    "haspopup": null,
+    "sichtbar": true
+   },
+   "menue": {
+    "ariaHidden": "true",
+    "inert": true,
+    "role": null,
+    "modal": null,
+    "label": "",
+    "display": "block",
+    "opacity": "1",
+    "visibility": "hidden",
+    "klasse": "mobile-menu",
+    "offen": false
+   },
+   "hintergrund": {
+    "mainInert": false,
+    "mainAriaHidden": null,
+    "kopfInert": false,
+    "bodyKlasse": "",
+    "bodyOverflow": "clip visible"
+   },
+   "fokus": "body. \"Zum Inhalt springen Wachstum² \"",
+   "fokusImMenue": false
+  },
+  {
+   "schritt": "Menue per Enter geoeffnet",
+   "knopf": {
+    "label": "Menü öffnen",
+    "expanded": "true",
+    "controls": "mobilmenue",
+    "haspopup": null,
+    "sichtbar": true
+   },
+   "menue": {
+    "ariaHidden": "false",
+    "inert": false,
+    "role": null,
+    "modal": null,
+    "label": "",
+    "display": "block",
+    "opacity": "1",
+    "visibility": "visible",
+    "klasse": "mobile-menu open",
+    "offen": false
+   },
+   "hintergrund": {
+    "mainInert": true,
+    "mainAriaHidden": null,
+    "kopfInert": true,
+    "bodyKlasse": "",
+    "bodyOverflow": "hidden"
+   },
+   "fokus": "button.mobile-menu-close \"Menü schließen\"",
+   "fokusImMenue": true
+  },
+  {
+   "schritt": "nach Escape",
+   "knopf": {
+    "label": "Menü öffnen",
+    "expanded": "false",
+    "controls": "mobilmenue",
+    "haspopup": null,
+    "sichtbar": true
+   },
+   "menue": {
+    "ariaHidden": "true",
+    "inert": true,
+    "role": null,
+    "modal": null,
+    "label": "",
+    "display": "block",
+    "opacity": "1",
+    "visibility": "hidden",
+    "klasse": "mobile-menu",
+    "offen": false
+   },
+   "hintergrund": {
+    "mainInert": false,
+    "mainAriaHidden": null,
+    "kopfInert": false,
+    "bodyKlasse": "",
+    "bodyOverflow": "clip visible"
+   },
+   "fokus": "button.nav-toggle \"Menü öffnen\"",
+   "fokusImMenue": false
+  },
+  {
+   "schritt": "erneut geoeffnet (Klick)",
+   "knopf": {
+    "label": "Menü öffnen",
+    "expanded": "true",
+    "controls": "mobilmenue",
+    "haspopup": null,
+    "sichtbar": true
+   },
+   "menue": {
+    "ariaHidden": "false",
+    "inert": false,
+    "role": null,
+    "modal": null,
+    "label": "",
+    "display": "block",
+    "opacity": "1",
+    "visibility": "visible",
+    "klasse": "mobile-menu open",
+    "offen": false
+   },
+   "hintergrund": {
+    "mainInert": true,
+    "mainAriaHidden": null,
+    "kopfInert": true,
+    "bodyKlasse": "",
+    "bodyOverflow": "hidden"
+   },
+   "fokus": "button.mobile-menu-close \"Menü schließen\"",
+   "fokusImMenue": true
+  },
+  {
+   "schritt": "ueber Schliessknopf geschlossen",
+   "knopf": {
+    "label": "Menü öffnen",
+    "expanded": "false",
+    "controls": "mobilmenue",
+    "haspopup": null,
+    "sichtbar": true
+   },
+   "menue": {
+    "ariaHidden": "true",
+    "inert": true,
+    "role": null,
+    "modal": null,
+    "label": "",
+    "display": "block",
+    "opacity": "1",
+    "visibility": "hidden",
+    "klasse": "mobile-menu",
+    "offen": false
+   },
+   "hintergrund": {
+    "mainInert": false,
+    "mainAriaHidden": null,
+    "kopfInert": false,
+    "bodyKlasse": "",
+    "bodyOverflow": "clip visible"
+   },
+   "fokus": "button.nav-toggle \"Menü öffnen\"",
+   "fokusImMenue": false
+  }
+ ],
+ "kette": [
+  {
+   "el": "a.",
+   "txt": "Home",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Über uns",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Räume mieten",
+   "drin": true
+  },
+  {
+   "el": "summary.",
+   "txt": "Für Privatpersonen",
+   "drin": true
+  },
+  {
+   "el": "summary.",
+   "txt": "Für Einrichtungen & Unterneh",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Shop",
+   "drin": true
+  },
+  {
+   "el": "a.mobile-cart",
+   "txt": "Warenkorb im Shop",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Aktuelle Seminare",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Kontakt",
+   "drin": true
+  },
+  {
+   "el": "a.btn",
+   "txt": "Kostenloses Probetraining",
+   "drin": true
+  },
+  {
+   "el": "body.",
+   "txt": "Zum Inhalt springen Home Übe",
+   "drin": false
+  },
+  {
+   "el": "button.mobile-menu-close",
+   "txt": "Menü schließen",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Home",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Über uns",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Räume mieten",
+   "drin": true
+  },
+  {
+   "el": "summary.",
+   "txt": "Für Privatpersonen",
+   "drin": true
+  },
+  {
+   "el": "summary.",
+   "txt": "Für Einrichtungen & Unterneh",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Shop",
+   "drin": true
+  },
+  {
+   "el": "a.mobile-cart",
+   "txt": "Warenkorb im Shop",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Aktuelle Seminare",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Kontakt",
+   "drin": true
+  },
+  {
+   "el": "a.btn",
+   "txt": "Kostenloses Probetraining",
+   "drin": true
+  },
+  {
+   "el": "body.",
+   "txt": "Zum Inhalt springen Home Übe",
+   "drin": false
+  },
+  {
+   "el": "button.mobile-menu-close",
+   "txt": "Menü schließen",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Home",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Über uns",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Räume mieten",
+   "drin": true
+  },
+  {
+   "el": "summary.",
+   "txt": "Für Privatpersonen",
+   "drin": true
+  },
+  {
+   "el": "summary.",
+   "txt": "Für Einrichtungen & Unterneh",
+   "drin": true
+  },
+  {
+   "el": "a.",
+   "txt": "Shop",
+   "drin": true
+  }
+ ],
+ "rueck": [
+  "IN  summary.",
+  "IN  summary.",
+  "IN  a.",
+  "IN  a.",
+  "IN  a.",
+  "IN  button.mobile-menu-close",
+  "AUS body.",
+  "IN  a.btn"
+ ],
+ "sub": {
+  "expanded": null,
+  "haspopup": null,
+  "controls": null,
+  "subDisplay": "grid",
+  "subOpacity": "0",
+  "subVisibility": "hidden",
+  "subPointer": "none",
+  "subRect": [
+   66,
+   406
+  ],
+  "subLinksFokussierbar": 11,
+  "subRole": ""
+ },
+ "danach": {
+  "el": "A \"Wh2-Gewalt­prävention\"",
+  "imUntermenue": false,
+  "subSichtbar": "hidden/0/h406"
+ }
+}

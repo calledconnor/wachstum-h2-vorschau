@@ -1,0 +1,119 @@
+{
+  "trefferflaechen": [
+    {
+      "id": "grosser-kursraum",
+      "w": 588,
+      "h": 153,
+      "href": "#grosser-kursraum"
+    },
+    {
+      "id": "lagerraum",
+      "w": 588,
+      "h": 153,
+      "href": "#lagerraum"
+    },
+    {
+      "id": "kleiner-kursraum",
+      "w": 588,
+      "h": 153,
+      "href": "#kleiner-kursraum"
+    },
+    {
+      "id": "konferenzraum",
+      "w": 588,
+      "h": 153,
+      "href": "#konferenzraum"
+    },
+    {
+      "id": "kueche",
+      "w": 588,
+      "h": 153,
+      "href": "#kueche"
+    },
+    {
+      "id": "coachingraum",
+      "w": 588,
+      "h": 153,
+      "href": "#coachingraum"
+    },
+    {
+      "id": "baumhaus",
+      "w": 588,
+      "h": 153,
+      "href": "#baumhaus"
+    }
+  ],
+  "hover": {
+    "aktiv": "konferenzraum",
+    "neueRenders": 13
+  },
+  "klickAufLeinwand": {
+    "vorKlick": {
+      "y": 4951,
+      "aktiv": "konferenzraum"
+    },
+    "nachKlick": {
+      "y": 4951,
+      "aktiv": "konferenzraum",
+      "pointerEvents": "none",
+      "ariaHidden": "true",
+      "elementAnDerStelle": "FIGURE.hausschnitt haus-schnitt"
+    },
+    "bewertung": "Leinwand nimmt keine Zeigerereignisse an"
+  },
+  "tastatur": {
+    "aktiv": "kleiner-kursraum"
+  },
+  "handyBuehne": {
+    "buehne": {
+      "w": 350,
+      "h": 438
+    },
+    "leinwandCss": {
+      "w": 350,
+      "h": 438
+    },
+    "leinwandPuffer": {
+      "w": 525,
+      "h": 657
+    },
+    "untertextOben": -24,
+    "ueberlappung": true
+  },
+  "handyTreffer": [
+    {
+      "h": 125,
+      "w": 350
+    },
+    {
+      "h": 100,
+      "w": 350
+    },
+    {
+      "h": 100,
+      "w": 350
+    },
+    {
+      "h": 100,
+      "w": 350
+    },
+    {
+      "h": 100,
+      "w": 350
+    },
+    {
+      "h": 100,
+      "w": 350
+    },
+    {
+      "h": 125,
+      "w": 350
+    }
+  ],
+  "handyTippen": {
+    "aktiv": "baumhaus",
+    "neueRenders": 0,
+    "hash": "#baumhaus",
+    "y": 3453
+  }
+}

@@ -1,0 +1,7 @@
+/* Wird nur in <noscript> eingebunden: ohne JavaScript laesst sich das
+   Mobilmenue nicht oeffnen, also steht der Knopf dafuer auch nicht da.
+   Die vollstaendige Navigation steht in der Fusszeile.
+
+   Das ist eine eigene Datei und kein <style> im Kopf, damit die
+   Inhaltssicherheitsrichtlinie ohne 'unsafe-inline' auskommt. */
+.nav-toggle{ display:none; }

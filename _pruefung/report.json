@@ -1,0 +1,296 @@
+[
+ {
+  "label": "mobil",
+  "w": 375,
+  "name": "start",
+  "status": 200,
+  "h1": [
+   "Wachstum² stärkt Menschen, die wachsen wollen"
+  ],
+  "scrollW": 375,
+  "clientW": 375,
+  "imgsNoAlt": 0,
+  "title": "Wachstum² · Akademie für Selbstbehauptung",
+  "overflow": false
+ },
+ {
+  "label": "mobil",
+  "w": 375,
+  "name": "shop",
+  "status": 200,
+  "h1": [
+   "Wh2-Shop"
+  ],
+  "scrollW": 375,
+  "clientW": 375,
+  "imgsNoAlt": 0,
+  "title": "Shop · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "mobil",
+  "w": 375,
+  "name": "defence",
+  "status": 200,
+  "h1": [
+   "Selbstverteidigung & Kampfkunst"
+  ],
+  "scrollW": 375,
+  "clientW": 375,
+  "imgsNoAlt": 0,
+  "title": "Wh2-defence · Selbstverteidigung & Kampfkunst · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "mobil",
+  "w": 375,
+  "name": "kontakt",
+  "status": 200,
+  "h1": [
+   "Kontakt"
+  ],
+  "scrollW": 375,
+  "clientW": 375,
+  "imgsNoAlt": 0,
+  "title": "Kontakt · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "mobil",
+  "w": 375,
+  "name": "impressum",
+  "status": 200,
+  "h1": [
+   "Impressum"
+  ],
+  "scrollW": 375,
+  "clientW": 375,
+  "imgsNoAlt": 0,
+  "title": "Impressum · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "mobil",
+  "w": 375,
+  "name": "versand",
+  "status": 200,
+  "h1": [
+   "Versand & Lieferung"
+  ],
+  "scrollW": 375,
+  "clientW": 375,
+  "imgsNoAlt": 0,
+  "title": "Versand & Lieferung · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "mobil",
+  "w": 375,
+  "name": "kurse",
+  "status": 200,
+  "h1": [
+   "Wann und wo trainieren wir?"
+  ],
+  "scrollW": 375,
+  "clientW": 375,
+  "imgsNoAlt": 0,
+  "title": "Aktuelle Kurse · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "tablet",
+  "w": 768,
+  "name": "start",
+  "status": 200,
+  "h1": [
+   "Wachstum² stärkt Menschen, die wachsen wollen"
+  ],
+  "scrollW": 768,
+  "clientW": 768,
+  "imgsNoAlt": 0,
+  "title": "Wachstum² · Akademie für Selbstbehauptung",
+  "overflow": false
+ },
+ {
+  "label": "tablet",
+  "w": 768,
+  "name": "shop",
+  "status": 200,
+  "h1": [
+   "Wh2-Shop"
+  ],
+  "scrollW": 768,
+  "clientW": 768,
+  "imgsNoAlt": 0,
+  "title": "Shop · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "tablet",
+  "w": 768,
+  "name": "defence",
+  "status": 200,
+  "h1": [
+   "Selbstverteidigung & Kampfkunst"
+  ],
+  "scrollW": 768,
+  "clientW": 768,
+  "imgsNoAlt": 0,
+  "title": "Wh2-defence · Selbstverteidigung & Kampfkunst · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "tablet",
+  "w": 768,
+  "name": "kontakt",
+  "status": 200,
+  "h1": [
+   "Kontakt"
+  ],
+  "scrollW": 768,
+  "clientW": 768,
+  "imgsNoAlt": 0,
+  "title": "Kontakt · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "tablet",
+  "w": 768,
+  "name": "impressum",
+  "status": 200,
+  "h1": [
+   "Impressum"
+  ],
+  "scrollW": 768,
+  "clientW": 768,
+  "imgsNoAlt": 0,
+  "title": "Impressum · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "tablet",
+  "w": 768,
+  "name": "versand",
+  "status": 200,
+  "h1": [
+   "Versand & Lieferung"
+  ],
+  "scrollW": 768,
+  "clientW": 768,
+  "imgsNoAlt": 0,
+  "title": "Versand & Lieferung · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "tablet",
+  "w": 768,
+  "name": "kurse",
+  "status": 200,
+  "h1": [
+   "Wann und wo trainieren wir?"
+  ],
+  "scrollW": 768,
+  "clientW": 768,
+  "imgsNoAlt": 0,
+  "title": "Aktuelle Kurse · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "desktop",
+  "w": 1280,
+  "name": "start",
+  "status": 200,
+  "h1": [
+   "Wachstum² stärkt Menschen, die wachsen wollen"
+  ],
+  "scrollW": 1280,
+  "clientW": 1280,
+  "imgsNoAlt": 0,
+  "title": "Wachstum² · Akademie für Selbstbehauptung",
+  "overflow": false
+ },
+ {
+  "label": "desktop",
+  "w": 1280,
+  "name": "shop",
+  "status": 200,
+  "h1": [
+   "Wh2-Shop"
+  ],
+  "scrollW": 1280,
+  "clientW": 1280,
+  "imgsNoAlt": 0,
+  "title": "Shop · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "desktop",
+  "w": 1280,
+  "name": "defence",
+  "status": 200,
+  "h1": [
+   "Selbstverteidigung & Kampfkunst"
+  ],
+  "scrollW": 1280,
+  "clientW": 1280,
+  "imgsNoAlt": 0,
+  "title": "Wh2-defence · Selbstverteidigung & Kampfkunst · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "desktop",
+  "w": 1280,
+  "name": "kontakt",
+  "status": 200,
+  "h1": [
+   "Kontakt"
+  ],
+  "scrollW": 1280,
+  "clientW": 1280,
+  "imgsNoAlt": 0,
+  "title": "Kontakt · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "desktop",
+  "w": 1280,
+  "name": "impressum",
+  "status": 200,
+  "h1": [
+   "Impressum"
+  ],
+  "scrollW": 1280,
+  "clientW": 1280,
+  "imgsNoAlt": 0,
+  "title": "Impressum · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "desktop",
+  "w": 1280,
+  "name": "versand",
+  "status": 200,
+  "h1": [
+   "Versand & Lieferung"
+  ],
+  "scrollW": 1280,
+  "clientW": 1280,
+  "imgsNoAlt": 0,
+  "title": "Versand & Lieferung · Wachstum²",
+  "overflow": false
+ },
+ {
+  "label": "desktop",
+  "w": 1280,
+  "name": "kurse",
+  "status": 200,
+  "h1": [
+   "Wann und wo trainieren wir?"
+  ],
+  "scrollW": 1280,
+  "clientW": 1280,
+  "imgsNoAlt": 0,
+  "title": "Aktuelle Kurse · Wachstum²",
+  "overflow": false
+ }
+]

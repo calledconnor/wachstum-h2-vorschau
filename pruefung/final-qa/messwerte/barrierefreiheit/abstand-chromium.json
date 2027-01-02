@@ -1,0 +1,462 @@
+{
+ "/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/agb/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/aktuelle-kurse/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [
+   {
+    "el": "li.",
+    "rechts": 402,
+    "breite": 320,
+    "text": "Programm 2026"
+   },
+   {
+    "el": "a.",
+    "rechts": 402,
+    "breite": 320,
+    "text": "Programm 2026"
+   },
+   {
+    "el": "li.",
+    "rechts": 560,
+    "breite": 320,
+    "text": "Körpereinklang"
+   },
+   {
+    "el": "a.",
+    "rechts": 560,
+    "breite": 320,
+    "text": "Körpereinklang"
+   }
+  ],
+  "nUeberlappend": 4
+ },
+ "/allgemeine_geschaeftsbedingungen/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/bestellung_bestaetigen__absenden/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/coaching/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/cookie-richtlinie-eu/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/datenschutz/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/deeskalation-amt/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/defence/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [
+   {
+    "el": "li.",
+    "rechts": 398,
+    "breite": 320,
+    "text": "Kinder & Jugendliche"
+   },
+   {
+    "el": "a.",
+    "rechts": 398,
+    "breite": 320,
+    "text": "Kinder & Jugendliche"
+   },
+   {
+    "el": "li.",
+    "rechts": 531,
+    "breite": 320,
+    "text": "Erwachsene"
+   },
+   {
+    "el": "a.",
+    "rechts": 531,
+    "breite": 320,
+    "text": "Erwachsene"
+   },
+   {
+    "el": "li.",
+    "rechts": 717,
+    "breite": 320,
+    "text": "Kurse für Gruppen"
+   },
+   {
+    "el": "a.",
+    "rechts": 717,
+    "breite": 320,
+    "text": "Kurse für Gruppen"
+   }
+  ],
+  "nUeberlappend": 8
+ },
+ "/ferienprogramm/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/gewaltpraevention/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/hrt/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [
+   {
+    "el": "li.",
+    "rechts": 467,
+    "breite": 320,
+    "text": "Angebot finden"
+   },
+   {
+    "el": "a.",
+    "rechts": 467,
+    "breite": 320,
+    "text": "Angebot finden"
+   },
+   {
+    "el": "li.",
+    "rechts": 586,
+    "breite": 320,
+    "text": "Videokurs"
+   },
+   {
+    "el": "a.",
+    "rechts": 586,
+    "breite": 320,
+    "text": "Videokurs"
+   },
+   {
+    "el": "li.",
+    "rechts": 723,
+    "breite": 320,
+    "text": "Live vor Ort"
+   },
+   {
+    "el": "a.",
+    "rechts": 723,
+    "breite": 320,
+    "text": "Live vor Ort"
+   }
+  ],
+  "nUeberlappend": 8
+ },
+ "/impressum/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/kindertanz-yoga/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/kontakt/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/nextlevel/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [
+   {
+    "el": "h1.",
+    "rechts": 325,
+    "breite": 320,
+    "text": "Wh2-Fachkraft Weiterbildung"
+   },
+   {
+    "el": "p.seitenkopf-lead",
+    "rechts": 325,
+    "breite": 320,
+    "text": "Systemische Gewalt­prävention, Deeskalat"
+   },
+   {
+    "el": "li.",
+    "rechts": 380,
+    "breite": 320,
+    "text": "Gewaltdynamik"
+   },
+   {
+    "el": "a.",
+    "rechts": 380,
+    "breite": 320,
+    "text": "Gewaltdynamik"
+   },
+   {
+    "el": "li.",
+    "rechts": 451,
+    "breite": 320,
+    "text": "SDK"
+   },
+   {
+    "el": "a.",
+    "rechts": 451,
+    "breite": 320,
+    "text": "SDK"
+   }
+  ],
+  "nUeberlappend": 6
+ },
+ "/raeume/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [
+   {
+    "el": "figcaption.",
+    "rechts": 503,
+    "breite": 320,
+    "text": "Bestuhlt mit Leinwand, für Workshops und"
+   },
+   {
+    "el": "figcaption.",
+    "rechts": 757,
+    "breite": 320,
+    "text": "Stuhlreihen für Vorträge und Seminare."
+   }
+  ],
+  "nUeberlappend": 2
+ },
+ "/selfness/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/shop/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [
+   {
+    "el": "li.",
+    "rechts": 437,
+    "breite": 320,
+    "text": "Ausrüstung"
+   },
+   {
+    "el": "a.",
+    "rechts": 437,
+    "breite": 320,
+    "text": "Ausrüstung"
+   },
+   {
+    "el": "li.",
+    "rechts": 542,
+    "breite": 320,
+    "text": "Freizeit"
+   },
+   {
+    "el": "a.",
+    "rechts": 542,
+    "breite": 320,
+    "text": "Freizeit"
+   },
+   {
+    "el": "li.",
+    "rechts": 651,
+    "breite": 320,
+    "text": "Versand"
+   },
+   {
+    "el": "a.",
+    "rechts": 651,
+    "breite": 320,
+    "text": "Versand"
+   }
+  ],
+  "nUeberlappend": 35
+ },
+ "/sozialkompetenz/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/teamberatung/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [
+   {
+    "el": "h1.",
+    "rechts": 327,
+    "breite": 320,
+    "text": "Systemische Teamberatung"
+   },
+   {
+    "el": "p.seitenkopf-lead",
+    "rechts": 327,
+    "breite": 320,
+    "text": "Konflikte im Team können Prozesse verlan"
+   }
+  ],
+  "nUeberlappend": 2
+ },
+ "/ueber-uns/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/versand__lieferung/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/vertrag-widerrufen/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/wh2-selfness-b2b/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/widerruf/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/widerruf_fuer_digitale_inhalte/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ },
+ "/zahlungsweisen/": {
+  "scrollWidth": 320,
+  "clientWidth": 320,
+  "waagerecht": 0,
+  "abgeschnitten": [],
+  "nAbgeschnitten": 0,
+  "ueberlappend": [],
+  "nUeberlappend": 0
+ }
+}
