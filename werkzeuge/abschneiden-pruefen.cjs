@@ -93,6 +93,8 @@ async function pruefen(p, weg) {
 
 (async () => {
   const alle = [];
+  const fertig = [];
+  const abgebrochen = [];
   const gelaufen = ENGINES.filter(vorhanden);
   const fehlend = ENGINES.filter((n) => !gelaufen.includes(n));
   if (!gelaufen.length) {
@@ -100,16 +102,37 @@ async function pruefen(p, weg) {
     process.exit(1);
   }
   for (const name of gelaufen) {
-    const b = await pw[name].launch(name === 'chromium' ? browserOptionen() : {});
+    /* Je Breite ein frischer Browser statt einem fuer alle vier.
+       Vorher hielt ein einziger WebKit 4 x 29 = 116 Seitenaufrufe offen
+       und starb in der Nacht zum 2.1.2027 mitten darin ab; der Lauf
+       brach mit "Target page, context or browser has been closed" ab,
+       nachdem chromium und firefox schon durch waren. WebKit allein
+       gestartet lief danach sofort wieder. Vier Starts je Engine kosten
+       ein paar Sekunden und nehmen dem Lauf diese Unzuverlaessigkeit. */
+    let fehler = null;
     for (const breite of BREITEN) {
-      const p = await b.newPage({ viewport: { width: breite, height: 568 }, deviceScaleFactor: 1 });
-      for (const weg of seiten()) {
-        for (const f of await pruefen(p, weg)) alle.push({ name, breite, weg, ...f });
+      if (fehler) break;
+      let b = null;
+      try {
+        b = await pw[name].launch(name === 'chromium' ? browserOptionen() : {});
+        const p = await b.newPage({ viewport: { width: breite, height: 568 }, deviceScaleFactor: 1 });
+        for (const weg of seiten()) {
+          for (const f of await pruefen(p, weg)) alle.push({ name, breite, weg, ...f });
+        }
+        await p.close();
+      } catch (e) {
+        fehler = `${breite} px: ${String(e.message || e).split('\n')[0]}`;
+      } finally {
+        if (b) await b.close().catch(() => {});
       }
-      await p.close();
     }
-    await b.close();
-    process.stdout.write(`  ${name} geprueft\n`);
+    if (fehler) {
+      abgebrochen.push(`${name} (${fehler})`);
+      process.stdout.write(`  ${name} ABGEBROCHEN - ${fehler}\n`);
+    } else {
+      fertig.push(name);
+      process.stdout.write(`  ${name} geprueft\n`);
+    }
   }
 
   const nachsatz = fehlend.length
@@ -118,9 +141,17 @@ async function pruefen(p, weg) {
       + ' Die Browsermatrix ersetzt sie NICHT: die misst waagerechten'
       + ' Ueberlauf, und der kann wegen overflow-x:clip nie anschlagen.'
     : '';
+  /* Eine Engine, die unterwegs stirbt, darf nicht als "bestanden"
+     durchgehen und auch nicht den ganzen Lauf abstuerzen lassen.
+     Sie wird genannt, und der Lauf endet mit Fehlercode. */
+  const abbruch = abgebrochen.length
+    ? `\n  ABGEBROCHEN: ${abgebrochen.join('; ')}.`
+      + ' Diese Engine hat NICHT bestanden - sie ist gar nicht fertig geworden.'
+    : '';
   if (!alle.length) {
-    console.log(`\nAbschneiden: ${gelaufen.length} Engine(n) (${gelaufen.join(', ')})`
-      + ` x ${BREITEN.length} Breiten x ${seiten().length} Seiten, kein Text ueber dem Rand.${nachsatz}`);
+    console.log(`\nAbschneiden: ${fertig.length} Engine(n) (${fertig.join(', ') || 'keine'})`
+      + ` x ${BREITEN.length} Breiten x ${seiten().length} Seiten, kein Text ueber dem Rand.${nachsatz}${abbruch}`);
+    if (abgebrochen.length) process.exit(1);
     process.exit(0);
   }
   console.log(`\nText ueber dem Rand: ${alle.length}`);
