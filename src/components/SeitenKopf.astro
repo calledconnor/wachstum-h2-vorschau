@@ -63,7 +63,7 @@ const letzte = pfad.length - 1;
           sizes={b.sizes}
           decoding="async"
           loading={i === 0 ? undefined : 'lazy'}
-          fetchpriority={i === 0 ? 'high' : undefined}
+          fetchpriority={i === 0 ? 'high' : 'low'}
         />
       ))}
     </div>
